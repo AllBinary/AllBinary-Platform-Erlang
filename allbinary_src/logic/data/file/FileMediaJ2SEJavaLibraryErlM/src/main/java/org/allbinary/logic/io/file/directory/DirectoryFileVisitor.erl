@@ -17,15 +17,18 @@
 % import org.allbinary.logic.util.visitor.VisitorInterface
 
 -module('DirectoryFileVisitor').
+-allbinary_package('org.allbinary.logic.io.file.directory').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements VisitorInterface
 % implements FileFilter
+-allbinary_implements(['VisitorInterface', 'FileFilter']).
 
 init_fields(This) ->
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

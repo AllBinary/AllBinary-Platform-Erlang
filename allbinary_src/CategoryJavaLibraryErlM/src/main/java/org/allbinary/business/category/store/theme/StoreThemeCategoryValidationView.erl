@@ -17,8 +17,11 @@
 % import org.w3c.dom.Node
 
 -module('StoreThemeCategoryValidationView').
+-allbinary_package('org.allbinary.business.category.store.theme').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ValidationInterface
+-allbinary_super(['StoreThemeCategoryView']).
+-allbinary_implements(['ValidationInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('StoreThemeCategoryView', Function, Arguments).
@@ -28,6 +31,7 @@ init_fields(This) ->
 
 
 new(CategoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryInterface),

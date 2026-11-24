@@ -17,15 +17,17 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('HighScoreCommandsBaseFactory').
+-allbinary_package('org.allbinary.game.score').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'HIGH_SCORE_COMMANDS'}, undefined),
+    allbinary_java:init_field(This, 'HIGH_SCORE_COMMANDS', undefined),
     ok.
 
 
 new(HIGH_SCORE_COMMANDS) when (is_tuple(HIGH_SCORE_COMMANDS) orelse HIGH_SCORE_COMMANDS =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HIGH_SCORE_COMMANDS),

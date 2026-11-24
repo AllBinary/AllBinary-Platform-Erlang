@@ -14,7 +14,9 @@
 % package org.allbinary.logic.system.security.licensing
 
 -module('TestClientInformation').
+-allbinary_package('org.allbinary.logic.system.security.licensing').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AbeClientInformation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbeClientInformation', Function, Arguments).
@@ -24,6 +26,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

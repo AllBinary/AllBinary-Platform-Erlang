@@ -25,8 +25,9 @@
 % import org.allbinary.system.Memory
 
 -module('ImageCache').
+-allbinary_package('org.allbinary.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['ImageCacheBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ImageCacheBase', Function, Arguments).
@@ -43,6 +44,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -76,7 +78,7 @@ getIndex(This, Key) ->
 get(This, Caller, Width, Height) when (is_list(Caller) orelse Caller =:= undefined), is_integer(Width), is_integer(Height) ->
         put({local, foundIndex}, (get({This, '$class'})):getIndexWH(This, Width, Height)),
         put({local, image}, (get({This, '$class'})):getFromAvailable(This, get({local, foundIndex}), Width, Height)),
-        case (get({local, image}) =:= get({'NullImage', 'NULL_IMAGE'})) of
+        case (get({local, image}) =:= get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
             true ->
             put({This, volume}, (get({This, volume}) + (Width * Height))),
             case (get({This, volume}) > 32000) of
@@ -97,14 +99,16 @@ get(This, Caller, Width, Height) when (is_list(Caller) orelse Caller =:= undefin
             (fun(Target_N67141) -> (get({Target_N67141, '$class'})):add(Target_N67141, get({local, image})) end)(array:get(get({local, foundIndex}), get({This, listOfList})));
             false -> ok
         end,
-        get({local, image}).
+        get({local, image});
+get(This, Argument1, Argument2, Argument3) ->
+    'ImageCacheBase':get(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 getWithKey(This, Key) ->
         ResourceUtil = 'ResourceUtil':getInstance(),
         ResourceId = (get({ResourceUtil, '$class'})):getResourceId(ResourceUtil, Key),
         put({local, image}, (get({This, '$class'})):getImage(This, ResourceId)),
-        case (get({local, image}) =:= get({'NullImage', 'NULL_IMAGE'})) of
+        case (get({local, image}) =:= get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
             true ->
             InputStream = (get({ResourceUtil, '$class'})):getResourceAsStream(ResourceUtil, Key),
             try

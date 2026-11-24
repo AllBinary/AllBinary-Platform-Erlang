@@ -6,12 +6,14 @@
 % import org.junit.jupiter.api.Test
 
 -module('TimeTypeTest').
+-allbinary_package('org.allbinary.time').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -22,11 +24,11 @@ new() ->
 
 
 millisForHourLocal(Hour) when is_integer(Hour) ->
-        Cal = 'Calendar':getInstance(),
-        (get({Cal, '$class'})):set(Cal, get({'Calendar', 'HOUR_OF_DAY'}), Hour),
-        (get({Cal, '$class'})):set(Cal, get({'Calendar', 'MINUTE'}), 0),
-        (get({Cal, '$class'})):set(Cal, get({'Calendar', 'SECOND'}), 0),
-        (get({Cal, '$class'})):set(Cal, get({'Calendar', 'MILLISECOND'}), 0),
+        Cal = 'JavaCalendar':getInstance(),
+        (get({Cal, '$class'})):set(Cal, 'JavaCalendar':'HOUR_OF_DAY'(), Hour),
+        (get({Cal, '$class'})):set(Cal, 'JavaCalendar':'MINUTE'(), 0),
+        (get({Cal, '$class'})):set(Cal, 'JavaCalendar':'SECOND'(), 0),
+        (get({Cal, '$class'})):set(Cal, 'JavaCalendar':'MILLISECOND'(), 0),
         (get({Cal, '$class'})):getTimeInMillis(Cal).
 
 isNight_returnsTrue_for_hours_less_than_6(This) ->

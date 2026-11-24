@@ -20,21 +20,26 @@
 % import org.allbinary.logic.string.StringMaker
 % import org.allbinary.logic.system.security.licensing.LicensingException
 % import taghelpers.ValidatedViewHelperFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('ValidationTransformTag').
+-allbinary_package('tags').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TransformTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TransformTag', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, xslFile}, undefined),
-    put({This, logic}, false),
+    allbinary_java:init_field(This, xslFile, undefined),
+    allbinary_java:init_field(This, logic, false),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -47,48 +52,56 @@ new() ->
 
 setXsl(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         put({This, xslFile}, Value),
-        (get({This, '$class'})):setTemplateFile(This, get({This, xslFile})).
+        (get({This, '$class'})):setTemplateFile(This, get({This, xslFile}));
+setXsl(This, Argument1) ->
+    'TransformTag':setXsl(This, Argument1).
 
 setLogic(This, Logic) when is_boolean(Logic) ->
-        put({This, logic}, Logic).
+        put({This, logic}, Logic);
+setLogic(This, Argument1) ->
+    'TransformTag':setLogic(This, Argument1).
 
 % throws Exception
 isValid(This) ->
         try
+        try
             HelperClass = get({(get({This, '$class'})):getHelper(This), '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, get({get({This, commonStrings}), 'IS_VALID'}), undefined),
+            Method = 'Class':getMethod(HelperClass, get({get({This, commonStrings}), 'IS_VALID'}), undefined),
             Result = (get({Method, '$class'})):invoke(Method, (get({This, '$class'})):getHelper(This), undefined),
-            (get({Result, '$class'})):booleanValue(Result)
+            throw({'$return', (get({Result, '$class'})):booleanValue(Result)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N66481) -> (get({Target_N66481, '$class'})):contains(Target_N66481, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'IS_VALID'}), E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 validationInfo(This) ->
         try
+        try
             AddressHelperClass = get({(get({This, '$class'})):getHelper(This), '$class'}),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "validationInfo", undefined),
+            Method = 'Class':getMethod(AddressHelperClass, "validationInfo", undefined),
             Result = (get({Method, '$class'})):invoke(Method, (get({This, '$class'})):getHelper(This), undefined),
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N66892) -> (get({Target_N66892, '$class'})):contains(Target_N66892, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "validationInfo()", E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws JspTagException
 doStartTag(This) ->
         try
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
+            case (fun(Target_N67097) -> (get({Target_N67097, '$class'})):contains(Target_N67097, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 put({local, stringBuffer}, 'StringMaker':new()),
                 Request = (get({get({This, pageContext}), '$class'})):getRequest(get({This, pageContext})),
@@ -105,7 +118,7 @@ doStartTag(This) ->
             case (get({This, '$class'})):isValid(This) of
                 true ->
                 'TransformTag':doStartTag(This),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
+                case (fun(Target_N67971) -> (get({Target_N67971, '$class'})):contains(Target_N67971, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     put({local, stringBuffer}, 'StringMaker':new()),
                     (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "View File: "),
@@ -117,13 +130,13 @@ doStartTag(This) ->
                 end,
                 case get({This, logic}) of
                     true ->
-                    throw({'$return', get({'ValidationTransformTag', 'EVAL_BODY_INCLUDE'})});
+                    throw({'$return', get(allbinary_java:static_key('TransformTag', 'EVAL_BODY_INCLUDE'))});
                     false ->
-                    throw({'$return', get({'ValidationTransformTag', 'SKIP_BODY'})})
+                    throw({'$return', get(allbinary_java:static_key('TransformTag', 'SKIP_BODY'))})
                 end;
                 false ->
-                (fun(Target_N67785) -> (get({Target_N67785, '$class'})):print(Target_N67785, (get({This, '$class'})):validationInfo(This)) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext}))),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
+                (fun(Target_N67539) -> (get({Target_N67539, '$class'})):print(Target_N67539, (get({This, '$class'})):validationInfo(This)) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext}))),
+                case (fun(Target_N67585) -> (get({Target_N67585, '$class'})):contains(Target_N67585, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     put({local, stringBuffer}, 'StringMaker':new()),
                     (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "View File: "),
@@ -136,19 +149,19 @@ doStartTag(This) ->
                 end,
                 case get({This, logic}) of
                     true ->
-                    throw({'$return', get({'ValidationTransformTag', 'SKIP_BODY'})});
+                    throw({'$return', get(allbinary_java:static_key('TransformTag', 'SKIP_BODY'))});
                     false ->
-                    throw({'$return', get({'ValidationTransformTag', 'EVAL_BODY_INCLUDE'})})
+                    throw({'$return', get(allbinary_java:static_key('TransformTag', 'EVAL_BODY_INCLUDE'))})
                 end
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'ValidationTransformTag', 'SKIP_BODY'})
+            throw({'$return', get(allbinary_java:static_key('TransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 doEndTag(This) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
+        case (fun(Target_N68518) -> (get({Target_N68518, '$class'})):contains(Target_N68518, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Tag Ended", This, "doEndTag");
             false -> ok

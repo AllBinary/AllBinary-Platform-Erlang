@@ -20,7 +20,9 @@
 % import org.allbinary.logic.math.PrimitiveLongSingleton
 
 -module('TimeHudWidget').
+-allbinary_package('org.allbinary.game.ag.layer.hud.basic.time').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicHud']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicHud', Function, Arguments).
@@ -28,18 +30,21 @@
 init_fields(This) ->
     put({This, 'TIME_STRING'}, "Time "),
     put({This, 'TIME_CHAR_ARRAY'}, array:from_list([$T, $i, $m, $e, $\s])),
-    put({This, offset}, 0),
+    allbinary_java:init_field(This, offset, 0),
     put({This, string}, get({'PrimitiveLongSingleton':getInstance(), 'ZERO'})),
     put({This, totalDigits}, 1),
-    put({This, timer}, undefined),
+    allbinary_java:init_field(This, timer, undefined),
     ok.
 
 
 % throws Exception
 getInstance(Location, Direction, BasicColor, Timer) when is_integer(Location), is_integer(Direction) ->
-        'TimeHudWidget':new(Location, Direction, 2, BasicColor, Timer).
+        'TimeHudWidget':new(Location, Direction, 2, BasicColor, Timer);
+getInstance(Argument1, Argument2, Argument3, Argument4) ->
+    'BasicHud':getInstance(Argument1, Argument2, Argument3, Argument4).
 
 new(Location, Direction, BufferZone, BasicColor, Timer) when is_integer(Location), is_integer(Direction), is_integer(BufferZone) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Location, Direction, BufferZone, BasicColor, Timer),

@@ -17,12 +17,14 @@
 % import org.allbinary.layer.AllBinaryLayer
 
 -module('CollidableHelperFactory').
+-allbinary_package('org.allbinary.game.collision').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -36,9 +38,9 @@ getInstance() ->
         try
         case (fun(Target_N65693) -> (get({Target_N65693, '$class'})):isFeature(Target_N65693, get({'GameFeatureFactory':getInstance(), 'COLLISIONS_WITH_SOURCE'})) end)('Features':getInstance()) of
             true ->
-            throw({'$return', 'CollisionHelper':new(get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'}))});
+            throw({'$return', 'CollisionHelper':new(get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER')))});
             false ->
-            throw({'$return', 'SourceCollisionHelper':new(get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'}))})
+            throw({'$return', 'SourceCollisionHelper':new(get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER')))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

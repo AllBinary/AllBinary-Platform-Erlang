@@ -16,8 +16,11 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('MultipleScrollSelectionHorizontalForm').
+-allbinary_package('org.allbinary.graphics.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['ScrollSelectionForm']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ScrollSelectionForm', Function, Arguments).
@@ -25,7 +28,7 @@
 init_fields(This) ->
     put({This, rectPaintable}, 'NullPaintable':getInstance()),
     put({This, multipleScrollSelectionHorizontalFormTypeItemIndexPaintable}, 'ItemIndexPaintable':getInstance()),
-    put({This, backgroundColor}, (fun(Target_N67412) -> (get({Target_N67412, '$class'})):intValue(Target_N67412) end)(get({'BasicColorFactory':getInstance(), 'TRANSPARENT_GREY'}))),
+    put({This, backgroundColor}, (fun(Target_N66498) -> (get({Target_N66498, '$class'})):intValue(Target_N66498) end)(get({'BasicColorFactory':getInstance(), 'TRANSPARENT_GREY'}))),
     put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     put({This, logged}, false),
     put({This, fontHeight}, 0),
@@ -36,9 +39,12 @@ init_fields(This) ->
 createForm(Title, Items, Rectangle, FormType, Border, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined), (is_tuple(Items) orelse Items =:= undefined), is_integer(Border) ->
         ScrollSelectionForm = 'MultipleScrollSelectionHorizontalForm':new(Title, Items, 'ItemPaintableFactory':getInstance(), Border, BackgroundBasicColor, ForegroundBasicColor),
         (get({ScrollSelectionForm, '$class'})):init(ScrollSelectionForm, Rectangle, FormType),
-        ScrollSelectionForm.
+        ScrollSelectionForm;
+createForm(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7) ->
+    'ScrollSelectionForm':createForm(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7).
 
 new(Title, Items, FormPaintableFactory, Border, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined), (is_tuple(Items) orelse Items =:= undefined), is_integer(Border) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Title, Items, FormPaintableFactory, Border, BackgroundBasicColor, ForegroundBasicColor),
@@ -90,13 +96,17 @@ paintHorizontal(This, Graphics, Index, Item, Dx, Dy) when is_integer(Index), is_
         Dx2 = ((get({This, '$class'})):paintItem(This, Graphics, Index, Item, get({local, dx}), Dy) + get({This, border})),
         (get({get({This, paintable}), '$class'})):paint(get({This, paintable}), Graphics, Index, get({local, dx}), Dy),
         put({local, dx}, Dx2),
-        get({local, dx}).
+        get({local, dx});
+paintHorizontal(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'ScrollSelectionForm':paintHorizontal(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 % throws Exception
 paintVertical(This, Graphics, Index, Item, Dx, Dy) when is_integer(Index), is_integer(Dx), is_integer(Dy) ->
         (get({This, '$class'})):paintItem(This, Graphics, Index, Item, Dx, Dy),
         (get({get({This, paintable}), '$class'})):paint(get({This, paintable}), Graphics, Index, Dx, Dy),
-        Dx.
+        Dx;
+paintVertical(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'ScrollSelectionForm':paintVertical(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 getStartIndex(This) ->
         (get({This, '$class'})):getSelectedIndex(This).
@@ -120,7 +130,7 @@ paint(This, Graphics) ->
                         ok;
                         false ->
                         put({This, logged}, true),
-                        'PreLogUtil':put((fun(Target_N69830) -> (get({Target_N69830, '$class'})):toString(Target_N69830) end)((fun(Target_N69837) -> (get({Target_N69837, '$class'})):appendint(Target_N69837, trunc((get({get({This, rectangle}), '$class'})):getMaxX(get({This, rectangle})))) end)((fun(Target_N69844) -> (get({Target_N69844, '$class'})):append(Target_N69844, "painting beyond maxx: ") end)('StringMaker':new()))), This, get({get({This, canvasStrings}), 'PAINT'}))
+                        'PreLogUtil':put((fun(Target_N68895) -> (get({Target_N68895, '$class'})):toString(Target_N68895) end)((fun(Target_N68902) -> (get({Target_N68902, '$class'})):appendint(Target_N68902, trunc((get({get({This, rectangle}), '$class'})):getMaxX(get({This, rectangle})))) end)((fun(Target_N68909) -> (get({Target_N68909, '$class'})):append(Target_N68909, "painting beyond maxx: ") end)('StringMaker':new()))), This, get({get({This, canvasStrings}), 'PAINT'}))
                     end;
                     false -> ok
                 end,
@@ -129,7 +139,4 @@ paint(This, Graphics) ->
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'PreLogUtil':put(get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, canvasStrings}), 'PAINT'}))
         end.
-% Java nested class MultipleScrollSelectionFormHorizontalPaintable: move it to its own module 'MultipleScrollSelectionFormHorizontalPaintable'
-% Java nested class MultipleScrollSelectionFormVerticalPaintable: move it to its own module 'MultipleScrollSelectionFormVerticalPaintable'
-% Java nested class MultipleScrollSelectionFormRectPaintable: move it to its own module 'MultipleScrollSelectionFormRectPaintable'
 

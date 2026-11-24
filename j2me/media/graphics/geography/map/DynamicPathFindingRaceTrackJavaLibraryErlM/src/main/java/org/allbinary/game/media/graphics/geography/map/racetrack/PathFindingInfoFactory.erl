@@ -33,8 +33,9 @@
 % import org.allbinary.util.BasicArrayListS
 
 -module('PathFindingInfoFactory').
+-allbinary_package('org.allbinary.game.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BasePathFindingInfoFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasePathFindingInfoFactory', Function, Arguments).
@@ -45,20 +46,23 @@ static_init() ->
 
 init_fields(This) ->
     put({This, 'MAX_DIRECTIONS'}, 4),
-    put({This, pathFindingInfo}, undefined),
-    put({This, basicGeographicMapGraph}, undefined),
-    put({This, basicGeographicMapPathFinder}, undefined),
-    put({This, pathFinderGraphVisitorFactoryInterface}, undefined),
+    allbinary_java:init_field(This, pathFindingInfo, undefined),
+    allbinary_java:init_field(This, basicGeographicMapGraph, undefined),
+    allbinary_java:init_field(This, basicGeographicMapPathFinder, undefined),
+    allbinary_java:init_field(This, pathFinderGraphVisitorFactoryInterface, undefined),
     ok.
 
 
 getInstance() ->
-        get({'PathFindingInfoFactory', instance}).
+        get(allbinary_java:static_key('PathFindingInfoFactory', instance)).
 
 initMax(Max) when is_integer(Max) ->
-        put({'PathFindingInfoFactory', instance}, 'PathFindingInfoFactory':new('SimplePathFinderGraphVisitorFactory':new(1, 1, get({'Integer', 'MAX_VALUE'})), Max)).
+        put(allbinary_java:static_key('PathFindingInfoFactory', instance), 'PathFindingInfoFactory':new('SimplePathFinderGraphVisitorFactory':new(1, 1, 'Integer':'MAX_VALUE'()), Max));
+initMax(Argument1) ->
+    'BasePathFindingInfoFactory':initMax(Argument1).
 
 new(PathFinderGraphVisitorFactoryInterface, Max) when is_integer(Max) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PathFinderGraphVisitorFactoryInterface, Max),
@@ -81,12 +85,16 @@ getInstancePathFindingInfo(This, GeographicMapInterface, MapArray) when (is_tupl
         (get({This, '$class'})):init(This, GeographicMapInterface, PathFindingInfo, MapArray),
         (get({get({This, basicGeographicMapPathFinder}), '$class'})):init(get({This, basicGeographicMapPathFinder}), GeographicMapInterface, get({This, basicGeographicMapGraph}), (get({get({This, pathFinderGraphVisitorFactoryInterface}), '$class'})):getInstance(get({This, pathFinderGraphVisitorFactoryInterface}), GeographicMapInterface)),
         (get({PathFindingInfo, '$class'})):setPathFinder(PathFindingInfo, get({This, basicGeographicMapPathFinder})),
-        PathFindingInfo.
+        PathFindingInfo;
+getInstancePathFindingInfo(This, Argument1, Argument2) ->
+    'BasePathFindingInfoFactory':getInstancePathFindingInfo(This, Argument1, Argument2).
 
 % throws Exception
 init(This, GeographicMapInterface, PathFindingInfo, MapArray) when (is_tuple(MapArray) orelse MapArray =:= undefined) ->
         'BasePathFindingInfoFactory':init(This, GeographicMapInterface, PathFindingInfo, MapArray),
-        (get({This, '$class'})):buildPathFindingNodes(This, GeographicMapInterface, PathFindingInfo, MapArray).
+        (get({This, '$class'})):buildPathFindingNodes(This, GeographicMapInterface, PathFindingInfo, MapArray);
+init(This, Argument1, Argument2, Argument3) ->
+    'BasePathFindingInfoFactory':init(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 buildPathFindingNodesForCellPosition(This, GeographicMapInterface, PathFindingInfo, MapArray, CellPosition) when (is_tuple(MapArray) orelse MapArray =:= undefined) ->
@@ -113,7 +121,9 @@ buildPathFindingNodesForCellPosition(This, GeographicMapInterface, PathFindingIn
                 (get({PathFindingNodeCostInfoFactoryInterface, '$class'})):create(PathFindingNodeCostInfoFactoryInterface, GeographicMapInterface, get({local, goingToGeographicMapCellPosition}), CellPosition, get({local, costFromStart}), get({local, costToEnd}));
                 false -> ok
             end
-        end, lists:seq(0, get({This, 'MAX_DIRECTIONS'}) - 1)).
+        end, lists:seq(0, get({This, 'MAX_DIRECTIONS'}) - 1));
+buildPathFindingNodesForCellPosition(This, Argument1, Argument2, Argument3, Argument4) ->
+    'BasePathFindingInfoFactory':buildPathFindingNodesForCellPosition(This, Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 buildPathFindingNodes(This, GeographicMapInterface, PathFindingInfo, MapArray) when (is_tuple(MapArray) orelse MapArray =:= undefined) ->
@@ -125,5 +135,7 @@ buildPathFindingNodes(This, GeographicMapInterface, PathFindingInfo, MapArray) w
             lists:foreach(fun(Row) ->
                 (get({This, '$class'})):buildPathFindingNodesForCellPosition(This, GeographicMapInterface, PathFindingInfo, MapArray, (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, Column, Row))
             end, lists:seq(0, TotalRows - 1))
-        end, lists:seq(0, TotalColumns - 1)).
+        end, lists:seq(0, TotalColumns - 1));
+buildPathFindingNodes(This, Argument1, Argument2, Argument3) ->
+    'BasePathFindingInfoFactory':buildPathFindingNodes(This, Argument1, Argument2, Argument3).
 

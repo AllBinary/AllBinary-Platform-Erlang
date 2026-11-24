@@ -15,8 +15,9 @@
 % import org.allbinary.layer.AllBinaryLayerCircularPool
 
 -module('PickupLayerCircularStaticPool').
+-allbinary_package('org.allbinary.game.layer.pickup').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['AllBinaryLayerCircularPool']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryLayerCircularPool', Function, Arguments).
@@ -30,6 +31,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,12 +43,14 @@ new() ->
         ok.
 
 getInstance() ->
-        get({'PickupLayerCircularStaticPool', 'SINGLETON'}).
+        get(allbinary_java:static_key('PickupLayerCircularStaticPool', 'SINGLETON')).
 
 % throws Exception
 getInstanceXYZ(This, PickedUpLayerInterfaceFactoryInterface, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         PickupLayer = (get({This, '$class'})):getNextInstance(This),
         (get({PickupLayer, '$class'})):initXYZ(PickupLayer, X, Y, Z),
         (get({PickupLayer, '$class'})):init(PickupLayer, PickedUpLayerInterfaceFactoryInterface, (get({PickedUpLayerInterfaceFactoryInterface, '$class'})):getAnimationInterface(PickedUpLayerInterfaceFactoryInterface)),
-        PickupLayer.
+        PickupLayer;
+getInstanceXYZ(This, Argument1, Argument2, Argument3, Argument4) ->
+    'AllBinaryLayerCircularPool':getInstanceXYZ(This, Argument1, Argument2, Argument3, Argument4).
 

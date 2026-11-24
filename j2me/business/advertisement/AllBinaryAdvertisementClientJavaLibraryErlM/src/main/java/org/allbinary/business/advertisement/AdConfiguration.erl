@@ -16,16 +16,18 @@
 % import org.allbinary.game.state.GameState
 
 -module('AdConfiguration').
+-allbinary_package('org.allbinary.business.advertisement').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, 'INNERACTIVE'}, undefined),
-    put({This, 'LEADBOLT'}, undefined),
-    put({This, 'ADMOB'}, undefined),
+    allbinary_java:init_field(This, 'INNERACTIVE', undefined),
+    allbinary_java:init_field(This, 'LEADBOLT', undefined),
+    allbinary_java:init_field(This, 'ADMOB', undefined),
     ok.
 
 
 new(AdvertIdArray) when (is_tuple(AdvertIdArray) orelse AdvertIdArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AdvertIdArray),

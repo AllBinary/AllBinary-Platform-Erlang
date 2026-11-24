@@ -22,21 +22,26 @@
 % import org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGenerator
 % import org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactory
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('AbTransformer').
+-allbinary_package('org.allbinary.logic.visual.transform').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements BasicTransformerInterface
+-allbinary_implements(['BasicTransformerInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, transformInfoInterface}, undefined),
-    put({This, inputStream}, undefined),
-    put({This, uriResolver}, undefined),
+    allbinary_java:init_field(This, transformInfoInterface, undefined),
+    allbinary_java:init_field(This, inputStream, undefined),
+    allbinary_java:init_field(This, uriResolver, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -67,9 +72,10 @@ getStreamSource(This) ->
 % throws Exception
 translate(This, XmlDocumentStr) when (is_list(XmlDocumentStr) orelse XmlDocumentStr =:= undefined) ->
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'XMLLOGGING'})) of
+        try
+            case (fun(Target_N66654) -> (get({Target_N66654, '$class'})):contains(Target_N66654, get({'LogConfigTypeFactory':getInstance(), 'XMLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["xml: \n", XmlDocumentStr]), This, "translate(String xmlDocumentStr)");
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["xml: \n", XmlDocumentStr]), This, "translate(String xmlDocumentStr)");
                 false -> ok
             end,
             case ((get({This, '$class'})):getURIResolver(This) =:= undefined) of
@@ -77,20 +83,21 @@ translate(This, XmlDocumentStr) when (is_list(XmlDocumentStr) orelse XmlDocument
                 erlang:error({'Exception', "No URIResolver"});
                 false -> ok
             end,
-            Result = (fun(Target_N66849) -> (get({Target_N66849, '$class'})):translate(Target_N66849, (get({This, '$class'})):getURIResolver(This), 'StreamSource':new((get({This, '$class'})):getInputStream(This)), 'StreamSource':new('StringBufferInputStream':new(XmlDocumentStr))) end)('XslHelper':getInstance()),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'XSLLOGGING'})) of
+            Result = (fun(Target_N66827) -> (get({Target_N66827, '$class'})):translate(Target_N66827, (get({This, '$class'})):getURIResolver(This), 'StreamSource':new((get({This, '$class'})):getInputStream(This)), 'StreamSource':new('StringBufferInputStream':new(XmlDocumentStr))) end)('XslHelper':getInstance()),
+            case (fun(Target_N66948) -> (get({Target_N66948, '$class'})):contains(Target_N66948, get({'LogConfigTypeFactory':getInstance(), 'XSLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["translated xml: ", Result]), This, "translate(String xmlDocumentStr)");
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["translated xml: ", Result]), This, "translate(String xmlDocumentStr)");
                 false -> ok
             end,
-            TransformInfoObjectConfigGeneratorInterface = (fun(Target_N67202) -> (get({Target_N67202, '$class'})):getInstance(Target_N67202, (get({This, '$class'})):getTransformInfoInterface(This)) end)('TransformInfoObjectConfigGeneratorFactory':getInstance()),
-            (get({TransformInfoObjectConfigGeneratorInterface, '$class'})):process(TransformInfoObjectConfigGeneratorInterface, Result)
+            TransformInfoObjectConfigGeneratorInterface = (fun(Target_N67068) -> (get({Target_N67068, '$class'})):getInstance(Target_N67068, (get({This, '$class'})):getTransformInfoInterface(This)) end)('TransformInfoObjectConfigGeneratorFactory':getInstance()),
+            throw({'$return', (get({TransformInfoObjectConfigGeneratorInterface, '$class'})):process(TransformInfoObjectConfigGeneratorInterface, Result)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N67168) -> (get({Target_N67168, '$class'})):contains(Target_N67168, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (get({get({This, transformInfoInterface}), '$class'})):log(get({This, transformInfoInterface})), This, "translate(document)", E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

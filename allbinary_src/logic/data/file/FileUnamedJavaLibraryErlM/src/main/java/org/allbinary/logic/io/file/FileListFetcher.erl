@@ -21,8 +21,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('FileListFetcher').
+-allbinary_package('org.allbinary.logic.io.file').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'FileListFetcher':new()),
@@ -33,6 +33,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,19 +44,22 @@ new() ->
 
 
 getInstance() ->
-        get({'FileListFetcher', instance}).
+        get(allbinary_java:static_key('FileListFetcher', instance)).
 
 getFiles(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
+        try
             Files = (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), 'AbFile':createAbFile(Path)),
-            Files
+            throw({'$return', Files})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             io:format("~p~n", [E]),
-            io:format("~ts~n", [allbinary_java:to_string(lists:concat([lists:concat([lists:concat(["Error: ", E]), "\nMsg: "]), allbinary_java:to_string(E)]))])
+            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Error: ", E]), "\nMsg: "]), allbinary_java:to_string(E)]))])
         end,
-        undefined.
+        undefined
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getFiles(This, Path, IncludeExtensions) when (is_list(Path) orelse Path =:= undefined), (is_tuple(IncludeExtensions) orelse IncludeExtensions =:= undefined) ->
+        try
         try
             IncludeExtensionBasicArrayList = 'BasicArrayListD':new(),
             Size = array:size(IncludeExtensions),
@@ -64,40 +68,46 @@ getFiles(This, Path, IncludeExtensions) when (is_list(Path) orelse Path =:= unde
             end, lists:seq(0, Size - 1)),
             VisitorFileFilter = 'VisitorFileFilter':new('DirectoryOrIncludeFileExtensionBooleanFileVisitor':new(IncludeExtensionBasicArrayList)),
             Files = (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), VisitorFileFilter, 'AbFile':createAbFile(Path)),
-            Files
+            throw({'$return', Files})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             io:format("~p~n", [E]),
-            io:format("~ts~n", [allbinary_java:to_string(lists:concat([lists:concat([lists:concat(["Error: ", E]), "\nMsg: "]), allbinary_java:to_string(E)]))])
+            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Error: ", E]), "\nMsg: "]), allbinary_java:to_string(E)]))])
         end,
-        undefined;
+        undefined
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getFiles(This, Path, IncludeExtension) when (is_list(Path) orelse Path =:= undefined), (is_list(IncludeExtension) orelse IncludeExtension =:= undefined) ->
+        try
         try
             IncludeExtensionBasicArrayList = 'BasicArrayListD':new(),
             (get({IncludeExtensionBasicArrayList, '$class'})):add(IncludeExtensionBasicArrayList, IncludeExtension),
             VisitorFileFilter = 'VisitorFileFilter':new('DirectoryOrIncludeFileExtensionBooleanFileVisitor':new(IncludeExtensionBasicArrayList)),
             Files = (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), VisitorFileFilter, 'AbFile':createAbFile(Path)),
-            Files
+            throw({'$return', Files})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             io:format("~p~n", [E]),
-            io:format("~ts~n", [allbinary_java:to_string(lists:concat([lists:concat([lists:concat(["Error: ", E]), "\nMsg: "]), allbinary_java:to_string(E)]))])
+            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Error: ", E]), "\nMsg: "]), allbinary_java:to_string(E)]))])
         end,
-        undefined.
+        undefined
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 
 getFiles(This, Path, PathIncludes, IncludeExtension) when (is_list(Path) orelse Path =:= undefined), (is_list(PathIncludes) orelse PathIncludes =:= undefined), (is_list(IncludeExtension) orelse IncludeExtension =:= undefined) ->
+        try
         try
             IncludeExtensionBasicArrayList = 'BasicArrayListD':new(),
             (get({IncludeExtensionBasicArrayList, '$class'})):add(IncludeExtensionBasicArrayList, IncludeExtension),
             VisitorFileFilter = 'VisitorFileFilter':new('DirectoryOrIncludeFileExtensionBooleanFileVisitor':new(IncludeExtensionBasicArrayList, PathIncludes)),
             Files = (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), VisitorFileFilter, 'AbFile':createAbFile(Path)),
-            Files
+            throw({'$return', Files})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             io:format("~p~n", [E]),
-            io:format("~ts~n", [allbinary_java:to_string(lists:concat([lists:concat([lists:concat(["Error: ", E]), "\nMsg: "]), allbinary_java:to_string(E)]))])
+            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Error: ", E]), "\nMsg: "]), allbinary_java:to_string(E)]))])
         end,
-        undefined.
+        undefined
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getTrackedFiles(This, Path, IncludeExtensions) when (is_list(Path) orelse Path =:= undefined), (is_tuple(IncludeExtensions) orelse IncludeExtensions =:= undefined) ->
+        try
         try
             IncludeExtensionBasicArrayList = 'BasicArrayListD':new(),
             Size = array:size(IncludeExtensions),
@@ -106,34 +116,39 @@ getTrackedFiles(This, Path, IncludeExtensions) when (is_list(Path) orelse Path =
             end, lists:seq(0, Size - 1)),
             VisitorFileFilter = 'VisitorFileFilter':new('DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor':new(IncludeExtensionBasicArrayList)),
             Files = (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), VisitorFileFilter, 'AbFile':createAbFile(Path)),
-            Files
+            throw({'$return', Files})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             io:format("~p~n", [E]),
-            io:format("~ts~n", [allbinary_java:to_string(lists:concat([lists:concat([lists:concat(["Error: ", E]), "\nMsg: "]), allbinary_java:to_string(E)]))])
+            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Error: ", E]), "\nMsg: "]), allbinary_java:to_string(E)]))])
         end,
-        undefined;
+        undefined
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getTrackedFiles(This, Path, IncludeExtension) when (is_list(Path) orelse Path =:= undefined), (is_list(IncludeExtension) orelse IncludeExtension =:= undefined) ->
+        try
         try
             IncludeExtensionBasicArrayList = 'BasicArrayListD':new(),
             (get({IncludeExtensionBasicArrayList, '$class'})):add(IncludeExtensionBasicArrayList, IncludeExtension),
             VisitorFileFilter = 'VisitorFileFilter':new('DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor':new(IncludeExtensionBasicArrayList)),
             Files = (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), VisitorFileFilter, 'AbFile':createAbFile(Path)),
-            Files
+            throw({'$return', Files})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             io:format("~p~n", [E]),
-            io:format("~ts~n", [allbinary_java:to_string(lists:concat([lists:concat([lists:concat(["Error: ", E]), "\nMsg: "]), allbinary_java:to_string(E)]))])
+            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Error: ", E]), "\nMsg: "]), allbinary_java:to_string(E)]))])
         end,
-        undefined.
+        undefined
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 
 getDirectories(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
+        try
             VisitorFileFilter = 'VisitorFileFilter':new('DirectoryBooleanFileVisitor':new()),
             Files = (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), VisitorFileFilter, 'AbFile':createAbFile(Path)),
-            Files
+            throw({'$return', Files})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             io:format("~p~n", [E]),
-            io:format("~ts~n", [allbinary_java:to_string(lists:concat([lists:concat([lists:concat(["Error: ", E]), "\nMsg: "]), allbinary_java:to_string(E)]))])
+            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Error: ", E]), "\nMsg: "]), allbinary_java:to_string(E)]))])
         end,
-        undefined.
+        undefined
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

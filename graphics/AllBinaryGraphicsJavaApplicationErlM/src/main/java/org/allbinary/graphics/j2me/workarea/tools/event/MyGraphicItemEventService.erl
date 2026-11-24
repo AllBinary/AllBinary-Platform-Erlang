@@ -12,10 +12,12 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.j2me.workarea.tools.event
+% import java.util.EventListener
+% import javax.swing.event.EventListenerList
 
 -module('MyGraphicItemEventService').
+-allbinary_package('org.allbinary.graphics.j2me.workarea.tools.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, listenerList}, 'EventListenerList':new()),
@@ -31,6 +33,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,36 +44,36 @@ new() ->
         ok.
 
 addListener(Listener) ->
-        (get({get({'MyGraphicItemEventService', listenerList}), '$class'})):add(get({'MyGraphicItemEventService', listenerList}), get({Listener, '$class'}), Listener).
+        (fun(Target_N65912) -> (get({Target_N65912, '$class'})):add(Target_N65912, get({Listener, '$class'}), Listener) end)(get(allbinary_java:static_key('MyGraphicItemEventService', listenerList))).
 
 removeListener(Listener) ->
-        (get({get({'MyGraphicItemEventService', listenerList}), '$class'})):remove(get({'MyGraphicItemEventService', listenerList}), get({Listener, '$class'}), Listener).
+        (fun(Target_N66077) -> (get({Target_N66077, '$class'})):remove(Target_N66077, get({Listener, '$class'}), Listener) end)(get(allbinary_java:static_key('MyGraphicItemEventService', listenerList))).
 
 % throws Exception
 fire(Evt) ->
-        Listeners = (get({get({'MyGraphicItemEventService', listenerList}), '$class'})):getListenerList(get({'MyGraphicItemEventService', listenerList})),
+        Listeners = (fun(Target_N66250) -> (get({Target_N66250, '$class'})):getListenerList(Target_N66250) end)(get(allbinary_java:static_key('MyGraphicItemEventService', listenerList))),
         lists:foreach(fun(I) ->
             case (array:get(I, Listeners) =:= get({array:get((I + 1), Listeners), '$class'})) of
                 true ->
-                case ((fun(Target_N66346) -> (get({Target_N66346, '$class'})):compareTo(Target_N66346, get({'MyGraphicItemEventService', 'SELECT'})) end)((get({Evt, '$class'})):getCommand(Evt)) =:= 0) of
+                case ((fun(Target_N66372) -> (get({Target_N66372, '$class'})):compareTo(Target_N66372, get(allbinary_java:static_key('MyGraphicItemEventService', 'SELECT'))) end)((get({Evt, '$class'})):getCommand(Evt)) =:= 0) of
                     true ->
-                    (fun(Target_N66926) -> (get({Target_N66926, '$class'})):highlight(Target_N66926, Evt) end)((array:get((I + 1), Listeners)));
+                    (fun(Target_N66952) -> (get({Target_N66952, '$class'})):highlight(Target_N66952, Evt) end)((array:get((I + 1), Listeners)));
                     false ->
-                    case ((fun(Target_N66401) -> (get({Target_N66401, '$class'})):compareTo(Target_N66401, get({'MyGraphicItemEventService', 'DESELECT'})) end)((get({Evt, '$class'})):getCommand(Evt)) =:= 0) of
+                    case ((fun(Target_N66427) -> (get({Target_N66427, '$class'})):compareTo(Target_N66427, get(allbinary_java:static_key('MyGraphicItemEventService', 'DESELECT'))) end)((get({Evt, '$class'})):getCommand(Evt)) =:= 0) of
                     true ->
-                    (fun(Target_N66850) -> (get({Target_N66850, '$class'})):deselect(Target_N66850, Evt) end)((array:get((I + 1), Listeners)));
+                    (fun(Target_N66876) -> (get({Target_N66876, '$class'})):deselect(Target_N66876, Evt) end)((array:get((I + 1), Listeners)));
                     false ->
-                    case ((fun(Target_N66456) -> (get({Target_N66456, '$class'})):compareTo(Target_N66456, get({'MyGraphicItemEventService', 'DELETE'})) end)((get({Evt, '$class'})):getCommand(Evt)) =:= 0) of
+                    case ((fun(Target_N66482) -> (get({Target_N66482, '$class'})):compareTo(Target_N66482, get(allbinary_java:static_key('MyGraphicItemEventService', 'DELETE'))) end)((get({Evt, '$class'})):getCommand(Evt)) =:= 0) of
                     true ->
-                    (fun(Target_N66774) -> (get({Target_N66774, '$class'})):delete(Target_N66774, Evt) end)((array:get((I + 1), Listeners)));
+                    (fun(Target_N66800) -> (get({Target_N66800, '$class'})):delete(Target_N66800, Evt) end)((array:get((I + 1), Listeners)));
                     false ->
-                    case ((fun(Target_N66511) -> (get({Target_N66511, '$class'})):compareTo(Target_N66511, get({'MyGraphicItemEventService', 'DUPLICATE'})) end)((get({Evt, '$class'})):getCommand(Evt)) =:= 0) of
+                    case ((fun(Target_N66537) -> (get({Target_N66537, '$class'})):compareTo(Target_N66537, get(allbinary_java:static_key('MyGraphicItemEventService', 'DUPLICATE'))) end)((get({Evt, '$class'})):getCommand(Evt)) =:= 0) of
                     true ->
-                    (fun(Target_N66698) -> (get({Target_N66698, '$class'})):duplicate(Target_N66698, Evt) end)((array:get((I + 1), Listeners)));
+                    (fun(Target_N66724) -> (get({Target_N66724, '$class'})):duplicate(Target_N66724, Evt) end)((array:get((I + 1), Listeners)));
                     false ->
-                    case ((fun(Target_N66566) -> (get({Target_N66566, '$class'})):compareTo(Target_N66566, get({'MyGraphicItemEventService', 'ROTATE'})) end)((get({Evt, '$class'})):getCommand(Evt)) =:= 0) of
+                    case ((fun(Target_N66592) -> (get({Target_N66592, '$class'})):compareTo(Target_N66592, get(allbinary_java:static_key('MyGraphicItemEventService', 'ROTATE'))) end)((get({Evt, '$class'})):getCommand(Evt)) =:= 0) of
                     true ->
-                    (fun(Target_N66622) -> (get({Target_N66622, '$class'})):rotate(Target_N66622, Evt) end)((array:get((I + 1), Listeners)));
+                    (fun(Target_N66648) -> (get({Target_N66648, '$class'})):rotate(Target_N66648, Evt) end)((array:get((I + 1), Listeners)));
                     false -> ok
                 end
                 end

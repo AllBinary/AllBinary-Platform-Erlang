@@ -28,19 +28,23 @@
 % import org.w3c.dom.NodeList
 
 -module('StoreThemeCategory').
+-allbinary_package('org.allbinary.business.category.store.theme').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements StoreThemeCategoryInterface
+-allbinary_super(['Category']).
+-allbinary_implements(['StoreThemeCategoryInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Category', Function, Arguments).
 
 init_fields(This) ->
-    put({This, transformInfoInterface}, undefined),
-    put({This, themeVector}, undefined),
+    allbinary_java:init_field(This, transformInfoInterface, undefined),
+    allbinary_java:init_field(This, themeVector, undefined),
     ok.
 
 
 new(TransformInfoInterface, CategoryPropertiesFactoryInterface, Level) when is_integer(Level) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, CategoryPropertiesFactoryInterface, Level),
@@ -53,11 +57,13 @@ new(TransformInfoInterface, CategoryPropertiesFactoryInterface, Level) when is_i
         put({This, themeVector}, 'BasicArrayListD':new()).
 
 new(TransformInfoInterface, Node, CategoryPropertiesFactoryInterface, Level) when is_integer(Level) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, Node, CategoryPropertiesFactoryInterface, Level),
     This;
 new(TransformInfoInterface, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface),
@@ -77,6 +83,7 @@ new(TransformInfoInterface, RootCategoryInterface, ParentCategoryInterface, Cate
 
 
 new(TransformInfoInterface, Node, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, Node, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface),

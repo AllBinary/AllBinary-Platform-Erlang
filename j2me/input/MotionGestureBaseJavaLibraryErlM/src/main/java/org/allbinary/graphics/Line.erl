@@ -14,17 +14,19 @@
 % package org.allbinary.graphics
 
 -module('Line').
+-allbinary_package('org.allbinary.graphics').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, p1}, undefined),
-    put({This, p2}, undefined),
-    put({This, deltaX}, 0.0),
-    put({This, deltaY}, 0.0),
+    allbinary_java:init_field(This, p1, undefined),
+    allbinary_java:init_field(This, p2, undefined),
+    allbinary_java:init_field(This, deltaX, 0.0),
+    allbinary_java:init_field(This, deltaY, 0.0),
     ok.
 
 
 new(P1, P2) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, P1, P2),

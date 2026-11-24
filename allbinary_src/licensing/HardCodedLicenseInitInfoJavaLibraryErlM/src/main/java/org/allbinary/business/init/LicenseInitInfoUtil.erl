@@ -14,8 +14,8 @@
 % package org.allbinary.business.init
 
 -module('LicenseInitInfoUtil').
+-allbinary_package('org.allbinary.business.init').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'LicenseInitInfoUtil':new()),
@@ -30,12 +30,13 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'LicenseInitInfoUtil', instance}).
+        get(allbinary_java:static_key('LicenseInitInfoUtil', instance)).
 
 setFilePath(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
         ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

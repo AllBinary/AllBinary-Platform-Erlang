@@ -15,6 +15,7 @@
 % import org.allbinary.business.category.CategoryInterface
 
 -module('CategoryHierarchyInterface').
+-allbinary_package('org.allbinary.business.category.hierarchy').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

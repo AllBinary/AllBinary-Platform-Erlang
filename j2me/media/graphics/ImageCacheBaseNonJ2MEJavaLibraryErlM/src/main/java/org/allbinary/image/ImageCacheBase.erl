@@ -25,6 +25,7 @@
 % import org.allbinary.util.ABHashtable
 
 -module('ImageCacheBase').
+-allbinary_package('org.allbinary.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -42,6 +43,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -61,7 +63,7 @@ getImage(This, ResourceId) ->
         ImageCanBeNull = (get({get({This, hashtable}), '$class'})):get(get({This, hashtable}), ResourceId),
         case (ImageCanBeNull =:= undefined) of
             true ->
-            throw({'$return', get({'NullImage', 'NULL_IMAGE'})});
+            throw({'$return', get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))});
             false -> ok
         end,
         ImageCanBeNull
@@ -101,7 +103,7 @@ getFromAvailable(This, FoundIndex, Width, Height) when is_integer(FoundIndex), i
             end;
             false -> ok
         end,
-        get({'NullImage', 'NULL_IMAGE'})
+        get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception

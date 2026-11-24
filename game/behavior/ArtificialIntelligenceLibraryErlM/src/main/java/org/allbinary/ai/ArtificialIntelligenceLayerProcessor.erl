@@ -17,7 +17,9 @@
 % import org.allbinary.layer.LayerProcessor
 
 -module('ArtificialIntelligenceLayerProcessor').
+-allbinary_package('org.allbinary.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['LayerProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('LayerProcessor', Function, Arguments).
@@ -27,6 +29,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,7 +41,9 @@ new() ->
 % throws Exception
 processAt(This, AllBinaryLayerManager, LayerInterface, Index) when is_integer(Index) ->
         ArtificialIntelligenceCompositeInterface = LayerInterface,
-        (fun(Target_N65768) -> (get({Target_N65768, '$class'})):processAI(Target_N65768, AllBinaryLayerManager) end)((get({ArtificialIntelligenceCompositeInterface, '$class'})):getArtificialIntelligenceInterface(ArtificialIntelligenceCompositeInterface)).
+        (fun(Target_N65768) -> (get({Target_N65768, '$class'})):processAI(Target_N65768, AllBinaryLayerManager) end)((get({ArtificialIntelligenceCompositeInterface, '$class'})):getArtificialIntelligenceInterface(ArtificialIntelligenceCompositeInterface));
+processAt(This, Argument1, Argument2, Argument3) ->
+    'LayerProcessor':processAt(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 isProcessorLayer(This, LayerInterface) ->

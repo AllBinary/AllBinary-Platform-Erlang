@@ -23,7 +23,9 @@
 % import org.allbinary.logic.NullUtil
 
 -module('MultiSelectPaintable').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['SelectionHudPaintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('SelectionHudPaintable', Function, Arguments).
@@ -34,12 +36,13 @@ init_fields(This) ->
     put({This, rootNamesString}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     put({This, 'TOTAL'}, "Total Selected: "),
     put({This, backgroundColor}, (fun(Target_N66050) -> (get({Target_N66050, '$class'})):intValue(Target_N66050) end)(get({'BasicColorFactory':getInstance(), 'GREY'}))),
-    put({This, totalWidth}, 0),
-    put({This, textLine2Y}, 0),
+    allbinary_java:init_field(This, totalWidth, 0),
+    allbinary_java:init_field(This, textLine2Y, 0),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

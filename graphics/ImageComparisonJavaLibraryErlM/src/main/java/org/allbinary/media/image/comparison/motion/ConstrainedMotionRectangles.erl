@@ -20,8 +20,9 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('ConstrainedMotionRectangles').
+-allbinary_package('org.allbinary.media.image.comparison.motion').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['MotionRectangles']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MotionRectangles', Function, Arguments).
@@ -32,24 +33,25 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, motionRectangleConstraintsInterface}, undefined),
+    allbinary_java:init_field(This, motionRectangleConstraintsInterface, undefined),
     ok.
 
 
 new(MotionRectangleConstraintsInterface, MotionRectangles) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MotionRectangleConstraintsInterface, MotionRectangles),
     This.
 
 '$init'(This, MotionRectangleConstraintsInterface, MotionRectangles) ->
-        'MotionRectangles':'$init'(This, get({'ConstrainedMotionRectangles', 'NAME'}), (get({MotionRectangles, '$class'})):getImageComparisonResult(MotionRectangles)),
+        'MotionRectangles':'$init'(This, get(allbinary_java:static_key('ConstrainedMotionRectangles', 'NAME')), (get({MotionRectangles, '$class'})):getImageComparisonResult(MotionRectangles)),
         init_fields(This),
         (get({This, '$class'})):setMotionRectangleConstraintsInterface(This, MotionRectangleConstraintsInterface).
 
 % throws Exception
 applyMotionRectangleConstraints(This, MotionRectangles) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Start - Size Before: ", (fun(Target_N66066) -> (get({Target_N66066, '$class'})):size(Target_N66066) end)((get({MotionRectangles, '$class'})):getVector(MotionRectangles))]), This, "applyMotionRectangleConstraints"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Start - Size Before: ", (fun(Target_N66066) -> (get({Target_N66066, '$class'})):size(Target_N66066) end)((get({MotionRectangles, '$class'})):getVector(MotionRectangles))]), This, "applyMotionRectangleConstraints"),
         BufferedImageArray = (fun(Target_N66119) -> (get({Target_N66119, '$class'})):getBufferedImages(Target_N66119) end)((get({MotionRectangles, '$class'})):getImageComparisonResult(MotionRectangles)),
         BufferedImage = array:get(1, BufferedImageArray),
         Vector = 'BasicArrayListD':new(),

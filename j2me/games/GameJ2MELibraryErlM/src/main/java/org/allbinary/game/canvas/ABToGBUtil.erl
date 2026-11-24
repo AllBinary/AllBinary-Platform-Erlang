@@ -17,19 +17,20 @@
 % import org.allbinary.game.layer.AllBinaryGameLayerManager
 
 -module('ABToGBUtil').
+-allbinary_package('org.allbinary.game.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ABToGBUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, abCanvas}, get({'NullCanvas', 'NULL_CANVAS'})),
+    put({This, abCanvas}, get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))),
     put({This, allBinaryGameLayerManager}, 'AllBinaryGameLayerManager':getNullInstance()),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,5 +41,5 @@ new() ->
 
 
 getInstance() ->
-        get({'ABToGBUtil', instance}).
+        get(allbinary_java:static_key('ABToGBUtil', instance)).
 

@@ -20,8 +20,8 @@
 % import org.allbinary.string.CommonSeps
 
 -module('AbPath').
+-allbinary_package('org.allbinary.logic.io.path').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NETWORK_SEP'}, ":/"),
@@ -42,13 +42,16 @@ init_fields(This) ->
 
 createAbPath() ->
         try
+        try
             EMPTY_STRING = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-            'AbPath':new(EMPTY_STRING, EMPTY_STRING)
+            throw({'$return', 'AbPath':new(EMPTY_STRING, EMPTY_STRING)})
         catch _:Ex when Ex =/= '$break', Ex =/= '$continue', (not is_tuple(Ex) orelse element(1, Ex) =/= '$return') ->
             erlang:error({'RuntimeException'})
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 new(APath, Name) when (is_list(APath) orelse APath =:= undefined), (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, APath, Name),
@@ -131,7 +134,7 @@ toString(This) ->
         case (get({This, '$class'})):hasSchema(This) of
             true ->
             (get({StringBuffer, '$class'})):append(StringBuffer, get({This, schema})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPath', 'NETWORK_SEP'}));
+            (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('AbPath', 'NETWORK_SEP')));
             false -> ok
         end,
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getPath(This)),
@@ -151,7 +154,7 @@ toFileSystemString(This) ->
             (get({StringBuffer, '$class'})):append(StringBuffer, get({This, nameP})),
             throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)});
             false ->
-            throw({'$return', lists:concat(['FilePathUtil':adjust((get({This, '$class'})):getPath(This)), get({This, nameP})])})
+            throw({'$return', allbinary_java:string_concat(['FilePathUtil':adjust((get({This, '$class'})):getPath(This)), get({This, nameP})])})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -15,7 +15,9 @@
 % import javax.microedition.khronos.opengles.GL10
 
 -module('UniformTextureOpenGLProcessor').
+-allbinary_package('org.allbinary.graphics.opengles.shader').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['OpenGLObject3dProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('OpenGLObject3dProcessor', Function, Arguments).
@@ -25,6 +27,7 @@ init_fields(This) ->
 
 
 new(ShaderComposite, HandleIndex) when is_integer(HandleIndex) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ShaderComposite, HandleIndex),
@@ -36,5 +39,7 @@ new(ShaderComposite, HandleIndex) when is_integer(HandleIndex) ->
         ok.
 
 process(This, Gl, Unused, Index) when is_integer(Index) ->
-        ok.
+        ok;
+process(This, Argument1, Argument2, Argument3) ->
+    'OpenGLObject3dProcessor':process(This, Argument1, Argument2, Argument3).
 

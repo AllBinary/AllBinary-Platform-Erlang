@@ -24,8 +24,8 @@
 % import org.allbinary.vector.VectorInfo
 
 -module('VectorRotationGenerator').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'VectorRotationGenerator':new()),
@@ -39,9 +39,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'VectorRotationGenerator', instance}).
+        get(allbinary_java:static_key('VectorRotationGenerator', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -55,6 +56,7 @@ getInstance(This, VectorRotationInfo) ->
         (get({This, '$class'})):getInstanceFrames(This, (get({VectorRotationInfo, '$class'})):getWidth(VectorRotationInfo), (get({VectorRotationInfo, '$class'})):getHeight(VectorRotationInfo), (get({VectorRotationInfo, '$class'})):getPoints(VectorRotationInfo), (get({VectorRotationInfo, '$class'})):getTotalFrames(VectorRotationInfo)).
 
 getInstanceFrames(This, Width, Height, Points, Frames) when is_integer(Width), is_integer(Height), (is_tuple(Points) orelse Points =:= undefined), is_integer(Frames) ->
+        try
         try
             TotalAngle = get({get({This, angleFactory}), 'TOTAL_ANGLE'}),
             AngleIncrement = (TotalAngle div Frames),
@@ -72,18 +74,19 @@ getInstanceFrames(This, Width, Height, Points, Frames) when is_integer(Width), i
                 Loop();
             false -> ok end end)(),
             NewPoints = (get({get({This, vectorAnimationUtil}), '$class'})):toAnimationArrayFromListOfPointListWithPointsPerFrame(get({This, vectorAnimationUtil}), PointsBasicArrayList, (get({PointBasicArrayList, '$class'})):size(PointBasicArrayList)),
-            NewPoints
+            throw({'$return', NewPoints})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E),
-            get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY_ARRAY'})
-        end.
+            throw({'$return', get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY_ARRAY'})})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 getListAtAngle(This, Width, Height, PointBasicArrayList, Angle) when is_integer(Width), is_integer(Height) ->
         GraphicsPipe = 'BasicGraphicsPipeline':new(PointBasicArrayList),
         (get({GraphicsPipe, '$class'})):createMatrix(GraphicsPipe),
-        (get({GraphicsPipe, '$class'})):translate(GraphicsPipe, (-((Width bsr 1))), (-((Height bsr 1)))),
+        (get({GraphicsPipe, '$class'})):translate(GraphicsPipe, (-(Width bsr 1)), (-(Height bsr 1))),
         (get({GraphicsPipe, '$class'})):rotateToAngle(GraphicsPipe, Angle),
         (get({GraphicsPipe, '$class'})):translate(GraphicsPipe, ((Width bsr 1)), ((Height bsr 1))),
         (get({GraphicsPipe, '$class'})):getMatrix(GraphicsPipe).

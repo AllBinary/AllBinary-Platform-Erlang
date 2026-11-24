@@ -33,8 +33,10 @@
 % import org.allbinary.string.CommonStrings
 
 -module('BasicHud_1').
+-allbinary_package('org.allbinary.game.graphics.hud').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_implements(['UpdateMyFontInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
@@ -44,21 +46,22 @@ init_fields(This) ->
     put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
     put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
-    put({This, location}, 0),
-    put({This, direction}, 0),
-    put({This, bufferZone}, 0),
-    put({This, hudGraphicsPosition}, get({'HudGraphicsPosition', 'NULL_HUD_GRAPHICS_POSITION'})),
-    put({This, x}, 0),
-    put({This, y}, 0),
+    allbinary_java:init_field(This, location, 0),
+    allbinary_java:init_field(This, direction, 0),
+    allbinary_java:init_field(This, bufferZone, 0),
+    put({This, hudGraphicsPosition}, get(allbinary_java:static_key('HudGraphicsPosition', 'NULL_HUD_GRAPHICS_POSITION'))),
+    allbinary_java:init_field(This, x, 0),
+    allbinary_java:init_field(This, y, 0),
     put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'BLACK'})),
-    put({This, color}, 0),
-    put({This, updateMaxWidth}, 0),
-    put({This, updateMaxHeight}, 0),
-    put({This, offsetY}, 0),
+    allbinary_java:init_field(This, color, 0),
+    allbinary_java:init_field(This, updateMaxWidth, 0),
+    allbinary_java:init_field(This, updateMaxHeight, 0),
+    allbinary_java:init_field(This, offsetY, 0),
     ok.
 
 
 new(Location, Direction, BufferZone, BasicColor) when is_integer(Location), is_integer(Direction), is_integer(BufferZone) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Location, Direction, BufferZone, BasicColor),
@@ -100,37 +103,37 @@ getHudGraphicsPositionWH(This, Width, Height, MaxWidth, MaxHeight) when is_integ
             true ->
             put({local, x}, (get({This, bufferZone}) + 2)),
             put({local, y}, ((Height - MaxHeight) - get({This, bufferZone}))),
-            put({local, anchor}, (get({'Graphics', 'BOTTOM'}) band get({'Graphics', 'LEFT'})));
+            put({local, anchor}, (get(allbinary_java:static_key('Graphics', 'BOTTOM')) band get(allbinary_java:static_key('Graphics', 'LEFT'))));
             false ->
             case (get({BasicHudFactory, 'BOTTOMRIGHT'}) =:= (get({This, '$class'})):getLocation(This)) of
             true ->
             put({local, x}, (Width - MaxWidth)),
             put({local, y}, ((Height - MaxHeight) - get({This, bufferZone}))),
-            put({local, anchor}, (get({'Graphics', 'BOTTOM'}) band get({'Graphics', 'RIGHT'})));
+            put({local, anchor}, (get(allbinary_java:static_key('Graphics', 'BOTTOM')) band get(allbinary_java:static_key('Graphics', 'RIGHT'))));
             false ->
             case (get({BasicHudFactory, 'TOPLEFT'}) =:= (get({This, '$class'})):getLocation(This)) of
             true ->
             put({local, x}, (get({This, bufferZone}) + 2)),
             put({local, y}, (get({This, bufferZone}) + 5)),
-            put({local, anchor}, get({'Anchor', 'TOP_LEFT'}));
+            put({local, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT')));
             false ->
             case (get({BasicHudFactory, 'TOPRIGHT'}) =:= (get({This, '$class'})):getLocation(This)) of
             true ->
             put({local, x}, (Width - MaxWidth)),
             put({local, y}, (get({This, bufferZone}) + 5)),
-            put({local, anchor}, (get({'Graphics', 'TOP'}) band get({'Graphics', 'RIGHT'})));
+            put({local, anchor}, (get(allbinary_java:static_key('Graphics', 'TOP')) band get(allbinary_java:static_key('Graphics', 'RIGHT'))));
             false ->
             case (get({BasicHudFactory, 'TOPCENTER'}) =:= (get({This, '$class'})):getLocation(This)) of
             true ->
             put({local, x}, ((((Width - MaxWidth)) div 2))),
             put({local, y}, (get({This, bufferZone}) + 5)),
-            put({local, anchor}, (get({'Graphics', 'TOP'}) band get({'Graphics', 'HCENTER'})));
+            put({local, anchor}, (get(allbinary_java:static_key('Graphics', 'TOP')) band get(allbinary_java:static_key('Graphics', 'HCENTER'))));
             false ->
             case (get({BasicHudFactory, 'BOTTOMCENTER'}) =:= (get({This, '$class'})):getLocation(This)) of
             true ->
             put({local, x}, ((((Width - MaxWidth)) div 2))),
             put({local, y}, ((Height - MaxHeight) - get({This, bufferZone}))),
-            put({local, anchor}, (get({'Graphics', 'BOTTOM'}) band get({'Graphics', 'HCENTER'})));
+            put({local, anchor}, (get(allbinary_java:static_key('Graphics', 'BOTTOM')) band get(allbinary_java:static_key('Graphics', 'HCENTER'))));
             false ->
             case (get({BasicHudFactory, 'ABSOLUTE'}) =:= (get({This, '$class'})):getLocation(This)) of
             true ->

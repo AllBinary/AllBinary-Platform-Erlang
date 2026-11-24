@@ -18,20 +18,22 @@
 % import org.allbinary.string.CommonStrings
 
 -module('LineReader').
+-allbinary_package('org.allbinary.logic.io').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, fileName}, undefined),
-    put({This, string}, undefined),
+    allbinary_java:init_field(This, fileName, undefined),
+    allbinary_java:init_field(This, string, undefined),
     put({This, index}, 0),
-    put({This, idFile}, undefined),
-    put({This, idData}, undefined),
+    allbinary_java:init_field(This, idFile, undefined),
+    allbinary_java:init_field(This, idData, undefined),
     ok.
 
 
 new(FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, FileName),
@@ -46,7 +48,7 @@ new(FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
             (get({get({This, idFile}), '$class'})):read(get({This, idFile}), Bytes),
             put({This, string}, allbinary_java:to_string(Bytes))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["File: ", FileName]), This, "LineReader", E),
+            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat(["File: ", FileName]), This, "LineReader", E),
             begin
                 ok
             end
@@ -61,18 +63,19 @@ hasNext(This) ->
                 throw({'$return', false});
                 false -> ok
             end,
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "hasNext", E),
             begin
                 ok
             end,
-            false
+            throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 next(This) ->
+        try
         try
             NextIndex = (get({get({This, string}), '$class'})):indexOf(get({This, string}), get({'CommonSeps':getInstance(), 'NEW_LINE'}), get({This, index})),
             case (NextIndex =:= (-1)) of
@@ -82,12 +85,13 @@ next(This) ->
             end,
             Temp = string:slice(get({This, string}), get({This, index}), (NextIndex) - (get({This, index}))),
             put({This, index}, (NextIndex + 1)),
-            Temp
+            throw({'$return', Temp})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "next", E),
             begin
                 ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

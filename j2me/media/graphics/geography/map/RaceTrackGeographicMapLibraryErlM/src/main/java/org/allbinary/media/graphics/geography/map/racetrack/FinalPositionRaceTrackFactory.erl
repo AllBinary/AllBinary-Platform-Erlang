@@ -14,12 +14,12 @@
 % package org.allbinary.media.graphics.geography.map.racetrack
 
 -module('FinalPositionRaceTrackFactory').
+-allbinary_package('org.allbinary.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'FIRST_POSITION'}, 1),
-    put({?MODULE, index}, get({'FinalPositionRaceTrackFactory', 'FIRST_POSITION'})),
+    put({?MODULE, index}, get(allbinary_java:static_key('FinalPositionRaceTrackFactory', 'FIRST_POSITION'))),
     ok.
 
 init_fields(This) ->
@@ -27,6 +27,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,8 +38,8 @@ new() ->
         ok.
 
 getInstance() ->
-        allbinary_java:first(get({'FinalPositionRaceTrackFactory', index}), put({'FinalPositionRaceTrackFactory', index}, get({'FinalPositionRaceTrackFactory', index}) + 1)).
+        allbinary_java:first(get(allbinary_java:static_key('FinalPositionRaceTrackFactory', index)), put(allbinary_java:static_key('FinalPositionRaceTrackFactory', index), get(allbinary_java:static_key('FinalPositionRaceTrackFactory', index)) + 1)).
 
 reset() ->
-        put({'FinalPositionRaceTrackFactory', index}, get({'FinalPositionRaceTrackFactory', 'FIRST_POSITION'})).
+        put(allbinary_java:static_key('FinalPositionRaceTrackFactory', index), get(allbinary_java:static_key('FinalPositionRaceTrackFactory', 'FIRST_POSITION'))).
 

@@ -12,15 +12,15 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.input.automation.module.game
-% import java.awt
+% import java.awt.Color
 % import java.awt.image.BufferedImage
 % import org.allbinary.graphics.color.ColorCacheFactory
 % import org.allbinary.graphics.color.ColorCacheable
 % import org.allbinary.logic.util.cache.AutomaticCacheInterface
 
 -module('GraphicsAnalysisUtil').
+-allbinary_package('org.allbinary.input.automation.module.game').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'MAX'}, 122),
@@ -31,6 +31,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,7 +49,7 @@ getNominator(BufferedImage, Min_x, Max_x, Y) ->
             AutomaticCacheInterface = 'ColorCacheFactory':getInstance(),
             ColorCacheable = (get({AutomaticCacheInterface, '$class'})):get(AutomaticCacheInterface, ColorInteger),
             Color = (get({ColorCacheable, '$class'})):getColor(ColorCacheable),
-            case ((((get({Color, '$class'})):getRed(Color) < get({'GraphicsAnalysisUtil', 'MAX'})) andalso ((get({Color, '$class'})):getGreen(Color) < get({'GraphicsAnalysisUtil', 'MAX'}))) andalso ((get({Color, '$class'})):getBlue(Color) < get({'GraphicsAnalysisUtil', 'MAX'}))) of
+            case ((((get({Color, '$class'})):getRed(Color) < get(allbinary_java:static_key('GraphicsAnalysisUtil', 'MAX'))) andalso ((get({Color, '$class'})):getGreen(Color) < get(allbinary_java:static_key('GraphicsAnalysisUtil', 'MAX')))) andalso ((get({Color, '$class'})):getBlue(Color) < get(allbinary_java:static_key('GraphicsAnalysisUtil', 'MAX')))) of
                 true ->
                 ok;
                 false ->

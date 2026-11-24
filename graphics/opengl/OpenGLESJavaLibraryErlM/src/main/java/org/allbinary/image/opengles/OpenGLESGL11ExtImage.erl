@@ -25,19 +25,22 @@
 % import org.allbinary.platform.opengles.PlatformTextureBaseFactory
 
 -module('OpenGLESGL11ExtImage').
+-allbinary_package('org.allbinary.image.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['OpenGLESImage']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('OpenGLESImage', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, a}, 0),
-    put({This, rectangle}, undefined),
+    allbinary_java:init_field(This, a, 0),
+    allbinary_java:init_field(This, rectangle, undefined),
     ok.
 
 
 new(Image, BitmapFactory, TextureFactory) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, BitmapFactory, TextureFactory),
@@ -62,17 +65,19 @@ set(This, Gl) ->
         Gl11 = Gl,
         case 'OpenGLESImage':initTexture(This, Gl11) of
             true ->
-            (get({get({This, textureFactory}), '$class'})):load(get({This, textureFactory}), Gl11, get({get({'OpenGLESGL11ExtImage', 'GL10'}), 'GL_TEXTURE_2D'}), 0, This, 0, true),
-            (get({Gl11, '$class'})):glTexParameteriv(Gl11, get({get({'OpenGLESGL11ExtImage', 'GL10'}), 'GL_TEXTURE_2D'}), get({'GL11Ext', 'GL_TEXTURE_CROP_RECT_OES'}), get({This, rectangle}), 0),
-            (get({Gl11, '$class'})):glDisable(Gl11, get({get({'OpenGLESGL11ExtImage', 'GL10'}), 'GL_TEXTURE_2D'})),
+            (get({get({This, textureFactory}), '$class'})):load(get({This, textureFactory}), Gl11, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), 0, This, 0, true),
+            (get({Gl11, '$class'})):glTexParameteriv(Gl11, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), get(allbinary_java:static_key('GL11Ext', 'GL_TEXTURE_CROP_RECT_OES')), get({This, rectangle}), 0),
+            (get({Gl11, '$class'})):glDisable(Gl11, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D'))),
             (fun(Target_N66887) -> (get({Target_N66887, '$class'})):logError(Target_N66887, Gl11, This) end)('OpenGLLogUtil':getInstance());
             false -> ok
         end.
 
 draw(This, Gl, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        (get({Gl, '$class'})):glEnable(Gl, get({get({'OpenGLESGL11ExtImage', 'GL10'}), 'GL_TEXTURE_2D'})),
-        (get({Gl, '$class'})):glBindTexture(Gl, get({get({'OpenGLESGL11ExtImage', 'GL10'}), 'GL_TEXTURE_2D'}), get({get({This, openGLESImageProperties}), textureID})),
+        (get({Gl, '$class'})):glEnable(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D'))),
+        (get({Gl, '$class'})):glBindTexture(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), get({get({This, openGLESImageProperties}), textureID})),
         Gl11Ext = Gl,
         (get({Gl11Ext, '$class'})):glDrawTexfOES(Gl11Ext, float(X), float(((get({This, a}) - Y))), float(Z), float((get({This, '$class'})):getWidth(This)), float((get({This, '$class'})):getHeight(This))),
-        (get({Gl, '$class'})):glDisable(Gl, get({get({'OpenGLESGL11ExtImage', 'GL10'}), 'GL_TEXTURE_2D'})).
+        (get({Gl, '$class'})):glDisable(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')));
+draw(This, Argument1, Argument2, Argument3, Argument4) ->
+    'OpenGLESImage':draw(This, Argument1, Argument2, Argument3, Argument4).
 

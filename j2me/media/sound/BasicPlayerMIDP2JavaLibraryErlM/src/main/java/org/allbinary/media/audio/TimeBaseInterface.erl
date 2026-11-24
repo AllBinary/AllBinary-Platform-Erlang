@@ -16,6 +16,7 @@
 % import javax.microedition.media.TimeBase
 
 -module('TimeBaseInterface').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

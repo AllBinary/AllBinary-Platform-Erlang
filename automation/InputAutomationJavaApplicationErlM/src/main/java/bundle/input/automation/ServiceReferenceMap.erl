@@ -19,15 +19,18 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('ServiceReferenceMap').
+-allbinary_package('bundle.input.automation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements Map
+-allbinary_implements(['Map']).
 
 init_fields(This) ->
-    put({This, serviceReference}, undefined),
+    allbinary_java:init_field(This, serviceReference, undefined),
     ok.
 
 
 new(ServiceReference) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ServiceReference),

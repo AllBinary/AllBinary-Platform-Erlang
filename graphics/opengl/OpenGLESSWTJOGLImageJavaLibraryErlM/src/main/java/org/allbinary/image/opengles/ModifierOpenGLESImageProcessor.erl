@@ -15,8 +15,9 @@
 % import javax.microedition.khronos.opengles.GL10
 
 -module('ModifierOpenGLESImageProcessor').
+-allbinary_package('org.allbinary.image.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['OpenGLESImageProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('OpenGLESImageProcessor', Function, Arguments).
@@ -29,6 +30,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,8 +42,10 @@ new() ->
 
 
 getInstance() ->
-        get({'ModifierOpenGLESImageProcessor', instanceC}).
+        get(allbinary_java:static_key('ModifierOpenGLESImageProcessor', instanceC)).
 
 colorMask(This, Gl, Red, Green, Blue, Alpha) when is_number(Red), is_number(Green), is_number(Blue), is_number(Alpha) ->
-        (get({Gl, '$class'})):glColor4f(Gl, Red, Green, Blue, Alpha).
+        (get({Gl, '$class'})):glColor4f(Gl, Red, Green, Blue, Alpha);
+colorMask(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'OpenGLESImageProcessor':colorMask(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 

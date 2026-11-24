@@ -16,21 +16,22 @@
 % import org.allbinary.logic.math.SmallIntegerSingletonFactory
 
 -module('GeographicMapCellType').
+-allbinary_package('org.allbinary.media.graphics.geography.map').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY'}, array:new(0, {default, undefined})),
-    put({?MODULE, 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'}, 'GeographicMapCellType':new(get({'Integer', 'MIN_VALUE'}), 0)),
+    put({?MODULE, 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'}, 'GeographicMapCellType':new('Integer':'MIN_VALUE'(), 0)),
     ok.
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, type}, 0),
+    allbinary_java:init_field(This, type, 0),
     ok.
 
 
 new(Type, Reset) when is_integer(Type), is_integer(Reset) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Type, Reset),
@@ -39,7 +40,7 @@ new(Type, Reset) when is_integer(Type), is_integer(Reset) ->
 '$init'(This, Type, Reset) when is_integer(Type), is_integer(Reset) ->
     init_fields(This),
         put({This, type}, Type),
-        case (Type =/= get({'Integer', 'MIN_VALUE'})) of
+        case (Type =/= 'Integer':'MIN_VALUE'()) of
             true ->
             GeographicMapCellTypeFactory = 'GeographicMapCellTypeFactory':getInstance(),
             GeographicMapCellTypeArray = (get({GeographicMapCellTypeFactory, '$class'})):getGeographicMapCellTypeArray(GeographicMapCellTypeFactory),

@@ -14,8 +14,8 @@
 % package org.allbinary.input.automation.module.game.skill
 
 -module('GameSkillType').
+-allbinary_package('org.allbinary.input.automation.module.game.skill').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'MANA'}, 'GameSkillType':new("Mana")),
@@ -27,11 +27,12 @@ static_init() ->
 
 init_fields(This) ->
     put({This, 'SPELL_GAME_SKILL_TYPE'}, "SpellGameSkillType: "),
-    put({This, name}, undefined),
+    allbinary_java:init_field(This, name, undefined),
     ok.
 
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
@@ -48,5 +49,5 @@ setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
         put({This, name}, Name).
 
 toString(This) ->
-        lists:concat([get({This, 'SPELL_GAME_SKILL_TYPE'}), (get({This, '$class'})):getName(This)]).
+        allbinary_java:string_concat([get({This, 'SPELL_GAME_SKILL_TYPE'}), (get({This, '$class'})):getName(This)]).
 

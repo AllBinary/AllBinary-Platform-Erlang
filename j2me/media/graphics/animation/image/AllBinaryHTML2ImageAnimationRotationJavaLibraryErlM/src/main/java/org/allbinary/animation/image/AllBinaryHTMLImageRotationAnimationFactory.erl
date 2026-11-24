@@ -22,13 +22,15 @@
 % import org.allbinary.math.AngleInfo
 
 -module('AllBinaryHTMLImageRotationAnimationFactory').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BaseImageAnimationFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseImageAnimationFactory', Function, Arguments).
 
 init_fields(This) ->
-    put({This, angleIncrement}, 0),
+    allbinary_java:init_field(This, angleIncrement, 0),
     ok.
 
 
@@ -36,9 +38,12 @@ init_fields(This) ->
 createFactoryADXY(Image, Width, Height, Dx, Dy, AngleIncrement, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy), is_integer(AngleIncrement) ->
         HtmlImageRotationAnimationFactory = 'AllBinaryHTMLImageRotationAnimationFactory':new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory),
         (get({HtmlImageRotationAnimationFactory, '$class'})):init(HtmlImageRotationAnimationFactory, Dx, Dy),
-        HtmlImageRotationAnimationFactory.
+        HtmlImageRotationAnimationFactory;
+createFactoryADXY(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7) ->
+    'BaseImageAnimationFactory':createFactoryADXY(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7).
 
 new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory),
@@ -53,7 +58,9 @@ init(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
         put({get({This, animationFactoryInitializationVisitor}), dx}, Dx),
         put({get({This, animationFactoryInitializationVisitor}), dy}, Dy),
         put({get({This, animationFactoryInitializationVisitor}), originalDx}, Dx),
-        put({get({This, animationFactoryInitializationVisitor}), originalDy}, Dy).
+        put({get({This, animationFactoryInitializationVisitor}), originalDy}, Dy);
+init(This, Argument1, Argument2) ->
+    'BaseImageAnimationFactory':init(This, Argument1, Argument2).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
@@ -67,7 +74,9 @@ getInstance(This, InstanceId) when is_integer(InstanceId) ->
             false ->
             throw({'$return', 'AllBinaryHTMLImageRotationAnimation':new(ScaledImage, CopyOfScaledImage, 'AngleInfo':getInstance(get({This, angleIncrement})), get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getInstance(This, Argument1) ->
+    'BaseImageAnimationFactory':getInstance(This, Argument1).
 
 getAngleIncrement(This) ->
         get({This, angleIncrement}).

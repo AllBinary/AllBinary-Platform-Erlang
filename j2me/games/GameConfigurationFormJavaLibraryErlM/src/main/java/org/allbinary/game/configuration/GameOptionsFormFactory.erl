@@ -19,8 +19,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('GameOptionsFormFactory').
+-allbinary_package('org.allbinary.game.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'GameOptionsFormFactory':new()),
@@ -32,6 +32,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,14 +43,16 @@ new() ->
         ok.
 
 getInstance() ->
-        get({'GameOptionsFormFactory', instance}).
+        get(allbinary_java:static_key('GameOptionsFormFactory', instance)).
 
 init(This, CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
         try
-            'GameOptionsForm':new(CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor)
+        try
+            throw({'$return', 'GameOptionsForm':new(CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'INIT'}), E),
-            'CommandForm':getNullCommandForm()
-        end.
+            throw({'$return', 'CommandForm':getNullCommandForm()})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

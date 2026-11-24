@@ -17,16 +17,18 @@
 % import org.allbinary.string.CommonStrings
 
 -module('NativeLibraryHelperWrapper').
+-allbinary_package('org.allbinary.logic.system.loader').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, libraryName}, undefined),
-    put({This, loader}, undefined),
-    put({This, anyType}, undefined),
+    allbinary_java:init_field(This, libraryName, undefined),
+    allbinary_java:init_field(This, loader, undefined),
+    allbinary_java:init_field(This, anyType, undefined),
     ok.
 
 
 new(LibraryName) when (is_list(LibraryName) orelse LibraryName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, LibraryName),
@@ -44,7 +46,7 @@ load(This) ->
         array:set(0, get({(get({This, '$class'})):getLibraryName(This), '$class'}), Classes),
         put({This, loader}, 'NativeLibraryClassLoader':new((get({get({This, '$class'}), '$class'})):getClassLoader(get({This, '$class'})))),
         MyClass = (get({get({This, loader}), '$class'})):loadClass(get({This, loader}), "dynamic.NativeLibraryHelper"),
-        Constructor = (get({MyClass, '$class'})):getConstructor(MyClass, Classes),
+        Constructor = 'Class':getConstructor(MyClass, Classes),
         put({This, anyType}, (get({Constructor, '$class'})):newInstance(Constructor, Params)),
         CommonStrings = 'CommonStrings':getInstance(),
         Method = (get({get({get({This, anyType}), '$class'}), '$class'})):getMethod(get({get({This, anyType}), '$class'}), get({CommonStrings, 'LOAD'}), undefined),
@@ -57,7 +59,7 @@ unload(This) ->
         erlang:garbage_collect().
 
 toString(This) ->
-        lists:concat(["Library: ", (get({This, '$class'})):getLibraryName(This)]).
+        allbinary_java:string_concat(["Library: ", (get({This, '$class'})):getLibraryName(This)]).
 
 getLibraryName(This) ->
         get({This, libraryName}).

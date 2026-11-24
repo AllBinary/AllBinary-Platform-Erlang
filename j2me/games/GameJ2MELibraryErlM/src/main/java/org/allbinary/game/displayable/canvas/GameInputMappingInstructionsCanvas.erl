@@ -23,15 +23,16 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('GameInputMappingInstructionsCanvas').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['GameCommandCanvas']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GameCommandCanvas', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'DISPLAY'}, 'Command':new("Help", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Command', 'SCREEN'}), 1)),
-    put({?MODULE, 'CLOSE'}, 'Command':new("Close", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Command', 'SCREEN'}), 1)),
+    put({?MODULE, 'DISPLAY'}, 'Command':new("Help", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    put({?MODULE, 'CLOSE'}, 'Command':new("Close", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
     put({?MODULE, 'NAME'}, "GameInputMappingInstructionsCanvas"),
     ok.
 
@@ -39,26 +40,27 @@ init_fields(This) ->
     put({This, drawStringUtil}, 'DrawStringUtil':getInstance()),
     put({This, 'TITLE'}, "Input Instructions"),
     put({This, instructions}, array:from_list(["Add Input Mapping:", "1. Select the desired action by generating a currently defined input for a given action.", "(Example: Press the '1' key to select the Fire action)", "2. Make the newly desired input for the selected action.", "(Example: Press 'f' to add it to the selected action)", "Note: If the input is already mapped to another action then it will not be added. You", "will need to deleted from the other action before adding it to another.", "Warning: Not all keys map for a given platform and show as Unknown.", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), "Remove Input Mapping:", "1. Select the desired action by generating a currently defined input for a given action.", "(Example: Press the key '1' to select the Fire action)", "2. Select a mapped input for the selected action.", "(Example: Press the key '1' to select the '1' key input for the selected Fire action)", "3. Press the Delete Key."])),
-    put({This, colorFillPaintable}, undefined),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
+    allbinary_java:init_field(This, colorFillPaintable, undefined),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(CommandListener, AllBinaryGameLayerManager) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CommandListener, AllBinaryGameLayerManager),
     This.
 
 '$init'(This, CommandListener, AllBinaryGameLayerManager) ->
-        'GameCommandCanvas':'$init'(This, CommandListener, get({'GameInputMappingInstructionsCanvas', 'NAME'}), (get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), (get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)),
+        'GameCommandCanvas':'$init'(This, CommandListener, get(allbinary_java:static_key('GameInputMappingInstructionsCanvas', 'NAME')), (get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), (get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)),
         init_fields(This),
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
         put({This, colorFillPaintable}, (fun(Target_N66540) -> (get({Target_N66540, '$class'})):getInstance(Target_N66540, (get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), false) end)('ColorFillPaintableFactory':getInstance())).
 
 initCommands(This, CmdListener) ->
         (get({This, '$class'})):removeAllCommands(This),
-        (get({This, '$class'})):addCommand(This, get({'GameInputMappingInstructionsCanvas', 'CLOSE'})),
+        (get({This, '$class'})):addCommand(This, get(allbinary_java:static_key('GameInputMappingInstructionsCanvas', 'CLOSE'))),
         (get({This, '$class'})):setCommandListener(This, CmdListener).
 
 paint(This, Graphics) ->

@@ -13,20 +13,23 @@
 % Generated Code Do Not Modify
 % package org.allbinary.image.gui
 % import java.awt.image.BufferedImage
-% import javax.swing
+% import javax.swing.ImageIcon
 
 -module('ImageIconUnique').
+-allbinary_package('org.allbinary.image.gui').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ImageIcon']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ImageIcon', Function, Arguments).
 
 init_fields(This) ->
-    put({This, id}, 0),
+    allbinary_java:init_field(This, id, 0),
     ok.
 
 
 new(BufferedImage, Index) when is_integer(Index) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BufferedImage, Index),
@@ -41,5 +44,7 @@ getId(This) ->
         get({This, id}).
 
 setId(This, Id) when is_integer(Id) ->
-        put({This, id}, Id).
+        put({This, id}, Id);
+setId(This, Argument1) ->
+    'ImageIcon':setId(This, Argument1).
 

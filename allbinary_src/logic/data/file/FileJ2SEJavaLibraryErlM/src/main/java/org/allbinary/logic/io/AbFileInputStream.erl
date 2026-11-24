@@ -19,7 +19,9 @@
 % import org.allbinary.logic.io.file.AbFileNativeUtil
 
 -module('AbFileInputStream').
+-allbinary_package('org.allbinary.logic.io').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['FileInputStream']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('FileInputStream', Function, Arguments).
@@ -29,22 +31,20 @@ init_fields(This) ->
 
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
-    This;
-new(File) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, File),
     This.
 
 '$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        'FileInputStream':'$init'(This, Name);
-'$init'(This, File) ->
-        'FileInputStream':'$init'(This, 'AbFileNativeUtil':get(File))
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+        'FileInputStream':'$init'(This, Name).
 
+% throws FileNotFoundException
+createFromAbFile(File) ->
+        'AbFileInputStream':new((fun(Target_N65817) -> (get({Target_N65817, '$class'})):getPath(Target_N65817) end)('AbFileNativeUtil':get(File))).
 
+% throws FileNotFoundException
+createFromFile(File) ->
+        'AbFileInputStream':new((get({File, '$class'})):getPath(File)).
 

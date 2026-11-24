@@ -15,10 +15,15 @@
 % import org.allbinary.globals.MESSAGES
 % import org.allbinary.logic.control.validate.ValidationComponentInterface
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
+% import org.w3c.dom.Document
+% import org.w3c.dom.Node
 
 -module('ValidationView').
+-allbinary_package('views.generic.basket.mini').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ValidationComponentInterface
+-allbinary_super(['MiniBasketView']).
+-allbinary_implements(['ValidationComponentInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MiniBasketView', Function, Arguments).
@@ -28,6 +33,7 @@ init_fields(This) ->
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -46,7 +52,7 @@ toValidationInfoNode(This, Document) ->
         undefined.
 
 validationInfo(This) ->
-        get({get({'ValidationView', 'MESSAGES'}), 'CONTACTADMIN'}).
+        get(allbinary_java:static_key('MESSAGES', 'CONTACTADMIN')).
 
 % throws Exception
 getTransformInfoInterface(This) ->

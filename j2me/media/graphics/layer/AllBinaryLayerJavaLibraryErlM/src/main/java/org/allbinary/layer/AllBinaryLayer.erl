@@ -14,7 +14,7 @@
 % package org.allbinary.layer
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.game.identification.BasicGroupFactory
-% import org.allbinary.game.identification.Group
+% import org.allbinary.game.identification.JGroup
 % import org.allbinary.graphics.GPoint
 % import org.allbinary.graphics.Rectangle
 % import org.allbinary.graphics.RectangleFactory
@@ -29,28 +29,31 @@
 % import org.allbinary.view.event.ViewPositionEvent
 
 -module('AllBinaryLayer').
+-allbinary_package('org.allbinary.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements LayerInterface
+-allbinary_super(['Layer']).
+-allbinary_implements(['LayerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Layer', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_ALLBINARY_LAYER'}, 'AllBinaryLayer':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'RectangleFactory', 'SINGLETON'}), get({'ViewPositionBase', 'NULL_VIEW_POSITION'}))),
+    put({?MODULE, 'NULL_ALLBINARY_LAYER'}, 'AllBinaryLayer':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), get(allbinary_java:static_key('ViewPositionBase', 'NULL_VIEW_POSITION')))),
     put({?MODULE, 'TYPE'}, "Type: "),
     ok.
 
 init_fields(This) ->
     put({This, viewPositionEvent}, 'ViewPositionEvent':new(This)),
-    put({This, halfWidth}, 0),
-    put({This, halfHeight}, 0),
-    put({This, name}, undefined),
-    put({This, viewPosition}, get({'ViewPositionBase', 'NULL_VIEW_POSITION'})),
+    allbinary_java:init_field(This, halfWidth, 0),
+    allbinary_java:init_field(This, halfHeight, 0),
+    allbinary_java:init_field(This, name, undefined),
+    put({This, viewPosition}, get(allbinary_java:static_key('ViewPositionBase', 'NULL_VIEW_POSITION'))),
     ok.
 
 
 new(Name, Rectangle, ViewPosition) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Rectangle, ViewPosition),
@@ -60,12 +63,7 @@ new(Name, Rectangle, ViewPosition) when (is_list(Name) orelse Name =:= undefined
         'Layer':'$init'(This, (get({Rectangle, '$class'})):getWidth(Rectangle), (get({Rectangle, '$class'})):getHeight(Rectangle)),
         init_fields(This),
         put({local, localName}, undefined),
-        case (Name =:= undefined) of
-            true ->
-            put({local, localName}, atom_to_list(get({This, '$class'})));
-            false ->
-            put({local, localName}, (fun(Target_N66414) -> (get({Target_N66414, '$class'})):toString(Target_N66414) end)((fun(Target_N66421) -> (get({Target_N66421, '$class'})):append(Target_N66421, integer_to_list((fun(Target_N66513) -> (get({Target_N66513, '$class'})):hashCode(Target_N66513, This) end)('TsUtil':getInstance()), 16)) end)((fun(Target_N66428) -> (get({Target_N66428, '$class'})):append(Target_N66428, get({'CommonSeps':getInstance(), 'COLON'})) end)((fun(Target_N66435) -> (get({Target_N66435, '$class'})):append(Target_N66435, Name) end)('StringMaker':new())))))
-        end,
+        put({local, localName}, (fun(Target_N66391) -> (get({Target_N66391, '$class'})):toString(Target_N66391) end)((fun(Target_N66398) -> (get({Target_N66398, '$class'})):append(Target_N66398, integer_to_list((fun(Target_N66490) -> (get({Target_N66490, '$class'})):hashCode(Target_N66490, This) end)('TsUtil':getInstance()), 16)) end)((fun(Target_N66405) -> (get({Target_N66405, '$class'})):append(Target_N66405, get({'CommonSeps':getInstance(), 'COLON'})) end)((fun(Target_N66412) -> (get({Target_N66412, '$class'})):append(Target_N66412, Name) end)('StringMaker':new()))))),
         put({This, name}, get({local, localName})),
         Point = (get({Rectangle, '$class'})):getPoint(Rectangle),
         (get({This, '$class'})):setPosition(This, (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point), (get({Point, '$class'})):getZ(Point)),
@@ -75,10 +73,14 @@ new(Name, Rectangle, ViewPosition) when (is_list(Name) orelse Name =:= undefined
         (get({get({This, viewPosition}), '$class'})):setAllbinaryLayer(get({This, viewPosition}), This).
 
 setPosition(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        'Layer':setPosition(This, X, Y, Z).
+        'Layer':setPosition(This, X, Y, Z);
+setPosition(This, Argument1, Argument2, Argument3) ->
+    'Layer':setPosition(This, Argument1, Argument2, Argument3).
 
 moveDXYZ(This, Dx, Dy, Dz) when is_integer(Dx), is_integer(Dy), is_integer(Dz) ->
-        'Layer':moveDXYZ(This, Dx, Dy, Dz).
+        'Layer':moveDXYZ(This, Dx, Dy, Dz);
+moveDXYZ(This, Argument1, Argument2, Argument3) ->
+    'Layer':moveDXYZ(This, Argument1, Argument2, Argument3).
 
 getXP(This) ->
         'Layer':getXP(This).
@@ -96,7 +98,9 @@ getHeight(This) ->
         'Layer':getHeight(This).
 
 setVisible(This, Visible) when is_boolean(Visible) ->
-        'Layer':setVisible(This, Visible).
+        'Layer':setVisible(This, Visible);
+setVisible(This, Argument1) ->
+    'Layer':setVisible(This, Argument1).
 
 isVisible(This) ->
         'Layer':isVisible(This).
@@ -124,13 +128,17 @@ getName(This) ->
         get({This, name}).
 
 setHalfWidth(This, HalfWidth) when is_integer(HalfWidth) ->
-        put({This, halfWidth}, HalfWidth).
+        put({This, halfWidth}, HalfWidth);
+setHalfWidth(This, Argument1) ->
+    'Layer':setHalfWidth(This, Argument1).
 
 getHalfWidth(This) ->
         get({This, halfWidth}).
 
 setHalfHeight(This, HalfHeight) when is_integer(HalfHeight) ->
-        put({This, halfHeight}, HalfHeight).
+        put({This, halfHeight}, HalfHeight);
+setHalfHeight(This, Argument1) ->
+    'Layer':setHalfHeight(This, Argument1).
 
 getHalfHeight(This) ->
         get({This, halfHeight}).
@@ -160,7 +168,7 @@ implmentsCollidableInterface(This) ->
         false.
 
 implementsThreedInterface(This) ->
-        (fun(Target_N68872) -> (get({Target_N68872, '$class'})):isAnyThreed(Target_N68872) end)('OpenGLFeatureUtil':getInstance()).
+        (fun(Target_N68812) -> (get({Target_N68812, '$class'})):isAnyThreed(Target_N68812) end)('OpenGLFeatureUtil':getInstance()).
 
 getType(This) ->
         (-1).
@@ -174,7 +182,7 @@ toStringAppend(This, StringBuffer) ->
         CommonLabels = 'CommonLabels':getInstance(),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getName(This)),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'COLON'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AllBinaryLayer', 'TYPE'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('AllBinaryLayer', 'TYPE'))),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getType(This)),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'SPACE'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({PositionStrings, 'X_LABEL'})),

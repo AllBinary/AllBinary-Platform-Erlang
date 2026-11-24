@@ -14,8 +14,8 @@
 % package org.allbinary.input.automation.module
 
 -module('InputAutomationModuleData').
+-allbinary_package('org.allbinary.input.automation.module').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NAME'}, "INPUT_AUTOMATION_MODULE"),
@@ -27,6 +27,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

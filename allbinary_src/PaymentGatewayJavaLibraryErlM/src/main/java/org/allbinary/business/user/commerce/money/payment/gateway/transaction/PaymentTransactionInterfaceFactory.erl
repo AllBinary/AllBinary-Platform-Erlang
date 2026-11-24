@@ -17,10 +17,12 @@
 % import org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('PaymentTransactionInterfaceFactory').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.gateway.transaction').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PaymentTransactionInterfaceFactory':new()),
@@ -32,9 +34,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'PaymentTransactionInterfaceFactory', instance}).
+        get(allbinary_java:static_key('PaymentTransactionInterfaceFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -51,15 +54,15 @@ getInstance(This, OrderReview) ->
             GatewayName = (get({OrderReview, '$class'})):getPaymentMethod(OrderReview),
             case (GatewayName =/= undefined) of
                 true ->
-                PaymentType = (fun(Target_N66079) -> (get({Target_N66079, '$class'})):get(Target_N66079, GatewayName) end)('PaymentTypeUtil':getInstance()),
+                PaymentType = (fun(Target_N66169) -> (get({Target_N66169, '$class'})):get(Target_N66169, GatewayName) end)('PaymentTypeUtil':getInstance()),
                 PaymentTransactionInterfaceFactoryInterface = (get({PaymentType, '$class'})):getPaymentTransactionInterfaceFactoryInterface(PaymentType),
                 PaymentTransactionInterface = (get({PaymentTransactionInterfaceFactoryInterface, '$class'})):getInstance(PaymentTransactionInterfaceFactoryInterface, OrderReview),
                 throw({'$return', PaymentTransactionInterface});
                 false -> ok
             end,
-            erlang:error({'Exception', lists:concat([lists:concat(["Failed to create PaymentTransactionInterface: ", "GatewayName is: "]), GatewayName])})
+            erlang:error({'Exception', allbinary_java:string_concat([allbinary_java:string_concat(["Failed to create PaymentTransactionInterface: ", "GatewayName is: "]), GatewayName])})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENTERROR'})) of
+            case (fun(Target_N66396) -> (get({Target_N66396, '$class'})):contains(Target_N66396, get({'LogConfigTypeFactory':getInstance(), 'PAYMENTERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate test data", This, get({CommonStrings, 'GET_INSTANCE'}), E);

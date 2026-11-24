@@ -22,18 +22,21 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('SaveImageComparisonWorker').
+-allbinary_package('org.allbinary.media.image.comparison').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ImageComparisonResultsListener
+-allbinary_implements(['ImageComparisonResultsListener']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, running}, false),
+    allbinary_java:init_field(This, running, false),
     put({This, imageComparisonInfoVector}, 'BasicArrayListD':new()),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

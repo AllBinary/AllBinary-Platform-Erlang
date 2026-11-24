@@ -16,7 +16,9 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('ExcludeFileExtensionsBooleanFileVisitor').
+-allbinary_package('org.allbinary.logic.io.file.visitor').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BooleanFileVisitor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BooleanFileVisitor', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new(FilterStringBasicArrayList) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, FilterStringBasicArrayList),
@@ -59,5 +62,7 @@ visit(This, File, FileNameString) when (is_list(FileNameString) orelse FileNameS
             false -> ok
         end,
         true
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+visit(This, Argument1, Argument2) ->
+    'BooleanFileVisitor':visit(This, Argument1, Argument2).
 

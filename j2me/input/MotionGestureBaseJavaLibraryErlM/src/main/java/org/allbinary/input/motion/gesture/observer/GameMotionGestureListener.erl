@@ -24,19 +24,22 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('GameMotionGestureListener').
+-allbinary_package('org.allbinary.input.motion.gesture.observer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements MotionGestureEventListener
+-allbinary_implements(['MotionGestureEventListener']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, motionGestureCollection}, 'BasicArrayListD':new()),
     put({This, touchGestureCollection}, 'BasicArrayListD':new()),
-    put({This, signed}, undefined),
+    allbinary_java:init_field(This, signed, undefined),
     ok.
 
 
 new(Signed) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Signed),

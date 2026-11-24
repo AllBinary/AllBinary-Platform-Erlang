@@ -32,8 +32,8 @@
 % import org.microemu.device.swt.SwtMutableImage
 
 -module('ImageCopyUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImageCopyUtil':new()),
@@ -55,9 +55,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'ImageCopyUtil', instance}).
+        get(allbinary_java:static_key('ImageCopyUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -73,7 +74,7 @@ createImageForRotation(This, OriginalImage) ->
         case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({get({This, openGLFeatureFactory}), 'OPENGL'})) of
             true ->
             put({local, image}, OriginalImage),
-            put({local, image}, (get({get({This, openGLUtil}), '$class'})):addImage(get({This, openGLUtil}), get({local, image}))),
+            put({local, image}, 'SwtOpenGLESImageBridge':addImage(get({This, openGLUtil}), get({local, image}))),
             throw({'$return', get({local, image})});
             false ->
             throw({'$return', (get({This, '$class'})):createImage(This, OriginalImage)})
@@ -92,10 +93,10 @@ createImage(This, OriginalImage) ->
         put({local, originalImage2}, OriginalImage),
         case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({get({This, openGLFeatureFactory}), 'OPENGL'})) of
             true ->
-            case ((get({OriginalImage, '$class'})):getType(OriginalImage) >= get({'OpenGLESImage', 'TYPE'})) of
+            case ((get({OriginalImage, '$class'})):getType(OriginalImage) >= get(allbinary_java:static_key('OpenGLESImage', 'TYPE'))) of
                 true ->
-                OpenGLESImage = (OriginalImage),
-                put({local, originalImage2}, (get({get({OpenGLESImage, openGLBitmap}), '$class'})):getImage(get({OpenGLESImage, openGLBitmap})));
+                OpenGLESImage = 'SwtOpenGLESImageBridge':getOpenGLESImage(OriginalImage),
+                put({local, originalImage2}, 'SwtOpenGLESImageBridge':getBitmapImage(OpenGLESImage));
                 false -> ok
             end;
             false -> ok
@@ -109,7 +110,7 @@ createImage(This, OriginalImage) ->
             OriginalImmutableImage = get({local, originalImage2}),
             put({local, image}, 'SwtMutableImage':new('SwtDeviceComponent':createImage((get({get({OriginalImmutableImage, image}), '$class'})):getImageData(get({OriginalImmutableImage, image})))))
         end,
-        put({local, image}, (get({get({This, openGLUtil}), '$class'})):addImage(get({This, openGLUtil}), get({local, image}))),
+        put({local, image}, 'SwtOpenGLESImageBridge':addImage(get({This, openGLUtil}), get({local, image}))),
         get({local, image})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -125,15 +126,15 @@ createImageWH(This, OriginalImage, Width, Height, Mutable) when is_integer(Width
         end,
         case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({get({This, openGLFeatureFactory}), 'OPENGL'})) of
             true ->
-            case (get({get({This, openGLESImageExclusionUtil}), '$class'})):isCustomScaling(get({This, openGLESImageExclusionUtil}), OriginalImage) of
+            case 'SwtOpenGLESImageBridge':isCustomScaling(get({This, openGLESImageExclusionUtil}), OriginalImage) of
                 true ->
                 throw({'$return', (get({This, '$class'})):createImage2(This, OriginalImage, Width, Height, Mutable)});
                 false -> ok
             end,
-            case ((get({OriginalImage, '$class'})):getType(OriginalImage) >= get({'OpenGLESImage', 'TYPE'})) of
+            case ((get({OriginalImage, '$class'})):getType(OriginalImage) >= get(allbinary_java:static_key('OpenGLESImage', 'TYPE'))) of
                 true ->
-                OpenGLESImage = (OriginalImage),
-                put({local, originalImage2}, (get({get({OpenGLESImage, openGLBitmap}), '$class'})):getImage(get({OpenGLESImage, openGLBitmap})));
+                OpenGLESImage = 'SwtOpenGLESImageBridge':getOpenGLESImage(OriginalImage),
+                put({local, originalImage2}, 'SwtOpenGLESImageBridge':getBitmapImage(OpenGLESImage));
                 false -> ok
             end;
             false -> ok
@@ -167,7 +168,7 @@ createImageWH(This, OriginalImage, Width, Height, Mutable) when is_integer(Width
                 put({local, image}, 'SwtImmutableImage':new((get({OriginalImmutableImage, '$class'})):getName(OriginalImmutableImage), 'PostLoadSwtImmutableImageProcessor':new(OriginalImmutableImage)))
             end
         end,
-        put({local, image}, (get({get({This, openGLUtil}), '$class'})):addImage(get({This, openGLUtil}), get({local, image}))),
+        put({local, image}, 'SwtOpenGLESImageBridge':addImage(get({This, openGLUtil}), get({local, image}))),
         get({local, image})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -185,9 +186,9 @@ createImage2(This, OriginalImage, Width, Height, Mutable) when is_integer(Width)
         case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({get({This, openGLFeatureFactory}), 'OPENGL'})) of
             true ->
             DisplayInfoSingleton = 'DisplayInfoSingleton':getInstance(),
-            case ((get({OriginalImage, '$class'})):getType(OriginalImage) >= get({'OpenGLESImage', 'TYPE'})) of
+            case ((get({OriginalImage, '$class'})):getType(OriginalImage) >= get(allbinary_java:static_key('OpenGLESImage', 'TYPE'))) of
                 true ->
-                put({local, openGLESImage}, (OriginalImage)),
+                put({local, openGLESImage}, 'SwtOpenGLESImageBridge':getOpenGLESImage(OriginalImage)),
                 put({local, openGLESImageProperties}, get({get({local, openGLESImage}), openGLESImageProperties})),
                 OpenGLWidth = (get({get({get({local, openGLESImage}), openGLBitmap}), '$class'})):getWidth(get({get({local, openGLESImage}), openGLBitmap})),
                 OpenGLHeight = (get({get({get({local, openGLESImage}), openGLBitmap}), '$class'})):getHeight(get({get({local, openGLESImage}), openGLBitmap})),
@@ -203,16 +204,16 @@ createImage2(This, OriginalImage, Width, Height, Mutable) when is_integer(Width)
                     put({get({local, openGLESImageProperties}), scaleY2}, (get({get({local, openGLESImageProperties}), scaleY2}) + (1.0 / float(OpenGLHeight))));
                     false -> ok
                 end,
-                put({local, image}, get({local, openGLESImage}));
+                put({local, image}, 'SwtOpenGLESImageBridge':asImage(get({local, openGLESImage})));
                 false ->
                 put({local, image}, OriginalImage),
-                put({local, openGLESImage}, (get({get({This, openGLUtil}), '$class'})):addImage(get({This, openGLUtil}), get({local, image}))),
+                put({local, openGLESImage}, 'SwtOpenGLESImageBridge':getOpenGLESImage('SwtOpenGLESImageBridge':addImage(get({This, openGLUtil}), get({local, image})))),
                 put({local, openGLESImageProperties}, get({get({local, openGLESImage}), openGLESImageProperties})),
                 put({get({local, openGLESImageProperties}), scaleX2}, float((((float(Width)) / (get({get({local, openGLESImage}), '$class'})):getWidth(get({local, openGLESImage})))))),
                 put({get({local, openGLESImageProperties}), scaleX}, get({get({local, openGLESImageProperties}), scaleX2})),
                 put({get({local, openGLESImageProperties}), scaleY2}, float((((float(Height)) / (get({get({local, openGLESImage}), '$class'})):getHeight(get({local, openGLESImage})))))),
                 put({get({local, openGLESImageProperties}), scaleY}, get({get({local, openGLESImageProperties}), scaleY2})),
-                case (fun(Target_N71034) -> (get({Target_N71034, '$class'})):startsWith(Target_N71034, get({This, 'INFORMATION'})) end)((get({get({local, image}), '$class'})):getName(get({local, image}))) of
+                case (fun(Target_N71101) -> (get({Target_N71101, '$class'})):startsWith(Target_N71101, get({This, 'INFORMATION'})) end)((get({get({local, image}), '$class'})):getName(get({local, image}))) of
                     true ->
                     put({get({local, openGLESImage}), openGLESImageTranslate}, 'OpenGLESDeviceImageTranslate':new()),
                     put({local, openGLESDeviceImageTranslate}, get({get({local, openGLESImage}), openGLESImageTranslate})),
@@ -223,14 +224,14 @@ createImage2(This, OriginalImage, Width, Height, Mutable) when is_integer(Width)
                     false ->
                     put({get({local, openGLESImageProperties}), scaleX}, (get({get({local, openGLESImageProperties}), scaleX}) * 0.75)),
                     put({get({local, openGLESImageProperties}), scaleY}, (get({get({local, openGLESImageProperties}), scaleY}) * 0.75)),
-                    case (fun(Target_N71184) -> (get({Target_N71184, '$class'})):startsWith(Target_N71184, get({This, 'LEADERBOARD'})) end)((get({get({local, image}), '$class'})):getName(get({local, image}))) of
+                    case (fun(Target_N71251) -> (get({Target_N71251, '$class'})):startsWith(Target_N71251, get({This, 'LEADERBOARD'})) end)((get({get({local, image}), '$class'})):getName(get({local, image}))) of
                         true ->
                         put({get({local, openGLESImage}), openGLESImageTranslate}, 'OpenGLESDeviceImageTranslate':new()),
                         put({local, openGLESDeviceImageTranslate}, get({get({local, openGLESImage}), openGLESImageTranslate})),
                         put({get({local, openGLESDeviceImageTranslate}), translateX}, (((-(get({DisplayInfoSingleton, '$class'})):getLastWidth(DisplayInfoSingleton)) / 40) / get({get({local, openGLESImageProperties}), scaleX})));
                         false -> ok
                     end,
-                    case (fun(Target_N71412) -> (get({Target_N71412, '$class'})):startsWith(Target_N71412, get({This, 'LEADERBOARD'})) end)((get({get({local, image}), '$class'})):getName(get({local, image}))) of
+                    case (fun(Target_N71479) -> (get({Target_N71479, '$class'})):startsWith(Target_N71479, get({This, 'LEADERBOARD'})) end)((get({get({local, image}), '$class'})):getName(get({local, image}))) of
                         true ->
                         ok;
                         false ->
@@ -238,7 +239,7 @@ createImage2(This, OriginalImage, Width, Height, Mutable) when is_integer(Width)
                         put({get({local, openGLESImageProperties}), scaleY}, 1.0)
                     end
                 end,
-                put({local, image}, get({local, openGLESImage}))
+                put({local, image}, 'SwtOpenGLESImageBridge':asImage(get({local, openGLESImage})))
             end;
             false ->
             case ((get({OriginalImage2, '$class'})):isMutable(OriginalImage2) andalso Mutable) of
@@ -263,7 +264,7 @@ createImage2(This, OriginalImage, Width, Height, Mutable) when is_integer(Width)
                     put({local, image}, 'SwtImmutableImage':new((get({OriginalImmutableImage, '$class'})):getName(OriginalImmutableImage), 'PostLoadSwtImmutableImageProcessor':new(OriginalImmutableImage)))
                 end
             end,
-            put({local, image}, (get({get({This, openGLUtil}), '$class'})):addImage(get({This, openGLUtil}), get({local, image})))
+            put({local, image}, 'SwtOpenGLESImageBridge':addImage(get({This, openGLUtil}), get({local, image})))
         end,
         get({local, image})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
@@ -296,7 +297,7 @@ createImageScale(This, OriginalImage, CanvasScale, Resize) when is_number(Canvas
         Image = (get({This, '$class'})):createImageWH(This, OriginalImage, get({local, newWidth}), get({local, newHeight}), true),
         case (get({Image, '$class'})):isMutable(Image) of
             true ->
-            put({local, originalImageData}, (fun(Target_N74378) -> (get({Target_N74378, '$class'})):getImageData(Target_N74378) end)(((get({OriginalImage, '$class'})):getImage(OriginalImage)))),
+            put({local, originalImageData}, (fun(Target_N74486) -> (get({Target_N74486, '$class'})):getImageData(Target_N74486) end)(((get({OriginalImage, '$class'})):getImage(OriginalImage)))),
             MutableImage2 = Image,
             put({local, halfWidthDelta}, (((get({local, newWidth}) - (get({OriginalImage, '$class'})):getWidth(OriginalImage))) / 2)),
             put({local, halfHeightDelta}, (((get({local, newHeight}) - (get({OriginalImage, '$class'})):getHeight(OriginalImage))) / 2)),
@@ -312,11 +313,11 @@ createImageScale(This, OriginalImage, CanvasScale, Resize) when is_number(Canvas
                     put({local, newPixelArray}, array:set((Index + ((Index2 * get({local, width})))), array:get((((Index - get({local, halfWidthDelta}))) + ((((Index2 - get({local, halfHeightDelta}))) * get({local, width})))), get({local, originalPixelArray})), get({local, newPixelArray})))
                 end, lists:seq(get({local, halfHeightDelta}), get({local, height}) - 1))
             end, lists:seq(get({local, halfWidthDelta}), get({local, width}) - 1)),
-            (fun(Target_N75382) -> (get({Target_N75382, '$class'})):setPixels(Target_N75382, 0, 0, (get({Image, '$class'})):getWidth(Image), get({local, newPixelArray}), 0) end)((fun(Target_N75389) -> (get({Target_N75389, '$class'})):getImageData(Target_N75389) end)(((get({MutableImage2, '$class'})):getImage(MutableImage2)))),
+            (fun(Target_N75490) -> (get({Target_N75490, '$class'})):setPixels(Target_N75490, 0, 0, (get({Image, '$class'})):getWidth(Image), get({local, newPixelArray}), 0) end)((fun(Target_N75497) -> (get({Target_N75497, '$class'})):getImageData(Target_N75497) end)(((get({MutableImage2, '$class'})):getImage(MutableImage2)))),
             throw({'$return', Image});
             false ->
             OriginalImmutableImage = Image,
-            put({local, originalImageData}, (fun(Target_N73278) -> (get({Target_N73278, '$class'})):getImageData(Target_N73278) end)(((get({OriginalImage, '$class'})):getImage(OriginalImage)))),
+            put({local, originalImageData}, (fun(Target_N73386) -> (get({Target_N73386, '$class'})):getImageData(Target_N73386) end)(((get({OriginalImage, '$class'})):getImage(OriginalImage)))),
             put({local, halfWidthDelta}, (((get({local, newWidth}) - (get({OriginalImage, '$class'})):getWidth(OriginalImage))) / 2)),
             put({local, halfHeightDelta}, (((get({local, newHeight}) - (get({OriginalImage, '$class'})):getHeight(OriginalImage))) / 2)),
             put({local, originalPixelArray}, array:new(((get({OriginalImage, '$class'})):getWidth(OriginalImage) * (get({OriginalImage, '$class'})):getHeight(OriginalImage)), {default, 0})),
@@ -331,7 +332,7 @@ createImageScale(This, OriginalImage, CanvasScale, Resize) when is_number(Canvas
                     put({local, newPixelArray}, array:set((Index + ((Index2 * get({local, width})))), array:get((((Index - get({local, halfWidthDelta}))) + ((((Index2 - get({local, halfHeightDelta}))) * get({local, width})))), get({local, originalPixelArray})), get({local, newPixelArray})))
                 end, lists:seq(get({local, halfHeightDelta}), get({local, height}) - 1))
             end, lists:seq(get({local, halfWidthDelta}), get({local, width}) - 1)),
-            (fun(Target_N74228) -> (get({Target_N74228, '$class'})):setPixels(Target_N74228, 0, 0, (get({Image, '$class'})):getWidth(Image), get({local, newPixelArray}), 0) end)((fun(Target_N74235) -> (get({Target_N74235, '$class'})):getImageData(Target_N74235) end)(((get({OriginalImmutableImage, '$class'})):getImage(OriginalImmutableImage)))),
+            (fun(Target_N74336) -> (get({Target_N74336, '$class'})):setPixels(Target_N74336, 0, 0, (get({Image, '$class'})):getWidth(Image), get({local, newPixelArray}), 0) end)((fun(Target_N74343) -> (get({Target_N74343, '$class'})):getImageData(Target_N74343) end)(((get({OriginalImmutableImage, '$class'})):getImage(OriginalImmutableImage)))),
             throw({'$return', Image})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

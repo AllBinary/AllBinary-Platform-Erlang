@@ -16,15 +16,17 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('MotionGestureToMotionGestureActionAssociation').
+-allbinary_package('org.allbinary.input.motion.gesture').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, list}, undefined),
-    put({This, motionGestureAction}, undefined),
+    allbinary_java:init_field(This, list, undefined),
+    allbinary_java:init_field(This, motionGestureAction, undefined),
     ok.
 
 
 new(List, CommandAction) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, List, CommandAction),

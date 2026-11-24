@@ -14,6 +14,7 @@
 % package org.allbinary.canvas
 
 -module('FullScreenInterface').
+-allbinary_package('org.allbinary.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

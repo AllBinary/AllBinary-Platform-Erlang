@@ -20,7 +20,9 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor').
+-allbinary_package('org.allbinary.logic.io.file.directory').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['IncludeFileExtensionsBooleanFileVisitor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('IncludeFileExtensionsBooleanFileVisitor', Function, Arguments).
@@ -28,11 +30,12 @@
 init_fields(This) ->
     put({This, trackedStrings}, 'TrackedStrings':getInstance()),
     put({This, gitProcessHelper}, 'GitProcessHelper':getInstance()),
-    put({This, includesString}, undefined),
+    allbinary_java:init_field(This, includesString, undefined),
     ok.
 
 
 new(FilterStringBasicArrayList) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, FilterStringBasicArrayList),
@@ -44,6 +47,7 @@ new(FilterStringBasicArrayList) ->
         put({This, includesString}, undefined).
 
 new(FilterStringBasicArrayList, IncludesString) when (is_list(IncludesString) orelse IncludesString =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, FilterStringBasicArrayList, IncludesString),
@@ -74,9 +78,9 @@ visit(This, File, FileNameString) when (is_list(FileNameString) orelse FileNameS
         FilePath = (get({File, '$class'})):getPath(File),
         case 'IncludeFileExtensionsBooleanFileVisitor':visit(This, File, FileNameString) of
             true ->
-            case (not ((((string:find(FilePath, get({get({This, trackedStrings}), 'APPLICATION'})) =/= nomatch) orelse (string:find(FilePath, get({get({This, trackedStrings}), 'APP'})) =/= nomatch)) orelse (string:find(FilePath, get({get({This, trackedStrings}), 'HTML_TEMP'})) =/= nomatch)))) of
+            case (not (((string:find(FilePath, get({get({This, trackedStrings}), 'APPLICATION'})) =/= nomatch) orelse (string:find(FilePath, get({get({This, trackedStrings}), 'APP'})) =/= nomatch)) orelse (string:find(FilePath, get({get({This, trackedStrings}), 'HTML_TEMP'})) =/= nomatch))) of
                 true ->
-                case (not (((string:find(FilePath, get({get({This, trackedStrings}), 'TARGET_PATH_WINDOWS'})) =/= nomatch) orelse (string:find(FilePath, get({get({This, trackedStrings}), 'TARGET_PATH_UNIX'})) =/= nomatch)))) of
+                case (not ((string:find(FilePath, get({get({This, trackedStrings}), 'TARGET_PATH_WINDOWS'})) =/= nomatch) orelse (string:find(FilePath, get({get({This, trackedStrings}), 'TARGET_PATH_UNIX'})) =/= nomatch))) of
                     true ->
                     case (get({get({This, gitProcessHelper}), '$class'})):isTracked(get({This, gitProcessHelper}), File) of
                         true ->
@@ -93,7 +97,9 @@ visit(This, File, FileNameString) when (is_list(FileNameString) orelse FileNameS
             false -> ok
         end,
         false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+visit(This, Argument1, Argument2) ->
+    'IncludeFileExtensionsBooleanFileVisitor':visit(This, Argument1, Argument2).
 
 main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
         CommonFileStrings = 'CommonDataFileStrings':getInstance(),
@@ -101,5 +107,7 @@ main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
         (get({List, '$class'})):add(List, get({CommonFileStrings, 'JAVA'})),
         FilePath = "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java",
         Result = (fun(Target_N67106) -> (get({Target_N67106, '$class'})):visit(Target_N67106, 'AbFile':createAbFileFromRawPath(FilePath)) end)('DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor':new(List)),
-        io:format("~ts~n", [allbinary_java:to_string(lists:concat([lists:concat([FilePath, " is Tracked: "]), Result]))]).
+        io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat([allbinary_java:string_concat([FilePath, " is Tracked: "]), Result]))]);
+main(Argument1) ->
+    'IncludeFileExtensionsBooleanFileVisitor':main(Argument1).
 

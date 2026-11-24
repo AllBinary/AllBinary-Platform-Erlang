@@ -30,9 +30,12 @@
 % import org.allbinary.logic.util.event.EventStrings
 
 -module('RTSLayerCostAnimation').
+-allbinary_package('org.allbinary.game.layer.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TechEventListenerInterface
 % implements UpdateMyFontInterface
+-allbinary_super(['Animation']).
+-allbinary_implements(['TechEventListenerInterface', 'UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Animation', Function, Arguments).
@@ -41,17 +44,18 @@ init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(10000)),
     put({This, 'DOLLAR'}, "$"),
-    put({This, image}, undefined),
-    put({This, layerInterfaceFactoryInterface}, undefined),
+    allbinary_java:init_field(This, image, undefined),
+    allbinary_java:init_field(This, layerInterfaceFactoryInterface, undefined),
     put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     put({This, costString}, get({'NullUtil':getInstance(), 'NULL_CHAR_ARRAY'})),
-    put({This, len}, 0),
-    put({This, adjustedCostX}, 0),
+    allbinary_java:init_field(This, len, 0),
+    allbinary_java:init_field(This, adjustedCostX, 0),
     put({This, fontHeight}, 0),
     ok.
 
 
 new(Image, LayerInterfaceFactoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, LayerInterfaceFactoryInterface),
@@ -93,5 +97,7 @@ paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         AdjustedCostY = ((get({get({This, image}), '$class'})):getHeight(get({This, image})) - get({This, fontHeight})),
         Xa = (X + 2),
         (get({Graphics, '$class'})):drawString(Graphics, get({This, 'DOLLAR'}), Xa, (Y + AdjustedCostY), 0),
-        (get({Graphics, '$class'})):drawChars(Graphics, get({This, costString}), 0, get({This, len}), (X + get({This, adjustedCostX})), (Y + AdjustedCostY), 0).
+        (get({Graphics, '$class'})):drawChars(Graphics, get({This, costString}), 0, get({This, len}), (X + get({This, adjustedCostX})), (Y + AdjustedCostY), 0);
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'Animation':paintXY(This, Argument1, Argument2, Argument3).
 

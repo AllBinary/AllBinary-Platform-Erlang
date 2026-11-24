@@ -27,9 +27,10 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('WaypointBase').
+-allbinary_package('org.allbinary.game.layer.waypoint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements EventListenerInterface
+-allbinary_implements(['EventListenerInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_WAYPOINT_BASE'}, 'WaypointBase':new('NoSound':getInstance())),
@@ -37,12 +38,13 @@ static_init() ->
 
 init_fields(This) ->
     put({This, connectedWaypointList}, 'BasicArrayListD':new()),
-    put({This, sound}, undefined),
+    allbinary_java:init_field(This, sound, undefined),
     put({This, allBinaryGameLayerManagerP}, 'AllBinaryGameLayerManager':getNullInstance()),
     ok.
 
 
 new(Sound) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Sound),

@@ -33,24 +33,29 @@
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
 % import org.w3c.dom.NodeList
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('SimpleStateTaxModule').
+-allbinary_package('org.allbinary.business.user.commerce.money.tax.modules').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TaxModuleInterface
+-allbinary_implements(['TaxModuleInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, streetAddress}, undefined),
-    put({This, storeFrontInterface}, undefined),
+    allbinary_java:init_field(This, streetAddress, undefined),
+    allbinary_java:init_field(This, storeFrontInterface, undefined),
     put({This, 'ALL'}, get({'CommonPhoneStrings':getInstance(), 'STAR'})),
     put({This, 'STATETAXPATH'}, "/generic/taxes/"),
     put({This, 'STATETAXFILE'}, "stateTaxation.xml"),
-    put({This, document}, undefined),
+    allbinary_java:init_field(This, document, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -65,29 +70,29 @@ getTaxRate(This, StreetAddress, StoreFrontInterface) ->
         try
         put({This, streetAddress}, StreetAddress),
         put({This, storeFrontInterface}, StoreFrontInterface),
-        FileAbPath = 'AbPath':new(lists:concat([lists:concat([((get({get({'SimpleStateTaxModule', 'URLGLOBALS'}), '$class'})):getMainPath(get({'SimpleStateTaxModule', 'URLGLOBALS'})) + get({(get({get({'SimpleStateTaxModule', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'SimpleStateTaxModule', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})), (get({get({This, storeFrontInterface}), '$class'})):getName(get({This, storeFrontInterface}))]), get({This, 'STATETAXPATH'})]), get({This, 'STATETAXFILE'})),
-        Data = (fun(Target_N66874) -> (get({Target_N66874, '$class'})):get(Target_N66874, FileAbPath) end)('CryptFileReader':new(get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
+        FileAbPath = 'AbPath':new(allbinary_java:string_concat([allbinary_java:string_concat([('URLGLOBALS':getMainPath() + get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), (get({get({This, storeFrontInterface}), '$class'})):getName(get({This, storeFrontInterface}))]), get({This, 'STATETAXPATH'})]), get({This, 'STATETAXFILE'})),
+        Data = (fun(Target_N66964) -> (get({Target_N66964, '$class'})):get(Target_N66964, FileAbPath) end)('CryptFileReader':new(get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
         put({This, document}, 'DomDocumentHelper':create(Data)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAX'})) of
+        case (fun(Target_N67112) -> (get({Target_N67112, '$class'})):contains(Target_N67112, get({'LogConfigTypeFactory':getInstance(), 'TAX'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Tax Doc: ", 'XmlDocumentHelper':toString(get({This, document}))]), This, "getTaxRate");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Tax Doc: ", 'XmlDocumentHelper':toString(get({This, document}))]), This, "getTaxRate");
             false -> ok
         end,
         put({local, state}, (get({get({This, streetAddress}), '$class'})):getState(get({This, streetAddress}))),
         Country = (get({get({This, streetAddress}), '$class'})):getCountry(get({This, streetAddress})),
         put({local, state}, string:uppercase(get({local, state}))),
-        NodeList = (get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TaxData', 'NAME'})),
+        NodeList = (get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get(allbinary_java:static_key('TaxData', 'NAME'))),
         lists:foreach(fun(Index) ->
             Node = (get({NodeList, '$class'})):item(NodeList, Index),
             TaxNodeChildren = (get({Node, '$class'})):getChildNodes(Node),
-            StreetAddressNode = 'DomSearchHelper':getNode(get({'StreetAddressData', 'NAME'}), TaxNodeChildren),
+            StreetAddressNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('StreetAddressData', 'NAME')), TaxNodeChildren),
             TaxableStreetAddress = 'StreetAddress':new(StreetAddressNode),
             StringValidationUtil = 'StringValidationUtil':getInstance(),
             case (((not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, Country)) andalso (not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)))) andalso ((get({Country, '$class'})):compareTo(Country, (get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)) =:= 0)) of
                 true ->
                 case (((get({local, state}) =/= undefined) andalso ((get({TaxableStreetAddress, '$class'})):getState(TaxableStreetAddress) =/= undefined)) andalso ((get({get({local, state}), '$class'})):compareTo(get({local, state}), (get({TaxableStreetAddress, '$class'})):getState(TaxableStreetAddress)) =:= 0)) of
                     true ->
-                    RateNode = 'DomSearchHelper':getNode(get({'TaxData', 'RATE'}), TaxNodeChildren),
+                    RateNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('TaxData', 'RATE')), TaxNodeChildren),
                     TaxRate = 'DomNodeHelper':getTextNodeValue(RateNode),
                     TaxRateFloat = ((get({TaxRate, '$class'})):floatValue(TaxRate) * 0.01),
                     throw({'$return', TaxRateFloat});
@@ -104,22 +109,22 @@ isValid(This, StreetAddress, StoreFrontInterface) ->
         try
             put({This, streetAddress}, StreetAddress),
             put({This, storeFrontInterface}, StoreFrontInterface),
-            FileAbPath = 'AbPath':new(lists:concat([lists:concat([((get({get({'SimpleStateTaxModule', 'URLGLOBALS'}), '$class'})):getMainPath(get({'SimpleStateTaxModule', 'URLGLOBALS'})) + get({(get({get({'SimpleStateTaxModule', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'SimpleStateTaxModule', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})), (get({get({This, storeFrontInterface}), '$class'})):getName(get({This, storeFrontInterface}))]), get({This, 'STATETAXPATH'})]), get({This, 'STATETAXFILE'})),
-            Data = (fun(Target_N68575) -> (get({Target_N68575, '$class'})):get(Target_N68575, FileAbPath) end)('CryptFileReader':new(get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
+            FileAbPath = 'AbPath':new(allbinary_java:string_concat([allbinary_java:string_concat([('URLGLOBALS':getMainPath() + get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), (get({get({This, storeFrontInterface}), '$class'})):getName(get({This, storeFrontInterface}))]), get({This, 'STATETAXPATH'})]), get({This, 'STATETAXFILE'})),
+            Data = (fun(Target_N68553) -> (get({Target_N68553, '$class'})):get(Target_N68553, FileAbPath) end)('CryptFileReader':new(get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
             put({This, document}, 'DomDocumentHelper':create(Data)),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAX'})) of
+            case (fun(Target_N68701) -> (get({Target_N68701, '$class'})):contains(Target_N68701, get({'LogConfigTypeFactory':getInstance(), 'TAX'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Tax Doc: ", 'XmlDocumentHelper':toString(get({This, document}))]), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Tax Doc: ", 'XmlDocumentHelper':toString(get({This, document}))]), This, get({get({This, commonStrings}), 'IS_VALID'}));
                 false -> ok
             end,
             Country = (get({get({This, streetAddress}), '$class'})):getCountry(get({This, streetAddress})),
-            RootNode = (fun(Target_N69038) -> (get({Target_N69038, '$class'})):item(Target_N69038, 0) end)((get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'}))),
-            NodeList = (get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TaxData', 'NAME'})),
+            RootNode = (fun(Target_N68904) -> (get({Target_N68904, '$class'})):item(Target_N68904, 0) end)((get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'}))),
+            NodeList = (get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get(allbinary_java:static_key('TaxData', 'NAME'))),
             lists:foreach(fun(Index) ->
                 Node = (get({NodeList, '$class'})):item(NodeList, Index),
                 TaxNodeChildren = (get({Node, '$class'})):getChildNodes(Node),
-                StreetAddressNode = 'DomSearchHelper':getNode(get({'StreetAddressData', 'NAME'}), TaxNodeChildren),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAX'})) of
+                StreetAddressNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('StreetAddressData', 'NAME')), TaxNodeChildren),
+                case (fun(Target_N69236) -> (get({Target_N69236, '$class'})):contains(Target_N69236, get({'LogConfigTypeFactory':getInstance(), 'TAX'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     StringBuffer = 'StringMaker':new(),
                     (get({StringBuffer, '$class'})):append(StringBuffer, "StreetAddress Node: "),
@@ -127,13 +132,13 @@ isValid(This, StreetAddress, StoreFrontInterface) ->
                     (get({StringBuffer, '$class'})):append(StringBuffer, " Value: "),
                     (get({StringBuffer, '$class'})):append(StringBuffer, (get({StreetAddressNode, '$class'})):getNodeValue(StreetAddressNode)),
                     (get({StringBuffer, '$class'})):append(StringBuffer, " Number Of Children: "),
-                    (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N69763) -> (get({Target_N69763, '$class'})):getLength(Target_N69763) end)((get({StreetAddressNode, '$class'})):getChildNodes(StreetAddressNode)))),
+                    (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N69517) -> (get({Target_N69517, '$class'})):getLength(Target_N69517) end)((get({StreetAddressNode, '$class'})):getChildNodes(StreetAddressNode)))),
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({get({This, commonStrings}), 'IS_VALID'}));
                     false -> ok
                 end,
                 TaxableStreetAddress = 'StreetAddress':new(StreetAddressNode),
                 StringValidationUtil = 'StringValidationUtil':getInstance(),
-                case (((not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, Country)) andalso (not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)))) andalso ((fun(Target_N70038) -> (get({Target_N70038, '$class'})):compareTo(Target_N70038, get({This, 'ALL'})) end)((get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)) =:= 0)) of
+                case (((not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, Country)) andalso (not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)))) andalso ((fun(Target_N69792) -> (get({Target_N69792, '$class'})):compareTo(Target_N69792, get({This, 'ALL'})) end)((get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)) =:= 0)) of
                     true ->
                     throw({'$return', true});
                     false -> ok
@@ -149,14 +154,14 @@ isValid(This, StreetAddress, StoreFrontInterface) ->
                     false -> ok
                 end
             end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)),
-            false
+            throw({'$return', false})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N70207) -> (get({Target_N70207, '$class'})):contains(Target_N70207, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
                 false -> ok
             end,
-            false
+            throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

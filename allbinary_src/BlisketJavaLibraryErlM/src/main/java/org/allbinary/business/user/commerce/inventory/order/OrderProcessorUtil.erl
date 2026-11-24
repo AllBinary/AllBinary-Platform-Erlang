@@ -17,8 +17,8 @@
 % import org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntity
 
 -module('OrderProcessorUtil').
+-allbinary_package('org.allbinary.business.user.commerce.inventory.order').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'OrderProcessorUtil':new()),
@@ -29,6 +29,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,7 +40,7 @@ new() ->
 
 
 getInstance() ->
-        get({'OrderProcessorUtil', instance}).
+        get(allbinary_java:static_key('OrderProcessorUtil', instance)).
 
 % throws Exception
 process(This, UserName, Order) when (is_list(UserName) orelse UserName =:= undefined) ->

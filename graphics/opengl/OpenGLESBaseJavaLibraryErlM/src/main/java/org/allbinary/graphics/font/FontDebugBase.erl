@@ -4,8 +4,8 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('FontDebugBase').
+-allbinary_package('org.allbinary.graphics.font').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instanceBase}, 'FontDebugBase':new()),
@@ -16,6 +16,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -26,7 +27,7 @@ new() ->
 
 
 getInstance() ->
-        get({'FontDebugBase', instanceBase}).
+        get(allbinary_java:static_key('FontDebugBase', instanceBase)).
 
 debugMetrics(This, CurrentFont, ConvertedTextSize, DisplayMetrics, StringBuffer) when is_number(ConvertedTextSize) ->
         ok.

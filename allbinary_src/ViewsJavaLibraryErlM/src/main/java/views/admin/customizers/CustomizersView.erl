@@ -33,10 +33,15 @@
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
 % import views.business.context.modules.storefront.HttpStoreComponentView
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('CustomizersView').
+-allbinary_package('views.admin.customizers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_super(['HttpStoreComponentView']).
+-allbinary_implements(['DomNodeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HttpStoreComponentView', Function, Arguments).
@@ -44,11 +49,12 @@
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, customizersVector}, undefined),
+    allbinary_java:init_field(This, customizersVector, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -57,16 +63,17 @@ new(TransformInfoInterface) ->
 '$init'(This, TransformInfoInterface) ->
         'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        put({This, customizersVector}, (fun(Target_N66506) -> (get({Target_N66506, '$class'})):getNames(Target_N66506, (fun(Target_N66531) -> (get({Target_N66531, '$class'})):getStoreName(Target_N66531) end)((get({This, '$class'})):getWeblisketSession(This))) end)('TransformInfoEntityBuilder':getInstance())).
+        put({This, customizersVector}, (fun(Target_N66596) -> (get({Target_N66596, '$class'})):getNames(Target_N66596, (fun(Target_N66621) -> (get({Target_N66621, '$class'})):getStoreName(Target_N66621) end)((get({This, '$class'})):getWeblisketSession(This))) end)('TransformInfoEntityBuilder':getInstance())).
 
 toXmlNode(This, Document) ->
         try
-            Node = (get({Document, '$class'})):createElement(Document, get({'TransformTemplateCustomizersData', 'NAME'})),
+        try
+            Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('TransformTemplateCustomizersData', 'NAME'))),
             UnsortedCustomizerViewVector = 'BasicArrayListD':new(),
             Size = (get({get({This, customizersVector}), '$class'})):size(get({This, customizersVector})),
             lists:foreach(fun(Index) ->
                 put({local, viewName}, (get({get({This, customizersVector}), '$class'})):get(get({This, customizersVector}), Index)),
-                case ((((allbinary_java:index_of(get({local, viewName}), get({'CustomizerTransformInfoData', 'NAME'})) > 0) andalso (allbinary_java:index_of(get({local, viewName}), get({get({'CustomizersView', 'GLOBALS2'}), 'EDIT'})) > 0)) andalso (allbinary_java:index_of(get({local, viewName}), get({'BodyData':getInstance(), 'VIEWNAMEKEY'})) > 0)) andalso (allbinary_java:index_of(get({local, viewName}), get({'TitleData':getInstance(), 'VIEWNAMEKEY'})) > 0)) of
+                case ((((allbinary_java:index_of(get({local, viewName}), get(allbinary_java:static_key('CustomizerTransformInfoData', 'NAME'))) > 0) andalso (allbinary_java:index_of(get({local, viewName}), get(allbinary_java:static_key('GLOBALS2', 'EDIT'))) > 0)) andalso (allbinary_java:index_of(get({local, viewName}), get({'BodyData':getInstance(), 'VIEWNAMEKEY'})) > 0)) andalso (allbinary_java:index_of(get({local, viewName}), get({'TitleData':getInstance(), 'VIEWNAMEKEY'})) > 0)) of
                     true ->
                     (get({UnsortedCustomizerViewVector, '$class'})):add(UnsortedCustomizerViewVector, get({local, viewName}));
                     false -> ok
@@ -76,18 +83,19 @@ toXmlNode(This, Document) ->
             'Arrays':sort(ObjectArray, 'StringComparator':new()),
             lists:foreach(fun(Index) ->
                 put({local, viewName}, array:get(Index, ObjectArray)),
-                ViewNameNode = 'ModDomHelper':createNameValueNodes(Document, get({'TransformTemplateCustomizerData', 'NAME'}), get({local, viewName}), (fun(Target_N67446) -> (get({Target_N67446, '$class'})):getPageNameHack(Target_N67446, get({local, viewName}), (fun(Target_N67479) -> (get({Target_N67479, '$class'})):getStoreName(Target_N67479) end)((get({This, '$class'})):getWeblisketSession(This))) end)('TransformTemplateCustomizerUtil':getInstance())),
+                ViewNameNode = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('TransformTemplateCustomizerData', 'NAME')), get({local, viewName}), (fun(Target_N67536) -> (get({Target_N67536, '$class'})):getPageNameHack(Target_N67536, get({local, viewName}), (fun(Target_N67569) -> (get({Target_N67569, '$class'})):getStoreName(Target_N67569) end)((get({This, '$class'})):getWeblisketSession(This))) end)('TransformTemplateCustomizerUtil':getInstance())),
                 (get({Node, '$class'})):appendChild(Node, ViewNameNode)
             end, lists:seq(0, array:size(ObjectArray) - 1)),
-            Node
+            throw({'$return', Node})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'XSLLOGGINGERROR'})) of
+            case (fun(Target_N67744) -> (get({Target_N67744, '$class'})):contains(Target_N67744, get({'LogConfigTypeFactory':getInstance(), 'XSLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E);
                 false -> ok
             end,
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 addDomNodeInterfaces(This) ->
         (get({This, '$class'})):addDomNodeInterface(This, This).
@@ -95,14 +103,16 @@ addDomNodeInterfaces(This) ->
 % throws Exception
 view(This) ->
         try
+        try
             (get({This, '$class'})):addDomNodeInterfaces(This),
-            'HttpStoreComponentView':view(This)
+            throw({'$return', 'HttpStoreComponentView':view(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
+            case (fun(Target_N68060) -> (get({Target_N68060, '$class'})):contains(Target_N68060, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

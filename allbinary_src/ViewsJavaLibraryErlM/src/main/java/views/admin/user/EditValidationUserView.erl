@@ -23,21 +23,27 @@
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('EditValidationUserView').
+-allbinary_package('views.admin.user').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ValidationComponentInterface
+-allbinary_super(['UserView']).
+-allbinary_implements(['ValidationComponentInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('UserView', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, userName}, undefined),
+    allbinary_java:init_field(This, userName, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -46,16 +52,16 @@ new(TransformInfoInterface) ->
 '$init'(This, TransformInfoInterface) ->
         'UserView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        HttpServletRequest = (fun(Target_N66063) -> (get({Target_N66063, '$class'})):getRequest(Target_N66063) end)((get({This, '$class'})):getPageContext(This)),
-        HashMap = (fun(Target_N66118) -> (get({Target_N66118, '$class'})):toHashMap(Target_N66118) end)('RequestParams':new(HttpServletRequest)),
-        put({This, userName}, (fun(Target_N66183) -> (get({Target_N66183, '$class'})):get(Target_N66183) end)('UserName':new(HashMap))).
+        HttpServletRequest = (fun(Target_N66153) -> (get({Target_N66153, '$class'})):getRequest(Target_N66153) end)((get({This, '$class'})):getPageContext(This)),
+        HashMap = (fun(Target_N66208) -> (get({Target_N66208, '$class'})):toHashMap(Target_N66208) end)('RequestParams':new(HttpServletRequest)),
+        put({This, userName}, (fun(Target_N66273) -> (get({Target_N66273, '$class'})):get(Target_N66273) end)('UserName':new(HashMap))).
 
 isValid(This) ->
         try
         try
-            case ((fun(Target_N66284) -> (get({Target_N66284, '$class'})):isValid(Target_N66284, get({This, userName})) end)('UserName':getInstance()) =:= true) of
+            case ((fun(Target_N66374) -> (get({Target_N66374, '$class'})):isValid(Target_N66374, get({This, userName})) end)('UserName':getInstance()) =:= true) of
                 true ->
-                put({This, user}, (fun(Target_N66389) -> (get({Target_N66389, '$class'})):getUser(Target_N66389, get({This, userName})) end)('UserEntityFactory':getInstance())),
+                put({This, user}, (fun(Target_N66479) -> (get({Target_N66479, '$class'})):getUser(Target_N66479, get({This, userName})) end)('UserEntityFactory':getInstance())),
                 case (get({This, user}) =:= undefined) of
                     true ->
                     throw({'$return', false});
@@ -64,14 +70,14 @@ isValid(This) ->
                 false ->
                 throw({'$return', false})
             end,
-            (get({get({This, user}), '$class'})):isValid(get({This, user}))
+            throw({'$return', (get({get({This, user}), '$class'})):isValid(get({This, user}))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N66610) -> (get({Target_N66610, '$class'})):contains(Target_N66610, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
                 false -> ok
             end,
-            false
+            throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -79,14 +85,14 @@ validationInfo(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            case ((fun(Target_N66877) -> (get({Target_N66877, '$class'})):isValid(Target_N66877, get({This, userName})) end)('UserName':getInstance()) =:= true) of
+            case ((fun(Target_N66855) -> (get({Target_N66855, '$class'})):isValid(Target_N66855, get({This, userName})) end)('UserName':getInstance()) =:= true) of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+                case (fun(Target_N66972) -> (get({Target_N66972, '$class'})):contains(Target_N66972, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "User Name is valid", This, "validationInfo()");
                     false -> ok
                 end,
-                put({This, user}, (fun(Target_N67220) -> (get({Target_N67220, '$class'})):getUser(Target_N67220, get({This, userName})) end)('UserEntityFactory':getInstance())),
+                put({This, user}, (fun(Target_N67086) -> (get({Target_N67086, '$class'})):getUser(Target_N67086, get({This, userName})) end)('UserEntityFactory':getInstance())),
                 case (get({This, user}) =:= undefined) of
                     true ->
                     (get({StringBuffer, '$class'})):append(StringBuffer, "User does not exist.<br />"),
@@ -99,7 +105,7 @@ validationInfo(This) ->
             end,
             case ((get({get({This, user}), '$class'})):isValid(get({This, user})) =:= false) of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+                case (fun(Target_N67257) -> (get({Target_N67257, '$class'})):contains(Target_N67257, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "User exists but is invalid - Probably manually modified", This, "validationInfo()");
                     false -> ok
@@ -108,14 +114,14 @@ validationInfo(This) ->
                 (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, user}), '$class'})):validationInfo(get({This, user})));
                 false -> ok
             end,
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
+            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N67460) -> (get({Target_N67460, '$class'})):contains(Target_N67460, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
                 false -> ok
             end,
-            "Error Validating Form"
+            throw({'$return', "Error Validating Form"})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

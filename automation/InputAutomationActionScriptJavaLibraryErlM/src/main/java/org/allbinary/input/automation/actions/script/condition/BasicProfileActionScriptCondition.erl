@@ -15,7 +15,8 @@
 % import java.awt.event.ActionEvent
 % import org.allbinary.util.BasicArrayList
 % import org.allbinary.util.BasicArrayListD
-% import javax.swing
+% import javax.swing.JMenu
+% import javax.swing.JMenuItem
 % import javax.swing.tree.TreePath
 % import org.allbinary.input.automation.actions.script.JTreeInterfaceFactory
 % import org.allbinary.input.automation.actions.script.ProfileActionScriptItem
@@ -35,20 +36,24 @@
 % import org.w3c.dom.NodeList
 
 -module('BasicProfileActionScriptCondition').
+-allbinary_package('org.allbinary.input.automation.actions.script.condition').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ProfileActionScriptConditionInterface
+-allbinary_super(['ProfileActionScriptItem']).
+-allbinary_implements(['ProfileActionScriptConditionInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ProfileActionScriptItem', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, profileActionProcessorInterfaceVector}, undefined),
-    put({This, profileActionConditionInterfaceVector}, undefined),
+    allbinary_java:init_field(This, profileActionProcessorInterfaceVector, undefined),
+    allbinary_java:init_field(This, profileActionConditionInterfaceVector, undefined),
     ok.
 
 
 new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Node),
@@ -61,17 +66,17 @@ new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
         NodeList = (get({Node, '$class'})):getChildNodes(Node),
         lists:foreach(fun(Index) ->
             ActionItemNode = (get({NodeList, '$class'})):item(NodeList, Index),
-            case ((get({ActionItemNode, '$class'})):getNodeType(ActionItemNode) =:= get({'Node', 'ELEMENT_NODE'})) of
+            case ((get({ActionItemNode, '$class'})):getNodeType(ActionItemNode) =:= get(allbinary_java:static_key('Node', 'ELEMENT_NODE'))) of
                 true ->
-                case ((fun(Target_N66763) -> (get({Target_N66763, '$class'})):compareTo(Target_N66763, get({'GenericProfileActionScriptConditionData', 'NAME'})) end)((get({ActionItemNode, '$class'})):getNodeName(ActionItemNode)) =:= 0) of
+                case ((fun(Target_N66779) -> (get({Target_N66779, '$class'})):compareTo(Target_N66779, get(allbinary_java:static_key('GenericProfileActionScriptConditionData', 'NAME'))) end)((get({ActionItemNode, '$class'})):getNodeName(ActionItemNode)) =:= 0) of
                     true ->
                     (get({This, '$class'})):addCondition(This, 'ProfileActionScriptConditionFactory':getInstance(ActionItemNode));
                     false ->
-                    case ((fun(Target_N66818) -> (get({Target_N66818, '$class'})):compareTo(Target_N66818, get({'GenericProfileActionScriptInputData', 'NAME'})) end)((get({ActionItemNode, '$class'})):getNodeName(ActionItemNode)) =:= 0) of
+                    case ((fun(Target_N66834) -> (get({Target_N66834, '$class'})):compareTo(Target_N66834, get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'NAME'))) end)((get({ActionItemNode, '$class'})):getNodeName(ActionItemNode)) =:= 0) of
                     true ->
                     (get({This, '$class'})):addProcessor(This, 'ProfileActionScriptInputFactory':getInstance(ActionItemNode));
                     false ->
-                    case ((fun(Target_N66873) -> (get({Target_N66873, '$class'})):compareTo(Target_N66873, get({'GenericProfileActionScriptOutputData', 'NAME'})) end)((get({ActionItemNode, '$class'})):getNodeName(ActionItemNode)) =:= 0) of
+                    case ((fun(Target_N66889) -> (get({Target_N66889, '$class'})):compareTo(Target_N66889, get(allbinary_java:static_key('GenericProfileActionScriptOutputData', 'NAME'))) end)((get({ActionItemNode, '$class'})):getNodeName(ActionItemNode)) =:= 0) of
                     true ->
                     (get({This, '$class'})):addProcessor(This, 'ProfileActionScriptOutputFactory':getInstance(ActionItemNode));
                     false -> ok
@@ -87,11 +92,11 @@ addProcessorNodes(This, Node) ->
         NodeList = (get({Node, '$class'})):getChildNodes(Node),
         lists:foreach(fun(Index) ->
             ProcessorActionItemNode = (get({NodeList, '$class'})):item(NodeList, Index),
-            case ((fun(Target_N67343) -> (get({Target_N67343, '$class'})):compareTo(Target_N67343, get({'GenericProfileActionScriptInputData', 'NAME'})) end)((get({ProcessorActionItemNode, '$class'})):getNodeName(ProcessorActionItemNode)) =:= 0) of
+            case ((fun(Target_N67359) -> (get({Target_N67359, '$class'})):compareTo(Target_N67359, get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'NAME'))) end)((get({ProcessorActionItemNode, '$class'})):getNodeName(ProcessorActionItemNode)) =:= 0) of
                 true ->
                 (get({This, '$class'})):addProcessor(This, 'ProfileActionScriptInputFactory':getInstance(ProcessorActionItemNode));
                 false ->
-                case ((fun(Target_N67398) -> (get({Target_N67398, '$class'})):compareTo(Target_N67398, get({'GenericProfileActionScriptOutputData', 'NAME'})) end)((get({ProcessorActionItemNode, '$class'})):getNodeName(ProcessorActionItemNode)) =:= 0) of
+                case ((fun(Target_N67414) -> (get({Target_N67414, '$class'})):compareTo(Target_N67414, get(allbinary_java:static_key('GenericProfileActionScriptOutputData', 'NAME'))) end)((get({ProcessorActionItemNode, '$class'})):getNodeName(ProcessorActionItemNode)) =:= 0) of
                 true ->
                 (get({This, '$class'})):addProcessor(This, 'ProfileActionScriptOutputFactory':getInstance(ProcessorActionItemNode));
                 false -> ok
@@ -100,6 +105,7 @@ addProcessorNodes(This, Node) ->
         end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)).
 
 new(Label) when (is_list(Label) orelse Label =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label),
@@ -113,15 +119,15 @@ new(Label) when (is_list(Label) orelse Label =:= undefined) ->
 init(This) ->
         (get({This, '$class'})):setProfileActionProcessorInterfaceVector(This, 'BasicArrayListD':new()),
         (get({This, '$class'})):setProfileActionConditionInterfaceVector(This, 'BasicArrayListD':new()),
-        (fun(Target_N67822) -> (get({Target_N67822, '$class'})):add(Target_N67822, (get({This, '$class'})):getConditionJPopupMenu(This)) end)((get({This, '$class'})):getJPopupMenu(This)),
-        (fun(Target_N67859) -> (get({Target_N67859, '$class'})):add(Target_N67859, (get({This, '$class'})):getInputJPopupMenu(This)) end)((get({This, '$class'})):getJPopupMenu(This)),
-        (fun(Target_N67896) -> (get({Target_N67896, '$class'})):add(Target_N67896, (get({This, '$class'})):getOutputJPopupMenu(This)) end)((get({This, '$class'})):getJPopupMenu(This)).
+        (fun(Target_N67838) -> (get({Target_N67838, '$class'})):add(Target_N67838, (get({This, '$class'})):getConditionJPopupMenu(This)) end)((get({This, '$class'})):getJPopupMenu(This)),
+        (fun(Target_N67875) -> (get({Target_N67875, '$class'})):add(Target_N67875, (get({This, '$class'})):getInputJPopupMenu(This)) end)((get({This, '$class'})):getJPopupMenu(This)),
+        (fun(Target_N67912) -> (get({Target_N67912, '$class'})):add(Target_N67912, (get({This, '$class'})):getOutputJPopupMenu(This)) end)((get({This, '$class'})):getJPopupMenu(This)).
 
 getConditionJPopupMenu(This) ->
-        JMenu = 'JMenu':new(get({'BasicProfileActionScriptCondition', 'NEW_CONDITION'})),
-        JMenuItemColorAt = 'JMenuItem':new(get({'BasicProfileActionScriptCondition', 'NEW_COLOR_AT'})),
-        JMenuItemAlways = 'JMenuItem':new(get({'BasicProfileActionScriptCondition', 'NEW_ALWAYS'})),
-        JMenuItemTimeInterval = 'JMenuItem':new(get({'BasicProfileActionScriptCondition', 'NEW_TIME_INTERVAL'})),
+        JMenu = 'JMenu':new(get(allbinary_java:static_key('ProfileActionScriptItem', 'NEW_CONDITION'))),
+        JMenuItemColorAt = 'JMenuItem':new(get(allbinary_java:static_key('ProfileActionScriptItem', 'NEW_COLOR_AT'))),
+        JMenuItemAlways = 'JMenuItem':new(get(allbinary_java:static_key('ProfileActionScriptItem', 'NEW_ALWAYS'))),
+        JMenuItemTimeInterval = 'JMenuItem':new(get(allbinary_java:static_key('ProfileActionScriptItem', 'NEW_TIME_INTERVAL'))),
         (get({JMenuItemColorAt, '$class'})):addActionListener(JMenuItemColorAt, This),
         (get({JMenuItemAlways, '$class'})):addActionListener(JMenuItemAlways, This),
         (get({JMenuItemTimeInterval, '$class'})):addActionListener(JMenuItemTimeInterval, This),
@@ -131,10 +137,10 @@ getConditionJPopupMenu(This) ->
         JMenu.
 
 getInputJPopupMenu(This) ->
-        JMenu = 'JMenu':new(get({'BasicProfileActionScriptCondition', 'NEW_INPUT'})),
-        JMenuItemKey = 'JMenuItem':new(get({'BasicProfileActionScriptCondition', 'NEW_KEY_INPUT'})),
-        JMenuItemMouse = 'JMenuItem':new(get({'BasicProfileActionScriptCondition', 'NEW_MOUSE_INPUT'})),
-        JMenuItemJoystick = 'JMenuItem':new(get({'BasicProfileActionScriptCondition', 'NEW_JOYSTICK_INPUT'})),
+        JMenu = 'JMenu':new(get(allbinary_java:static_key('ProfileActionScriptItem', 'NEW_INPUT'))),
+        JMenuItemKey = 'JMenuItem':new(get(allbinary_java:static_key('ProfileActionScriptItem', 'NEW_KEY_INPUT'))),
+        JMenuItemMouse = 'JMenuItem':new(get(allbinary_java:static_key('ProfileActionScriptItem', 'NEW_MOUSE_INPUT'))),
+        JMenuItemJoystick = 'JMenuItem':new(get(allbinary_java:static_key('ProfileActionScriptItem', 'NEW_JOYSTICK_INPUT'))),
         (get({JMenuItemKey, '$class'})):addActionListener(JMenuItemKey, This),
         (get({JMenuItemMouse, '$class'})):addActionListener(JMenuItemMouse, This),
         (get({JMenuItemJoystick, '$class'})):addActionListener(JMenuItemJoystick, This),
@@ -144,35 +150,35 @@ getInputJPopupMenu(This) ->
         JMenu.
 
 getOutputJPopupMenu(This) ->
-        JMenu = 'JMenu':new(get({'BasicProfileActionScriptCondition', 'NEW_OUTPUT'})),
-        JMenuItemImage = 'JMenuItem':new(get({'BasicProfileActionScriptCondition', 'NEW_IMAGE_OUTPUT'})),
+        JMenu = 'JMenu':new(get(allbinary_java:static_key('ProfileActionScriptItem', 'NEW_OUTPUT'))),
+        JMenuItemImage = 'JMenuItem':new(get(allbinary_java:static_key('ProfileActionScriptItem', 'NEW_IMAGE_OUTPUT'))),
         (get({JMenuItemImage, '$class'})):addActionListener(JMenuItemImage, This),
         (get({JMenu, '$class'})):add(JMenu, JMenuItemImage),
         JMenu.
 
 addProcessor(This, ProfileActionProcessorInterface) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "addInput"),
-        (fun(Target_N69035) -> (get({Target_N69035, '$class'})):add(Target_N69035, ProfileActionProcessorInterface) end)((get({This, '$class'})):getProfileActionProcessorInterfaceVector(This)),
+        (fun(Target_N69051) -> (get({Target_N69051, '$class'})):add(Target_N69051, ProfileActionProcessorInterface) end)((get({This, '$class'})):getProfileActionProcessorInterfaceVector(This)),
         (get({This, '$class'})):add(This, ProfileActionProcessorInterface).
 
 removeProcessor(This, ProfileActionProcessorInterface) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "removeInput"),
-        (fun(Target_N69192) -> (get({Target_N69192, '$class'})):remove(Target_N69192, ProfileActionProcessorInterface) end)((get({This, '$class'})):getProfileActionProcessorInterfaceVector(This)),
+        (fun(Target_N69208) -> (get({Target_N69208, '$class'})):remove(Target_N69208, ProfileActionProcessorInterface) end)((get({This, '$class'})):getProfileActionProcessorInterfaceVector(This)),
         (get({This, '$class'})):remove(This, ProfileActionProcessorInterface).
 
 removeCondition(This, ProfileActionScriptNodeInterface) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "removeCondition"),
-        (fun(Target_N69349) -> (get({Target_N69349, '$class'})):remove(Target_N69349, ProfileActionScriptNodeInterface) end)((get({This, '$class'})):getProfileActionConditionInterfaceVector(This)),
+        (fun(Target_N69365) -> (get({Target_N69365, '$class'})):remove(Target_N69365, ProfileActionScriptNodeInterface) end)((get({This, '$class'})):getProfileActionConditionInterfaceVector(This)),
         (get({This, '$class'})):remove(This, ProfileActionScriptNodeInterface).
 
 addCondition(This, ProfileActionScriptNodeInterface) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "addCondition"),
-        (fun(Target_N69506) -> (get({Target_N69506, '$class'})):add(Target_N69506, ProfileActionScriptNodeInterface) end)((get({This, '$class'})):getProfileActionConditionInterfaceVector(This)),
+        (fun(Target_N69522) -> (get({Target_N69522, '$class'})):add(Target_N69522, ProfileActionScriptNodeInterface) end)((get({This, '$class'})):getProfileActionConditionInterfaceVector(This)),
         (get({This, '$class'})):add(This, ProfileActionScriptNodeInterface).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'GenericProfileActionScriptConditionData', 'NAME'})),
+        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('GenericProfileActionScriptConditionData', 'NAME'))),
         ProfileActionConditionInterfaceVector = (get({This, '$class'})):getProfileActionConditionInterfaceVector(This),
         Size = (get({ProfileActionConditionInterfaceVector, '$class'})):size(ProfileActionConditionInterfaceVector),
         lists:foreach(fun(Index) ->
@@ -196,42 +202,42 @@ setProfileActionConditionInterfaceVector(This, ProfileActionConditionInterfaceVe
 actionPerformed(This, ActionEvent) ->
         try
             'ProfileActionScriptItem':actionPerformed(This, ActionEvent),
-            case ((fun(Target_N70464) -> (get({Target_N70464, '$class'})):compareTo(Target_N70464, get({'BasicProfileActionScriptCondition', 'DELETE'})) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
+            case ((fun(Target_N70480) -> (get({Target_N70480, '$class'})):compareTo(Target_N70480, get(allbinary_java:static_key('ProfileActionScriptItem', 'DELETE'))) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
                 true ->
                 case allbinary_java:instance_of((get({This, '$class'})):getParent(This), 'ProfileActionScriptNodeInterface') of
                     true ->
                     ProfileActionScriptNodeInterface = (get({This, '$class'})):getParent(This),
                     (get({ProfileActionScriptNodeInterface, '$class'})):removeCondition(ProfileActionScriptNodeInterface, This),
-                    (fun(Target_N71219) -> (get({Target_N71219, '$class'})):updateJTree(Target_N71219) end)((fun(Target_N71226) -> (get({Target_N71226, '$class'})):getJTreeInterface(Target_N71226) end)('JTreeInterfaceFactory':getInstance()));
+                    (fun(Target_N71235) -> (get({Target_N71235, '$class'})):updateJTree(Target_N71235) end)((fun(Target_N71242) -> (get({Target_N71242, '$class'})):getJTreeInterface(Target_N71242) end)('JTreeInterfaceFactory':getInstance()));
                     false -> ok
                 end;
                 false ->
-                case ((fun(Target_N70511) -> (get({Target_N70511, '$class'})):compareTo(Target_N70511, get({'BasicProfileActionScriptCondition', 'NEW_COLOR_AT'})) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
+                case ((fun(Target_N70527) -> (get({Target_N70527, '$class'})):compareTo(Target_N70527, get(allbinary_java:static_key('ProfileActionScriptItem', 'NEW_COLOR_AT'))) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
                 true ->
                 (get({This, '$class'})):addCondition(This, 'ColorAtActionScriptCondition':new()),
                 (get({This, '$class'})):updateTree(This);
                 false ->
-                case ((fun(Target_N70558) -> (get({Target_N70558, '$class'})):compareTo(Target_N70558, get({'BasicProfileActionScriptCondition', 'NEW_ALWAYS'})) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
+                case ((fun(Target_N70574) -> (get({Target_N70574, '$class'})):compareTo(Target_N70574, get(allbinary_java:static_key('ProfileActionScriptItem', 'NEW_ALWAYS'))) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
                 true ->
                 (get({This, '$class'})):addCondition(This, 'AlwaysActionScriptCondition':new()),
                 (get({This, '$class'})):updateTree(This);
                 false ->
-                case ((fun(Target_N70605) -> (get({Target_N70605, '$class'})):compareTo(Target_N70605, get({'BasicProfileActionScriptCondition', 'NEW_TIME_INTERVAL'})) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
+                case ((fun(Target_N70621) -> (get({Target_N70621, '$class'})):compareTo(Target_N70621, get(allbinary_java:static_key('ProfileActionScriptItem', 'NEW_TIME_INTERVAL'))) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
                 true ->
                 (get({This, '$class'})):addCondition(This, 'TimeIntervalActionScriptCondition':new()),
                 (get({This, '$class'})):updateTree(This);
                 false ->
-                case ((fun(Target_N70652) -> (get({Target_N70652, '$class'})):compareTo(Target_N70652, get({'BasicProfileActionScriptCondition', 'NEW_KEY_INPUT'})) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
+                case ((fun(Target_N70668) -> (get({Target_N70668, '$class'})):compareTo(Target_N70668, get(allbinary_java:static_key('ProfileActionScriptItem', 'NEW_KEY_INPUT'))) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
                 true ->
                 (get({This, '$class'})):addProcessor(This, 'KeyboardActionScriptInput':new()),
                 (get({This, '$class'})):updateTree(This);
                 false ->
-                case ((fun(Target_N70699) -> (get({Target_N70699, '$class'})):compareTo(Target_N70699, get({'BasicProfileActionScriptCondition', 'NEW_MOUSE_INPUT'})) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
+                case ((fun(Target_N70715) -> (get({Target_N70715, '$class'})):compareTo(Target_N70715, get(allbinary_java:static_key('ProfileActionScriptItem', 'NEW_MOUSE_INPUT'))) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
                 true ->
                 (get({This, '$class'})):addProcessor(This, 'MouseActionScriptInput':new()),
                 (get({This, '$class'})):updateTree(This);
                 false ->
-                case ((fun(Target_N70746) -> (get({Target_N70746, '$class'})):compareTo(Target_N70746, get({'BasicProfileActionScriptCondition', 'NEW_IMAGE_OUTPUT'})) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
+                case ((fun(Target_N70762) -> (get({Target_N70762, '$class'})):compareTo(Target_N70762, get(allbinary_java:static_key('ProfileActionScriptItem', 'NEW_IMAGE_OUTPUT'))) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
                 true ->
                 (get({This, '$class'})):addProcessor(This, 'ImageActionScriptOutput':new()),
                 (get({This, '$class'})):updateTree(This);
@@ -254,9 +260,9 @@ setProfileActionProcessorInterfaceVector(This, ProfileActionProcessorInterfaceVe
         put({This, profileActionProcessorInterfaceVector}, ProfileActionProcessorInterfaceVector).
 
 updateTree(This) ->
-        (fun(Target_N71503) -> (get({Target_N71503, '$class'})):updateJTree(Target_N71503) end)((fun(Target_N71510) -> (get({Target_N71510, '$class'})):getJTreeInterface(Target_N71510) end)('JTreeInterfaceFactory':getInstance())),
+        (fun(Target_N71519) -> (get({Target_N71519, '$class'})):updateJTree(Target_N71519) end)((fun(Target_N71526) -> (get({Target_N71526, '$class'})):getJTreeInterface(Target_N71526) end)('JTreeInterfaceFactory':getInstance())),
         TreePath = 'TreePath':new(This),
-        (fun(Target_N71584) -> (get({Target_N71584, '$class'})):expandPath(Target_N71584, TreePath) end)((fun(Target_N71591) -> (get({Target_N71591, '$class'})):getActionScriptJTree(Target_N71591) end)((fun(Target_N71598) -> (get({Target_N71598, '$class'})):getJTreeInterface(Target_N71598) end)('JTreeInterfaceFactory':getInstance()))).
+        (fun(Target_N71600) -> (get({Target_N71600, '$class'})):expandPath(Target_N71600, TreePath) end)((fun(Target_N71607) -> (get({Target_N71607, '$class'})):getActionScriptJTree(Target_N71607) end)((fun(Target_N71614) -> (get({Target_N71614, '$class'})):getJTreeInterface(Target_N71614) end)('JTreeInterfaceFactory':getInstance()))).
 
 % throws Exception
 shouldProcess(This, Frame) ->
@@ -276,7 +282,7 @@ shouldProcess(This, Frame) ->
 
 % throws Exception
 process(This, Frame) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N72031) -> (get({Target_N72031, '$class'})):toString(Target_N72031) end)((fun(Target_N72038) -> (get({Target_N72038, '$class'})):append(Target_N72038, " inputs") end)((fun(Target_N72045) -> (get({Target_N72045, '$class'})):appendint(Target_N72045, (fun(Target_N72081) -> (get({Target_N72081, '$class'})):size(Target_N72081) end)((get({This, '$class'})):getProfileActionProcessorInterfaceVector(This))) end)((fun(Target_N72052) -> (get({Target_N72052, '$class'})):append(Target_N72052, "Start - Processing ") end)('StringMaker':new())))), This, get({get({This, commonStrings}), 'PROCESS'})),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N72047) -> (get({Target_N72047, '$class'})):toString(Target_N72047) end)((fun(Target_N72054) -> (get({Target_N72054, '$class'})):append(Target_N72054, " inputs") end)((fun(Target_N72061) -> (get({Target_N72061, '$class'})):appendint(Target_N72061, (fun(Target_N72097) -> (get({Target_N72097, '$class'})):size(Target_N72097) end)((get({This, '$class'})):getProfileActionProcessorInterfaceVector(This))) end)((fun(Target_N72068) -> (get({Target_N72068, '$class'})):append(Target_N72068, "Start - Processing ") end)('StringMaker':new())))), This, get({get({This, commonStrings}), 'PROCESS'})),
         ProfileActionProcessorInterfaceVector = (get({This, '$class'})):getProfileActionProcessorInterfaceVector(This),
         Size = (get({ProfileActionProcessorInterfaceVector, '$class'})):size(ProfileActionProcessorInterfaceVector),
         lists:foreach(fun(Index) ->

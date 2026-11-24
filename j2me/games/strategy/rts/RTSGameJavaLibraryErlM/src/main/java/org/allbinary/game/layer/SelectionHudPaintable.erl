@@ -29,24 +29,27 @@
 % import org.allbinary.logic.math.PrimitiveLongUtil
 
 -module('SelectionHudPaintable').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['InitUpdatePaintable']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('InitUpdatePaintable', Function, Arguments).
 
 init_fields(This) ->
     put({This, y}, (get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'}) + 17)),
-    put({This, primitiveLongUtil}, undefined),
+    allbinary_java:init_field(This, primitiveLongUtil, undefined),
     put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
-    put({This, x}, 0),
-    put({This, textX}, 0),
-    put({This, imageX}, 0),
+    allbinary_java:init_field(This, x, 0),
+    allbinary_java:init_field(This, textX, 0),
+    allbinary_java:init_field(This, imageX, 0),
     put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'BLACK'})),
-    put({This, color}, 0),
-    put({This, width}, 0),
-    put({This, height}, 0),
+    allbinary_java:init_field(This, color, 0),
+    allbinary_java:init_field(This, width, 0),
+    allbinary_java:init_field(This, height, 0),
     put({This, name}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     put({This, animationInterface}, (fun(Target_N66522) -> (get({Target_N66522, '$class'})):getInstance(Target_N66522, 0) end)('NullAnimationFactory':getFactoryInstance())),
     put({This, backgroundColor}, (fun(Target_N66587) -> (get({Target_N66587, '$class'})):intValue(Target_N66587) end)(get({'BasicColorFactory':getInstance(), 'GREY'}))),
@@ -54,6 +57,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -97,7 +101,9 @@ getAnimationInterface(This) ->
         get({This, animationInterface}).
 
 setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({This, name}, Name).
+        put({This, name}, Name);
+setName(This, Argument1) ->
+    'InitUpdatePaintable':setName(This, Argument1).
 
 getName(This) ->
         get({This, name}).
@@ -110,7 +116,9 @@ getBasicColorP(This) ->
         get({This, basicColor}).
 
 setColor(This, Color) when is_integer(Color) ->
-        put({This, color}, Color).
+        put({This, color}, Color);
+setColor(This, Argument1) ->
+    'InitUpdatePaintable':setColor(This, Argument1).
 
 getColor(This) ->
         get({This, color}).
@@ -119,7 +127,9 @@ getWidth(This) ->
         get({This, width}).
 
 setHeight(This, Height) when is_integer(Height) ->
-        put({This, height}, Height).
+        put({This, height}, Height);
+setHeight(This, Argument1) ->
+    'InitUpdatePaintable':setHeight(This, Argument1).
 
 getHeight(This) ->
         get({This, height}).

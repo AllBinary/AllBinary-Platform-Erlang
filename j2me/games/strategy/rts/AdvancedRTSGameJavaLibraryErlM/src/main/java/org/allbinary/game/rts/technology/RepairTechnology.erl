@@ -15,16 +15,19 @@
 % import org.allbinary.game.layer.RTSInterface
 
 -module('RepairTechnology').
+-allbinary_package('org.allbinary.game.rts.technology').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements RTSInterface
+-allbinary_implements(['RTSInterface']).
 
 init_fields(This) ->
-    put({This, level}, 0),
-    put({This, maxLevel}, 0),
+    allbinary_java:init_field(This, level, 0),
+    allbinary_java:init_field(This, maxLevel, 0),
     ok.
 
 
 new(MaxLevel) when is_integer(MaxLevel) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MaxLevel),

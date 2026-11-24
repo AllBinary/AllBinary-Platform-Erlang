@@ -24,22 +24,25 @@
 % import org.w3c.dom.NodeList
 
 -module('GenericProfile').
+-allbinary_package('org.allbinary.input.automation.module.generic.configuration.profile').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, name}, undefined),
-    put({This, vector}, undefined),
-    put({This, genericProfileActions}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, vector, undefined),
+    allbinary_java:init_field(This, genericProfileActions, undefined),
     ok.
 
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This;
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
@@ -54,13 +57,13 @@ new(Node) ->
         (get({This, '$class'})):setName(This, 'DomNodeHelper':getTextNodeValue(Node)),
         put({This, vector}, 'BasicArrayListD':new()),
         NodeList = (get({Node, '$class'})):getChildNodes(Node),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Name: ", (get({This, '$class'})):getName(This)]), " Child Nodes: "]), (get({NodeList, '$class'})):getLength(NodeList)]), This, "Contructor"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Name: ", (get({This, '$class'})):getName(This)]), " Child Nodes: "]), (get({NodeList, '$class'})):getLength(NodeList)]), This, "Contructor"),
         lists:foreach(fun(Index) ->
             ProfileNode = (get({NodeList, '$class'})):item(NodeList, Index),
-            case ((fun(Target_N66333) -> (get({Target_N66333, '$class'})):compareTo(Target_N66333, get({'GenericProfileDataWorkerData', 'NAME'})) end)((get({ProfileNode, '$class'})):getNodeName(ProfileNode)) =:= 0) of
+            case ((fun(Target_N66333) -> (get({Target_N66333, '$class'})):compareTo(Target_N66333, get(allbinary_java:static_key('GenericProfileDataWorkerData', 'NAME'))) end)((get({ProfileNode, '$class'})):getNodeName(ProfileNode)) =:= 0) of
                 true ->
                 GenericProfileDataWorkerType = 'GenericProfileDataWorkerType':getInstance(ProfileNode),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Adding GenericProfileDataWorkerType: ", (get({GenericProfileDataWorkerType, '$class'})):toString(GenericProfileDataWorkerType)]), This, "Contructor"),
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Adding GenericProfileDataWorkerType: ", (get({GenericProfileDataWorkerType, '$class'})):toString(GenericProfileDataWorkerType)]), This, "Contructor"),
                 (get({get({This, vector}), '$class'})):add(get({This, vector}), GenericProfileDataWorkerType);
                 false -> ok
             end
@@ -82,7 +85,7 @@ remove(This, GenericProfileDataWorkerType) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = 'ModDomHelper':createTextNode(Document, get({'GenericProfileData', 'NAME'}), get({This, name})),
+        Node = 'ModDomHelper':createTextNode(Document, get(allbinary_java:static_key('GenericProfileData', 'NAME')), get({This, name})),
         Size = (get({get({This, vector}), '$class'})):size(get({This, vector})),
         lists:foreach(fun(Index) ->
             GenericProfileDataWorkerType = (get({get({This, vector}), '$class'})):get(get({This, vector}), Index),

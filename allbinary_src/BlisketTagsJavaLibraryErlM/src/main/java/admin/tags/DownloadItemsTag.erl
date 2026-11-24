@@ -17,9 +17,12 @@
 % import admin.taghelpers.DownloadItemsHelperFactory
 % import admin.taghelpers.DownloadItemsRequestHelperFactory
 % import org.allbinary.logic.communication.http.request.AbResponseHandler
+% import org.allbinary.globals.GLOBALS2
 
 -module('DownloadItemsTag').
+-allbinary_package('admin.tags').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TableTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TableTag', Function, Arguments).
@@ -29,6 +32,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,11 +52,11 @@ doStartTag(This) ->
                 true ->
                 case ((get({This, '$class'})):getCommand(This) =/= undefined) of
                     true ->
-                    case (((((fun(Target_N65882) -> (get({Target_N65882, '$class'})):compareTo(Target_N65882, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'BACKUP'})) end)((get({This, '$class'})):getCommand(This)) =/= 0) andalso ((fun(Target_N65953) -> (get({Target_N65953, '$class'})):compareTo(Target_N65953, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'RESTORE'})) end)((get({This, '$class'})):getCommand(This)) =/= 0)) andalso ((fun(Target_N66025) -> (get({Target_N66025, '$class'})):compareTo(Target_N66025, get({get({This, commonStrings}), 'CREATE'})) end)((get({This, '$class'})):getCommand(This)) =/= 0)) andalso ((fun(Target_N66076) -> (get({Target_N66076, '$class'})):compareTo(Target_N66076, get({get({This, commonStrings}), 'DROP'})) end)((get({This, '$class'})):getCommand(This)) =/= 0)) of
+                    case (((((fun(Target_N65907) -> (get({Target_N65907, '$class'})):compareTo(Target_N65907, get(allbinary_java:static_key('GLOBALS2', 'BACKUP'))) end)((get({This, '$class'})):getCommand(This)) =/= 0) andalso ((fun(Target_N65954) -> (get({Target_N65954, '$class'})):compareTo(Target_N65954, get(allbinary_java:static_key('GLOBALS2', 'RESTORE'))) end)((get({This, '$class'})):getCommand(This)) =/= 0)) andalso ((fun(Target_N66002) -> (get({Target_N66002, '$class'})):compareTo(Target_N66002, get({get({This, commonStrings}), 'CREATE'})) end)((get({This, '$class'})):getCommand(This)) =/= 0)) andalso ((fun(Target_N66053) -> (get({Target_N66053, '$class'})):compareTo(Target_N66053, get({get({This, commonStrings}), 'DROP'})) end)((get({This, '$class'})):getCommand(This)) =/= 0)) of
                         true ->
                         ParentTag = (get({This, '$class'})):getParent(This),
-                        (fun(Target_N66169) -> (get({Target_N66169, '$class'})):isValid(Target_N66169, This, ParentTag) end)('ParentInventoryTagHelper':getInstance()),
-                        (fun(Target_N66211) -> (get({Target_N66211, '$class'})):put(Target_N66211, get({'AbTagData', 'PARENT'}), ParentTag) end)((get({This, '$class'})):getPropertiesHashMap(This));
+                        (fun(Target_N66146) -> (get({Target_N66146, '$class'})):isValid(Target_N66146, This, ParentTag) end)('ParentInventoryTagHelper':getInstance()),
+                        (fun(Target_N66188) -> (get({Target_N66188, '$class'})):put(Target_N66188, get(allbinary_java:static_key('AbTagData', 'PARENT')), ParentTag) end)((get({This, '$class'})):getPropertiesHashMap(This));
                         false -> ok
                     end,
                     throw({'$return', 'TableTag':doStartTag(This)});
@@ -60,10 +64,10 @@ doStartTag(This) ->
                 end;
                 false -> ok
             end,
-            get({'DownloadItemsTag', 'SKIP_BODY'})
+            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            get({'DownloadItemsTag', 'SKIP_BODY'})
+            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -2,8 +2,8 @@
 % package org.allbinary.animation
 
 -module('PGUtil').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PGUtil':new()),
@@ -13,6 +13,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -23,7 +24,7 @@ new() ->
 
 
 getInstance() ->
-        get({'PGUtil', instance}).
+        get(allbinary_java:static_key('PGUtil', instance)).
 
 flattenCubicBezier(This, X0, Y0, X1, Y1, X2, Y2, X3, Y3, OutX, OutY, Count, MaxPoints) when is_integer(X0), is_integer(Y0), is_integer(X1), is_integer(Y1), is_integer(X2), is_integer(Y2), is_integer(X3), is_integer(Y3), (is_tuple(OutX) orelse OutX =:= undefined), (is_tuple(OutY) orelse OutY =:= undefined), (is_tuple(Count) orelse Count =:= undefined), is_integer(MaxPoints) ->
         FixedPoint = 'FixedPoint':getInstance(),

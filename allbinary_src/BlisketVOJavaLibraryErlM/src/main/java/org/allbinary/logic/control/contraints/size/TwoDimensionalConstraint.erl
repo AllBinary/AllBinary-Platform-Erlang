@@ -15,16 +15,19 @@
 % import org.w3c.dom.Node
 
 -module('TwoDimensionalConstraint').
+-allbinary_package('org.allbinary.logic.control.contraints.size').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TwoDimensionalConstraintInterface
+-allbinary_implements(['TwoDimensionalConstraintInterface']).
 
 init_fields(This) ->
-    put({This, widthSizeConstraintInterface}, undefined),
-    put({This, heightSizeConstraintInterface}, undefined),
+    allbinary_java:init_field(This, widthSizeConstraintInterface, undefined),
+    allbinary_java:init_field(This, heightSizeConstraintInterface, undefined),
     ok.
 
 
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),

@@ -20,8 +20,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('RawKeyEventHandler').
+-allbinary_package('org.allbinary.game.input.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'RawKeyEventHandler':new()),
@@ -31,14 +31,15 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, eventListenerInterfaceList}, undefined),
+    allbinary_java:init_field(This, eventListenerInterfaceList, undefined),
     ok.
 
 
 getInstance() ->
-        get({'RawKeyEventHandler', instance}).
+        get(allbinary_java:static_key('RawKeyEventHandler', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -104,14 +105,14 @@ getEventListenerInterfaceListP(This) ->
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'RawKeyEventHandler', 'TOTAL_LISTENERS'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('RawKeyEventHandler', 'TOTAL_LISTENERS'))),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({get({This, eventListenerInterfaceList}), '$class'})):size(get({This, eventListenerInterfaceList}))),
         put({local, eventListenerInterface}, undefined),
         put({local, index}, 0),
         (fun Loop() -> case (get({local, index}) < (get({get({This, eventListenerInterfaceList}), '$class'})):size(get({This, eventListenerInterfaceList}))) of true ->
             try
                 put({local, eventListenerInterface}, (get({get({This, eventListenerInterfaceList}), '$class'})):get(get({This, eventListenerInterfaceList}), get({local, index}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({'RawKeyEventHandler', 'LISTENER_LABEL'})),
+                (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('RawKeyEventHandler', 'LISTENER_LABEL'))),
                 (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({local, eventListenerInterface}), '$class'})):toString(get({local, eventListenerInterface})))
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
                 CommonStrings = 'CommonStrings':getInstance(),

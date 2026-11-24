@@ -17,8 +17,8 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('RandomRotationFactory').
+-allbinary_package('org.allbinary.graphics.pipeline').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'RandomRotationFactory':new()),
@@ -30,6 +30,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,7 +41,7 @@ new() ->
 
 
 getInstance() ->
-        get({'RandomRotationFactory', instance}).
+        get(allbinary_java:static_key('RandomRotationFactory', instance)).
 
 % throws Exception
 getInstanceList(This, Vector, HowMuch) when is_integer(HowMuch) ->

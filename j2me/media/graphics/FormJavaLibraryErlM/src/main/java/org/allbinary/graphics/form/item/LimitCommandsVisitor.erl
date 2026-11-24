@@ -20,17 +20,20 @@
 % import org.allbinary.logic.util.visitor.Visitor
 
 -module('LimitCommandsVisitor').
+-allbinary_package('org.allbinary.graphics.form.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Visitor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Visitor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, isNotSmallDisplay}, false),
+    allbinary_java:init_field(This, isNotSmallDisplay, false),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

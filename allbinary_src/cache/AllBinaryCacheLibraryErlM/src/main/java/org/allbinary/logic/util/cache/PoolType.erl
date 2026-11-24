@@ -14,14 +14,16 @@
 % package org.allbinary.logic.util.cache
 
 -module('PoolType').
+-allbinary_package('org.allbinary.logic.util.cache').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, cacheType}, undefined),
+    allbinary_java:init_field(This, cacheType, undefined),
     ok.
 
 
 new(CacheType) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CacheType),
@@ -36,5 +38,5 @@ getCacheType(This) ->
 
 toString(This) ->
         POOL_TYPE = "PoolType: ",
-        lists:concat([POOL_TYPE, (fun(Target_N65795) -> (get({Target_N65795, '$class'})):toString(Target_N65795) end)((get({This, '$class'})):getCacheType(This))]).
+        allbinary_java:string_concat([POOL_TYPE, (fun(Target_N65795) -> (get({Target_N65795, '$class'})):toString(Target_N65795) end)((get({This, '$class'})):getCacheType(This))]).
 

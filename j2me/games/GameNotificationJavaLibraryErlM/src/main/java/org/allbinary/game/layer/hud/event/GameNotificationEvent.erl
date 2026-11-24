@@ -18,20 +18,23 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('GameNotificationEvent').
+-allbinary_package('org.allbinary.game.layer.hud.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryEventObject']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
     put({This, string}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, seconds}, undefined),
+    allbinary_java:init_field(This, seconds, undefined),
     put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'BLACK'})),
-    put({This, removeable}, undefined),
+    allbinary_java:init_field(This, removeable, undefined),
     ok.
 
 
 new(AnyType, String, Seconds, BasicColor, Permanent) when (is_list(String) orelse String =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType, String, Seconds, BasicColor, Permanent),
@@ -58,7 +61,9 @@ getPermanent(This) ->
         get({This, removeable}).
 
 setString(This, String) when (is_list(String) orelse String =:= undefined) ->
-        put({This, string}, String).
+        put({This, string}, String);
+setString(This, Argument1) ->
+    'AllBinaryEventObject':setString(This, Argument1).
 
 setBasicColorP(This, BasicColor) ->
         put({This, basicColor}, BasicColor).

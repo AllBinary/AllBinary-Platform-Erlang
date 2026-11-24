@@ -18,7 +18,7 @@
 % import org.eclipse.swt.SWT
 % import org.eclipse.swt.graphics.ImageData
 % import org.eclipse.swt.graphics.ImageLoader
-% import org.microemu.device.swt.SwtMutableImage
+% import org.eclipse.swt.graphics.PaletteData
 % import org.allbinary.AvianUtil
 % import org.allbinary.data.resource.ResourceUtil
 % import org.allbinary.graphics.PointFactory
@@ -34,8 +34,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('TrueTypeFontUtil').
+-allbinary_package('org.allbinary.emulator.device').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['TrueTypeFontUtilBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TrueTypeFontUtilBase', Function, Arguments).
@@ -46,16 +47,17 @@ static_init() ->
 
 init_fields(This) ->
     put({This, preResourceImageUtil}, 'PreResourceImageUtil':getInstance()),
-    put({This, widthFloatArray}, undefined),
-    put({This, fontImage}, get({'OpenGLESImage', 'NULL_OPENGL_IMAGE'})),
-    put({This, widthScale}, 0.0),
+    allbinary_java:init_field(This, widthFloatArray, undefined),
+    put({This, fontImage}, get(allbinary_java:static_key('OpenGLESImage', 'NULL_OPENGL_IMAGE'))),
+    allbinary_java:init_field(This, widthScale, 0.0),
     ok.
 
 
 getInstance() ->
-        get({'TrueTypeFontUtil', instance}).
+        get(allbinary_java:static_key('TrueTypeFontUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -75,26 +77,26 @@ new() ->
 getFontBitmapGL(This, Gl, Filename, CellSize, BasicColor) when (is_list(Filename) orelse Filename =:= undefined), is_integer(CellSize) ->
         try
         try
-            case (get({This, fontImage}) =:= get({'OpenGLESImage', 'NULL_OPENGL_IMAGE'})) of
+            case (get({This, fontImage}) =:= get(allbinary_java:static_key('OpenGLESImage', 'NULL_OPENGL_IMAGE'))) of
                 true ->
                 CanvasStrings = 'CanvasStrings':getInstance(),
                 OpenGLCapabilities = 'OpenGLCapabilities':getInstance(),
                 case ((get({OpenGLCapabilities, '$class'})):isTextureSizeValid(OpenGLCapabilities, 1024) andalso (get({This, scale}) =:= 2)) of
                     true ->
                     FONT_ATLAS_1024 = "/font_1024.png",
-                    put({local, image}, 'Image':createImage((fun(Target_N68270) -> (get({Target_N68270, '$class'})):getResourceAsStream(Target_N68270, FONT_ATLAS_1024) end)('ResourceUtil':getInstance()))),
+                    put({local, image}, 'Image':createImageFromInputStream((fun(Target_N68270) -> (get({Target_N68270, '$class'})):getResourceAsStream(Target_N68270, FONT_ATLAS_1024) end)('ResourceUtil':getInstance()))),
                     (get({get({local, image}), '$class'})):setName(get({local, image}), get({CanvasStrings, 'FONT_ATLAS'})),
                     put({This, fontImage}, (get({get({This, preResourceImageUtil}), '$class'})):encapsulate(get({This, preResourceImageUtil}), get({local, image})));
                     false ->
                     case (get({OpenGLCapabilities, '$class'})):isTextureSizeValid(OpenGLCapabilities, 512) of
                     true ->
                     put({local, 'FONT_ATLAS_512'}, "/font_512.png"),
-                    put({local, image}, 'Image':createImage((fun(Target_N68035) -> (get({Target_N68035, '$class'})):getResourceAsStream(Target_N68035, get({local, 'FONT_ATLAS_512'})) end)('ResourceUtil':getInstance()))),
+                    put({local, image}, 'Image':createImageFromInputStream((fun(Target_N68035) -> (get({Target_N68035, '$class'})):getResourceAsStream(Target_N68035, get({local, 'FONT_ATLAS_512'})) end)('ResourceUtil':getInstance()))),
                     (get({get({local, image}), '$class'})):setName(get({local, image}), get({CanvasStrings, 'FONT_ATLAS'})),
                     put({This, fontImage}, (get({get({This, preResourceImageUtil}), '$class'})):encapsulate(get({This, preResourceImageUtil}), get({local, image})));
                     false ->
                     put({local, 'FONT_ATLAS_512'}, "/font_512.png"),
-                    put({local, image}, 'Image':createImage((fun(Target_N67801) -> (get({Target_N67801, '$class'})):getResourceAsStream(Target_N67801, get({local, 'FONT_ATLAS_512'})) end)('ResourceUtil':getInstance()))),
+                    put({local, image}, 'Image':createImageFromInputStream((fun(Target_N67801) -> (get({Target_N67801, '$class'})):getResourceAsStream(Target_N67801, get({local, 'FONT_ATLAS_512'})) end)('ResourceUtil':getInstance()))),
                     (get({get({local, image}), '$class'})):setName(get({local, image}), get({CanvasStrings, 'FONT_ATLAS'})),
                     put({This, fontImage}, (get({get({This, preResourceImageUtil}), '$class'})):encapsulate(get({This, preResourceImageUtil}), get({local, image})))
                 end
@@ -108,15 +110,27 @@ getFontBitmapGL(This, Gl, Filename, CellSize, BasicColor) when (is_list(Filename
             'PreLogUtil':putOE(get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'EXCEPTION'}), E),
             erlang:error({'RuntimeException'})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getFontBitmapGL(This, Argument1, Argument2, Argument3, Argument4) ->
+    'TrueTypeFontUtilBase':getFontBitmapGL(This, Argument1, Argument2, Argument3, Argument4).
 
 saveFontAtlasAsFile(This) ->
         Image = (get({This, '$class'})):getFontBitmap(This, undefined, get({This, cellSize}), get({'BasicColorFactory':getInstance(), 'WHITE'})),
         ImageLoader = 'ImageLoader':new(),
-        ImageData = (get({get({(Image), image}), '$class'})):getImageData(get({(Image), image})),
+        Width = (get({Image, '$class'})):getWidth(Image),
+        Height = (get({Image, '$class'})):getHeight(Image),
+        Pixels = array:new((Width * Height), {default, 0}),
+        (get({Image, '$class'})):getRGB(Image, Pixels, 0, Width, 0, 0, Width, Height),
+        ImageData = 'ImageData':new(Width, Height, 32, 'PaletteData':new(16#FF0000, 16#FF00, 16#FF)),
+        lists:foreach(fun(Index) ->
+            array:set(Index, (array:get(Index, Pixels) band 16#FFFFFF), Pixels)
+        end, lists:seq(0, array:size(Pixels) - 1)),
+        lists:foreach(fun(Row) ->
+            (get({ImageData, '$class'})):setPixels(ImageData, 0, Row, Width, Pixels, (Row * Width))
+        end, lists:seq(0, Height - 1)),
         put({ImageData, transparentPixel}, (get({ImageData, '$class'})):getPixel(ImageData, 0, 0)),
         put({ImageLoader, data}, array:from_list([ImageData])),
-        (get({ImageLoader, '$class'})):save(ImageLoader, (get({'CommonSeps':getInstance(), 'PERIOD'}) + get({'CanvasStrings':getInstance(), 'FONT_ATLAS'})), get({'SWT', 'IMAGE_PNG'})).
+        (get({ImageLoader, '$class'})):save(ImageLoader, (get({'CommonSeps':getInstance(), 'PERIOD'}) + get({'CanvasStrings':getInstance(), 'FONT_ATLAS'})), get(allbinary_java:static_key('SWT', 'IMAGE_PNG'))).
 
 getFontBitmap(This, Filename, CellSize, BasicColor) when (is_list(Filename) orelse Filename =:= undefined), is_integer(CellSize) ->
         CellsPerRow2 = (get({This, 'CELLS_PER_ROW'}) * 2),
@@ -129,21 +143,21 @@ getFontBitmap(This, Filename, CellSize, BasicColor) when (is_list(Filename) orel
         Graphics = (get({Image, '$class'})):getGraphics(Image),
         (get({Graphics, '$class'})):setColor(Graphics, (get({BasicColor, '$class'})):intValue(BasicColor)),
         put({local, biggestHeight}, 0),
-        Bounds = 'Rectangle':new((fun(Target_N69702) -> (get({Target_N69702, '$class'})):createXY(Target_N69702, 0, 0) end)('PointFactory':getInstance()), CellSize, CellSize),
+        Bounds = 'Rectangle':new((fun(Target_N70215) -> (get({Target_N70215, '$class'})):createXY(Target_N70215, 0, 0) end)('PointFactory':getInstance()), CellSize, CellSize),
         put({local, x}, 0),
         put({local, y}, 0),
         lists:foreach(fun(Index) ->
             put({This, characterArray}, array:set(0, (get({get({This, pattern}), '$class'})):charAt(get({This, pattern}), Index), get({This, characterArray}))),
             put({This, '_characterWidth'}, array:set(Index, (get({Bounds, '$class'})):getMaxX(Bounds), get({This, '_characterWidth'}))),
-            case (((get({Bounds, '$class'})):getMaxY(Bounds) - (fun(Target_N69964) -> (get({Target_N69964, '$class'})):getX(Target_N69964) end)((get({Bounds, '$class'})):getPoint(Bounds))) > get({local, biggestHeight})) of
+            case (((get({Bounds, '$class'})):getMaxY(Bounds) - (fun(Target_N70477) -> (get({Target_N70477, '$class'})):getX(Target_N70477) end)((get({Bounds, '$class'})):getPoint(Bounds))) > get({local, biggestHeight})) of
                 true ->
-                put({local, biggestHeight}, ((get({Bounds, '$class'})):getMaxY(Bounds) - (fun(Target_N70033) -> (get({Target_N70033, '$class'})):getX(Target_N70033) end)((get({Bounds, '$class'})):getPoint(Bounds))));
+                put({local, biggestHeight}, ((get({Bounds, '$class'})):getMaxY(Bounds) - (fun(Target_N70546) -> (get({Target_N70546, '$class'})):getX(Target_N70546) end)((get({Bounds, '$class'})):getPoint(Bounds))));
                 false -> ok
             end,
             put({local, x}, (((Index rem get({This, 'CELLS_PER_ROW'}))) * CellSize)),
             put({local, x}, (get({local, x}) + ((CellSize bsr 1)))),
             put({local, x}, (get({local, x}) - ((array:get(Index, get({This, '_characterWidth'})) bsr 1)))),
-            put({local, y}, (-((CellSize bsr 1)))),
+            put({local, y}, (-(CellSize bsr 1))),
             case (Index >= get({This, 'CELLS_PER_ROW'})) of
                 true ->
                 put({local, y}, (get({local, y}) + CellSize));
@@ -183,7 +197,9 @@ getFontBitmap(This, Filename, CellSize, BasicColor) when (is_list(Filename) orel
             put({local, y}, (get({local, y}) - ((CellSize bsr 2)))),
             (get({Graphics, '$class'})):drawChar(Graphics, array:get(0, get({This, characterArray})), get({local, x}), get({local, y}), 0)
         end, lists:seq(0, get({This, size}) - 1)),
-        Image.
+        Image;
+getFontBitmap(This, Argument1, Argument2, Argument3) ->
+    'TrueTypeFontUtilBase':getFontBitmap(This, Argument1, Argument2, Argument3).
 
 getFontWidths(This, Filename, FontSize) when (is_list(Filename) orelse Filename =:= undefined), is_integer(FontSize) ->
         CommonStrings = 'CommonStrings':getInstance(),
@@ -227,7 +243,9 @@ getFontWidths(This, Filename, FontSize) when (is_list(Filename) orelse Filename 
                     false -> ok
                 end
             end,
-            put({This, '_characterWidth'}, array:set(Index, (array:get(Index, get({This, '_characterWidth'})) * get({This, widthScale})), get({This, '_characterWidth'})))
+            put({This, '_characterWidth'}, array:set(Index, trunc(((array:get(Index, get({This, '_characterWidth'})) * get({This, widthScale})))), get({This, '_characterWidth'})))
         end, lists:seq(0, get({This, size}) - 1)),
-        get({This, '_characterWidth'}).
+        get({This, '_characterWidth'});
+getFontWidths(This, Argument1, Argument2) ->
+    'TrueTypeFontUtilBase':getFontWidths(This, Argument1, Argument2).
 

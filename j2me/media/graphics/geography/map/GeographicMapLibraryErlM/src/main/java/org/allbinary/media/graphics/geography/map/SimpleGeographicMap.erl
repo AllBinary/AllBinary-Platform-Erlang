@@ -18,14 +18,15 @@
 % import org.allbinary.string.CommonStrings
 
 -module('SimpleGeographicMap').
+-allbinary_package('org.allbinary.media.graphics.geography.map').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, id}, undefined),
-    put({This, name}, undefined),
-    put({This, cellTypeIdToGeographicMapCellType}, undefined),
-    put({This, tiledLayer}, undefined),
+    allbinary_java:init_field(This, id, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, cellTypeIdToGeographicMapCellType, undefined),
+    allbinary_java:init_field(This, tiledLayer, undefined),
     put({This, foregroundBasicColor}, get({'BasicColorFactory':getInstance(), 'NULL_COLOR'})),
     put({This, backgroundBasicColor}, get({'BasicColorFactory':getInstance(), 'NULL_COLOR'})),
     put({This, geographicMapCellTypeFactory}, 'GeographicMapCellTypeFactory':getInstance()),
@@ -33,6 +34,7 @@ init_fields(This) ->
 
 
 new(Id, Name, CellTypeIdToGeographicMapCellType, TiledLayer, ForegroundBasicColor, BackgroundBasicColor) when (is_list(Name) orelse Name =:= undefined), (is_tuple(CellTypeIdToGeographicMapCellType) orelse CellTypeIdToGeographicMapCellType =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Id, Name, CellTypeIdToGeographicMapCellType, TiledLayer, ForegroundBasicColor, BackgroundBasicColor),

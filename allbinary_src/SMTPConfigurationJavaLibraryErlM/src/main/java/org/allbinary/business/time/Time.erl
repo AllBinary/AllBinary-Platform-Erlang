@@ -14,19 +14,22 @@
 % package org.allbinary.business.time
 
 -module('Time').
+-allbinary_package('org.allbinary.business.time').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, timeLong}, undefined),
+    allbinary_java:init_field(This, timeLong, undefined),
     ok.
 
 
 new(Time) when (is_list(Time) orelse Time =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Time),
     This;
 new(Time) when is_integer(Time) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Time),

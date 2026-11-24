@@ -21,9 +21,11 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('ScreenCaptureImagesWorker').
+-allbinary_package('org.allbinary.input.media.image.capture').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements CaptureWorkerInterface
+-allbinary_super(['BasicEventHandler']).
+-allbinary_implements(['CaptureWorkerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicEventHandler', Function, Arguments).
@@ -35,12 +37,13 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, running}, false),
-    put({This, screenScavangerRobot}, undefined),
+    allbinary_java:init_field(This, running, false),
+    allbinary_java:init_field(This, screenScavangerRobot, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -50,13 +53,15 @@ new() ->
     'BasicEventHandler':'$init'(This),
     init_fields(This),
         put({This, screenScavangerRobot}, 'ScreenScavangerRobot':new()),
-        put({'ScreenCaptureImagesWorker', index}, 'ProcessingFrameIndexFactory':next()).
+        put(allbinary_java:static_key('ScreenCaptureImagesWorker', index), 'ProcessingFrameIndexFactory':next()).
 
 isRunning(This) ->
         get({This, running}).
 
 setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running).
+        put({This, running}, Running);
+setRunning(This, Argument1) ->
+    'BasicEventHandler':setRunning(This, Argument1).
 
 % throws Exception
 setThread(This, Thread) ->
@@ -70,8 +75,8 @@ run(This) ->
             (fun Loop() -> case (get({This, '$class'})):isRunning(This) of true ->
                 (get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
                 BufferedImage = array:get(0, (get({get({This, screenScavangerRobot}), '$class'})):getScreenAsBufferedImages(get({This, screenScavangerRobot}))),
-                Frame = get({'ScreenCaptureImagesWorker', index}),
-                put({'ScreenCaptureImagesWorker', index}, get({'ScreenCaptureImagesWorker', index}) + 1),
+                Frame = get(allbinary_java:static_key('ScreenCaptureImagesWorker', index)),
+                put(allbinary_java:static_key('ScreenCaptureImagesWorker', index), get(allbinary_java:static_key('ScreenCaptureImagesWorker', index)) + 1),
                 (fun(Target_N66595) -> (get({Target_N66595, '$class'})):add(Target_N66595, 'BufferedImageFrameCacheable':new(BufferedImage, Frame)) end)('CapturedBufferedImagesCacheSingleton':getInstance()),
                 CapturedImageEvent = 'CapturedImageWorkerResultsEvent':new(This, Frame, BufferedImage),
                 (get({This, '$class'})):fireEvent(This, CapturedImageEvent),

@@ -22,15 +22,18 @@
 % import org.w3c.dom.NodeList
 
 -module('ContextConfigurationView').
+-allbinary_package('org.allbinary.business.context.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, contextConfigurationInterface}, undefined),
+    allbinary_java:init_field(This, contextConfigurationInterface, undefined),
     ok.
 
 
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
@@ -40,7 +43,7 @@ new(Node) ->
     init_fields(This),
         ChildNodeList = (get({Node, '$class'})):getChildNodes(Node),
         put({This, contextConfigurationInterface}, 'ContextConfiguration':new()),
-        EmailConfigurationNode = 'DomSearchHelper':getNode(get({'EmailServerConfigurationData', 'NAME'}), ChildNodeList),
+        EmailConfigurationNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('EmailServerConfigurationData', 'NAME')), ChildNodeList),
         EmailServerConfigurationView = 'EmailServerConfigurationView':new(EmailConfigurationNode),
         (get({get({This, contextConfigurationInterface}), '$class'})):setEmailServerConfigurationInterface(get({This, contextConfigurationInterface}), (get({EmailServerConfigurationView, '$class'})):getEmailConfigurationInterface(EmailServerConfigurationView))
 % unreachable Java constructor overload with the same guards as an earlier clause

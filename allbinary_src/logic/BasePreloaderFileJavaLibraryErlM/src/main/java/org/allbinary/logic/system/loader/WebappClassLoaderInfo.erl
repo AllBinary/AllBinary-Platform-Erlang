@@ -15,8 +15,8 @@
 % import org.allbinary.logic.NullUtil
 
 -module('WebappClassLoaderInfo').
+-allbinary_package('org.allbinary.logic.system.loader').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, classLoader}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -27,6 +27,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,8 +38,8 @@ new() ->
         ok.
 
 setLoader(ClassLoader) ->
-        put({'WebappClassLoaderInfo', classLoader}, ClassLoader).
+        put(allbinary_java:static_key('WebappClassLoaderInfo', classLoader), ClassLoader).
 
 getLoader() ->
-        get({'WebappClassLoaderInfo', classLoader}).
+        get(allbinary_java:static_key('WebappClassLoaderInfo', classLoader)).
 

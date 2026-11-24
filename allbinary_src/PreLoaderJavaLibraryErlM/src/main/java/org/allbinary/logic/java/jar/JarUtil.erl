@@ -19,14 +19,16 @@
 % import java.util.jar.JarInputStream
 
 -module('JarUtil').
+-allbinary_package('org.allbinary.logic.java.jar').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, jarURL}, undefined),
+    allbinary_java:init_field(This, jarURL, undefined),
     ok.
 
 
 new(JarURL) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, JarURL),
@@ -41,7 +43,7 @@ show(This) ->
         try
             Conn = (get({get({This, jarURL}), '$class'})):openConnection(get({This, jarURL})),
             Jis = 'JarInputStream':new((get({Conn, '$class'})):getInputStream(Conn)),
-            (fun Loop() -> case true of true ->
+            try (fun Loop() -> case true of true ->
                 Entry = (get({Jis, '$class'})):getNextJarEntry(Jis),
                 case (Entry =/= undefined) of
                     true ->
@@ -53,15 +55,15 @@ show(This) ->
                             put({local, offset}, (get({local, offset}) + get({local, i}))),
                             case (get({local, offset}) >= array:size(get({local, cache}))) of
                                 true ->
-                                Newcache = array:new((array:size(get({local, cache})) + 1024), {default, 0}),
-                                allbinary_java:array_copy(get({local, cache}), 0, Newcache, 0, array:size(get({local, cache}))),
-                                put({local, cache}, Newcache);
+                                put({local, newcache}, array:new((array:size(get({local, cache})) + 1024), {default, 0})),
+                                put({local, newcache}, allbinary_java:array_copy(get({local, cache}), 0, get({local, newcache}), 0, array:size(get({local, cache})))),
+                                put({local, cache}, get({local, newcache}));
                                 false -> ok
                             end,
                             Loop();
                         false -> ok end end)(),
-                        Tmp = array:new(get({local, offset}), {default, 0}),
-                        allbinary_java:array_copy(get({local, cache}), 0, Tmp, 0, get({local, offset})),
+                        put({local, tmp}, array:new(get({local, offset}), {default, 0})),
+                        put({local, tmp}, allbinary_java:array_copy(get({local, cache}), 0, get({local, tmp}), 0, get({local, offset}))),
                         io:format("~ts~n", [allbinary_java:to_string((get({Entry, '$class'})):getName(Entry))]);
                         false -> ok
                     end;
@@ -69,7 +71,7 @@ show(This) ->
                     throw('$break')
                 end,
                 Loop();
-            false -> ok end end)()
+            false -> ok end end)() catch throw:'$break' -> ok end
         catch _:Ex when Ex =/= '$break', Ex =/= '$continue', (not is_tuple(Ex) orelse element(1, Ex) =/= '$return') ->
             io:format("~ts~n", [allbinary_java:to_string(Ex)]),
             io:format("~p~n", [Ex])

@@ -26,10 +26,11 @@
 % import org.allbinary.string.CommonStrings
 
 -module('InputAutomationBundleActivator').
+-allbinary_package('bundle.input.automation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements BundleActivator
 % implements InputAutomationBundleActivatorListenerInterface
+-allbinary_implements(['BundleActivator', 'InputAutomationBundleActivatorListenerInterface']).
 
 static_init() ->
     put({?MODULE, moduleManagementThread}, undefined),
@@ -42,6 +43,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -52,15 +54,15 @@ new() ->
 
 
 getBundleContext() ->
-        get({'InputAutomationBundleActivator', bundleContext}).
+        get(allbinary_java:static_key('InputAutomationBundleActivator', bundleContext)).
 
 % throws Exception
 start(This, BundleContext) ->
         try
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'START'})),
-            put({?MODULE, bundleContext}, BundleContext),
-            put({'InputAutomationBundleActivator', moduleManagementThread}, 'Thread':new('InputAutomationNewBundleRunnable':new(This))),
-            (get({get({'InputAutomationBundleActivator', moduleManagementThread}), '$class'})):start(get({'InputAutomationBundleActivator', moduleManagementThread})),
+            put(allbinary_java:static_key(?MODULE, bundleContext), BundleContext),
+            put(allbinary_java:static_key('InputAutomationBundleActivator', moduleManagementThread), 'Thread':new('InputAutomationNewBundleRunnable':new(This))),
+            (fun(Target_N66384) -> (get({Target_N66384, '$class'})):start(Target_N66384) end)(get(allbinary_java:static_key('InputAutomationBundleActivator', moduleManagementThread))),
             'InputAutomationJFrame':create(This)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'START'}), E),

@@ -17,16 +17,18 @@
 % import org.allbinary.string.CommonSeps
 
 -module('Rectangle').
+-allbinary_package('org.allbinary.graphics').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, point}, undefined),
-    put({This, width}, 0),
-    put({This, height}, 0),
+    allbinary_java:init_field(This, point, undefined),
+    allbinary_java:init_field(This, width, 0),
+    allbinary_java:init_field(This, height, 0),
     ok.
 
 
 new(Point, Width, Height) when is_integer(Width), is_integer(Height) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Point, Width, Height),

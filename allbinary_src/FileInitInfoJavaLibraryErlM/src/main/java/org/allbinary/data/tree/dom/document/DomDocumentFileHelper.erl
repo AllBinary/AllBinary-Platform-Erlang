@@ -24,6 +24,7 @@
 % import org.w3c.dom.Document
 
 -module('DomDocumentFileHelper').
+-allbinary_package('org.allbinary.data.tree.dom.document').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -31,6 +32,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,10 +45,12 @@ new() ->
 % throws Exception
 createDocument(XmlFile) ->
         try
-            'DomDocumentHelper':create('AbFileInputStream':new(XmlFile))
+        try
+            throw({'$return', 'DomDocumentHelper':create('AbFileInputStream':createFromAbFile(XmlFile))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 save(File, Document) ->
@@ -61,13 +65,13 @@ save(File, Document) ->
                 false -> ok
             end,
             (get({File, '$class'})):createNewFile(File),
-            put({local, dataOutputStream}, (fun(Target_N66388) -> (get({Target_N66388, '$class'})):getInstanceForAbFile(Target_N66388, File) end)('DataOutputStreamFactory':getInstance())),
+            put({local, dataOutputStream}, (fun(Target_N66392) -> (get({Target_N66392, '$class'})):getInstanceForAbFile(Target_N66392, File) end)('DataOutputStreamFactory':getInstance())),
             StreamResult = 'StreamResult':new(get({local, dataOutputStream})),
             (get({CopyTransformer, '$class'})):transform(CopyTransformer, DomSource, StreamResult),
             (get({get({local, dataOutputStream}), '$class'})):flush(get({local, dataOutputStream}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         after
-            (fun(Target_N66127) -> (get({Target_N66127, '$class'})):close(Target_N66127, get({local, dataOutputStream})) end)('StreamUtil':getInstance())
+            (fun(Target_N66131) -> (get({Target_N66131, '$class'})):close(Target_N66131, get({local, dataOutputStream})) end)('StreamUtil':getInstance())
         end.
 

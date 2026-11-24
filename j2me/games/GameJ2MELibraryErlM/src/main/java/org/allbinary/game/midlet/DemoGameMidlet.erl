@@ -23,7 +23,9 @@
 % import org.allbinary.util.ABHashtable
 
 -module('DemoGameMidlet').
+-allbinary_package('org.allbinary.game.midlet').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GameMidlet']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GameMidlet', Function, Arguments).
@@ -33,6 +35,7 @@ init_fields(This) ->
 
 
 new(ClientInformationFactory) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ClientInformationFactory),
@@ -59,7 +62,7 @@ getHighestLevel(This) ->
 % throws Exception
 createDemoGameCanvasRunnableInterface(This) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'NOT_IMPLEMENTED'}), This, get({get({This, commonStrings}), 'CREATE'})),
-        get({'NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'}).
+        get(allbinary_java:static_key('NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE')).
 
 % throws Exception
 createGameCanvasRunnable(This, AllBinaryGameLayerManager) ->

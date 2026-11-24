@@ -23,19 +23,22 @@
 % import org.allbinary.logic.StdUtil
 
 -module('StoreFrontOrdersHistoryStatistics').
+-allbinary_package('org.allbinary.business.context.modules.storefront.statistics.orders.history').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements StoreFrontOrdersHistoryStatisticsInterface
+-allbinary_implements(['StoreFrontOrdersHistoryStatisticsInterface']).
 
 init_fields(This) ->
-    put({This, numberOfOrdersLong}, undefined),
-    put({This, subTotalMoney}, undefined),
-    put({This, shippingCostMoney}, undefined),
-    put({This, taxesMoney}, undefined),
-    put({This, totalMoney}, undefined),
+    allbinary_java:init_field(This, numberOfOrdersLong, undefined),
+    allbinary_java:init_field(This, subTotalMoney, undefined),
+    allbinary_java:init_field(This, shippingCostMoney, undefined),
+    allbinary_java:init_field(This, taxesMoney, undefined),
+    allbinary_java:init_field(This, totalMoney, undefined),
     ok.
 
 
 new(StoreFrontInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFrontInterface),

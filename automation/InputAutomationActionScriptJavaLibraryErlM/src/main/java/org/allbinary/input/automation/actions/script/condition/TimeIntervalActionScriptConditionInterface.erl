@@ -15,6 +15,7 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('TimeIntervalActionScriptConditionInterface').
+-allbinary_package('org.allbinary.input.automation.actions.script.condition').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

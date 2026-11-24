@@ -17,8 +17,10 @@
 % import org.allbinary.string.CommonStrings
 
 -module('HighScoresHelperBase').
+-allbinary_package('org.allbinary.game.score').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements HighScoresHelperBaseInterface
+-allbinary_implements(['HighScoresHelperBaseInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
@@ -26,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -12,15 +12,16 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.media.image.comparison.motion
-% import java.awt
+% import java.awt.Rectangle
 % import org.allbinary.util.BasicArrayList
 % import org.allbinary.util.BasicArrayListD
 % import org.allbinary.logic.StdUtil
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('ConsolidateMotionRectangles').
+-allbinary_package('org.allbinary.media.image.comparison.motion').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['MotionRectangles']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MotionRectangles', Function, Arguments).
@@ -35,13 +36,14 @@ init_fields(This) ->
 
 
 new(MotionRectangles) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MotionRectangles),
     This.
 
 '$init'(This, MotionRectangles) ->
-        'MotionRectangles':'$init'(This, get({'ConsolidateMotionRectangles', 'NAME'}), (get({MotionRectangles, '$class'})):getImageComparisonResult(MotionRectangles)),
+        'MotionRectangles':'$init'(This, get(allbinary_java:static_key('ConsolidateMotionRectangles', 'NAME')), (get({MotionRectangles, '$class'})):getImageComparisonResult(MotionRectangles)),
         init_fields(This),
         Vector = (get({MotionRectangles, '$class'})):getVector(MotionRectangles),
         Size = (get({Vector, '$class'})):size(Vector),
@@ -53,7 +55,7 @@ new(MotionRectangles) ->
 
 consolidateMotionRectangles(This) ->
         Vector = (get({This, '$class'})):getVector(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Start - Size Before: ", (get({Vector, '$class'})):size(Vector)]), This, "consolidateMotionRectangleConstraints"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Start - Size Before: ", (get({Vector, '$class'})):size(Vector)]), This, "consolidateMotionRectangleConstraints"),
         RemoveVector = 'BasicArrayListD':new(),
         Size = (get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->

@@ -26,8 +26,11 @@
 % import org.w3c.dom.Node
 
 -module('UpdateTaxValidationView').
+-allbinary_package('views.generic.address.shipping').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ValidationComponentInterface
+-allbinary_super(['ShippingAddressView']).
+-allbinary_implements(['ValidationComponentInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ShippingAddressView', Function, Arguments).
@@ -37,6 +40,7 @@ init_fields(This) ->
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -66,7 +70,7 @@ isValid(This) ->
         Size = (get({StreetAddressList, '$class'})):size(StreetAddressList),
         lists:foreach(fun(Index) ->
             AStreetAddress = (get({StreetAddressList, '$class'})):get(StreetAddressList, Index),
-            case ((fun(Target_N66641) -> (get({Target_N66641, '$class'})):compareTo(Target_N66641, get({'ShippingAddressData', 'TAX'})) end)((get({AStreetAddress, '$class'})):getName(AStreetAddress)) =:= 0) of
+            case ((fun(Target_N66641) -> (get({Target_N66641, '$class'})):compareTo(Target_N66641, get(allbinary_java:static_key('ShippingAddressData', 'TAX'))) end)((get({AStreetAddress, '$class'})):getName(AStreetAddress)) =:= 0) of
                 true ->
                 put({local, count}, get({local, count}) + 1);
                 false -> ok
@@ -74,7 +78,7 @@ isValid(This) ->
         end, lists:seq(0, Size - 1)),
         case (get({local, count}) =/= 1) of
             true ->
-            false;
+            throw({'$return', false});
             false -> ok
         end,
         true

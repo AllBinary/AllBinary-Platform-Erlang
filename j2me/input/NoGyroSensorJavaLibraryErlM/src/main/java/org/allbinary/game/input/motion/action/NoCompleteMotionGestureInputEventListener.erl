@@ -19,9 +19,10 @@
 % import org.allbinary.logic.util.event.EventStrings
 
 -module('NoCompleteMotionGestureInputEventListener').
+-allbinary_package('org.allbinary.game.input.motion.action').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements CompleteMotionGestureInputEventListenerInterface
+-allbinary_implements(['CompleteMotionGestureInputEventListenerInterface']).
 
 static_init() ->
     put({?MODULE, instance}, 'NoCompleteMotionGestureInputEventListener':new()),
@@ -32,6 +33,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,5 +50,5 @@ onCompleteMotionGestureInputEvent(This, CompleteMotionGestureInputEvent) ->
         ok.
 
 getInstance() ->
-        get({'NoCompleteMotionGestureInputEventListener', instance}).
+        get(allbinary_java:static_key('NoCompleteMotionGestureInputEventListener', instance)).
 

@@ -32,7 +32,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('CollidableUnitBehavior').
+-allbinary_package('org.allbinary.game.layer.unit').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CollidableRTSBehavior']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CollidableRTSBehavior', Function, Arguments).
@@ -44,6 +46,7 @@ init_fields(This) ->
 
 
 new(Collidable) when is_boolean(Collidable) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Collidable),
@@ -77,7 +80,7 @@ steer(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
             false ->
             case ((Angle >= 90) orelse (Angle =< 270)) of
             true ->
-            (fun(Target_N67693) -> (get({Target_N67693, '$class'})):add(Target_N67693, (fun(Target_N67718) -> (get({Target_N67718, '$class'})):getInstanceForKey(Target_N67718, OwnerUnitLayer, get({'Canvas', 'RIGHT'})) end)('GameKeyEventFactory':getInstance())) end)((get({OwnerUnitLayer, '$class'})):getGameKeyEventList(OwnerUnitLayer)),
+            (fun(Target_N67693) -> (get({Target_N67693, '$class'})):add(Target_N67693, (fun(Target_N67718) -> (get({Target_N67718, '$class'})):getInstanceForKey(Target_N67718, OwnerUnitLayer, get(allbinary_java:static_key('Canvas', 'RIGHT'))) end)('GameKeyEventFactory':getInstance())) end)((get({OwnerUnitLayer, '$class'})):getGameKeyEventList(OwnerUnitLayer)),
             throw({'$return', false});
             false -> ok
         end

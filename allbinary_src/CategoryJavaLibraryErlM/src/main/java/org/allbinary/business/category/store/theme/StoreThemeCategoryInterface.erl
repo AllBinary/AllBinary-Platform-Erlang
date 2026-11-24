@@ -21,7 +21,9 @@
 % import org.allbinary.logic.visual.transform.info.CompositeTransformInfoInterface
 
 -module('StoreThemeCategoryInterface').
+-allbinary_package('org.allbinary.business.category.store.theme').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CategoryInterface', 'TableMappingInterface', 'ValidationInterface', 'CompositeTransformInfoInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

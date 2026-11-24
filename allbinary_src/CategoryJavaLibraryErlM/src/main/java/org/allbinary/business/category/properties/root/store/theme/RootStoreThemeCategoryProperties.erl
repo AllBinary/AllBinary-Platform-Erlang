@@ -28,7 +28,9 @@
 % import org.w3c.dom.Node
 
 -module('RootStoreThemeCategoryProperties').
+-allbinary_package('org.allbinary.business.category.properties.root.store.theme').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['RootStoreCategoryProperties']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RootStoreCategoryProperties', Function, Arguments).
@@ -38,6 +40,7 @@ init_fields(This) ->
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -47,6 +50,7 @@ new(TransformInfoInterface) ->
         'RootStoreCategoryProperties':'$init'(This, TransformInfoInterface).
 
 new(TransformInfoInterface, AbPath) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, AbPath),
@@ -67,12 +71,12 @@ initPath(This) ->
         StoreFrontInterface = 'StoreFrontFactory':getInstance((get({TransformInfoHttpStoreInterface, '$class'})):getStoreName(TransformInfoHttpStoreInterface)),
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'RootStoreThemeCategoryProperties', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'RootStoreThemeCategoryProperties', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'RootStoreThemeCategoryProperties', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'RootStoreThemeCategoryProperties', 'FREEBLISKET_PATH_GLOBALS'})), 'THEMEPATH'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'THEMEPATH'})),
         AbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         HttpServletRequest = (fun(Target_N66906) -> (get({Target_N66906, '$class'})):getRequest(Target_N66906) end)((get({TransformInfoHttpStoreInterface, '$class'})):getPageContext(TransformInfoHttpStoreInterface)),
-        put({This, webAppAbPath}, 'AbPath':new(lists:concat([(get({HttpServletRequest, '$class'})):getContextPath(HttpServletRequest), (get({AbPath, '$class'})):toString(AbPath)]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-        (get({This, '$class'})):setRootFilePath(This, 'AbPath':new(lists:concat([(get({get({'RootStoreThemeCategoryProperties', 'URLGLOBALS'}), '$class'})):getMainPath(get({'RootStoreThemeCategoryProperties', 'URLGLOBALS'})), (get({AbPath, '$class'})):toString(AbPath)]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+        put({This, webAppAbPath}, 'AbPath':new(allbinary_java:string_concat([(get({HttpServletRequest, '$class'})):getContextPath(HttpServletRequest), (get({AbPath, '$class'})):toString(AbPath)]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
+        (get({This, '$class'})):setRootFilePath(This, 'AbPath':new(allbinary_java:string_concat(['URLGLOBALS':getMainPath(), (get({AbPath, '$class'})):toString(AbPath)]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
 

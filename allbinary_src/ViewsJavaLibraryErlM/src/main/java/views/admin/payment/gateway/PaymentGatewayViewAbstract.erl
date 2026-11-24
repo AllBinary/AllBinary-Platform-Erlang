@@ -19,17 +19,20 @@
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 
 -module('PaymentGatewayViewAbstract').
+-allbinary_package('views.admin.payment.gateway').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TransformInfoHttpComposite']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TransformInfoHttpComposite', Function, Arguments).
 
 init_fields(This) ->
-    put({This, paymentGatewayPrimaryKey}, undefined),
+    allbinary_java:init_field(This, paymentGatewayPrimaryKey, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -42,7 +45,7 @@ new(TransformInfoInterface) ->
 
 getFormData(This, Request) ->
         StoreName = (fun(Target_N65955) -> (get({Target_N65955, '$class'})):getStoreName(Target_N65955) end)((get({This, '$class'})):getWeblisketSession(This)),
-        GatewayName = (get({Request, '$class'})):getParameter(Request, (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'}))),
+        GatewayName = (get({Request, '$class'})):getParameter(Request, (fun(Target_N66022) -> (get({Target_N66022, '$class'})):toString(Target_N66022) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME')))),
         (get({This, '$class'})):setPaymentGatewayPrimaryKey(This, 'PaymentGatewayPrimaryKey':new(StoreName, GatewayName)).
 
 getPaymentGatewayPrimaryKey(This) ->

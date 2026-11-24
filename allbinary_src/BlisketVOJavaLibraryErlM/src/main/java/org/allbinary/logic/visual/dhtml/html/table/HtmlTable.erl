@@ -20,7 +20,9 @@
 % import org.allbinary.string.CommonPhoneStrings
 
 -module('HtmlTable').
+-allbinary_package('org.allbinary.logic.visual.dhtml.html.table').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['HtmlTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HtmlTag', Function, Arguments).
@@ -44,18 +46,19 @@ init_fields(This) ->
     put({This, 'STYLE'}, "style"),
     put({This, 'BORDERCOLLAPSE'}, "border-collapse: collapse"),
     put({This, numberOfColumns}, 0),
-    put({This, before}, undefined),
-    put({This, border}, undefined),
-    put({This, cellpadding}, undefined),
-    put({This, cellspacing}, undefined),
-    put({This, style}, undefined),
-    put({This, name}, undefined),
-    put({This, 'after'}, undefined),
-    put({This, htmlRowsVector}, undefined),
+    allbinary_java:init_field(This, before, undefined),
+    allbinary_java:init_field(This, border, undefined),
+    allbinary_java:init_field(This, cellpadding, undefined),
+    allbinary_java:init_field(This, cellspacing, undefined),
+    allbinary_java:init_field(This, style, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, 'after', undefined),
+    allbinary_java:init_field(This, htmlRowsVector, undefined),
     ok.
 
 
 new(Before, Cellpadding, Cellspacing, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Cellpadding) orelse Cellpadding =:= undefined), (is_list(Cellspacing) orelse Cellspacing =:= undefined), (is_list(After) orelse After =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Before, Cellpadding, Cellspacing, After),
@@ -87,27 +90,27 @@ toString(This) ->
         put({local, result}, get({StringUtil, 'EMPTY_STRING'})),
         AttributeKeys = (fun(Target_N67364) -> (get({Target_N67364, '$class'})):toArray(Target_N67364) end)((get({get({This, otherAttributes}), '$class'})):keySet(get({This, otherAttributes}))),
         put({local, result}, get({This, before})),
-        put({local, result}, lists:concat([get({local, result}), get({This, 'START'})])),
-        put({local, result}, lists:concat([get({local, result}), " "])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'START'})])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), " "])),
         lists:foreach(fun(I) ->
             Key = array:get(I, AttributeKeys),
             Value = (get({get({This, otherAttributes}), '$class'})):get(get({This, otherAttributes}), Key),
             case ((Value =/= undefined) andalso ((get({Value, '$class'})):compareTo(Value, get({StringUtil, 'EMPTY_STRING'})) =/= 0)) of
                 true ->
-                put({local, result}, lists:concat([get({local, result}), Key])),
-                put({local, result}, lists:concat([get({local, result}), "=\""])),
-                put({local, result}, lists:concat([get({local, result}), Value])),
-                put({local, result}, lists:concat([get({local, result}), "\" "]));
+                put({local, result}, allbinary_java:string_concat([get({local, result}), Key])),
+                put({local, result}, allbinary_java:string_concat([get({local, result}), "=\""])),
+                put({local, result}, allbinary_java:string_concat([get({local, result}), Value])),
+                put({local, result}, allbinary_java:string_concat([get({local, result}), "\" "]));
                 false -> ok
             end
         end, lists:seq(0, array:size(AttributeKeys) - 1)),
-        put({local, result}, lists:concat([get({local, result}), get({This, 'END'})])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'END'})])),
         Size = (get({get({This, htmlRowsVector}), '$class'})):size(get({This, htmlRowsVector})),
         lists:foreach(fun(I) ->
-            put({local, result}, lists:concat([get({local, result}), (fun(Target_N67964) -> (get({Target_N67964, '$class'})):toString(Target_N67964) end)((get({get({This, htmlRowsVector}), '$class'})):get(get({This, htmlRowsVector}), I))])),
-            put({local, result}, lists:concat([get({local, result}), " "]))
+            put({local, result}, allbinary_java:string_concat([get({local, result}), (fun(Target_N67964) -> (get({Target_N67964, '$class'})):toString(Target_N67964) end)((get({get({This, htmlRowsVector}), '$class'})):get(get({This, htmlRowsVector}), I))])),
+            put({local, result}, allbinary_java:string_concat([get({local, result}), " "]))
         end, lists:seq(0, Size - 1)),
-        put({local, result}, lists:concat([get({local, result}), get({This, 'ENDTAG'})])),
-        put({local, result}, lists:concat([get({local, result}), get({This, 'after'})])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'ENDTAG'})])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'after'})])),
         get({local, result}).
 

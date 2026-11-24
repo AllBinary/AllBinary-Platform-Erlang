@@ -14,8 +14,8 @@
 % package org.allbinary.logic.system.os
 
 -module('OperatingSystems').
+-allbinary_package('org.allbinary.logic.system.os').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'OperatingSystems':new()),
@@ -38,6 +38,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -54,5 +55,5 @@ setUnknownSpecificOSAllowed(This, AUnknownSpecificOSAllowed) when is_boolean(AUn
         put({This, unknownSpecificOSAllowed}, AUnknownSpecificOSAllowed).
 
 getInstance() ->
-        get({'OperatingSystems', instance}).
+        get(allbinary_java:static_key('OperatingSystems', instance)).
 

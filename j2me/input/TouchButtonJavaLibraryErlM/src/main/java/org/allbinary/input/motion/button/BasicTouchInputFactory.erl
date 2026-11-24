@@ -22,8 +22,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('BasicTouchInputFactory').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -31,33 +31,34 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'SPECIAL_BUTTON_SEVEN_TESTING_ONLY'}, undefined),
-    put({This, 'SPECIAL_BUTTON_EIGHT_TESTING_ONLY'}, undefined),
-    put({This, 'SPECIAL_BUTTON_SIX'}, undefined),
-    put({This, 'SPECIAL_BUTTON_FIVE'}, undefined),
-    put({This, 'SPECIAL_BUTTON_FOUR'}, undefined),
-    put({This, 'SPECIAL_BUTTON_THREE'}, undefined),
-    put({This, 'SPECIAL_BUTTON_TWO'}, undefined),
-    put({This, 'SPECIAL_BUTTON_ONE'}, undefined),
-    put({This, 'UP'}, undefined),
-    put({This, 'LEFT'}, undefined),
-    put({This, 'RIGHT'}, undefined),
-    put({This, 'DOWN'}, undefined),
-    put({This, 'NONE'}, undefined),
+    allbinary_java:init_field(This, 'SPECIAL_BUTTON_SEVEN_TESTING_ONLY', undefined),
+    allbinary_java:init_field(This, 'SPECIAL_BUTTON_EIGHT_TESTING_ONLY', undefined),
+    allbinary_java:init_field(This, 'SPECIAL_BUTTON_SIX', undefined),
+    allbinary_java:init_field(This, 'SPECIAL_BUTTON_FIVE', undefined),
+    allbinary_java:init_field(This, 'SPECIAL_BUTTON_FOUR', undefined),
+    allbinary_java:init_field(This, 'SPECIAL_BUTTON_THREE', undefined),
+    allbinary_java:init_field(This, 'SPECIAL_BUTTON_TWO', undefined),
+    allbinary_java:init_field(This, 'SPECIAL_BUTTON_ONE', undefined),
+    allbinary_java:init_field(This, 'UP', undefined),
+    allbinary_java:init_field(This, 'LEFT', undefined),
+    allbinary_java:init_field(This, 'RIGHT', undefined),
+    allbinary_java:init_field(This, 'DOWN', undefined),
+    allbinary_java:init_field(This, 'NONE', undefined),
     put({This, initialized}, false),
     put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 
 getInstance() ->
-        case (get({'BasicTouchInputFactory', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('BasicTouchInputFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'BasicTouchInputFactory', instance}, 'BasicTouchInputFactory':new());
+            put(allbinary_java:static_key('BasicTouchInputFactory', instance), 'BasicTouchInputFactory':new());
             false -> ok
         end,
-        get({'BasicTouchInputFactory', instance}).
+        get(allbinary_java:static_key('BasicTouchInputFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

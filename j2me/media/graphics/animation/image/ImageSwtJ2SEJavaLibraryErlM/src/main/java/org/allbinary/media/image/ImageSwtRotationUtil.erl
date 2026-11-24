@@ -19,10 +19,11 @@
 % import org.eclipse.swt.SWT
 % import org.eclipse.swt.graphics.GC
 % import org.eclipse.swt.graphics.ImageData
+% import org.eclipse.swt.graphics.Image
 
 -module('ImageSwtRotationUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImageSwtRotationUtil':new()),
@@ -39,9 +40,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'ImageSwtRotationUtil', instance}).
+        get(allbinary_java:static_key('ImageSwtRotationUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -108,8 +110,8 @@ createSpriteImage(This, BufferedImageArray) when (is_tuple(BufferedImageArray) o
         put({local, imageData}, (get({FirstBufferedImage, '$class'})):getImageData(FirstBufferedImage)),
         BufferedImage = (get({get({This, imageUtil}), '$class'})):create(get({This, imageUtil}), (get({get({local, imageData}), width}) * get({local, columns})), (get({get({local, imageData}), height}) * get({local, rows}))),
         Gc = 'GC':new(BufferedImage),
-        (get({Gc, '$class'})):setAntialias(Gc, get({'SWT', 'ON'})),
-        (get({Gc, '$class'})):setInterpolation(Gc, get({'SWT', 'HIGH'})),
+        (get({Gc, '$class'})):setAntialias(Gc, get(allbinary_java:static_key('SWT', 'ON'))),
+        (get({Gc, '$class'})):setInterpolation(Gc, get(allbinary_java:static_key('SWT', 'HIGH'))),
         put({local, columnIndex}, 0),
         put({local, rowIndex}, 0),
         put({local, nextBufferedImage}, undefined),

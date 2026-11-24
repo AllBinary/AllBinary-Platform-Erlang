@@ -19,15 +19,18 @@
 % import org.allbinary.logic.util.visitor.VisitorInterface
 
 -module('VisitorFileFilter').
+-allbinary_package('org.allbinary.logic.io.file.filter').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements FileFilter
+-allbinary_implements(['FileFilter']).
 
 init_fields(This) ->
-    put({This, booleanVisitorInterface}, undefined),
+    allbinary_java:init_field(This, booleanVisitorInterface, undefined),
     ok.
 
 
 new(BooleanVisitorInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BooleanVisitorInterface),
@@ -43,5 +46,14 @@ accept(This, File) ->
         (IsFileAcceptable orelse (get({File, '$class'})):isDirectory(File))
 % unreachable Java overload accept(AbFile file) has the same guards as an earlier clause
 .
+
+accept__LFile_2(This, File) ->
+        AbFile = 'FileWrapperUtil':wrapFile(File),
+        IsFileAcceptable = (fun(Target_N65926) -> (get({Target_N65926, '$class'})):booleanValue(Target_N65926) end)(((get({get({This, booleanVisitorInterface}), '$class'})):visit(get({This, booleanVisitorInterface}), AbFile))),
+        (IsFileAcceptable orelse (get({File, '$class'})):isDirectory(File)).
+
+accept__LAbFile_2(This, File) ->
+        IsFileAcceptable = (fun(Target_N66086) -> (get({Target_N66086, '$class'})):booleanValue(Target_N66086) end)(((get({get({This, booleanVisitorInterface}), '$class'})):visit(get({This, booleanVisitorInterface}), File))),
+        (IsFileAcceptable orelse (get({File, '$class'})):isDirectory(File)).
 
 

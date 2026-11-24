@@ -16,8 +16,8 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('MyCommandsFactory').
+-allbinary_package('org.allbinary.graphics.displayable.command').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'MyCommandsFactory':new()),
@@ -25,17 +25,18 @@ static_init() ->
 
 init_fields(This) ->
     put({This, 'NO_COMMAND'}, 'Command':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), (-1), (-1))),
-    put({This, 'GAUGE_CHANGE'}, 'Command':new("GAUGE_CHANGE", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Command', 'ITEM'}), 1)),
-    put({This, 'SET_DISPLAYABLE'}, 'Command':new("Display", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Command', 'SCREEN'}), 2)),
-    put({This, 'PAUSE_COMMAND'}, 'Command':new("Pause", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Command', 'SCREEN'}), 0)),
-    put({This, 'RESUME_COMMAND'}, 'Command':new("Resume", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Command', 'SCREEN'}), 0)),
+    put({This, 'GAUGE_CHANGE'}, 'Command':new("GAUGE_CHANGE", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'ITEM')), 1)),
+    put({This, 'SET_DISPLAYABLE'}, 'Command':new("Display", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 2)),
+    put({This, 'PAUSE_COMMAND'}, 'Command':new("Pause", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 0)),
+    put({This, 'RESUME_COMMAND'}, 'Command':new("Resume", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 0)),
     ok.
 
 
 getInstance() ->
-        get({'MyCommandsFactory', instance}).
+        get(allbinary_java:static_key('MyCommandsFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

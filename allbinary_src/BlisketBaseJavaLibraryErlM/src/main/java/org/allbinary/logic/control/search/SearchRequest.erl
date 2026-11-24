@@ -21,21 +21,24 @@
 % import org.w3c.dom.Node
 
 -module('SearchRequest').
+-allbinary_package('org.allbinary.logic.control.search').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AbContext']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbContext', Function, Arguments).
 
 init_fields(This) ->
-    put({This, xslFile}, undefined),
-    put({This, pageName}, undefined),
-    put({This, contentType}, undefined),
-    put({This, searchParams}, undefined),
-    put({This, storeFront}, undefined),
+    allbinary_java:init_field(This, xslFile, undefined),
+    allbinary_java:init_field(This, pageName, undefined),
+    allbinary_java:init_field(This, contentType, undefined),
+    allbinary_java:init_field(This, searchParams, undefined),
+    allbinary_java:init_field(This, storeFront, undefined),
     ok.
 
 
 new(StoreFront, SearchParams, XslFile, ContentType, PropertiesHashMap, PageContext) when (is_list(XslFile) orelse XslFile =:= undefined), (is_list(ContentType) orelse ContentType =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFront, SearchParams, XslFile, ContentType, PropertiesHashMap, PageContext),
@@ -57,13 +60,19 @@ setParams(This, SearchParams) ->
         put({This, searchParams}, SearchParams).
 
 setXslFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, xslFile}, Value).
+        put({This, xslFile}, Value);
+setXslFile(This, Argument1) ->
+    'AbContext':setXslFile(This, Argument1).
 
 setFileBaseName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, pageName}, Value).
+        put({This, pageName}, Value);
+setFileBaseName(This, Argument1) ->
+    'AbContext':setFileBaseName(This, Argument1).
 
 setContentType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, contentType}, Value).
+        put({This, contentType}, Value);
+setContentType(This, Argument1) ->
+    'AbContext':setContentType(This, Argument1).
 
 getStoreFront(This) ->
         get({This, storeFront}).
@@ -82,5 +91,5 @@ getContentType(This) ->
 
 % throws Exception
 getFileBaseNameNode(This, Document) ->
-        'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'FILENAME'}), (get({This, '$class'})):getFileBaseName(This)).
+        'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('SearchData', 'FILENAME')), (get({This, '$class'})):getFileBaseName(This)).
 

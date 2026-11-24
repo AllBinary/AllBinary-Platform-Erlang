@@ -14,8 +14,8 @@
 % package org.allbinary.game.gd.resource
 
 -module('GDResources').
+-allbinary_package('org.allbinary.game.gd.resource').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'GDResources':new()),
@@ -23,10 +23,11 @@ static_init() ->
 
 init_fields(This) ->
     put({This, resourceStringArray}, array:from_list([])),
-    put({This, currentLayoutRequiredTotal}, 0),
+    allbinary_java:init_field(This, currentLayoutRequiredTotal, 0),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,5 +38,5 @@ new() ->
 
 
 getInstance() ->
-        get({'GDResources', instance}).
+        get(allbinary_java:static_key('GDResources', instance)).
 

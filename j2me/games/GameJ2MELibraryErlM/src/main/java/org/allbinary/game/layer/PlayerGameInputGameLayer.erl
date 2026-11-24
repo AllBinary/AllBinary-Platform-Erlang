@@ -24,18 +24,22 @@
 % import org.allbinary.view.StaticViewPosition
 
 -module('PlayerGameInputGameLayer').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements PlayerGameInputCompositeInterface
+-allbinary_super(['AllBinaryGameLayer']).
+-allbinary_implements(['PlayerGameInputCompositeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryGameLayer', Function, Arguments).
 
 init_fields(This) ->
-    put({This, playerGameInput}, undefined),
+    allbinary_java:init_field(This, playerGameInput, undefined),
     ok.
 
 
 new(PlayerInputId) when is_integer(PlayerInputId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PlayerInputId),

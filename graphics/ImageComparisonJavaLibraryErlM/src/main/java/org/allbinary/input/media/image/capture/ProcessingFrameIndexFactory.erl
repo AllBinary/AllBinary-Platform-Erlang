@@ -14,8 +14,8 @@
 % package org.allbinary.input.media.image.capture
 
 -module('ProcessingFrameIndexFactory').
+-allbinary_package('org.allbinary.input.media.image.capture').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, currentFrame}, 0),
@@ -26,6 +26,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -36,5 +37,5 @@ new() ->
         ok.
 
 next() ->
-        allbinary_java:first(get({'ProcessingFrameIndexFactory', currentFrame}), put({'ProcessingFrameIndexFactory', currentFrame}, get({'ProcessingFrameIndexFactory', currentFrame}) + 1)).
+        allbinary_java:first(get(allbinary_java:static_key('ProcessingFrameIndexFactory', currentFrame)), put(allbinary_java:static_key('ProcessingFrameIndexFactory', currentFrame), get(allbinary_java:static_key('ProcessingFrameIndexFactory', currentFrame)) + 1)).
 

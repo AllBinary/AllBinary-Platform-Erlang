@@ -24,18 +24,21 @@
 % import org.w3c.dom.Node
 
 -module('GenericProfileAction').
+-allbinary_package('org.allbinary.input.automation.module.generic.configuration.profile.actions').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, name}, undefined),
-    put({This, genericProfileActionScript}, undefined),
-    put({This, genericProfileActionJPanel}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, genericProfileActionScript, undefined),
+    allbinary_java:init_field(This, genericProfileActionJPanel, undefined),
     ok.
 
 
 new(GenericProfileActionJPanel, Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GenericProfileActionJPanel, Node),
@@ -43,7 +46,7 @@ new(GenericProfileActionJPanel, Node) ->
 
 '$init'(This, GenericProfileActionJPanel, Node) ->
     init_fields(This),
-        ActionNameNode = 'DomSearchHelper':getNode(get({'GenericProfileActionData', 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)),
+        ActionNameNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('GenericProfileActionData', 'NAME')), (get({Node, '$class'})):getChildNodes(Node)),
         case (ActionNameNode =/= undefined) of
             true ->
             put({This, name}, 'DomNodeHelper':getTextNodeValue(ActionNameNode));
@@ -53,6 +56,7 @@ new(GenericProfileActionJPanel, Node) ->
         (get({This, '$class'})):setGenericProfileActionScript(This, 'GenericProfileActionScript':new(get({This, genericProfileActionJPanel}), Node)).
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
@@ -71,13 +75,13 @@ setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
 
 toHashMap(This) ->
         HashMap = (fun(Target_N66655) -> (get({Target_N66655, '$class'})):createHashMap(Target_N66655) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'GenericProfileActionData', 'NAME'}), get({This, name})),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('GenericProfileActionData', 'NAME')), get({This, name})),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = 'ModDomHelper':createNodeWithValueNodes(Document, get({'GenericProfileActionData', 'NAME'}), (get({This, '$class'})):toHashMap(This)),
+        Node = 'ModDomHelper':createNodeWithValueNodes(Document, get(allbinary_java:static_key('GenericProfileActionData', 'NAME')), (get({This, '$class'})):toHashMap(This)),
         (get({Node, '$class'})):appendChild(Node, (fun(Target_N66946) -> (get({Target_N66946, '$class'})):toXmlNode(Target_N66946, Document) end)((get({This, '$class'})):getGenericProfileActionScript(This))),
         Node.
 

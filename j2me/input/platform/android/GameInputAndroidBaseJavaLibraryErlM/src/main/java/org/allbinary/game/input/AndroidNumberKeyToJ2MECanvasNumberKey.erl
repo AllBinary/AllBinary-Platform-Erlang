@@ -4,8 +4,8 @@
 % import android.view.KeyEvent
 
 -module('AndroidNumberKeyToJ2MECanvasNumberKey').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, androidtoJavaMicroEditionKeyMap}, array:new(17, {default, 0})),
@@ -16,18 +16,19 @@ init_fields(This) ->
 
 
 init() ->
-        put({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}, array:set(get({'KeyEvent', 'KEYCODE_0'}), get({'Canvas', 'KEY_NUM0'}), get({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}))),
-        put({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}, array:set(get({'KeyEvent', 'KEYCODE_1'}), get({'Canvas', 'KEY_NUM1'}), get({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}))),
-        put({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}, array:set(get({'KeyEvent', 'KEYCODE_2'}), get({'Canvas', 'KEY_NUM2'}), get({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}))),
-        put({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}, array:set(get({'KeyEvent', 'KEYCODE_3'}), get({'Canvas', 'KEY_NUM3'}), get({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}))),
-        put({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}, array:set(get({'KeyEvent', 'KEYCODE_4'}), get({'Canvas', 'KEY_NUM4'}), get({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}))),
-        put({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}, array:set(get({'KeyEvent', 'KEYCODE_5'}), get({'Canvas', 'KEY_NUM5'}), get({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}))),
-        put({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}, array:set(get({'KeyEvent', 'KEYCODE_6'}), get({'Canvas', 'KEY_NUM6'}), get({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}))),
-        put({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}, array:set(get({'KeyEvent', 'KEYCODE_7'}), get({'Canvas', 'KEY_NUM7'}), get({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}))),
-        put({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}, array:set(get({'KeyEvent', 'KEYCODE_8'}), get({'Canvas', 'KEY_NUM8'}), get({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}))),
-        put({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}, array:set(get({'KeyEvent', 'KEYCODE_9'}), get({'Canvas', 'KEY_NUM9'}), get({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}))).
+        put(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap), array:set(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_0')), get(allbinary_java:static_key('Canvas', 'KEY_NUM0')), get(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap)))),
+        put(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap), array:set(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_1')), get(allbinary_java:static_key('Canvas', 'KEY_NUM1')), get(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap)))),
+        put(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap), array:set(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_2')), get(allbinary_java:static_key('Canvas', 'KEY_NUM2')), get(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap)))),
+        put(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap), array:set(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_3')), get(allbinary_java:static_key('Canvas', 'KEY_NUM3')), get(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap)))),
+        put(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap), array:set(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_4')), get(allbinary_java:static_key('Canvas', 'KEY_NUM4')), get(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap)))),
+        put(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap), array:set(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_5')), get(allbinary_java:static_key('Canvas', 'KEY_NUM5')), get(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap)))),
+        put(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap), array:set(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_6')), get(allbinary_java:static_key('Canvas', 'KEY_NUM6')), get(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap)))),
+        put(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap), array:set(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_7')), get(allbinary_java:static_key('Canvas', 'KEY_NUM7')), get(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap)))),
+        put(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap), array:set(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_8')), get(allbinary_java:static_key('Canvas', 'KEY_NUM8')), get(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap)))),
+        put(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap), array:set(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_9')), get(allbinary_java:static_key('Canvas', 'KEY_NUM9')), get(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap)))).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,9 +40,9 @@ new() ->
 
 getKey(Key) when is_integer(Key) ->
         try
-        case (Key < array:size(get({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap}))) of
+        case (Key < array:size(get(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap)))) of
             true ->
-            Value = array:get(Key, get({'AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap})),
+            Value = array:get(Key, get(allbinary_java:static_key('AndroidNumberKeyToJ2MECanvasNumberKey', androidtoJavaMicroEditionKeyMap))),
             case (Value =/= 0) of
                 true ->
                 throw({'$return', Value});

@@ -17,22 +17,23 @@
 % import org.allbinary.game.layer.waypoint.WaypointLayer
 
 -module('PrimaryWaypointHelper').
+-allbinary_package('org.allbinary.game.input.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PrimaryWaypointHelper':new()),
     ok.
 
 init_fields(This) ->
-    put({This, waypointLayer}, get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'})),
+    put({This, waypointLayer}, get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
     ok.
 
 
 getInstance() ->
-        get({'PrimaryWaypointHelper', instance}).
+        get(allbinary_java:static_key('PrimaryWaypointHelper', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

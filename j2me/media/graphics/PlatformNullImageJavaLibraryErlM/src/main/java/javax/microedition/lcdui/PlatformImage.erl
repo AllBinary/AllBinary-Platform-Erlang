@@ -15,12 +15,14 @@
 % import org.allbinary.logic.NullUtil
 
 -module('PlatformImage').
+-allbinary_package('javax.microedition.lcdui').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -31,7 +33,7 @@ new() ->
 
 
 getImage(This, GraphicsSurface2) ->
-        get({'NullImage', 'NULL_IMAGE'}).
+        get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')).
 
 getSurfaceWidth(This, GraphicsSurface2, Width) when is_integer(Width) ->
         Width.

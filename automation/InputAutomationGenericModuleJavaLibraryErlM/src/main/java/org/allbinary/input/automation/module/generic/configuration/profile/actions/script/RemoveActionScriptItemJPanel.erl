@@ -16,22 +16,30 @@
 % import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction
 % import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel
 % import org.allbinary.logic.communication.log.LogUtil
+% import java.awt.GridLayout
+% import java.awt.Panel
+% import java.awt.event.ActionEvent
+% import java.awt.event.ActionListener
+% import javax.swing.JButton
 
 -module('RemoveActionScriptItemJPanel').
+-allbinary_package('org.allbinary.input.automation.module.generic.configuration.profile.actions.script').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Panel']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Panel', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, genericProfileActionJPanel}, undefined),
-    put({This, profileActionScriptConditionInterface}, undefined),
-    put({This, removeJButton}, undefined),
+    allbinary_java:init_field(This, genericProfileActionJPanel, undefined),
+    allbinary_java:init_field(This, profileActionScriptConditionInterface, undefined),
+    allbinary_java:init_field(This, removeJButton, undefined),
     ok.
 
 
 new(GenericProfileActionJPanel, ProfileActionScriptConditionInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GenericProfileActionJPanel, ProfileActionScriptConditionInterface),
@@ -62,7 +70,7 @@ removeJButtonActionPerformed(This, Evt) ->
             throw({'$return', ok});
             false -> ok
         end,
-        (fun(Target_N66546) -> (get({Target_N66546, '$class'})):removeCondition(Target_N66546, get({This, profileActionScriptConditionInterface})) end)((get({GenericProfileAction, '$class'})):getGenericProfileActionScript(GenericProfileAction)),
+        (fun(Target_N66560) -> (get({Target_N66560, '$class'})):removeCondition(Target_N66560, get({This, profileActionScriptConditionInterface})) end)((get({GenericProfileAction, '$class'})):getGenericProfileActionScript(GenericProfileAction)),
         (get({get({This, genericProfileActionJPanel}), '$class'})):updateProfileActionUI(get({This, genericProfileActionJPanel}))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

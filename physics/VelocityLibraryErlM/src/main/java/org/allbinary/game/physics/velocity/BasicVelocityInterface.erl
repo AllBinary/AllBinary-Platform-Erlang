@@ -17,6 +17,7 @@
 % import org.allbinary.math.Angle
 
 -module('BasicVelocityInterface').
+-allbinary_package('org.allbinary.game.physics.velocity').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

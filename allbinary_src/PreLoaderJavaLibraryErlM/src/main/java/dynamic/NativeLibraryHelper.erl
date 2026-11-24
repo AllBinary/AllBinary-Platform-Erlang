@@ -14,14 +14,16 @@
 % package dynamic
 
 -module('NativeLibraryHelper').
+-allbinary_package('dynamic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, library}, undefined),
+    allbinary_java:init_field(This, library, undefined),
     ok.
 
 
 new(Library) when (is_list(Library) orelse Library =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Library),

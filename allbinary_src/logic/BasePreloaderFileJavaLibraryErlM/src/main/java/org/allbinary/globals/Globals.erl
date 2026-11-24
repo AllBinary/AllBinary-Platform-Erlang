@@ -20,8 +20,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('Globals').
+-allbinary_package('org.allbinary.globals').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'Globals':new()),
@@ -33,9 +33,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'Globals', instance}).
+        get(allbinary_java:static_key('Globals', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -49,7 +50,7 @@ init(This, ClassLoader, PathString) when (is_list(PathString) orelse PathString 
         CommonStrings = 'CommonStrings':getInstance(),
         AppUrlGlobals = 'AppUrlGlobals':new(),
         (get({AppUrlGlobals, '$class'})):setWebappPath(AppUrlGlobals, PathString),
-        (get({get({'Globals', 'URLGLOBALS'}), '$class'})):init(get({'Globals', 'URLGLOBALS'}), AppUrlGlobals),
+        'URLGLOBALS':init(AppUrlGlobals),
         'WebappClassLoaderInfo':setLoader(ClassLoader),
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, "Setting Up AllBinary System Configuration Args: "),
@@ -66,12 +67,12 @@ init(This, ClassLoader, PathString) when (is_list(PathString) orelse PathString 
             (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'EQUALS'})),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'Globals', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'Globals', 'URLGLOBALS'}))),
+            (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({CommonStrings, 'INIT'}));
             false -> ok
         end,
         (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
         (get({StringBuffer, '$class'})):append(StringBuffer, "Webapp Path Set To: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'Globals', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'Globals', 'URLGLOBALS'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({CommonStrings, 'INIT'})).
 

@@ -15,7 +15,9 @@
 % import org.mapeditor.core.TiledMap
 
 -module('AllAnimationsEverywhereTileMapPlacementVisitor').
+-allbinary_package('org.allbinary.game.behavior.topview.placement').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TileMapPlacementVisitor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TileMapPlacementVisitor', Function, Arguments).
@@ -24,6 +26,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -47,5 +50,7 @@ visit(This, LastMap, MapData) when (is_tuple(MapData) orelse MapData =:= undefin
                 array:set(Index, array:set((Index2 + 5), 81, array:get(Index, MapData)), MapData),
                 array:set(Index, array:set((Index2 + 6), 97, array:get(Index, MapData)), MapData)
             end, lists:seq(0, Size2 - 1, 7))
-        end, lists:seq(0, Size - 1)).
+        end, lists:seq(0, Size - 1));
+visit(This, Argument1, Argument2) ->
+    'TileMapPlacementVisitor':visit(This, Argument1, Argument2).
 

@@ -15,11 +15,11 @@
 % import java.io.ByteArrayOutputStream
 
 -module('ExceptionUtil').
+-allbinary_package('org.allbinary.logic.java.exception').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
-    put({?MODULE, instance}, {'ExceptionUtil'}),
+    put({?MODULE, instance}, 'ExceptionUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -29,9 +29,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'ExceptionUtil', instance}).
+        get(allbinary_java:static_key('ExceptionUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,15 +43,8 @@ new() ->
         ok.
 
 getStackTrace(This, E) ->
-        try
         Bs = 'ByteArrayOutputStream':new(),
         io:format("~p~n", [E]),
         Output = (get({Bs, '$class'})):toString(Bs),
-        case (Output =/= undefined) of
-            true ->
-            throw({'$return', allbinary_java:to_string(Output)});
-            false -> ok
-        end,
-        get({This, 'NONE'})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        allbinary_java:to_string(Output).
 

@@ -26,16 +26,18 @@
 % import org.allbinary.util.ABHashtable
 
 -module('ClientInformation').
+-allbinary_package('org.allbinary.logic.system.security.licensing').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AbeClientInformationInterface
+-allbinary_implements(['AbeClientInformationInterface']).
 
 init_fields(This) ->
-    put({This, operatingSystemInterface}, get({'NoOperatingSystem', 'NO_OPERATING_SYSTEM'})),
+    put({This, operatingSystemInterface}, get(allbinary_java:static_key('NoOperatingSystem', 'NO_OPERATING_SYSTEM'))),
     put({This, tsUtil}, 'TsUtil':getInstance()),
-    put({This, name}, undefined),
-    put({This, shortName}, undefined),
-    put({This, version}, undefined),
-    put({This, specialName}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, shortName, undefined),
+    allbinary_java:init_field(This, version, undefined),
+    allbinary_java:init_field(This, specialName, undefined),
     put({This, hardSale}, true),
     put({This, licenseId}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     put({This, licenseServers}, (fun(Target_N66284) -> (get({Target_N66284, '$class'})):getImmutableInstance(Target_N66284) end)('BasicArrayListUtil':getInstance())),
@@ -43,6 +45,7 @@ init_fields(This) ->
 
 
 new(Name, Version, SpecialName, ShortName) when (is_list(Name) orelse Name =:= undefined), (is_list(Version) orelse Version =:= undefined), (is_list(SpecialName) orelse SpecialName =:= undefined), (is_list(ShortName) orelse ShortName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Version, SpecialName, ShortName),

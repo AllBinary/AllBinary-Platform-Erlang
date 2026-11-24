@@ -21,21 +21,24 @@
 % import org.allbinary.util.EnumerationUtil
 
 -module('BasicPlatormGeographicMapCellTypeFactory').
+-allbinary_package('org.allbinary.media.graphics.geography.map.platform').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GeographicMapCellTypeFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GeographicMapCellTypeFactory', Function, Arguments).
 
 init_fields(This) ->
     put({This, enumerationUtil}, 'EnumerationUtil':getInstance()),
-    put({This, 'BLOCK_CELL_TYPE'}, undefined),
-    put({This, 'JUMP_THRU_CELL_TYPE'}, undefined),
-    put({This, 'LADDER_CELL_TYPE'}, undefined),
-    put({This, maxTileId}, 0),
+    allbinary_java:init_field(This, 'BLOCK_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'JUMP_THRU_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'LADDER_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, maxTileId, 0),
     ok.
 
 
 new(TileTypeToTileIdsMap, MaxTileId) when is_integer(MaxTileId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TileTypeToTileIdsMap, MaxTileId),

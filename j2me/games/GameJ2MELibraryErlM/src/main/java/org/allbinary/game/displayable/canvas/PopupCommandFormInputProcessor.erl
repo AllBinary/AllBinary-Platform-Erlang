@@ -18,7 +18,9 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('PopupCommandFormInputProcessor').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CommandFormInputProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CommandFormInputProcessor', Function, Arguments).
@@ -28,6 +30,7 @@ init_fields(This) ->
 
 
 new(GameKeyEventList, PlayerInputId, GameCanvas, Form, PopupMenuInputProcessor) when is_integer(PlayerInputId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameKeyEventList, PlayerInputId, GameCanvas, Form, PopupMenuInputProcessor),
@@ -38,7 +41,9 @@ new(GameKeyEventList, PlayerInputId, GameCanvas, Form, PopupMenuInputProcessor) 
 
 % throws Exception
 processInput(This, Key) when is_integer(Key) ->
-        'CommandFormInputProcessor':processInput(This, Key).
+        'CommandFormInputProcessor':processInput(This, Key);
+processInput(This, Argument1) ->
+    'CommandFormInputProcessor':processInput(This, Argument1).
 
 % throws Exception
 processMotionInput(This, MotionGestureEvent) ->

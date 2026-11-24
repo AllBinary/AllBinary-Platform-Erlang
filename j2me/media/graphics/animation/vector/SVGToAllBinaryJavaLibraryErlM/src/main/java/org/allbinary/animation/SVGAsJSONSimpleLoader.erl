@@ -24,8 +24,8 @@
 % import org.json.me.JSONObject
 
 -module('SVGAsJSONSimpleLoader').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'SVGAsJSONSimpleLoader':new()),
@@ -54,6 +54,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -64,7 +65,7 @@ new() ->
 
 
 getInstance() ->
-        get({'SVGAsJSONSimpleLoader', instance}).
+        get(allbinary_java:static_key('SVGAsJSONSimpleLoader', instance)).
 
 % throws Exception
 load(This, SvgAsJson) when (is_list(SvgAsJson) orelse SvgAsJson =:= undefined) ->
@@ -100,7 +101,7 @@ load(This, SvgAsJson) when (is_list(SvgAsJson) orelse SvgAsJson =:= undefined) -
                 end
                 end
             end, lists:seq(0, Size - 1)),
-            (get({This, '$class'})):toPoints(This, PointVector)
+            throw({'$return', (get({This, '$class'})):toPoints(This, PointVector)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error({'IllegalArgumentException', get({This, 'ERROR_PARSE_SVG_JSON'}), E})
         end
@@ -146,7 +147,7 @@ addCircle(This, PointVector, Circle) ->
         Cy = (get({This, '$class'})):readInt(This, Circle, get({This, 'KEY_CY'})),
         Radius = (get({This, '$class'})):readInt(This, Circle, get({This, 'KEY_R'})),
         lists:foreach(fun(Index) ->
-            Angle = ((((get({'Math', 'PI'}) * 2.0) * Index)) / get({This, 'CIRCLE_SEGMENTS'})),
+            Angle = ((((get(allbinary_java:static_key('Math', 'PI')) * 2.0) * Index)) / get({This, 'CIRCLE_SEGMENTS'})),
             X = trunc(erlang:round((Cx + ((math:cos(Angle) * Radius))))),
             Y = trunc(erlang:round((Cy + ((math:sin(Angle) * Radius))))),
             (get({This, '$class'})):addPoint(This, PointVector, X, Y)
@@ -177,7 +178,7 @@ readInt(This, AnyType, Key) when (is_list(Key) orelse Key =:= undefined) ->
         Value = (get({AnyType, '$class'})):get(AnyType, Key),
         case (Value =:= undefined) of
             true ->
-            erlang:error({'IllegalArgumentException', lists:concat([get({This, 'ERROR_MISSING_KEY_PREFIX'}), Key])});
+            erlang:error({'IllegalArgumentException', allbinary_java:string_concat([get({This, 'ERROR_MISSING_KEY_PREFIX'}), Key])});
             false -> ok
         end,
         (get({This, '$class'})):toInt(This, Value, Key).
@@ -209,7 +210,7 @@ toInt(This, Value, Key) when (is_list(Key) orelse Key =:= undefined) ->
             throw({'$return', trunc(erlang:round(list_to_float(Value)))});
             false -> ok
         end,
-        erlang:error({'IllegalArgumentException', lists:concat([get({This, 'ERROR_INVALID_NUMBER_PREFIX'}), Key])})
+        erlang:error({'IllegalArgumentException', allbinary_java:string_concat([get({This, 'ERROR_INVALID_NUMBER_PREFIX'}), Key])})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 asObject(This, Value, Name) when (is_list(Name) orelse Name =:= undefined) ->
@@ -219,7 +220,7 @@ asObject(This, Value, Name) when (is_list(Name) orelse Name =:= undefined) ->
             throw({'$return', Value});
             false -> ok
         end,
-        erlang:error({'IllegalArgumentException', lists:concat([get({This, 'ERROR_EXPECTED_OBJECT_PREFIX'}), Name])})
+        erlang:error({'IllegalArgumentException', allbinary_java:string_concat([get({This, 'ERROR_EXPECTED_OBJECT_PREFIX'}), Name])})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toPoints(This, PointVector) ->
@@ -239,7 +240,7 @@ toPoints(This, PointVector) ->
 
 % throws Exception
 main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
-        SvgAsJson = lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat(["{\"svg\": {\n", "    \"rect\": {\n"]), "        \"width\": 20,\n"]), "        \"fill\": \"#008c00\",\n"]), "        \"height\": 20\n"]), "    },\n"]), "    \"xmlns\": \"http://www.w3.org/2000/svg\",\n"]), "    \"width\": 20,\n"]), "    \"height\": 20\n"]), "}}\n"]),
+        SvgAsJson = allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["{\"svg\": {\n", "    \"rect\": {\n"]), "        \"width\": 20,\n"]), "        \"fill\": \"#008c00\",\n"]), "        \"height\": 20\n"]), "    },\n"]), "    \"xmlns\": \"http://www.w3.org/2000/svg\",\n"]), "    \"width\": 20,\n"]), "    \"height\": 20\n"]), "}}\n"]),
         Points = (fun(Target_N72193) -> (get({Target_N72193, '$class'})):load(Target_N72193, SvgAsJson) end)('SVGAsJSONSimpleLoader':getInstance()),
         StringBuilder = 'StringMaker':new(),
         Size = array:size(Points),

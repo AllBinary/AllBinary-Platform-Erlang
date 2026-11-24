@@ -20,44 +20,48 @@
 % import org.allbinary.string.CommonSeps
 % import org.allbinary.util.BasicArrayList
 % import org.allbinary.util.BasicArrayListD
+% import org.allbinary.globals.URLGLOBALS
 
 -module('BasicStoreFront').
+-allbinary_package('org.allbinary.business.context.modules.storefronts').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements BasicStoreFrontInterface
+-allbinary_implements(['BasicStoreFrontInterface']).
 
 init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, userName}, undefined),
-    put({This, basketName}, undefined),
-    put({This, homeHostName}, undefined),
-    put({This, homeHostNamePath}, undefined),
-    put({This, hostName}, undefined),
-    put({This, hostNamePath}, undefined),
-    put({This, testHomeHostName}, undefined),
-    put({This, testHomeHostNamePath}, undefined),
-    put({This, testHostName}, undefined),
-    put({This, testHostNamePath}, undefined),
-    put({This, imagePath}, undefined),
-    put({This, staticPath}, undefined),
-    put({This, categoryPath}, undefined),
-    put({This, inventoryControl}, undefined),
-    put({This, subStores}, undefined),
-    put({This, tagLocation}, undefined),
-    put({This, packageLocation}, undefined),
-    put({This, ftp}, undefined),
-    put({This, ftpPath}, undefined),
-    put({This, ftpUserName}, undefined),
-    put({This, ftpPassword}, undefined),
-    put({This, testFtp}, undefined),
-    put({This, testFtpPath}, undefined),
-    put({This, testFtpUserName}, undefined),
-    put({This, testFtpPassword}, undefined),
-    put({This, timeCreated}, undefined),
-    put({This, lastModified}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, userName, undefined),
+    allbinary_java:init_field(This, basketName, undefined),
+    allbinary_java:init_field(This, homeHostName, undefined),
+    allbinary_java:init_field(This, homeHostNamePath, undefined),
+    allbinary_java:init_field(This, hostName, undefined),
+    allbinary_java:init_field(This, hostNamePath, undefined),
+    allbinary_java:init_field(This, testHomeHostName, undefined),
+    allbinary_java:init_field(This, testHomeHostNamePath, undefined),
+    allbinary_java:init_field(This, testHostName, undefined),
+    allbinary_java:init_field(This, testHostNamePath, undefined),
+    allbinary_java:init_field(This, imagePath, undefined),
+    allbinary_java:init_field(This, staticPath, undefined),
+    allbinary_java:init_field(This, categoryPath, undefined),
+    allbinary_java:init_field(This, inventoryControl, undefined),
+    allbinary_java:init_field(This, subStores, undefined),
+    allbinary_java:init_field(This, tagLocation, undefined),
+    allbinary_java:init_field(This, packageLocation, undefined),
+    allbinary_java:init_field(This, ftp, undefined),
+    allbinary_java:init_field(This, ftpPath, undefined),
+    allbinary_java:init_field(This, ftpUserName, undefined),
+    allbinary_java:init_field(This, ftpPassword, undefined),
+    allbinary_java:init_field(This, testFtp, undefined),
+    allbinary_java:init_field(This, testFtpPath, undefined),
+    allbinary_java:init_field(This, testFtpUserName, undefined),
+    allbinary_java:init_field(This, testFtpPassword, undefined),
+    allbinary_java:init_field(This, timeCreated, undefined),
+    allbinary_java:init_field(This, lastModified, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -68,6 +72,7 @@ new() ->
         ok.
 
 new(StoreHashMap) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, StoreHashMap),
@@ -77,7 +82,7 @@ new(StoreHashMap) ->
     init_fields(This),
         StoreFrontData = 'StoreFrontData':getInstance(),
         put({This, name}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'NAME'}))),
-        put({This, userName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({'UserData', 'USERNAME'}))),
+        put({This, userName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get(allbinary_java:static_key('UserData', 'USERNAME')))),
         put({This, basketName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'NAME'}))),
         put({This, homeHostName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'HOMEHOSTNAME'}))),
         put({This, homeHostNamePath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'HOMEHOSTNAMEPATH'}))),
@@ -106,11 +111,11 @@ new(StoreHashMap) ->
         put({This, lastModified}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({'EntryData':getInstance(), 'LASTMODIFIED'}))).
 
 getTestHtmlPath(This) ->
-        ((get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):getTestHtmlPath(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) + (get({This, '$class'})):getCurrentHostNamePath(This)).
+        ('URLGLOBALS':getTestHtmlPath() + (get({This, '$class'})):getCurrentHostNamePath(This)).
 
 getCurrentHostName(This) ->
         put({local, location}, undefined),
-        case (get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):isTestingMode(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) of
+        case 'URLGLOBALS':isTestingMode() of
             true ->
             put({local, location}, (get({This, '$class'})):getTestHostName(This));
             false ->
@@ -120,7 +125,7 @@ getCurrentHostName(This) ->
 
 getCurrentHostNamePath(This) ->
         put({local, location}, undefined),
-        case (get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):isTestingMode(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) of
+        case 'URLGLOBALS':isTestingMode() of
             true ->
             put({local, location}, (get({This, '$class'})):getTestHostNamePath(This));
             false ->
@@ -130,7 +135,7 @@ getCurrentHostNamePath(This) ->
 
 getCurrentHomeHostName(This) ->
         put({local, location}, undefined),
-        case (get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):isTestingMode(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) of
+        case 'URLGLOBALS':isTestingMode() of
             true ->
             put({local, location}, (get({This, '$class'})):getTestHomeHostName(This));
             false ->
@@ -140,7 +145,7 @@ getCurrentHomeHostName(This) ->
 
 getCurrentHomeHostNamePath(This) ->
         put({local, location}, undefined),
-        case (get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):isTestingMode(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) of
+        case 'URLGLOBALS':isTestingMode() of
             true ->
             put({local, location}, (get({This, '$class'})):getTestHomeHostNamePath(This));
             false ->
@@ -193,12 +198,14 @@ getInventoryControl(This) ->
 % throws Exception
 getSubStores(This) ->
         try
+        try
             Tokenizer = 'Tokenizer':new(get({'CommonSeps':getInstance(), 'SEMICOLON'})),
             SubStoreVector = (get({Tokenizer, '$class'})):getTokensFromString(Tokenizer, get({This, subStores}), 'BasicArrayListD':new()),
-            SubStoreVector
+            throw({'$return', SubStoreVector})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getTagLocation(This) ->
         get({This, tagLocation}).

@@ -24,6 +24,7 @@
 % import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('AbResponseHandler').
+-allbinary_package('org.allbinary.logic.communication.http.request').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -32,6 +33,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,14 +47,14 @@ new() ->
 sendJspTagRedirect(PageContext, E) ->
         LogUtil = 'LogUtil':getInstance(),
         try
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'JSPTAGERROR'})) of
+            case (fun(Target_N66020) -> (get({Target_N66020, '$class'})):contains(Target_N66020, get({'LogConfigTypeFactory':getInstance(), 'JSPTAGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({LogUtil, '$class'})):put(LogUtil, "Jsp Tag Exception", "AbResponseHandler", "sendJspRedirect()", E);
                 false -> ok
             end,
-            'AbResponseHandler':sendRedirect(PageContext, get({(get({get({'AbResponseHandler', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'AbResponseHandler', 'FREEBLISKET_PATH_GLOBALS'})), 'ERRORPAGE'}))
+            'AbResponseHandler':sendRedirect(PageContext, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'ERRORPAGE'}))
         catch _:E2 when E2 =/= '$break', E2 =/= '$continue', (not is_tuple(E2) orelse element(1, E2) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'LICENSINGERROR'})) of
+            case (fun(Target_N66192) -> (get({Target_N66192, '$class'})):contains(Target_N66192, get({'LogConfigTypeFactory':getInstance(), 'LICENSINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({LogUtil, '$class'})):put(LogUtil, "Exception in Redirect Handling", "AbResponseHandler", "sendJspRedirect", E);
                 false -> ok
@@ -64,14 +66,14 @@ sendJspTagRedirect(PageContext, E) ->
 sendServletRedirect(PageContext, E) ->
         LogUtil = 'LogUtil':getInstance(),
         try
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'JSPTAGERROR'})) of
+            case (fun(Target_N66484) -> (get({Target_N66484, '$class'})):contains(Target_N66484, get({'LogConfigTypeFactory':getInstance(), 'JSPTAGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({LogUtil, '$class'})):put(LogUtil, "Jsp Tag Exception", "AbResponseHandler", "sendJspRedirect()", E);
                 false -> ok
             end,
-            'AbResponseHandler':sendRedirect(PageContext, get({(get({get({'AbResponseHandler', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'AbResponseHandler', 'FREEBLISKET_PATH_GLOBALS'})), 'ERRORPAGE'}))
+            'AbResponseHandler':sendRedirect(PageContext, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'ERRORPAGE'}))
         catch _:E2 when E2 =/= '$break', E2 =/= '$continue', (not is_tuple(E2) orelse element(1, E2) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'LICENSINGERROR'})) of
+            case (fun(Target_N66656) -> (get({Target_N66656, '$class'})):contains(Target_N66656, get({'LogConfigTypeFactory':getInstance(), 'LICENSINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({LogUtil, '$class'})):put(LogUtil, "Exception in Redirect Handling", "AbResponseHandler", "sendJspRedirect", E);
                 false -> ok
@@ -83,14 +85,14 @@ sendServletRedirect(PageContext, E) ->
 sendJspTagLicensingRedirect(PageContext, E) ->
         LogUtil = 'LogUtil':getInstance(),
         try
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'JSPTAGERROR'})) of
+            case (fun(Target_N66948) -> (get({Target_N66948, '$class'})):contains(Target_N66948, get({'LogConfigTypeFactory':getInstance(), 'JSPTAGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({LogUtil, '$class'})):put(LogUtil, "Licensing Exception", "AbResponseHandler", "sendJspTagLicensingRedirect()", E);
                 false -> ok
             end,
-            'AbResponseHandler':sendRedirect(PageContext, get({(get({get({'AbResponseHandler', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'AbResponseHandler', 'FREEBLISKET_PATH_GLOBALS'})), 'LICENSEERRORPAGE'}))
+            'AbResponseHandler':sendRedirect(PageContext, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'LICENSEERRORPAGE'}))
         catch _:E2 when E2 =/= '$break', E2 =/= '$continue', (not is_tuple(E2) orelse element(1, E2) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'LICENSINGERROR'})) of
+            case (fun(Target_N67120) -> (get({Target_N67120, '$class'})):contains(Target_N67120, get({'LogConfigTypeFactory':getInstance(), 'LICENSINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({LogUtil, '$class'})):put(LogUtil, "Exception in Redirect Handling", "AbResponseHandler", "sendJspTagLicensingRedirect", E);
                 false -> ok
@@ -102,14 +104,14 @@ sendJspTagLicensingRedirect(PageContext, E) ->
 sendServletLicensingRedirect(PageContext, E) ->
         LogUtil = 'LogUtil':getInstance(),
         try
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'JSPTAGERROR'})) of
+            case (fun(Target_N67412) -> (get({Target_N67412, '$class'})):contains(Target_N67412, get({'LogConfigTypeFactory':getInstance(), 'JSPTAGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({LogUtil, '$class'})):put(LogUtil, "Licensing Exception", "AbResponseHandler", "sendServletLicensingRedirect()", E);
                 false -> ok
             end,
-            'AbResponseHandler':sendRedirect(PageContext, get({(get({get({'AbResponseHandler', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'AbResponseHandler', 'FREEBLISKET_PATH_GLOBALS'})), 'LICENSEERRORPAGE'}))
+            'AbResponseHandler':sendRedirect(PageContext, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'LICENSEERRORPAGE'}))
         catch _:E2 when E2 =/= '$break', E2 =/= '$continue', (not is_tuple(E2) orelse element(1, E2) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'LICENSINGERROR'})) of
+            case (fun(Target_N67584) -> (get({Target_N67584, '$class'})):contains(Target_N67584, get({'LogConfigTypeFactory':getInstance(), 'LICENSINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({LogUtil, '$class'})):put(LogUtil, "Exception in Redirect Handling", "AbResponseHandler", "sendServletLicensingRedirect", E);
                 false -> ok
@@ -129,7 +131,7 @@ sendRedirect(PageContext, Page) when (is_list(Page) orelse Page =:= undefined) -
             try
                 (get({RequestDispatcher, '$class'})):forward(RequestDispatcher, Request, Response)
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (fun(Target_N68086) -> (get({Target_N68086, '$class'})):print(Target_N68086, lists:concat(["Error: ", Page])) end)((get({PageContext, '$class'})):getOut(PageContext))
+                (fun(Target_N68086) -> (get({Target_N68086, '$class'})):print(Target_N68086, allbinary_java:string_concat(["Error: ", Page])) end)((get({PageContext, '$class'})):getOut(PageContext))
             end
         end.
 

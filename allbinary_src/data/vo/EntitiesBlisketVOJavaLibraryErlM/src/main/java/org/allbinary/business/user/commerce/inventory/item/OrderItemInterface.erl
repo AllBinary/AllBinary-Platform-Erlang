@@ -15,7 +15,9 @@
 % import org.allbinary.business.user.address.StreetAddress
 
 -module('OrderItemInterface').
+-allbinary_package('org.allbinary.business.user.commerce.inventory.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ItemInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

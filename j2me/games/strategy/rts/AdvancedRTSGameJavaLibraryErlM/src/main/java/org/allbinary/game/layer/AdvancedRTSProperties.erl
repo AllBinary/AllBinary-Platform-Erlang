@@ -22,23 +22,25 @@
 % import org.allbinary.media.AllBinaryVibrationME
 
 -module('AdvancedRTSProperties').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, shakeListener}, undefined),
-    put({This, vibration}, undefined),
-    put({This, duration}, 0),
-    put({This, waypointBehaviorBase}, undefined),
+    allbinary_java:init_field(This, shakeListener, undefined),
+    allbinary_java:init_field(This, vibration, undefined),
+    allbinary_java:init_field(This, duration, 0),
+    allbinary_java:init_field(This, waypointBehaviorBase, undefined),
     ok.
 
 
 createPropertiesSimulated() ->
-        'AdvancedRTSProperties':new(get({'NoShakeAnimationListener', 'NO_SHAKE_ANIMATION_LISTENER'}), get({'AllBinaryNoVibration', 'NO_VIBRATION'}), 0, 'WaypointBehaviorBase':new()).
+        'AdvancedRTSProperties':new(get(allbinary_java:static_key('NoShakeAnimationListener', 'NO_SHAKE_ANIMATION_LISTENER')), get(allbinary_java:static_key('AllBinaryNoVibration', 'NO_VIBRATION')), 0, 'WaypointBehaviorBase':new()).
 
 createProperties() ->
         'AdvancedRTSProperties':new('ShakeAnimationListenerFactory':getInstance(), 'AllBinaryVibration':getInstance(), ((fun(Target_N65988) -> (get({Target_N65988, '$class'})):intValue(Target_N65988) end)((fun(Target_N65995) -> (get({Target_N65995, '$class'})):getValue(Target_N65995) end)(get({'GameConfigurationCentral':getInstance(), 'VIBRATION'}))) * 100), 'WaypointBehaviorBase':new()).
 
 new(ShakeListener, Vibration, Duration, WaypointBehaviorBase) when is_integer(Duration) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ShakeListener, Vibration, Duration, WaypointBehaviorBase),

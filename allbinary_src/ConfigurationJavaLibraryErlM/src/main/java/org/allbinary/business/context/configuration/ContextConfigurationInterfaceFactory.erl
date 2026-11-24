@@ -20,8 +20,8 @@
 % import org.w3c.dom.Node
 
 -module('ContextConfigurationInterfaceFactory').
+-allbinary_package('org.allbinary.business.context.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ContextConfigurationInterfaceFactory':new()),
@@ -32,9 +32,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'ContextConfigurationInterfaceFactory', instance}).
+        get(allbinary_java:static_key('ContextConfigurationInterfaceFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

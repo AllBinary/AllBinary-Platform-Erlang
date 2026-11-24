@@ -17,19 +17,20 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('OpenGLImageSpecificFactory').
+-allbinary_package('org.allbinary.image.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'OpenGLImageSpecificFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, imageFactory}, get({'OpenGLImageFactory', 'NULL_OPENGL_IMAGE_FACTORY'})),
+    put({This, imageFactory}, get(allbinary_java:static_key('OpenGLImageFactory', 'NULL_OPENGL_IMAGE_FACTORY'))),
     put({This, updating}, false),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,7 +41,7 @@ new() ->
 
 
 getInstance() ->
-        get({'OpenGLImageSpecificFactory', instance}).
+        get(allbinary_java:static_key('OpenGLImageSpecificFactory', instance)).
 
 setImageFactory(This, ImageFactory) ->
         put({This, imageFactory}, ImageFactory),

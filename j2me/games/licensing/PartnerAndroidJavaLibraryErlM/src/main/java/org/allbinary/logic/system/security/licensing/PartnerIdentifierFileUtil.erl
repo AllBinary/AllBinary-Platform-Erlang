@@ -20,8 +20,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('PartnerIdentifierFileUtil').
+-allbinary_package('org.allbinary.logic.system.security.licensing').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PartnerIdentifierFileUtil':new()),
@@ -33,6 +33,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,9 +44,10 @@ new() ->
 
 
 getInstance() ->
-        get({'PartnerIdentifierFileUtil', instance}).
+        get(allbinary_java:static_key('PartnerIdentifierFileUtil', instance)).
 
 get(This) ->
+        try
         try
             ResourceUtil = 'ResourceUtil':getInstance(),
             InputStream = (get({ResourceUtil, '$class'})):getResourceAsStream(ResourceUtil, get({This, 'FILE_NAME'})),
@@ -59,10 +61,11 @@ get(This) ->
                 false -> ok
             end,
             (get({InputStreamReader, '$class'})):close(InputStreamReader),
-            get({local, partnerString})
+            throw({'$return', get({local, partnerString})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET'}), E),
-            get({'StringUtil':getInstance(), 'NULL_STRING'})
-        end.
+            throw({'$return', get({'StringUtil':getInstance(), 'NULL_STRING'})})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

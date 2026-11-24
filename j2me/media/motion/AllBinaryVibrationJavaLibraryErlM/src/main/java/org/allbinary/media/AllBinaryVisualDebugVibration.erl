@@ -22,22 +22,26 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('AllBinaryVisualDebugVibration').
+-allbinary_package('org.allbinary.media').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['AllBinaryVibrationME']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryVibrationME', Function, Arguments).
 
 init_fields(This) ->
     put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
-    put({This, timeDelayHelper}, 'TimeDelayHelper':new(get({'Integer', 'MAX_VALUE'}))),
+    put({This, timeDelayHelper}, 'TimeDelayHelper':new('Integer':'MAX_VALUE'())),
     put({This, 'VIBRATING'}, "Vibrating"),
     put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
-    put({This, width}, 0),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    allbinary_java:init_field(This, width, 0),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -54,12 +58,14 @@ updateMeasurement(This, Graphics) ->
         put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 vibrate(This, Duration, Type, Volume) when is_integer(Duration), is_integer(Type), is_integer(Volume) ->
-        put({get({This, timeDelayHelper}), delay}, Duration).
+        put({get({This, timeDelayHelper}), delay}, Duration);
+vibrate(This, Argument1, Argument2, Argument3) ->
+    'AllBinaryVibrationME':vibrate(This, Argument1, Argument2, Argument3).
 
 paint(This, Graphics) ->
         case (get({get({This, timeDelayHelper}), '$class'})):isTimeTNT(get({This, timeDelayHelper})) of
             true ->
-            put({get({This, timeDelayHelper}), delay}, get({'Integer', 'MAX_VALUE'})),
+            put({get({This, timeDelayHelper}), delay}, 'Integer':'MAX_VALUE'()),
             (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
             (get({Graphics, '$class'})):drawString(Graphics, get({This, 'VIBRATING'}), ((get({get({This, displayInfoSingleton}), '$class'})):getLastHalfWidth(get({This, displayInfoSingleton})) - ((get({This, width}) bsr 1))), 0, get({This, anchor}));
             false -> ok

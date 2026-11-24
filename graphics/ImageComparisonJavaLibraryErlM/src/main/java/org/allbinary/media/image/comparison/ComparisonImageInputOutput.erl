@@ -25,9 +25,10 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ComparisonImageInputOutput').
+-allbinary_package('org.allbinary.media.image.comparison').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements ImageIOInterface
+-allbinary_implements(['ImageIOInterface']).
 
 static_init() ->
     put({?MODULE, 'ROOT_NAME'}, "_Changed_"),
@@ -39,6 +40,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -59,19 +61,19 @@ save(This, Frame) ->
                 ImageComparisonResult = (get({ImageComparisonResultFrameCacheable, '$class'})):getImageComparisonResult(ImageComparisonResultFrameCacheable),
                 (get({This, '$class'})):save(This, ImageComparisonResult, (get({ImageComparisonResultFrameCacheable, '$class'})):getFrame(ImageComparisonResultFrameCacheable));
                 false ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Comparison Results Not Available for Output: ", Frame]), This, get({CommonStrings, 'SAVE'}))
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Comparison Results Not Available for Output: ", Frame]), This, get({CommonStrings, 'SAVE'}))
             end;
             false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["No Comparison Results: for first frame: ", Frame]), This, get({CommonStrings, 'SAVE'}))
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["No Comparison Results: for first frame: ", Frame]), This, get({CommonStrings, 'SAVE'}))
         end.
 
 % throws Exception
 save(This, ImageComparisonResult, Frame) ->
         CommonStrings = 'CommonStrings':getInstance(),
         FilePathStringBuffer = 'StringMaker':new(),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, get({'ImageOutputData', 'SAVE_PATH'})),
+        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, get(allbinary_java:static_key('ImageOutputData', 'SAVE_PATH'))),
         (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, 'LongUtil':fillIn((get({Frame, '$class'})):toString(Frame))),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, get({'ComparisonImageInputOutput', 'ROOT_NAME'})),
+        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, get(allbinary_java:static_key('ComparisonImageInputOutput', 'ROOT_NAME'))),
         FilePathStringBuffer1 = 'StringMaker':new(),
         (get({FilePathStringBuffer1, '$class'})):append(FilePathStringBuffer1, (get({FilePathStringBuffer, '$class'})):toString(FilePathStringBuffer)),
         (get({FilePathStringBuffer1, '$class'})):append(FilePathStringBuffer1, "_1"),
@@ -83,8 +85,8 @@ save(This, ImageComparisonResult, Frame) ->
         (get({FilePathStringBuffer2, '$class'})):append(FilePathStringBuffer2, (fun(Target_N67136) -> (get({Target_N67136, '$class'})):getExtension(Target_N67136) end)(get({'MediaDataFactory':getInstance(), 'JPG'}))),
         FilePath2 = (get({FilePathStringBuffer2, '$class'})):toString(FilePathStringBuffer2),
         BufferedImageCacheables = 'ChangedPixelsUtil':generateBufferedImageChacheables(ImageComparisonResult),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Comparison Image File Path 1: ", FilePath1]), This, get({CommonStrings, 'SAVE'})),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Comparison Image File Path 2: ", FilePath2]), This, get({CommonStrings, 'SAVE'})),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Comparison Image File Path 1: ", FilePath1]), This, get({CommonStrings, 'SAVE'})),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Comparison Image File Path 2: ", FilePath2]), This, get({CommonStrings, 'SAVE'})),
         BufferedImageArray = array:new(2, {default, undefined}),
         array:set(0, (fun(Target_N67489) -> (get({Target_N67489, '$class'})):getBufferedImage(Target_N67489) end)(array:get(0, BufferedImageCacheables)), BufferedImageArray),
         array:set(1, (fun(Target_N67538) -> (get({Target_N67538, '$class'})):getBufferedImage(Target_N67538) end)(array:get(1, BufferedImageCacheables)), BufferedImageArray),

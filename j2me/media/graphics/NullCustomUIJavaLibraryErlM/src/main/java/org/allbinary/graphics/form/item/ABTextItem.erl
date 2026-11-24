@@ -4,8 +4,11 @@
 % import org.allbinary.graphics.color.BasicColor
 
 -module('ABTextItem').
+-allbinary_package('org.allbinary.graphics.form.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ABCustomItemInterface
+-allbinary_super(['CustomCustomItem']).
+-allbinary_implements(['ABCustomItemInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CustomCustomItem', Function, Arguments).
@@ -15,6 +18,7 @@ init_fields(This) ->
 
 
 new(Label, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor),
@@ -24,13 +28,17 @@ new(Label, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor) when (is
         'CustomCustomItem':'$init'(This, Label, BackgroundBasicColor, ForegroundBasicColor).
 
 keyPressed(This, KeyCode) when is_integer(KeyCode) ->
-        ok.
+        ok;
+keyPressed(This, Argument1) ->
+    'CustomCustomItem':keyPressed(This, Argument1).
 
 paintUnselected(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        ok.
+        ok;
+paintUnselected(This, Argument1, Argument2, Argument3) ->
+    'CustomCustomItem':paintUnselected(This, Argument1, Argument2, Argument3).
 
 getLabelStringComponent(This) ->
-        get({'ABStringComponent', 'NULL_STRING_COMPONENT'}).
+        get(allbinary_java:static_key('ABStringComponent', 'NULL_STRING_COMPONENT')).
 
 getMinimumWidth(This) ->
         'CustomCustomItem':getMinimumWidth(This).
@@ -42,5 +50,7 @@ getLabel(This) ->
         'CustomCustomItem':getLabel(This).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        'CustomCustomItem':paintXY(This, Graphics, X, Y).
+        'CustomCustomItem':paintXY(This, Graphics, X, Y);
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'CustomCustomItem':paintXY(This, Argument1, Argument2, Argument3).
 

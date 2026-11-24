@@ -19,15 +19,18 @@
 % import org.allbinary.media.ScaleProperties
 
 -module('HealthBarAnimationInterfaceFactory').
+-allbinary_package('org.allbinary.game.health').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AnimationInterfaceFactoryInterface
 % implements ProceduralAnimationInterfaceFactoryInterface
+-allbinary_implements(['AnimationInterfaceFactoryInterface', 'ProceduralAnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

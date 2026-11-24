@@ -14,8 +14,8 @@
 % package org.allbinary.business.quoterequest
 
 -module('QuoteRequestData').
+-allbinary_package('org.allbinary.business.quoterequest').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'QuoteRequestData':new()),
@@ -32,9 +32,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'QuoteRequestData', instance}).
+        get(allbinary_java:static_key('QuoteRequestData', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

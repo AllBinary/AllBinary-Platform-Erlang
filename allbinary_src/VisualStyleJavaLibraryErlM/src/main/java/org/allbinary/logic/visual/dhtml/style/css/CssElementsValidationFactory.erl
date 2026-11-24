@@ -20,6 +20,7 @@
 % import org.w3c.dom.Node
 
 -module('CssElementsValidationFactory').
+-allbinary_package('org.allbinary.logic.visual.dhtml.style.css').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -27,6 +28,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -50,5 +52,22 @@ getInstance(CssElementStyleNodeList) ->
         Styles
 % unreachable Java overload getInstance(HashMap hashMap) has the same guards as an earlier clause
 .
+
+% throws Exception
+getInstance__LBasicArrayList_2(CssElementStyleNodeList) ->
+        Styles = 'BasicArrayListD':new(),
+        Size = (get({CssElementStyleNodeList, '$class'})):size(CssElementStyleNodeList),
+        put({local, cssElementStyleNode}, undefined),
+        put({local, cssValidationInterface}, undefined),
+        lists:foreach(fun(Index) ->
+            put({local, cssElementStyleNode}, (get({CssElementStyleNodeList, '$class'})):get(CssElementStyleNodeList, Index)),
+            put({local, cssValidationInterface}, 'CssElementValidationFactory':getInstance(get({local, cssElementStyleNode}))),
+            (get({Styles, '$class'})):add(Styles, get({local, cssValidationInterface}))
+        end, lists:seq(0, Size - 1)),
+        Styles.
+
+getInstance__LHashMap_2(HashMap) ->
+        Styles = 'BasicArrayListD':new(),
+        Styles.
 
 

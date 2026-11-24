@@ -17,8 +17,8 @@
 % import org.allbinary.animation.Animation
 
 -module('AnimationFrameToImageUtil').
+-allbinary_package('org.allbinary.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AnimationFrameToImageUtil':new()),
@@ -28,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,11 +39,11 @@ new() ->
 
 
 getInstance() ->
-        get({'AnimationFrameToImageUtil', instance}).
+        get(allbinary_java:static_key('AnimationFrameToImageUtil', instance)).
 
 % throws Exception
 getInstanceTranslate(This, Width, Height, AnimationInterface) when is_integer(Width), is_integer(Height) ->
-        Image = (fun(Target_N65776) -> (get({Target_N65776, '$class'})):get(Target_N65776, atom_to_list(get({get({'AnimationFrameToImageUtil', instance}), '$class'})), ((((Width * 3)) bsr 1)), ((((Height * 3)) bsr 1))) end)('GameFeatureImageCacheFactory':getInstance()),
+        Image = (fun(Target_N65776) -> (get({Target_N65776, '$class'})):get(Target_N65776, atom_to_list(get({get(allbinary_java:static_key('AnimationFrameToImageUtil', instance)), '$class'})), ((((Width * 3)) bsr 1)), ((((Height * 3)) bsr 1))) end)('GameFeatureImageCacheFactory':getInstance()),
         Graphics = (get({Image, '$class'})):getGraphics(Image),
         TranlateX = ((Width bsr 2)),
         TranlateY = ((Height bsr 2)),
@@ -53,7 +54,7 @@ getInstanceTranslate(This, Width, Height, AnimationInterface) when is_integer(Wi
 
 % throws Exception
 getInstanceWH(This, Width, Height, AnimationInterface) when is_integer(Width), is_integer(Height) ->
-        Image = (fun(Target_N66287) -> (get({Target_N66287, '$class'})):get(Target_N66287, atom_to_list(get({get({'AnimationFrameToImageUtil', instance}), '$class'})), Width, Height) end)('GameFeatureImageCacheFactory':getInstance()),
+        Image = (fun(Target_N66287) -> (get({Target_N66287, '$class'})):get(Target_N66287, atom_to_list(get({get(allbinary_java:static_key('AnimationFrameToImageUtil', instance)), '$class'})), Width, Height) end)('GameFeatureImageCacheFactory':getInstance()),
         Graphics = (get({Image, '$class'})):getGraphics(Image),
         (get({AnimationInterface, '$class'})):paintXY(AnimationInterface, Graphics, 0, 0),
         Image.

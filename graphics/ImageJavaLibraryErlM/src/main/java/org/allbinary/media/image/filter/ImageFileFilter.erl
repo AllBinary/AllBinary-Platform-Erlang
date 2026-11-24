@@ -16,7 +16,9 @@
 % import javax.swing.filechooser.FileFilter
 
 -module('ImageFileFilter').
+-allbinary_package('org.allbinary.media.image.filter').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['FileFilter']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('FileFilter', Function, Arguments).
@@ -25,6 +27,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,7 +46,7 @@ accept(This, F) ->
             false -> ok
         end,
         S = (get({F, '$class'})):getName(F),
-        I = (get({S, '$class'})):lastIndexOf(S, $.),
+        I = allbinary_java:last_index_of(S, $.),
         case ((I > 0) andalso (I < (string:length(S) - 1))) of
             true ->
             Ext = string:lowercase(string:slice(S, (I + 1))),

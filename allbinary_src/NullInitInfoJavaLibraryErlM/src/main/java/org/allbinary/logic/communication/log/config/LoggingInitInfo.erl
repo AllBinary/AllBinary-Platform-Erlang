@@ -16,8 +16,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('LoggingInitInfo').
+-allbinary_package('org.allbinary.logic.communication.log.config').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, logConfigInfoList}, undefined),
@@ -29,6 +29,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,7 +42,7 @@ new() ->
 % throws Exception
 write() ->
         try
-            put({'LoggingInitInfo', hasRead}, false)
+            put(allbinary_java:static_key('LoggingInitInfo', hasRead), false)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end.
@@ -55,15 +56,15 @@ read() ->
         end.
 
 setHasRead(Value) when is_boolean(Value) ->
-        put({'LoggingInitInfo', hasRead}, Value).
+        put(allbinary_java:static_key('LoggingInitInfo', hasRead), Value).
 
 % throws Exception
 updateIfNeeded() ->
-        case (not get({'LoggingInitInfo', hasRead})) of
+        case (not get(allbinary_java:static_key('LoggingInitInfo', hasRead))) of
             true ->
             'LoggingInitInfo':read(),
-            put({'LoggingInitInfo', hasRead}, true),
-            case (get({'LoggingInitInfo', logConfigInfoList}) =:= undefined) of
+            put(allbinary_java:static_key('LoggingInitInfo', hasRead), true),
+            case (get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList)) =:= undefined) of
                 true ->
                 erlang:error({'Exception', "Read Failed"});
                 false -> ok
@@ -73,26 +74,28 @@ updateIfNeeded() ->
 
 isValid(This) ->
         try
-            true
+        try
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 set(LogConfigInfoList) ->
-        put({'LoggingInitInfo', logConfigInfoList}, LogConfigInfoList).
+        put(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList), LogConfigInfoList).
 
 % throws Exception
 get() ->
         'LoggingInitInfo':updateIfNeeded(),
-        get({'LoggingInitInfo', logConfigInfoList}).
+        get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList)).
 
 % throws Exception
 getTypeList() ->
         'LoggingInitInfo':updateIfNeeded(),
         AllLogTypeVector = 'BasicArrayListD':new(),
-        Size = (get({get({'LoggingInitInfo', logConfigInfoList}), '$class'})):size(get({'LoggingInitInfo', logConfigInfoList})),
+        Size = (fun(Target_N66573) -> (get({Target_N66573, '$class'})):size(Target_N66573) end)(get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList))),
         lists:foreach(fun(Index) ->
-            LogConfigInfo = array:get(Index, get({get({'LoggingInitInfo', logConfigInfoList}), objectArray})),
+            LogConfigInfo = array:get(Index, get({get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList)), objectArray})),
             LogTypeVector = (get({LogConfigInfo, '$class'})):getTypeVector(LogConfigInfo),
             case (get({LogConfigInfo, '$class'})):isEnabled(LogConfigInfo) of
                 true ->
@@ -104,12 +107,14 @@ getTypeList() ->
 
 % throws Exception
 getNumberOfLogConfigs(This) ->
-        (get({get({'LoggingInitInfo', logConfigInfoList}), '$class'})):size(get({'LoggingInitInfo', logConfigInfoList})).
+        (fun(Target_N66937) -> (get({Target_N66937, '$class'})):size(Target_N66937) end)(get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList))).
 
 toString(This) ->
         try
-            undefined
+        try
+            throw({'$return', undefined})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            "Error"
-        end.
+            throw({'$return', "Error"})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

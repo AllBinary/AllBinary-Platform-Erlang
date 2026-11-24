@@ -34,14 +34,16 @@
 % import org.allbinary.logic.system.security.licensing.InApplicationPurchaseFactory
 
 -module('HighScoreTextBox').
+-allbinary_package('org.allbinary.game.score.displayable').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CustomTextBox']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CustomTextBox', Function, Arguments).
 
 init_fields(This) ->
     put({This, virtualKeyboardEventHandler}, 'VirtualKeyboardEventHandler':getInstance()),
-    put({This, highScoreUtil}, undefined),
+    allbinary_java:init_field(This, highScoreUtil, undefined),
     put({This, pleaseWait}, 'SimpleTextPaintable':new(get({get({This, commonStrings}), 'PLEASE_WAIT'}), get({'BasicColorFactory':getInstance(), 'WHITE'}))),
     put({This, paintable}, 'NullPaintable':getInstance()),
     put({This, submitted}, false),
@@ -49,32 +51,28 @@ init_fields(This) ->
 
 
 new(HighScoresFactoryInterface, HighScoresHelper, AbeClientInformation, GameInfo, CmdListener, Name, HighScore, BackgrounBasicColor, ForegroundBasicColor) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HighScoresFactoryInterface, HighScoresHelper, AbeClientInformation, GameInfo, CmdListener, Name, HighScore, BackgrounBasicColor, ForegroundBasicColor),
     This.
 
 '$init'(This, HighScoresFactoryInterface, HighScoresHelper, AbeClientInformation, GameInfo, CmdListener, Name, HighScore, BackgrounBasicColor, ForegroundBasicColor) when (is_list(Name) orelse Name =:= undefined) ->
-        'CustomTextBox':'$init'(This, CmdListener, "New High Score Enter Name:", Name, 12, get({'TextField', 'ANY'}), 'Font':getDefaultFont(), BackgrounBasicColor, ForegroundBasicColor),
+        'CustomTextBox':'$init'(This, CmdListener, "New High Score Enter Name:", Name, 12, get(allbinary_java:static_key('TextField', 'ANY')), 'Font':getDefaultFont(), BackgrounBasicColor, ForegroundBasicColor),
         init_fields(This),
         put({This, highScoreUtil}, 'HighScoreUtil':new(HighScoresFactoryInterface, HighScoresHelper, AbeClientInformation, GameInfo, CmdListener, Name, HighScore)),
         OperatingSystemInterface = (fun(Target_N66660) -> (get({Target_N66660, '$class'})):getOperatingSystemInstance(Target_N66660) end)('OperatingSystemFactory':getInstance()),
         case (get({OperatingSystemInterface, '$class'})):isOverScan(OperatingSystemInterface) of
             true ->
             Username = (fun(Target_N66739) -> (get({Target_N66739, '$class'})):getUserName(Target_N66739) end)('InApplicationPurchaseFactory':getInstance()),
-            case (Username =/= undefined) of
-                true ->
-                (fun(Target_N66843) -> (get({Target_N66843, '$class'})):setString(Target_N66843, Username) end)((get({This, '$class'})):getTextFieldItem(This));
-                false ->
-                (fun(Target_N66806) -> (get({Target_N66806, '$class'})):setString(Target_N66806, "NoGamerInfo") end)((get({This, '$class'})):getTextFieldItem(This))
-            end;
+            (fun(Target_N66782) -> (get({Target_N66782, '$class'})):setString(Target_N66782, Username) end)((get({This, '$class'})):getTextFieldItem(This));
             false -> ok
         end.
 
 initCommands(This, CmdListener) ->
         (get({This, '$class'})):removeAllCommands(This),
-        (fun(Target_N67150) -> (get({Target_N67150, '$class'})):addCommands(Target_N67150, This) end)('PostGameCommandFactory':getInstance()),
-        (get({This, '$class'})):addCommand(This, get({'HighScoreUtil', 'SUBMIT_TEXTBOX_COMMAND'})),
+        (fun(Target_N67090) -> (get({Target_N67090, '$class'})):addCommands(Target_N67090, This) end)('PostGameCommandFactory':getInstance()),
+        (get({This, '$class'})):addCommand(This, get(allbinary_java:static_key('HighScoreUtil', 'SUBMIT_TEXTBOX_COMMAND'))),
         (get({This, '$class'})):setCommandListener(This, CmdListener).
 
 open(This) ->
@@ -88,7 +86,7 @@ close(This) ->
         put({This, paintable}, get({This, pleaseWait})),
         (get({get({This, repaintBehavior}), '$class'})):onChangeRepaint(get({This, repaintBehavior}), This),
         'CustomTextBox':close(This),
-        (get({This, '$class'})):removeCommand(This, get({'HighScoreUtil', 'SUBMIT_TEXTBOX_COMMAND'})),
+        (get({This, '$class'})):removeCommand(This, get(allbinary_java:static_key('HighScoreUtil', 'SUBMIT_TEXTBOX_COMMAND'))),
         (get({This, '$class'})):update(This),
         case get({This, submitted}) of
             true ->
@@ -101,7 +99,7 @@ close(This) ->
 
 % throws Exception
 update(This) ->
-        Name = (fun(Target_N67736) -> (get({Target_N67736, '$class'})):getString(Target_N67736) end)((get({This, '$class'})):getTextFieldItem(This)),
+        Name = (fun(Target_N67676) -> (get({Target_N67676, '$class'})):getString(Target_N67676) end)((get({This, '$class'})):getTextFieldItem(This)),
         (get({get({This, highScoreUtil}), '$class'})):update(get({This, highScoreUtil}), Name),
         'CustomTextBox':update(This).
 

@@ -25,18 +25,21 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('BasicInputMappingHelpPaintable').
+-allbinary_package('org.allbinary.game.paint.help').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['HelpPaintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HelpPaintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, gameInputMappingArray}, undefined),
+    allbinary_java:init_field(This, gameInputMappingArray, undefined),
     put({This, 'NONE'}, get({'GameKeyFactory':getInstance(), 'NONE'})),
     ok.
 
 
 new(GameInputMappingArray, BasicColor) when (is_tuple(GameInputMappingArray) orelse GameInputMappingArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameInputMappingArray, BasicColor),

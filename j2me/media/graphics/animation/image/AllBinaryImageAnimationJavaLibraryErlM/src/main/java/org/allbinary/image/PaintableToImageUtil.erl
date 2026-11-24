@@ -17,8 +17,8 @@
 % import org.allbinary.graphics.paint.PaintableInterface
 
 -module('PaintableToImageUtil').
+-allbinary_package('org.allbinary.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PaintableToImageUtil':new()),
@@ -28,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,7 +40,7 @@ new() ->
 
 % throws Exception
 getImage(PaintableInterface, Width, Height) when is_integer(Width), is_integer(Height) ->
-        Image = (fun(Target_N65727) -> (get({Target_N65727, '$class'})):get(Target_N65727, atom_to_list(get({get({'PaintableToImageUtil', instance}), '$class'})), Width, Height) end)('GameFeatureImageCacheFactory':getInstance()),
+        Image = (fun(Target_N65727) -> (get({Target_N65727, '$class'})):get(Target_N65727, atom_to_list(get({get(allbinary_java:static_key('PaintableToImageUtil', instance)), '$class'})), Width, Height) end)('GameFeatureImageCacheFactory':getInstance()),
         Graphics = (get({Image, '$class'})):getGraphics(Image),
         (get({PaintableInterface, '$class'})):paint(PaintableInterface, Graphics),
         Image.

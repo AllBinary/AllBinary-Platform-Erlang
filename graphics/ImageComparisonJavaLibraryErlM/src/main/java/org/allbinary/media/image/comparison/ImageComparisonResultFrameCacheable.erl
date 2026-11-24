@@ -16,16 +16,19 @@
 % import org.allbinary.logic.util.cache.CacheableInterface
 
 -module('ImageComparisonResultFrameCacheable').
+-allbinary_package('org.allbinary.media.image.comparison').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CacheableInterface
+-allbinary_implements(['CacheableInterface']).
 
 init_fields(This) ->
-    put({This, frame}, undefined),
-    put({This, imageComparisonResult}, undefined),
+    allbinary_java:init_field(This, frame, undefined),
+    allbinary_java:init_field(This, imageComparisonResult, undefined),
     ok.
 
 
 new(ImageComparisonResult, Frame) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ImageComparisonResult, Frame),

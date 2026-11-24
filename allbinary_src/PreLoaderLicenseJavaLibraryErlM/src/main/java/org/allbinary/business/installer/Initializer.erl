@@ -25,10 +25,12 @@
 % import org.allbinary.logic.string.StringMaker
 % import org.allbinary.logic.string.StringValidationUtil
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('Initializer').
+-allbinary_package('org.allbinary.business.installer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'MAXDB'}, 30),
@@ -39,45 +41,46 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, userJdbcDriver}, undefined),
-    put({This, userName}, undefined),
-    put({This, userUserName}, undefined),
-    put({This, userPassword}, undefined),
-    put({This, userSchema}, undefined),
-    put({This, userServer}, undefined),
-    put({This, userPort}, undefined),
-    put({This, historyJdbcDriver}, undefined),
-    put({This, historyName}, undefined),
-    put({This, historyUserName}, undefined),
-    put({This, historyPassword}, undefined),
-    put({This, historySchema}, undefined),
-    put({This, historyServer}, undefined),
-    put({This, historyPort}, undefined),
-    put({This, logJdbcDriver}, undefined),
-    put({This, logName}, undefined),
-    put({This, logUserName}, undefined),
-    put({This, logPassword}, undefined),
-    put({This, logSchema}, undefined),
-    put({This, logServer}, undefined),
-    put({This, logPort}, undefined),
-    put({This, inventoryJdbcDriver}, undefined),
-    put({This, inventoryName}, undefined),
-    put({This, inventoryUserName}, undefined),
-    put({This, inventoryPassword}, undefined),
-    put({This, inventorySchema}, undefined),
-    put({This, inventoryServer}, undefined),
-    put({This, inventoryPort}, undefined),
-    put({This, staticPagesJdbcDriver}, undefined),
-    put({This, staticPagesName}, undefined),
-    put({This, staticPagesUserName}, undefined),
-    put({This, staticPagesPassword}, undefined),
-    put({This, staticPagesSchema}, undefined),
-    put({This, staticPagesServer}, undefined),
-    put({This, staticPagesPort}, undefined),
+    allbinary_java:init_field(This, userJdbcDriver, undefined),
+    allbinary_java:init_field(This, userName, undefined),
+    allbinary_java:init_field(This, userUserName, undefined),
+    allbinary_java:init_field(This, userPassword, undefined),
+    allbinary_java:init_field(This, userSchema, undefined),
+    allbinary_java:init_field(This, userServer, undefined),
+    allbinary_java:init_field(This, userPort, undefined),
+    allbinary_java:init_field(This, historyJdbcDriver, undefined),
+    allbinary_java:init_field(This, historyName, undefined),
+    allbinary_java:init_field(This, historyUserName, undefined),
+    allbinary_java:init_field(This, historyPassword, undefined),
+    allbinary_java:init_field(This, historySchema, undefined),
+    allbinary_java:init_field(This, historyServer, undefined),
+    allbinary_java:init_field(This, historyPort, undefined),
+    allbinary_java:init_field(This, logJdbcDriver, undefined),
+    allbinary_java:init_field(This, logName, undefined),
+    allbinary_java:init_field(This, logUserName, undefined),
+    allbinary_java:init_field(This, logPassword, undefined),
+    allbinary_java:init_field(This, logSchema, undefined),
+    allbinary_java:init_field(This, logServer, undefined),
+    allbinary_java:init_field(This, logPort, undefined),
+    allbinary_java:init_field(This, inventoryJdbcDriver, undefined),
+    allbinary_java:init_field(This, inventoryName, undefined),
+    allbinary_java:init_field(This, inventoryUserName, undefined),
+    allbinary_java:init_field(This, inventoryPassword, undefined),
+    allbinary_java:init_field(This, inventorySchema, undefined),
+    allbinary_java:init_field(This, inventoryServer, undefined),
+    allbinary_java:init_field(This, inventoryPort, undefined),
+    allbinary_java:init_field(This, staticPagesJdbcDriver, undefined),
+    allbinary_java:init_field(This, staticPagesName, undefined),
+    allbinary_java:init_field(This, staticPagesUserName, undefined),
+    allbinary_java:init_field(This, staticPagesPassword, undefined),
+    allbinary_java:init_field(This, staticPagesSchema, undefined),
+    allbinary_java:init_field(This, staticPagesServer, undefined),
+    allbinary_java:init_field(This, staticPagesPort, undefined),
     ok.
 
 
 new(Map) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Map),
@@ -86,7 +89,7 @@ new(Map) ->
 '$init'(This, Map) ->
     init_fields(This),
         StringBuffer = 'StringMaker':new(),
-        HashMap = (fun(Target_N67284) -> (get({Target_N67284, '$class'})):createHashMap(Target_N67284) end)('StdUtil':getInstance()),
+        HashMap = (fun(Target_N67374) -> (get({Target_N67374, '$class'})):createHashMap(Target_N67374) end)('StdUtil':getInstance()),
         Keys = (get({Map, '$class'})):keySet(Map),
         KeyArray = (get({Keys, '$class'})):toArray(Keys),
         Size = array:size(KeyArray),
@@ -150,17 +153,19 @@ getFormData(This, HashMap) ->
 
 isJdbcDriverValid(This, JdbcDriverClassPathString) when (is_list(JdbcDriverClassPathString) orelse JdbcDriverClassPathString =:= undefined) ->
         try
-            (fun(Target_N70641) -> (get({Target_N70641, '$class'})):newInstance(Target_N70641) end)('Class':forName(JdbcDriverClassPathString)),
-            true
+        try
+            (fun(Target_N70731) -> (get({Target_N70731, '$class'})):newInstance(Target_N70731) end)('Class':forName(JdbcDriverClassPathString)),
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRELOADERERROR'})) of
+            case (fun(Target_N70790) -> (get({Target_N70790, '$class'})):contains(Target_N70790, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'IS_VALID'}), E);
                 false -> ok
             end,
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isValid(This) ->
         put({local, isValid}, true),
@@ -170,17 +175,17 @@ isValid(This) ->
             false -> ok
         end,
         StringValidationUtil = 'StringValidationUtil':getInstance(),
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, userName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, userName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, userUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, userUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, userPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, userPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
@@ -190,17 +195,17 @@ isValid(This) ->
             put({local, isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, historyName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, historyName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, historyUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, historyUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, historyPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, historyPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
@@ -210,17 +215,17 @@ isValid(This) ->
             put({local, isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, logName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, logName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, logUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, logUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, logPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, logPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
@@ -230,17 +235,17 @@ isValid(This) ->
             put({local, isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, inventoryPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, inventoryPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
@@ -250,17 +255,17 @@ isValid(This) ->
             put({local, isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, staticPagesName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, staticPagesName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, staticPagesUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, staticPagesUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, staticPagesPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, staticPagesPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
@@ -297,19 +302,19 @@ getInvalidInfo(This) ->
             false -> ok
         end,
         StringValidationUtil = 'StringValidationUtil':getInstance(),
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, userName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, userName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["User db name should be < ", get({'Initializer', 'MAXDB'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["User db name should be < ", get(allbinary_java:static_key('Initializer', 'MAXDB'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, userUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, userUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["User db username should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["User db username should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, userPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, userPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["User DB password should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MINPASSWORD'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["User DB password should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MINPASSWORD'))]), " characters in length.<br />"]));
             false -> ok
         end,
         case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, historyJdbcDriver}))) of
@@ -318,19 +323,19 @@ getInvalidInfo(This) ->
             (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getJdbcDriverValidationInfo(This, get({This, historyJdbcDriver})));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, historyName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, historyName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["History db should be < ", get({'Initializer', 'MAXDB'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["History db should be < ", get(allbinary_java:static_key('Initializer', 'MAXDB'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, historyUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, historyUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["History db username should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["History db username should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, historyPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, historyPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["History db password should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MINPASSWORD'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["History db password should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MINPASSWORD'))]), " characters in length.<br />"]));
             false -> ok
         end,
         case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, logJdbcDriver}))) of
@@ -339,19 +344,19 @@ getInvalidInfo(This) ->
             (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getJdbcDriverValidationInfo(This, get({This, logJdbcDriver})));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, logName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, logName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Log db should be < ", get({'Initializer', 'MAXDB'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Log db should be < ", get(allbinary_java:static_key('Initializer', 'MAXDB'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, logUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, logUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Log db username should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Log db username should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, logPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, logPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Log db password should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MINPASSWORD'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Log db password should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MINPASSWORD'))]), " characters in length.<br />"]));
             false -> ok
         end,
         case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, inventoryJdbcDriver}))) of
@@ -360,19 +365,19 @@ getInvalidInfo(This) ->
             (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getJdbcDriverValidationInfo(This, get({This, inventoryJdbcDriver})));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Inventory db should be < ", get({'Initializer', 'MAXDB'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Inventory db should be < ", get(allbinary_java:static_key('Initializer', 'MAXDB'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Inventory db username should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Inventory db username should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, inventoryPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, inventoryPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Inventory DB password should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MINPASSWORD'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Inventory DB password should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MINPASSWORD'))]), " characters in length.<br />"]));
             false -> ok
         end,
         case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, staticPagesJdbcDriver}))) of
@@ -381,19 +386,19 @@ getInvalidInfo(This) ->
             (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getJdbcDriverValidationInfo(This, get({This, staticPagesJdbcDriver})));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, staticPagesName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, staticPagesName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Static Pages db should be < ", get({'Initializer', 'MAXDB'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Static Pages db should be < ", get(allbinary_java:static_key('Initializer', 'MAXDB'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, staticPagesUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, staticPagesUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Static Pages db username should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Static Pages db username should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, staticPagesPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, staticPagesPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Static Pages DB password should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MINPASSWORD'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Static Pages DB password should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MINPASSWORD'))]), " characters in length.<br />"]));
             false -> ok
         end,
         case (not get({local, isJdbcDriversValid})) of

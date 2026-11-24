@@ -17,8 +17,9 @@
 % import org.allbinary.graphics.color.BasicColor
 
 -module('CaptionAnimationHelperBase').
+-allbinary_package('org.allbinary.animation.caption').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['Animation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Animation', Function, Arguments).
@@ -31,6 +32,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,8 +50,12 @@ tick(This) ->
         ok.
 
 update(This, Message, BasicColor) when (is_list(Message) orelse Message =:= undefined) ->
-        ok.
+        ok;
+update(This, Argument1, Argument2) ->
+    'Animation':update(This, Argument1, Argument2).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        ok.
+        ok;
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'Animation':paintXY(This, Argument1, Argument2, Argument3).
 

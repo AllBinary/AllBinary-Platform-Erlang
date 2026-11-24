@@ -26,28 +26,30 @@
 % import org.allbinary.util.ABHashtable
 
 -module('CountedLayerInterfaceFactoryPart').
+-allbinary_package('org.allbinary.game.part').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements PartInterface
 % implements UpdateMyFontInterface
+-allbinary_implements(['PartInterface', 'UpdateMyFontInterface']).
 
 static_init() ->
-    put({?MODULE, 'NULL_COUNTED_LAYER_INTERFACE_FACTORY'}, 'CountedLayerInterfaceFactoryPart':new(0, get({'CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'}))),
+    put({?MODULE, 'NULL_COUNTED_LAYER_INTERFACE_FACTORY'}, 'CountedLayerInterfaceFactoryPart':new(0, get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')))),
     ok.
 
 init_fields(This) ->
     put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
     put({This, animationInterface}, (fun(Target_N66113) -> (get({Target_N66113, '$class'})):getInstance(Target_N66113, 0) end)('NullAnimationFactory':getFactoryInstance())),
-    put({This, total}, 0),
+    allbinary_java:init_field(This, total, 0),
     put({This, totalString}, get({'NullUtil':getInstance(), 'NULL_CHAR_ARRAY'})),
-    put({This, xOffset}, 0),
-    put({This, countedPickedUpLayerInterfaceFactory}, get({'CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'})),
-    put({This, primitiveLongUtil}, undefined),
+    allbinary_java:init_field(This, xOffset, 0),
+    put({This, countedPickedUpLayerInterfaceFactory}, get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'))),
+    allbinary_java:init_field(This, primitiveLongUtil, undefined),
     ok.
 
 
 new(Total, CountedPickedUpLayerInterfaceFactory) when is_integer(Total) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Total, CountedPickedUpLayerInterfaceFactory),

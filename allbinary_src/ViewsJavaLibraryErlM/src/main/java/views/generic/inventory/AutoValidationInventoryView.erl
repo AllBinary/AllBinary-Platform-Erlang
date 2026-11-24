@@ -18,8 +18,11 @@
 % import org.w3c.dom.Node
 
 -module('AutoValidationInventoryView').
+-allbinary_package('views.generic.inventory').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ValidationComponentInterface
+-allbinary_super(['InventoryView']).
+-allbinary_implements(['ValidationComponentInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('InventoryView', Function, Arguments).
@@ -29,6 +32,7 @@ init_fields(This) ->
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),

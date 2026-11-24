@@ -24,17 +24,20 @@
 % import org.allbinary.string.CommonStrings
 
 -module('GameKeyFromMotionGestureEventListener').
+-allbinary_package('org.allbinary.game.input.motion.action').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CompleteMotionGestureInputEventListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CompleteMotionGestureInputEventListener', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, previousGameKeyEvent}, get({'GameKeyEvent', 'NONE'})),
+    put({This, previousGameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -54,13 +57,13 @@ onCompleteMotionGestureInputEvent(This, CompleteMotionGestureInputEvent) ->
             GameKeyEvent = (get({GameKeyCompleteMotionGestureInputEvent, '$class'})):getGameKeyEvent(GameKeyCompleteMotionGestureInputEvent),
             case (GameKeyEvent =/= get({This, previousGameKeyEvent})) of
                 true ->
-                case (get({This, previousGameKeyEvent}) =/= get({'GameKeyEvent', 'NONE'})) of
+                case (get({This, previousGameKeyEvent}) =/= get(allbinary_java:static_key('GameKeyEvent', 'NONE'))) of
                     true ->
                     (fun(Target_N66325) -> (get({Target_N66325, '$class'})):fireEvent(Target_N66325, get({This, previousGameKeyEvent})) end)('UpGameKeyEventHandler':getInstance());
                     false -> ok
                 end,
                 put({This, previousGameKeyEvent}, GameKeyEvent),
-                case ((GameKeyEvent =/= undefined) andalso (GameKeyEvent =/= get({'GameKeyEvent', 'NONE'}))) of
+                case ((GameKeyEvent =/= undefined) andalso (GameKeyEvent =/= get(allbinary_java:static_key('GameKeyEvent', 'NONE')))) of
                     true ->
                     (fun(Target_N66464) -> (get({Target_N66464, '$class'})):fireEvent(Target_N66464, GameKeyEvent) end)('DownGameKeyEventHandler':getInstance());
                     false -> ok

@@ -22,7 +22,9 @@
 % import org.microemu.device.playn.PlaynImage
 
 -module('ImageWaitCompleteUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ImageCompleteUtil']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ImageCompleteUtil', Function, Arguments).
@@ -35,6 +37,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,15 +51,19 @@ new() ->
 % throws Exception
 waitForImage(This, Image, Name) when (is_list(Name) orelse Name =:= undefined) ->
         (get({get({This, timeDelayHelper}), '$class'})):setStartTimeTNT(get({This, timeDelayHelper})),
-        (get({This, '$class'})):waitForATime(This, Image, Name, get({This, timeDelayHelper})).
+        (get({This, '$class'})):waitForATime(This, Image, Name, get({This, timeDelayHelper}));
+waitForImage(This, Argument1, Argument2) ->
+    'ImageCompleteUtil':waitForImage(This, Argument1, Argument2).
 
 % throws Exception
 handleTimeout(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
         case (get({get({This, timeDelayHelper}), '$class'})):isTimeTNT(get({This, timeDelayHelper})) of
             true ->
-            erlang:error({'Exception', lists:concat(["isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ", Name])});
+            erlang:error({'Exception', allbinary_java:string_concat(["isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ", Name])});
             false -> ok
-        end.
+        end;
+handleTimeout(This, Argument1) ->
+    'ImageCompleteUtil':handleTimeout(This, Argument1).
 
 % throws Exception
 waitForATime(This, Image, Name, TimeDelayHelper) when (is_list(Name) orelse Name =:= undefined) ->
@@ -65,7 +72,7 @@ waitForATime(This, Image, Name, TimeDelayHelper) when (is_list(Name) orelse Name
         (fun Loop() -> case ((not (get({PlaynCoreImage, '$class'})):isReady(PlaynCoreImage)) orelse (((get({PlaynCoreImage, '$class'})):width(PlaynCoreImage) + (get({PlaynCoreImage, '$class'})):height(PlaynCoreImage)) =< 0)) of true ->
             case (get({TimeDelayHelper, '$class'})):isTimeTNT(TimeDelayHelper) of
                 true ->
-                erlang:error({'Exception', lists:concat(["waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ", Name])});
+                erlang:error({'Exception', allbinary_java:string_concat(["waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ", Name])});
                 false -> ok
             end,
             Loop();
@@ -74,7 +81,9 @@ waitForATime(This, Image, Name, TimeDelayHelper) when (is_list(Name) orelse Name
             true ->
             (get({Image, '$class'})):init(Image, (get({Image, '$class'})):getImage(Image));
             false -> ok
-        end.
+        end;
+waitForATime(This, Argument1, Argument2, Argument3) ->
+    'ImageCompleteUtil':waitForATime(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 waitForAll(This) ->
@@ -82,7 +91,7 @@ waitForAll(This) ->
         Hashtable = (fun(Target_N66829) -> (get({Target_N66829, '$class'})):getHashtableP(Target_N66829) end)('GameFeatureImageCacheFactory':getInstance()),
         ObjectArray = (fun(Target_N66906) -> (get({Target_N66906, '$class'})):getKeysAsArray(Target_N66906, Hashtable) end)('HashtableUtil':getInstance()),
         Size = array:size(ObjectArray),
-        'PreLogUtil':put(lists:concat(["Image Total: ", Size]), This, "waitForAll"),
+        'PreLogUtil':put(allbinary_java:string_concat(["Image Total: ", Size]), This, "waitForAll"),
         lists:foreach(fun(Index) ->
             (get({This, '$class'})):waitForATime(This, (get({Hashtable, '$class'})):get(Hashtable, array:get(Index, ObjectArray)), array:get(Index, ObjectArray), get({This, allTimeDelayHelper}))
         end, lists:seq(0, Size - 1)).

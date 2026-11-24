@@ -18,7 +18,9 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('AllAnalogControllerVisitor').
+-allbinary_package('org.allbinary.android.input.motion').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AnalogControllerVisitor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AnalogControllerVisitor', Function, Arguments).
@@ -27,6 +29,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

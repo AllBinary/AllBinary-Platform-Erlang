@@ -19,17 +19,20 @@
 % import org.allbinary.game.ai.BasicAI
 
 -module('ArrayAI').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicAI']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicAI', Function, Arguments).
 
 init_fields(This) ->
-    put({This, artificialIntelligenceInterfaceArray}, undefined),
+    allbinary_java:init_field(This, artificialIntelligenceInterfaceArray, undefined),
     ok.
 
 
 new(ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput) when (is_tuple(ArtificialIntelligenceInterface) orelse ArtificialIntelligenceInterface =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput),

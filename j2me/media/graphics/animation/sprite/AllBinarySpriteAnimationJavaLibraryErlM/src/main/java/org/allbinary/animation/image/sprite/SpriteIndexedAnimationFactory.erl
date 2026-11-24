@@ -25,8 +25,11 @@
 % import org.allbinary.logic.math.PrimitiveIntUtil
 
 -module('SpriteIndexedAnimationFactory').
+-allbinary_package('org.allbinary.animation.image.sprite').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ProceduralAnimationInterfaceFactoryInterface
+-allbinary_super(['BaseImageAnimationFactory']).
+-allbinary_implements(['ProceduralAnimationInterfaceFactoryInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseImageAnimationFactory', Function, Arguments).
@@ -39,19 +42,26 @@ init_fields(This) ->
 
 % throws Exception
 createCWHDXY(Image, BasicColorArray, Width, Height, Dx, Dy, AnimationBehaviorFactory) when (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined), is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy) ->
-        'SpriteIndexedAnimationFactory':new(Image, BasicColorArray, 'PrimitiveIntUtil':getArrayInstance(), Width, Height, Dx, Dy, AnimationBehaviorFactory).
+        'SpriteIndexedAnimationFactory':new(Image, BasicColorArray, 'PrimitiveIntUtil':getArrayInstance(), Width, Height, Dx, Dy, AnimationBehaviorFactory);
+createCWHDXY(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7) ->
+    'BaseImageAnimationFactory':createCWHDXY(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7).
 
 % throws Exception
 createCWH(Image, BasicColorArray, Width, Height, AnimationBehaviorFactory) when (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined), is_integer(Width), is_integer(Height) ->
         SpriteIndexedAnimationFactory = 'SpriteIndexedAnimationFactory':new(Image, BasicColorArray, 'PrimitiveIntUtil':getArrayInstance(), Width, Height, 0, 0, AnimationBehaviorFactory),
         (get({SpriteIndexedAnimationFactory, '$class'})):initHWH(SpriteIndexedAnimationFactory),
-        SpriteIndexedAnimationFactory.
+        SpriteIndexedAnimationFactory;
+createCWH(Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'BaseImageAnimationFactory':createCWH(Argument1, Argument2, Argument3, Argument4, Argument5).
 
 % throws Exception
 createWH(Image, Width, Height, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height) ->
-        'SpriteIndexedAnimationFactory':new(Image, get({'BasicColorUtil':getInstance(), 'ZERO_ARRAY'}), 'PrimitiveIntUtil':getArrayInstance(), Width, Height, 0, 0, AnimationBehaviorFactory).
+        'SpriteIndexedAnimationFactory':new(Image, get({'BasicColorUtil':getInstance(), 'ZERO_ARRAY'}), 'PrimitiveIntUtil':getArrayInstance(), Width, Height, 0, 0, AnimationBehaviorFactory);
+createWH(Argument1, Argument2, Argument3, Argument4) ->
+    'BaseImageAnimationFactory':createWH(Argument1, Argument2, Argument3, Argument4).
 
 new(Image, BasicColorArray, SequenceArray, Width, Height, Dx, Dy, AnimationBehaviorFactory) when (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined), (is_tuple(SequenceArray) orelse SequenceArray =:= undefined), is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, BasicColorArray, SequenceArray, Width, Height, Dx, Dy, AnimationBehaviorFactory),
@@ -63,8 +73,8 @@ new(Image, BasicColorArray, SequenceArray, Width, Height, Dx, Dy, AnimationBehav
         put({This, basicColorArray}, BasicColorArray).
 
 initHWH(This) ->
-        put({get({This, animationFactoryInitializationVisitor}), dx}, (-((get({get({This, animationFactoryInitializationVisitor}), width}) bsr 2)))),
-        put({get({This, animationFactoryInitializationVisitor}), dy}, (-((get({get({This, animationFactoryInitializationVisitor}), height}) bsr 2)))),
+        put({get({This, animationFactoryInitializationVisitor}), dx}, (-(get({get({This, animationFactoryInitializationVisitor}), width}) bsr 2))),
+        put({get({This, animationFactoryInitializationVisitor}), dy}, (-(get({get({This, animationFactoryInitializationVisitor}), height}) bsr 2))),
         case 'AndroidUtil':isAndroid() of
             true ->
             put({get({This, animationFactoryInitializationVisitor}), dx}, (get({get({This, animationFactoryInitializationVisitor}), dx}) + 3));
@@ -81,7 +91,9 @@ getInstance(This, InstanceId) when is_integer(InstanceId) ->
             false ->
             throw({'$return', 'SpriteIndexedAnimation':new(Sprite, (get({This, '$class'})):getImage(This), get({This, basicColorArray}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getInstance(This, Argument1) ->
+    'BaseImageAnimationFactory':getInstance(This, Argument1).
 
 % throws Exception
 getInstanceAnimation(This, AnimationInterface) ->

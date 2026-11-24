@@ -15,16 +15,19 @@
 % import android.os.Debug
 
 -module('AndroidDebug').
+-allbinary_package('org.allbinary.debug').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DebugInterface
+-allbinary_implements(['DebugInterface']).
 
 init_fields(This) ->
-    put({This, startTime}, get({'Long', 'MAX_VALUE'})),
+    put({This, startTime}, 'Long':'MAX_VALUE'()),
     put({This, running}, false),
     put({This, bufferSize}, ((32 * 1024) * 1024)),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,7 +43,7 @@ start(This) ->
         (get({This, '$class'})):setRunning(This, true).
 
 stop(This) ->
-        put({This, startTime}, get({'Long', 'MAX_VALUE'})),
+        put({This, startTime}, 'Long':'MAX_VALUE'()),
         'Debug':stopMethodTracing(),
         (get({This, '$class'})):setRunning(This, false).
 

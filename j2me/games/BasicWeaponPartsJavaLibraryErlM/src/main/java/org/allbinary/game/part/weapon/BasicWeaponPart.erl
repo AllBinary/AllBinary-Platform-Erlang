@@ -26,10 +26,11 @@
 % import org.allbinary.view.ViewPositionBase
 
 -module('BasicWeaponPart').
+-allbinary_package('org.allbinary.game.part.weapon').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements PartInterface
 % implements SalvoInterface
+-allbinary_implements(['PartInterface', 'SalvoInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_BASIC_WEAPON_PART'}, 'BasicWeaponPart':createBasicWeaponPart((fun(Target_N66124) -> (get({Target_N66124, '$class'})):getInstance(Target_N66124, 0) end)('NullAnimationFactory':getFactoryInstance()))),
@@ -37,17 +38,18 @@ static_init() ->
 
 init_fields(This) ->
     put({This, animationInterface}, (fun(Target_N66187) -> (get({Target_N66187, '$class'})):getInstance(Target_N66187, 0) end)('NullAnimationFactory':getFactoryInstance())),
-    put({This, ownerLayerInterface}, get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'})),
-    put({This, weaponProperties}, get({'WeaponProperties', 'NULL_WEAPON_PROPERTIES'})),
+    put({This, ownerLayerInterface}, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
+    put({This, weaponProperties}, get(allbinary_java:static_key('WeaponProperties', 'NULL_WEAPON_PROPERTIES'))),
     put({This, scoreableInterface}, 'NoScoreable':getInstance()),
-    put({This, relativeRelationship}, get({'RelativeRelationship', 'NULL_RELATIVE_RELATIONSHIP'})),
+    put({This, relativeRelationship}, get(allbinary_java:static_key('RelativeRelationship', 'NULL_RELATIVE_RELATIONSHIP'))),
     ok.
 
 
 createBasicWeaponPart(AnimationInterface) ->
-        'BasicWeaponPart':new(AnimationInterface, get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'}), get({'WeaponProperties', 'NULL_WEAPON_PROPERTIES'}), 'NoScoreable':getInstance(), get({'RelativeRelationship', 'NULL_RELATIVE_RELATIONSHIP'})).
+        'BasicWeaponPart':new(AnimationInterface, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER')), get(allbinary_java:static_key('WeaponProperties', 'NULL_WEAPON_PROPERTIES')), 'NoScoreable':getInstance(), get(allbinary_java:static_key('RelativeRelationship', 'NULL_RELATIVE_RELATIONSHIP'))).
 
 new(AnimationInterface, SourceLayerInterface, WeaponProperties, ScoreableInterface, RelativeRelationship) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterface, SourceLayerInterface, WeaponProperties, ScoreableInterface, RelativeRelationship),

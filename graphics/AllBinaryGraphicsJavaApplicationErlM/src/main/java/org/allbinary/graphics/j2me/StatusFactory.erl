@@ -15,8 +15,8 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('StatusFactory').
+-allbinary_package('org.allbinary.graphics.j2me').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'StatusFactory':new()),
@@ -29,6 +29,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,12 +40,12 @@ new() ->
 
 
 getInstance() ->
-        get({'StatusFactory', instance}).
+        get(allbinary_java:static_key('StatusFactory', instance)).
 
 setStatusNoLog(This, Status) when (is_list(Status) orelse Status =:= undefined) ->
-        (get({get({'MyFrame', statusJLabel}), '$class'})):setText(get({'MyFrame', statusJLabel}), Status).
+        (fun(Target_N65867) -> (get({Target_N65867, '$class'})):setText(Target_N65867, Status) end)(get(allbinary_java:static_key('MyFrame', statusJLabel))).
 
 setStatus(This, Status) when (is_list(Status) orelse Status =:= undefined) ->
         (get({This, '$class'})):setStatusNoLog(This, Status),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'STATUS_LABEL'}), Status]), This, get({This, 'SETSTATUS'})).
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'STATUS_LABEL'}), Status]), This, get({This, 'SETSTATUS'})).
 

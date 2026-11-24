@@ -23,33 +23,38 @@
 % import org.allbinary.logic.math.PrimitiveIntUtil
 
 -module('TitleAnimation').
+-allbinary_package('org.allbinary.animation.special').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['SpecialAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('SpecialAnimation', Function, Arguments).
 
 init_fields(This) ->
     put({This, systemWrapper}, 'ABSystemWrapper':getInstance()),
-    put({This, deltaX}, 0.0),
-    put({This, deltaY}, 0.0),
-    put({This, deltaZ}, 0.0),
-    put({This, basicColorArray}, undefined),
-    put({This, dxArray}, undefined),
-    put({This, dyArray}, undefined),
-    put({This, widthP}, 0),
-    put({This, animationInterfaceArray}, undefined),
-    put({This, sizeP}, 0),
-    put({This, y}, 0),
-    put({This, lastFrameStartTime}, 0),
+    allbinary_java:init_field(This, deltaX, 0.0),
+    allbinary_java:init_field(This, deltaY, 0.0),
+    allbinary_java:init_field(This, deltaZ, 0.0),
+    allbinary_java:init_field(This, basicColorArray, undefined),
+    allbinary_java:init_field(This, dxArray, undefined),
+    allbinary_java:init_field(This, dyArray, undefined),
+    allbinary_java:init_field(This, widthP, 0),
+    allbinary_java:init_field(This, animationInterfaceArray, undefined),
+    allbinary_java:init_field(This, sizeP, 0),
+    allbinary_java:init_field(This, y, 0),
+    allbinary_java:init_field(This, lastFrameStartTime, 0),
     put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
     put({This, 'CLEAR_COLOR'}, get({'BasicColorFactory':getInstance(), 'CLEAR_COLOR'})),
     ok.
 
 
 createAnimation(AnimationInterfaceArray, BasicColorArray, DxArray, DyArray, Y, Width) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined), (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined), (is_tuple(DxArray) orelse DxArray =:= undefined), (is_tuple(DyArray) orelse DyArray =:= undefined), is_integer(Y), is_integer(Width) ->
-        'TitleAnimation':new(AnimationInterfaceArray, BasicColorArray, DxArray, DyArray, Y, Width, 'IndexedAnimationBehavior':new(1, 250)).
+        'TitleAnimation':new(AnimationInterfaceArray, BasicColorArray, DxArray, DyArray, Y, Width, 'IndexedAnimationBehavior':new(1, 250));
+createAnimation(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6) ->
+    'SpecialAnimation':createAnimation(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6).
 
 new(AnimationInterfaceArray, BasicColorArray, DxArray, DyArray, Y, Width, AnimationBehavior) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined), (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined), (is_tuple(DxArray) orelse DxArray =:= undefined), (is_tuple(DyArray) orelse DyArray =:= undefined), is_integer(Y), is_integer(Width) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterfaceArray, BasicColorArray, DxArray, DyArray, Y, Width, AnimationBehavior),
@@ -96,7 +101,9 @@ isComplete(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
-        ok.
+        ok;
+setSequence(This, Argument1) ->
+    'SpecialAnimation':setSequence(This, Argument1).
 
 getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
@@ -110,7 +117,9 @@ getFrame(This) ->
 setFrame(This, Frame) when is_integer(Frame) ->
         lists:foreach(fun(Index) ->
             (fun(Target_N67895) -> (get({Target_N67895, '$class'})):setFrame(Target_N67895, Frame) end)(array:get(Index, get({This, animationInterfaceArray})))
-        end, lists:seq(0, get({This, sizeP}) - 1)).
+        end, lists:seq(0, get({This, sizeP}) - 1));
+setFrame(This, Argument1) ->
+    'SpecialAnimation':setFrame(This, Argument1).
 
 setLastFrame(This) ->
         (get({This, '$class'})):setFrame(This, ((get({This, '$class'})):getSize(This) - 1)).
@@ -127,11 +136,13 @@ previousFrame(This) ->
 
 paintFrameXY(This, Graphics, Frame, X, Y) when is_integer(Frame), is_integer(X), is_integer(Y) ->
         (get({This, '$class'})):setFrame(This, Frame),
-        (get({This, '$class'})):paintXY(This, Graphics, X, Y).
+        (get({This, '$class'})):paintXY(This, Graphics, X, Y);
+paintFrameXY(This, Argument1, Argument2, Argument3, Argument4) ->
+    'SpecialAnimation':paintFrameXY(This, Argument1, Argument2, Argument3, Argument4).
 
 paintXY(This, Graphics, Ax, Ay) when is_integer(Ax), is_integer(Ay) ->
         put({local, x}, 0),
-        case (get({This, widthP}) =/= get({'Integer', 'MIN_VALUE'})) of
+        case (get({This, widthP}) =/= 'Integer':'MIN_VALUE'()) of
             true ->
             put({local, x}, (((((get({get({This, displayInfoSingleton}), '$class'})):getLastWidth(get({This, displayInfoSingleton})) - get({This, widthP}))) / 2)));
             false -> ok
@@ -147,5 +158,7 @@ paintXY(This, Graphics, Ax, Ay) when is_integer(Ax), is_integer(Ay) ->
                 false -> ok
             end,
             (fun(Target_N69086) -> (get({Target_N69086, '$class'})):paintXY(Target_N69086, Graphics, get({local, deltaX}), get({local, deltaY})) end)(array:get(Index, get({This, animationInterfaceArray})))
-        end, lists:seq(0, get({This, sizeP}) - 1)).
+        end, lists:seq(0, get({This, sizeP}) - 1));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'SpecialAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

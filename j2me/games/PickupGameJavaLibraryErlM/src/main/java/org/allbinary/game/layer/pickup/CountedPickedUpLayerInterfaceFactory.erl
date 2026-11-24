@@ -20,23 +20,26 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('CountedPickedUpLayerInterfaceFactory').
+-allbinary_package('org.allbinary.game.layer.pickup').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements CountedPickedUpLayerInterfaceFactoryInterface
+-allbinary_super(['PickedUpLayerInterfaceFactory']).
+-allbinary_implements(['CountedPickedUpLayerInterfaceFactoryInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PickedUpLayerInterfaceFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_COUNTED_PICKUP_LAYER_FACTORY'}, 'CountedPickedUpLayerInterfaceFactory':new(get({'PickedUpLayerTypeFactory':getInstance(), 'NONE'}), get({'IconLayer', 'NULL_ICON_LAYER'}), (fun(Target_N65836) -> (get({Target_N65836, '$class'})):getInstance(Target_N65836, 0) end)('NullAnimationFactory':getFactoryInstance()))),
+    put({?MODULE, 'NULL_COUNTED_PICKUP_LAYER_FACTORY'}, 'CountedPickedUpLayerInterfaceFactory':new(get({'PickedUpLayerTypeFactory':getInstance(), 'NONE'}), get(allbinary_java:static_key('IconLayer', 'NULL_ICON_LAYER')), (fun(Target_N65836) -> (get({Target_N65836, '$class'})):getInstance(Target_N65836, 0) end)('NullAnimationFactory':getFactoryInstance()))),
     ok.
 
 init_fields(This) ->
-    put({This, id}, 0),
+    allbinary_java:init_field(This, id, 0),
     ok.
 
 
 new(PickeUpLayerType, IconLayer, AnimationInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PickeUpLayerType, IconLayer, AnimationInterface),
@@ -51,7 +54,9 @@ new(PickeUpLayerType, IconLayer, AnimationInterface) ->
 
 % throws Exception
 getNextInstance(This, Hashtable, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        erlang:error({'Exception', get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})});
+getNextInstance(This, Argument1, Argument2, Argument3, Argument4) ->
+    'PickedUpLayerInterfaceFactory':getNextInstance(This, Argument1, Argument2, Argument3, Argument4).
 
 getTotal(This) ->
         (-1).

@@ -36,7 +36,9 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('CommandFormInputProcessor').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicMenuInputProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicMenuInputProcessor', Function, Arguments).
@@ -48,7 +50,7 @@ init_fields(This) ->
     put({This, 'DOUBLE_CLICK_DELAY'}, 1200),
     put({This, doubleClickTimeHelper}, 'TimeDelayHelper':new(get({This, 'DOUBLE_CLICK_DELAY'}))),
     put({This, isSingleKeyProcessing}, (fun(Target_N66534) -> (get({Target_N66534, '$class'})):isSingleKeyProcessing(Target_N66534) end)('InputFeatureFactory':getInstance())),
-    put({This, form}, undefined),
+    allbinary_java:init_field(This, form, undefined),
     put({This, hasPressed}, false),
     put({This, 'PROCESS_COMMAND'}, "processCommand"),
     put({This, 'NAME_LABEL'}, " ScrollSelectionForm: "),
@@ -56,6 +58,7 @@ init_fields(This) ->
 
 
 new(GameKeyEventList, PlayerInputId, GameCanvas, Form) when is_integer(PlayerInputId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameKeyEventList, PlayerInputId, GameCanvas, Form),
@@ -69,13 +72,13 @@ new(GameKeyEventList, PlayerInputId, GameCanvas, Form) when is_integer(PlayerInp
 % throws Exception
 processInput(This, Key) when is_integer(Key) ->
         try
-        case ((((Key =:= get({'Canvas', 'LEFT'})) orelse (Key =:= get({'Canvas', 'RIGHT'}))) orelse (Key =:= get({'Canvas', 'UP'}))) orelse (Key =:= get({'Canvas', 'DOWN'}))) of
+        case ((((Key =:= get(allbinary_java:static_key('Canvas', 'LEFT'))) orelse (Key =:= get(allbinary_java:static_key('Canvas', 'RIGHT')))) orelse (Key =:= get(allbinary_java:static_key('Canvas', 'UP')))) orelse (Key =:= get(allbinary_java:static_key('Canvas', 'DOWN')))) of
             true ->
             (fun(Target_N67070) -> (get({Target_N67070, '$class'})):add(Target_N67070, 'SelectSound':getInstance()) end)('PrimaryPlayerQueueFactory':getInstance()),
             (get({get({This, form}), '$class'})):processInputKey(get({This, form}), Key),
             throw({'$return', 1});
             false ->
-            case (Key =:= get({'Canvas', 'FIRE'})) of
+            case (Key =:= get(allbinary_java:static_key('Canvas', 'FIRE'))) of
             true ->
             (fun(Target_N66988) -> (get({Target_N66988, '$class'})):add(Target_N66988, 'SelectSound':getInstance()) end)('PrimaryPlayerQueueFactory':getInstance()),
             throw({'$return', (get({This, '$class'})):processCommand(This)});
@@ -83,7 +86,9 @@ processInput(This, Key) when is_integer(Key) ->
         end
         end,
         0
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+processInput(This, Argument1) ->
+    'BasicMenuInputProcessor':processInput(This, Argument1).
 
 processCommand(This) ->
         try
@@ -92,7 +97,7 @@ processCommand(This) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({Command, '$class'})):toString(Command), This, get({This, 'PROCESS_COMMAND'})),
         Features = 'Features':getInstance(),
         OpenGLFeatureFactory = 'OpenGLFeatureFactory':getInstance(),
-        case ((get({'SWTUtil', isSWT}) andalso (get({Features, '$class'})):isFeature(Features, get({OpenGLFeatureFactory, 'OPENGL'}))) andalso (Command =/= get({'GameCommandsFactory':getInstance(), 'EXIT_COMMAND'}))) of
+        case ((get(allbinary_java:static_key('SWTUtil', isSWT)) andalso (get({Features, '$class'})):isFeature(Features, get({OpenGLFeatureFactory, 'OPENGL'}))) andalso (Command =/= get({'GameCommandsFactory':getInstance(), 'EXIT_COMMAND'}))) of
             true ->
             (fun(Target_N67713) -> (get({Target_N67713, '$class'})):run(Target_N67713) end)('CommandRunnable':new(This, Command));
             false ->
@@ -115,7 +120,7 @@ processInputList(This) ->
             Size = (get({List, '$class'})):size(List),
             put({local, key}, 0),
             put({local, gameKeyEvent}, undefined),
-            lists:foreach(fun(Index) ->
+            try lists:foreach(fun(Index) ->
                 put({local, gameKeyEvent}, array:get(Index, get({List, objectArray}))),
                 put({local, key}, (get({get({local, gameKeyEvent}), '$class'})):getKey(get({local, gameKeyEvent}))),
                 case ((get({get({local, gameKeyEvent}), '$class'})):getSourceId(get({local, gameKeyEvent})) =/= get({This, 'MOTION_GESTURE_SOURCE_ID'})) of
@@ -127,7 +132,7 @@ processInputList(This) ->
                     end;
                     false -> ok
                 end
-            end, lists:seq(0, Size - 1)),
+            end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end,
             (get({This, '$class'})):clear(This),
             case ((Size > 0) orelse (MotionInputsIndex >= 0)) of
                 true ->
@@ -137,7 +142,7 @@ processInputList(This) ->
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, gameInputStrings}), 'PROCESS_INPUT'}), E),
-            (-1)
+            throw({'$return', (-1)})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -12,7 +12,9 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.j2me.workarea
-% import java.awt
+% import java.awt.Component
+% import java.awt.Dimension
+% import java.awt.GridBagLayout
 % import java.util.EventListener
 % import java.util.HashMap
 % import java.util.LinkedList
@@ -33,14 +35,21 @@
 % import org.allbinary.util.BasicArrayList
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import java.awt.GridBagConstraints
+% import java.awt.GridLayout
+% import java.awt.event.KeyAdapter
+% import java.awt.event.KeyEvent
+% import javax.swing.JPanel
 
 -module('WorkAreaJPanel').
+-allbinary_package('org.allbinary.graphics.j2me.workarea').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements WorkAreaJPanelInterface
 % implements MyCanvasEventListener
 % implements EventListener
 % implements Runnable
+-allbinary_super(['JPanel']).
+-allbinary_implements(['WorkAreaJPanelInterface', 'MyCanvasEventListener', 'EventListener', 'Runnable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('JPanel', Function, Arguments).
@@ -51,18 +60,19 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, canvasJPanelList}, undefined),
-    put({This, canvasHolderJPanel}, undefined),
-    put({This, name}, undefined),
-    put({This, selectedFrame}, 0),
-    put({This, propertiesJPanel}, undefined),
-    put({This, workAreaJTreeJPanel}, undefined),
+    allbinary_java:init_field(This, canvasJPanelList, undefined),
+    allbinary_java:init_field(This, canvasHolderJPanel, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, selectedFrame, 0),
+    allbinary_java:init_field(This, propertiesJPanel, undefined),
+    allbinary_java:init_field(This, workAreaJTreeJPanel, undefined),
     put({This, isPlaying}, false),
-    put({This, innerJPanel}, undefined),
+    allbinary_java:init_field(This, innerJPanel, undefined),
     ok.
 
 
 new(Name, Dimension, X, Y) when (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Dimension, X, Y),
@@ -86,6 +96,7 @@ new(Name, Dimension, X, Y) when (is_list(Name) orelse Name =:= undefined), is_in
         end.
 
 new(WorkAreaDom, Dimension) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, WorkAreaDom, Dimension),
@@ -109,7 +120,7 @@ new(WorkAreaDom, Dimension) ->
             (get({get({This, canvasHolderJPanel}), '$class'})):add(get({This, canvasHolderJPanel}), (get({This, '$class'})):getCurrentFrame(This)),
             (get({get({This, propertiesJPanel}), '$class'})):set(get({This, propertiesJPanel}), get({This, workAreaJTreeJPanel}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'WorkAreaJPanel', 'LOGGING'}), '$class'})):contains(get({'WorkAreaJPanel', 'LOGGING'}), get({get({'WorkAreaJPanel', 'LOGGING'}), 'LOADINGERROR'})) of
+            case 'LOGGING':contains(get(allbinary_java:static_key('LOGGING', 'LOADINGERROR'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Constructor Error", This, "WorkAreaJPanel", E);
                 false -> ok
@@ -130,7 +141,7 @@ initMyComponents(This, Dimension) ->
         put({get({local, gridBagConstraints}), gridx}, 0),
         put({get({local, gridBagConstraints}), gridy}, 0),
         put({get({local, gridBagConstraints}), gridwidth}, 1),
-        put({get({local, gridBagConstraints}), fill}, get({get({get({'java', awt}), 'GridBagConstraints'}), 'BOTH'})),
+        put({get({local, gridBagConstraints}), fill}, get(allbinary_java:static_key('GridBagConstraints', 'BOTH'))),
         put({get({local, gridBagConstraints}), weightx}, 0.05),
         put({get({local, gridBagConstraints}), weighty}, 0.05),
         ToolJPanel = 'ToolJPanel':new(),
@@ -140,7 +151,7 @@ initMyComponents(This, Dimension) ->
         put({get({local, gridBagConstraints}), gridx}, 1),
         put({get({local, gridBagConstraints}), gridy}, 0),
         put({get({local, gridBagConstraints}), gridwidth}, 6),
-        put({get({local, gridBagConstraints}), fill}, get({get({get({'java', awt}), 'GridBagConstraints'}), 'BOTH'})),
+        put({get({local, gridBagConstraints}), fill}, get(allbinary_java:static_key('GridBagConstraints', 'BOTH'))),
         put({get({local, gridBagConstraints}), weightx}, 1),
         put({get({local, gridBagConstraints}), weighty}, 1),
         (get({GridBagLayout, '$class'})):setConstraints(GridBagLayout, get({This, canvasHolderJPanel}), get({local, gridBagConstraints})),
@@ -148,8 +159,8 @@ initMyComponents(This, Dimension) ->
         put({local, gridBagConstraints}, 'GridBagConstraints':new()),
         put({get({local, gridBagConstraints}), gridx}, 8),
         put({get({local, gridBagConstraints}), gridy}, 0),
-        put({get({local, gridBagConstraints}), gridwidth}, get({get({get({'java', awt}), 'GridBagConstraints'}), 'REMAINDER'})),
-        put({get({local, gridBagConstraints}), fill}, get({get({get({'java', awt}), 'GridBagConstraints'}), 'BOTH'})),
+        put({get({local, gridBagConstraints}), gridwidth}, get(allbinary_java:static_key('GridBagConstraints', 'REMAINDER'))),
+        put({get({local, gridBagConstraints}), fill}, get(allbinary_java:static_key('GridBagConstraints', 'BOTH'))),
         put({get({local, gridBagConstraints}), weightx}, 0.1),
         put({get({local, gridBagConstraints}), weighty}, 0.1),
         put({This, propertiesJPanel}, 'PropertiesJPanel':new()),
@@ -158,7 +169,7 @@ initMyComponents(This, Dimension) ->
         'MyCanvasEventService':addListener(This).
 
 getCanvasHashMap(This) ->
-        CanvasJPanelHashMap = (fun(Target_N69266) -> (get({Target_N69266, '$class'})):createHashMap(Target_N69266) end)('StdUtil':getInstance()),
+        CanvasJPanelHashMap = (fun(Target_N69319) -> (get({Target_N69319, '$class'})):createHashMap(Target_N69319) end)('StdUtil':getInstance()),
         Size = (get({get({This, canvasJPanelList}), '$class'})):size(get({This, canvasJPanelList})),
         lists:foreach(fun(Index) ->
             CanvasJPanel = (get({get({This, canvasJPanelList}), '$class'})):get(get({This, canvasJPanelList}), Index),
@@ -179,7 +190,9 @@ getName(This) ->
         get({This, name}).
 
 setName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, name}, Value).
+        put({This, name}, Value);
+setName(This, Argument1) ->
+    'JPanel':setName(This, Argument1).
 
 disableCanvas(This) ->
         (get({get({This, canvasHolderJPanel}), '$class'})):removeAll(get({This, canvasHolderJPanel})).
@@ -207,8 +220,10 @@ changeZoom(This, Factor) when is_integer(Factor) ->
         Size = (get({get({This, canvasJPanelList}), '$class'})):size(get({This, canvasJPanelList})),
         lists:foreach(fun(Index) ->
             CanvasJPanel = (get({get({This, canvasJPanelList}), '$class'})):get(get({This, canvasJPanelList}), Index),
-            (fun(Target_N70373) -> (get({Target_N70373, '$class'})):setZoom(Target_N70373, ((fun(Target_N70402) -> (get({Target_N70402, '$class'})):getZoom(Target_N70402) end)((get({CanvasJPanel, '$class'})):getGrid(CanvasJPanel)) + Factor)) end)((get({CanvasJPanel, '$class'})):getGrid(CanvasJPanel))
-        end, lists:seq(0, Size - 1)).
+            (fun(Target_N70426) -> (get({Target_N70426, '$class'})):setZoom(Target_N70426, ((fun(Target_N70455) -> (get({Target_N70455, '$class'})):getZoom(Target_N70455) end)((get({CanvasJPanel, '$class'})):getGrid(CanvasJPanel)) + Factor)) end)((get({CanvasJPanel, '$class'})):getGrid(CanvasJPanel))
+        end, lists:seq(0, Size - 1));
+changeZoom(This, Argument1) ->
+    'JPanel':changeZoom(This, Argument1).
 
 getCurrentFrame(This) ->
         (get({get({This, canvasJPanelList}), '$class'})):get(get({This, canvasJPanelList}), get({This, selectedFrame})).
@@ -235,6 +250,21 @@ duplicate(This, TreeNode) ->
 .
 
 % throws Exception
+duplicate__LMutableTreeNode_2(This, TreeNode) ->
+        CanvasJPanelHashMap = (get({This, '$class'})):getCanvasHashMap(This),
+        case (get({CanvasJPanelHashMap, '$class'})):containsKey(CanvasJPanelHashMap, TreeNode) of
+            true ->
+            FrameInteger = (get({CanvasJPanelHashMap, '$class'})):get(CanvasJPanelHashMap, TreeNode),
+            CanvasJPanel = (get({get({This, canvasJPanelList}), '$class'})):get(get({This, canvasJPanelList}), (get({FrameInteger, '$class'})):intValue(FrameInteger)),
+            (get({This, '$class'})):initDuplicate(This, (get({CanvasJPanel, '$class'})):duplicate(CanvasJPanel));
+            false -> ok
+        end.
+
+% throws Exception
+duplicate__LMyCanvasEvent_2(This, Evt) ->
+        (get({This, '$class'})):duplicate(This, (get({Evt, '$class'})):getTreeNode(Evt)).
+
+% throws Exception
 autoRotate(This, Increments, TotalAngle) when is_integer(Increments), is_integer(TotalAngle) ->
         IncrementAngle = ((TotalAngle div Increments)),
         lists:foreach(fun(Index) ->
@@ -242,7 +272,9 @@ autoRotate(This, Increments, TotalAngle) when is_integer(Increments), is_integer
             NewCanvasJPanel = (get({CanvasJPanel, '$class'})):duplicate(CanvasJPanel),
             (get({NewCanvasJPanel, '$class'})):setAngle(NewCanvasJPanel, (IncrementAngle * Index)),
             (get({This, '$class'})):initDuplicate(This, NewCanvasJPanel)
-        end, lists:seq(1, Increments - 1)).
+        end, lists:seq(1, Increments - 1));
+autoRotate(This, Argument1, Argument2) ->
+    'JPanel':autoRotate(This, Argument1, Argument2).
 
 explodeAll(This) ->
         CanvasJPanel = (get({This, '$class'})):getCurrentFrame(This),
@@ -255,7 +287,9 @@ autoExplode(This, NumberOfFrames, ExplodeType) when is_integer(NumberOfFrames), 
             NewCanvasJPanel = (get({CanvasJPanel, '$class'})):duplicate(CanvasJPanel),
             (get({NewCanvasJPanel, '$class'})):explode(NewCanvasJPanel, (Index + 1), ExplodeType),
             (get({This, '$class'})):initDuplicate(This, NewCanvasJPanel)
-        end, lists:seq(1, NumberOfFrames - 1)).
+        end, lists:seq(1, NumberOfFrames - 1));
+autoExplode(This, Argument1, Argument2) ->
+    'JPanel':autoExplode(This, Argument1, Argument2).
 
 % throws Exception
 autoMirror(This) ->
@@ -291,18 +325,48 @@ select(This, TreeNode) ->
 % unreachable Java overload select(MyCanvasEvent evt) has the same guards as an earlier clause
 .
 
+select__I(This, Index) when is_integer(Index) ->
+        case (Index < (get({get({This, canvasJPanelList}), '$class'})):size(get({This, canvasJPanelList}))) of
+            true ->
+            CanvasJPanel = (get({get({This, canvasJPanelList}), '$class'})):get(get({This, canvasJPanelList}), Index),
+            case (CanvasJPanel =/= undefined) of
+                true ->
+                (get({get({This, canvasHolderJPanel}), '$class'})):removeAll(get({This, canvasHolderJPanel})),
+                (get({get({This, canvasHolderJPanel}), '$class'})):add(get({This, canvasHolderJPanel}), CanvasJPanel),
+                put({This, selectedFrame}, Index),
+                (get({CanvasJPanel, '$class'})):changed(CanvasJPanel),
+                (get({get({This, canvasHolderJPanel}), '$class'})):repaint(get({This, canvasHolderJPanel})),
+                (get({CanvasJPanel, '$class'})):repaint(CanvasJPanel);
+                false -> ok
+            end;
+            false -> ok
+        end.
+
+select__LMutableTreeNode_2(This, TreeNode) ->
+        CanvasJPanelHashMap = (get({This, '$class'})):getCanvasHashMap(This),
+        FrameInteger = (get({CanvasJPanelHashMap, '$class'})):get(CanvasJPanelHashMap, TreeNode),
+        case (FrameInteger =/= undefined) of
+            true ->
+            (get({This, '$class'})):select(This, (get({FrameInteger, '$class'})):intValue(FrameInteger));
+            false -> ok
+        end.
+
+select__LMyCanvasEvent_2(This, Evt) ->
+        (get({This, '$class'})):select(This, (get({Evt, '$class'})):getTreeNode(Evt)),
+        (fun(Target_N74696) -> (get({Target_N74696, '$class'})):setStatus(Target_N74696, "Frame Selected") end)('StatusFactory':getInstance()).
+
 
 getDocument() ->
-        get({'WorkAreaJPanel', document}).
+        get(allbinary_java:static_key('WorkAreaJPanel', document)).
 
 % throws Exception
 toDocument(This) ->
-        put({'WorkAreaJPanel', document}, (fun(Target_N72650) -> (get({Target_N72650, '$class'})):createDocument(Target_N72650) end)('DomHelper':getInstance())),
-        WorkAreaNode = (get({get({'WorkAreaJPanel', document}), '$class'})):createElement(get({'WorkAreaJPanel', document}), get({'WorkAreaDom', 'WORKAREA'})),
-        NameNode = (get({get({'WorkAreaJPanel', document}), '$class'})):createElement(get({'WorkAreaJPanel', document}), get({'WorkAreaDom', 'NAME'})),
-        NameTextNode = (get({get({'WorkAreaJPanel', document}), '$class'})):createTextNode(get({'WorkAreaJPanel', document}), get({This, name})),
+        put(allbinary_java:static_key('WorkAreaJPanel', document), (fun(Target_N72703) -> (get({Target_N72703, '$class'})):createDocument(Target_N72703) end)('DomHelper':getInstance())),
+        WorkAreaNode = (fun(Target_N72740) -> (get({Target_N72740, '$class'})):createElement(Target_N72740, get(allbinary_java:static_key('WorkAreaDom', 'WORKAREA'))) end)(get(allbinary_java:static_key('WorkAreaJPanel', document))),
+        NameNode = (fun(Target_N72810) -> (get({Target_N72810, '$class'})):createElement(Target_N72810, get(allbinary_java:static_key('WorkAreaDom', 'NAME'))) end)(get(allbinary_java:static_key('WorkAreaJPanel', document))),
+        NameTextNode = (fun(Target_N72880) -> (get({Target_N72880, '$class'})):createTextNode(Target_N72880, get({This, name})) end)(get(allbinary_java:static_key('WorkAreaJPanel', document))),
         (get({NameNode, '$class'})):appendChild(NameNode, NameTextNode),
-        FramesNode = (get({get({'WorkAreaJPanel', document}), '$class'})):createElement(get({'WorkAreaJPanel', document}), get({'WorkAreaDom', 'FRAMES'})),
+        FramesNode = (fun(Target_N72976) -> (get({Target_N72976, '$class'})):createElement(Target_N72976, get(allbinary_java:static_key('WorkAreaDom', 'FRAMES'))) end)(get(allbinary_java:static_key('WorkAreaJPanel', document))),
         Size = (get({get({This, canvasJPanelList}), '$class'})):size(get({This, canvasJPanelList})),
         lists:foreach(fun(Index) ->
             CanvasJPanel = (get({get({This, canvasJPanelList}), '$class'})):get(get({This, canvasJPanelList}), Index),
@@ -310,8 +374,8 @@ toDocument(This) ->
         end, lists:seq(0, Size - 1)),
         (get({WorkAreaNode, '$class'})):appendChild(WorkAreaNode, NameNode),
         (get({WorkAreaNode, '$class'})):appendChild(WorkAreaNode, FramesNode),
-        (get({get({'WorkAreaJPanel', document}), '$class'})):appendChild(get({'WorkAreaJPanel', document}), WorkAreaNode),
-        get({'WorkAreaJPanel', document}).
+        (fun(Target_N73331) -> (get({Target_N73331, '$class'})):appendChild(Target_N73331, WorkAreaNode) end)(get(allbinary_java:static_key('WorkAreaJPanel', document))),
+        get(allbinary_java:static_key('WorkAreaJPanel', document)).
 
 initComponents(This) ->
         put({This, innerJPanel}, 'JPanel':new()),
@@ -324,16 +388,16 @@ initComponents(This) ->
         (get({This, '$class'})):add(This, get({This, innerJPanel})).
 
 innerJPanelKeyReleased(This, Evt) ->
-        (fun(Target_N73874) -> (get({Target_N73874, '$class'})):setStatus(Target_N73874, "Key Pressed1") end)('StatusFactory':getInstance()).
+        (fun(Target_N73799) -> (get({Target_N73799, '$class'})):setStatus(Target_N73799, "Key Pressed1") end)('StatusFactory':getInstance()).
 
 innerJPanelKeyPressed(This, Evt) ->
-        (fun(Target_N74000) -> (get({Target_N74000, '$class'})):setStatus(Target_N74000, "Key Pressed2") end)('StatusFactory':getInstance()).
+        (fun(Target_N73901) -> (get({Target_N73901, '$class'})):setStatus(Target_N73901, "Key Pressed2") end)('StatusFactory':getInstance()).
 
 innerJPanelKeyTyped(This, Evt) ->
-        (fun(Target_N74126) -> (get({Target_N74126, '$class'})):setStatus(Target_N74126, "Key Pressed3") end)('StatusFactory':getInstance()).
+        (fun(Target_N74003) -> (get({Target_N74003, '$class'})):setStatus(Target_N74003, "Key Pressed3") end)('StatusFactory':getInstance()).
 
 keyPressed(This, KeyEvent) ->
-        (fun(Target_N74252) -> (get({Target_N74252, '$class'})):keyPressed(Target_N74252, KeyEvent) end)((get({This, '$class'})):getCurrentFrame(This)).
+        (fun(Target_N74105) -> (get({Target_N74105, '$class'})):keyPressed(Target_N74105, KeyEvent) end)((get({This, '$class'})):getCurrentFrame(This)).
 
 keyReleased(This, KeyEvent) ->
         ok.
@@ -365,7 +429,7 @@ rotate(This, Evt) ->
             (get({This, '$class'})):select(This, (get({FrameInt, '$class'})):intValue(FrameInt));
             false -> ok
         end,
-        (fun(Target_N75327) -> (get({Target_N75327, '$class'})):setStatus(Target_N75327, "Canvas Rotated") end)('StatusFactory':getInstance()).
+        (fun(Target_N75108) -> (get({Target_N75108, '$class'})):setStatus(Target_N75108, "Canvas Rotated") end)('StatusFactory':getInstance()).
 
 explode(This, Evt) ->
         (get({This, '$class'})):explodeAll(This).
@@ -389,7 +453,7 @@ run(This) ->
                 case (get({This, '$class'})):isPlaying(This) of
                     true ->
                     Size = (get({get({This, canvasJPanelList}), '$class'})):size(get({This, canvasJPanelList})),
-                    lists:foreach(fun(Index) ->
+                    try lists:foreach(fun(Index) ->
                         case (not (get({This, '$class'})):isPlaying(This)) of
                             true ->
                             throw('$break');
@@ -397,7 +461,7 @@ run(This) ->
                         end,
                         (get({This, '$class'})):select(This, Index),
                         timer:sleep(100)
-                    end, lists:seq(0, Size - 1));
+                    end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end;
                     false ->
                     timer:sleep(500)
                 end,

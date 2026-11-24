@@ -15,8 +15,9 @@
 % import org.allbinary.graphics.GPoint
 
 -module('ViewPositionBase').
+-allbinary_package('org.allbinary.view').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['GPoint']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GPoint', Function, Arguments).
@@ -30,6 +31,7 @@ init_fields(This) ->
 
 
 new(X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, X, Y, Z),

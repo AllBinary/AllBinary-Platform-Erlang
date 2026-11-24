@@ -25,8 +25,9 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('AllBinaryGameLayerManager').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['AllBinaryLayerManager']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryLayerManager', Function, Arguments).
@@ -37,22 +38,23 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, backgroundBasicColor}, undefined),
-    put({This, foregroundBasicColor}, undefined),
-    put({This, gameInfo}, undefined),
-    put({This, playerGameInputCompositeInterface}, get({'NullPlayerGameInputComposite', 'NULL_PLAYER_GAME_INPUT_COMPOSITE'})),
+    allbinary_java:init_field(This, backgroundBasicColor, undefined),
+    allbinary_java:init_field(This, foregroundBasicColor, undefined),
+    allbinary_java:init_field(This, gameInfo, undefined),
+    put({This, playerGameInputCompositeInterface}, get(allbinary_java:static_key('NullPlayerGameInputComposite', 'NULL_PLAYER_GAME_INPUT_COMPOSITE'))),
     ok.
 
 
 getNullInstance() ->
-        case (get({'AllBinaryGameLayerManager', 'NULL_ALLBINARY_LAYER_MANAGER'}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('AllBinaryGameLayerManager', 'NULL_ALLBINARY_LAYER_MANAGER')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'AllBinaryGameLayerManager', 'NULL_ALLBINARY_LAYER_MANAGER'}, 'AllBinaryGameLayerManager':new(get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'}), get({'GameInfo', 'NONE'})));
+            put(allbinary_java:static_key('AllBinaryGameLayerManager', 'NULL_ALLBINARY_LAYER_MANAGER'), 'AllBinaryGameLayerManager':new(get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'}), get(allbinary_java:static_key('GameInfo', 'NONE'))));
             false -> ok
         end,
-        get({'AllBinaryGameLayerManager', 'NULL_ALLBINARY_LAYER_MANAGER'}).
+        get(allbinary_java:static_key('AllBinaryGameLayerManager', 'NULL_ALLBINARY_LAYER_MANAGER')).
 
 new(BackgroundBasicColor, ForegroundBasicColor, GameInfo) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BackgroundBasicColor, ForegroundBasicColor, GameInfo),

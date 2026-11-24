@@ -20,8 +20,9 @@
 % import org.allbinary.input.motion.button.TouchScreenFactory
 
 -module('ActivityFractureUtilAPI5').
+-allbinary_package('org.allbinary.android.api5').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['ActivityFractureUtilAPI1']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ActivityFractureUtilAPI1', Function, Arguments).
@@ -37,6 +38,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,7 +50,7 @@ new() ->
 
 
 getInstance() ->
-        get({'ActivityFractureUtilAPI5', instance5}).
+        get(allbinary_java:static_key('ActivityFractureUtilAPI5', instance5)).
 
 process(This, Activity) ->
         TouchScreenFactory = 'TouchScreenFactory':getInstance(),
@@ -70,5 +72,7 @@ isMultiTouchDistinct(This, Activity) ->
         (get({This, '$class'})):isFeature(This, Activity, get({This, 'FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT'})).
 
 isFeature(This, Activity, Property) when (is_list(Property) orelse Property =:= undefined) ->
-        (fun(Target_N66730) -> (get({Target_N66730, '$class'})):hasSystemFeature(Target_N66730, Property) end)((get({Activity, '$class'})):getPackageManager(Activity)).
+        (fun(Target_N66730) -> (get({Target_N66730, '$class'})):hasSystemFeature(Target_N66730, Property) end)((get({Activity, '$class'})):getPackageManager(Activity));
+isFeature(This, Argument1, Argument2) ->
+    'ActivityFractureUtilAPI1':isFeature(This, Argument1, Argument2).
 

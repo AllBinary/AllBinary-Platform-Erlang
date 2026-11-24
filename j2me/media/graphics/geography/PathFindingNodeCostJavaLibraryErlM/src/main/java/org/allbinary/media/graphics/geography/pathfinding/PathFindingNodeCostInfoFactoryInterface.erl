@@ -15,7 +15,9 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
 
 -module('PathFindingNodeCostInfoFactoryInterface').
+-allbinary_package('org.allbinary.media.graphics.geography.pathfinding').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['PathFindingNodeCostInfoFactoryBaseInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

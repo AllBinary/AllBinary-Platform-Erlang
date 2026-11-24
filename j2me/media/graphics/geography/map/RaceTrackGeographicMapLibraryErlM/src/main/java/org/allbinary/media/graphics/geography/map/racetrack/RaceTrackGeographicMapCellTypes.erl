@@ -14,29 +14,30 @@
 % package org.allbinary.media.graphics.geography.map.racetrack
 
 -module('RaceTrackGeographicMapCellTypes').
+-allbinary_package('org.allbinary.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'RaceTrackGeographicMapCellTypes':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'BOTTOM_LEFT_TURN_ROAD_CELL_TYPE'}, undefined),
-    put({This, 'BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE'}, undefined),
-    put({This, 'TOP_LEFT_TURN_ROAD_CELL_TYPE'}, undefined),
-    put({This, 'TOP_RIGHT_TURN_ROAD_CELL_TYPE'}, undefined),
-    put({This, 'HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE'}, undefined),
-    put({This, 'VERTICAL_STRAIGHT_ROAD_CELL_TYPE'}, undefined),
-    put({This, 'START_LINE_ROAD_CELL_TYPE'}, undefined),
-    put({This, 'DEFAULT_FINISH_LINE_ROAD_CELL_TYPE'}, undefined),
+    allbinary_java:init_field(This, 'BOTTOM_LEFT_TURN_ROAD_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'TOP_LEFT_TURN_ROAD_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'TOP_RIGHT_TURN_ROAD_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'VERTICAL_STRAIGHT_ROAD_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'START_LINE_ROAD_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'DEFAULT_FINISH_LINE_ROAD_CELL_TYPE', undefined),
     ok.
 
 
 getInstance() ->
-        get({'RaceTrackGeographicMapCellTypes', instance}).
+        get(allbinary_java:static_key('RaceTrackGeographicMapCellTypes', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

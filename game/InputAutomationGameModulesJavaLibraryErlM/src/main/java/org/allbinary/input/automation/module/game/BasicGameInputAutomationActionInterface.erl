@@ -12,11 +12,13 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.input.automation.module.game
-% import java.awt
+% import java.awt.Rectangle
 % import org.allbinary.input.automation.module.InputAutomationActionInterface
 
 -module('BasicGameInputAutomationActionInterface').
+-allbinary_package('org.allbinary.input.automation.module.game').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['InputAutomationActionInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

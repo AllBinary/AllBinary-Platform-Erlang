@@ -14,15 +14,17 @@
 % package org.allbinary.game.layer.geological.resources
 
 -module('GeologicalResource').
+-allbinary_package('org.allbinary.game.layer.geological.resources').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, total}, 0),
-    put({This, initTotal}, 0),
+    allbinary_java:init_field(This, total, 0),
+    allbinary_java:init_field(This, initTotal, 0),
     ok.
 
 
 new(InitTotal) when is_integer(InitTotal) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, InitTotal),
@@ -37,7 +39,7 @@ init(This) ->
         (get({This, '$class'})):setTotal(This, get({This, initTotal})).
 
 add(This, Value) when is_integer(Value) ->
-        Max = get({'Integer', 'MAX_VALUE'}),
+        Max = 'Integer':'MAX_VALUE'(),
         case (((get({This, '$class'})):getTotal(This) + Value) > Max) of
             true ->
             (get({This, '$class'})):setTotal(This, Max);

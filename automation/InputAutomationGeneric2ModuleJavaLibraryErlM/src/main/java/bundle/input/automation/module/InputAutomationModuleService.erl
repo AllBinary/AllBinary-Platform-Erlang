@@ -15,15 +15,18 @@
 % import org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface
 
 -module('InputAutomationModuleService').
+-allbinary_package('bundle.input.automation.module').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements InputAutomationModuleServiceInterface
+-allbinary_implements(['InputAutomationModuleServiceInterface']).
 
 init_fields(This) ->
-    put({This, inputAutomationModuleInterfaceArray}, undefined),
+    allbinary_java:init_field(This, inputAutomationModuleInterfaceArray, undefined),
     ok.
 
 
 new(InputAutomationModuleInterfaceArray) when (is_tuple(InputAutomationModuleInterfaceArray) orelse InputAutomationModuleInterfaceArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, InputAutomationModuleInterfaceArray),

@@ -26,22 +26,28 @@
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
 % import views.business.context.modules.storefront.HttpStoreComponentView
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('BillingAddressesView').
+-allbinary_package('views.generic.address.billing').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_super(['HttpStoreComponentView']).
+-allbinary_implements(['DomNodeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HttpStoreComponentView', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, request}, undefined),
-    put({This, streetAddresses}, undefined),
+    allbinary_java:init_field(This, request, undefined),
+    allbinary_java:init_field(This, streetAddresses, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -51,29 +57,31 @@ new(TransformInfoInterface) ->
         'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
         init_fields(This),
         HttpTransformInfoInterface = (get({This, '$class'})):getTransformInfoInterface(This),
-        put({This, request}, (fun(Target_N66260) -> (get({Target_N66260, '$class'})):getRequest(Target_N66260) end)((get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface))).
+        put({This, request}, (fun(Target_N66350) -> (get({Target_N66350, '$class'})):getRequest(Target_N66350) end)((get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface))).
 
 getRequest(This) ->
         get({This, request}).
 
 toXmlNode(This, Document) ->
         try
-            BillingAddressesNode = (get({Document, '$class'})):createElement(Document, get({'BillingAddressData', 'MULTIPLE'})),
+        try
+            BillingAddressesNode = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('BillingAddressData', 'MULTIPLE'))),
             Size = (get({get({This, streetAddresses}), '$class'})):size(get({This, streetAddresses})),
             lists:foreach(fun(Index) ->
                 StreetAddress = (get({get({This, streetAddresses}), '$class'})):get(get({This, streetAddresses}), Index),
                 (get({BillingAddressesNode, '$class'})):appendChild(BillingAddressesNode, (get({StreetAddress, '$class'})):toXmlNode(StreetAddress, Document))
             end, lists:seq(0, Size - 1)),
-            (get({BillingAddressesNode, '$class'})):appendChild(BillingAddressesNode, 'ModDomHelper':createNameValueNodes(Document, get({'StreetAddressData', 'NUMBEROFADDRESSES'}), (fun(Target_N66759) -> (get({Target_N66759, '$class'})):toString(Target_N66759) end)((get({get({This, streetAddresses}), '$class'})):size(get({This, streetAddresses}))))),
-            BillingAddressesNode
+            (get({BillingAddressesNode, '$class'})):appendChild(BillingAddressesNode, 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('StreetAddressData', 'NUMBEROFADDRESSES')), (fun(Target_N66849) -> (get({Target_N66849, '$class'})):toString(Target_N66849) end)((get({get({This, streetAddresses}), '$class'})):size(get({This, streetAddresses}))))),
+            throw({'$return', BillingAddressesNode})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'XSLLOGGINGERROR'})) of
+            case (fun(Target_N66920) -> (get({Target_N66920, '$class'})):contains(Target_N66920, get({'LogConfigTypeFactory':getInstance(), 'XSLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E);
                 false -> ok
             end,
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 addDomNodeInterfaces(This) ->
         (get({This, '$class'})):addDomNodeInterface(This, This).
@@ -81,14 +89,16 @@ addDomNodeInterfaces(This) ->
 % throws Exception
 view(This) ->
         try
+        try
             (get({This, '$class'})):addDomNodeInterfaces(This),
-            'HttpStoreComponentView':view(This)
+            throw({'$return', 'HttpStoreComponentView':view(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
+            case (fun(Target_N67233) -> (get({Target_N67233, '$class'})):contains(Target_N67233, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

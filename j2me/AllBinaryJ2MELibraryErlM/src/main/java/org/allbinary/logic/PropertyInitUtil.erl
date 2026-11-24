@@ -17,8 +17,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('PropertyInitUtil').
+-allbinary_package('org.allbinary.logic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PropertyInitUtil':new()),
@@ -28,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,5 +42,5 @@ getInstance(Value) when is_integer(Value) ->
         CommonStrings = 'CommonStrings':getInstance(),
         LogUtil = 'LogUtil':getInstance(),
         (get({LogUtil, '$class'})):putF(LogUtil, (fun(Target_N65850) -> (get({Target_N65850, '$class'})):toString(Target_N65850) end)((fun(Target_N65857) -> (get({Target_N65857, '$class'})):appendint(Target_N65857, Value) end)((fun(Target_N65864) -> (get({Target_N65864, '$class'})):append(Target_N65864, "PropertyInitUtil: ") end)('StringMaker':new()))), LogUtil, get({CommonStrings, 'CONSTRUCTOR'})),
-        get({'PropertyInitUtil', instance}).
+        get(allbinary_java:static_key('PropertyInitUtil', instance)).
 

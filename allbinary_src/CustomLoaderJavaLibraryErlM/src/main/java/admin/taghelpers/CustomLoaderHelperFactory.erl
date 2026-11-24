@@ -19,9 +19,10 @@
 % import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
 
 -module('CustomLoaderHelperFactory').
+-allbinary_package('admin.taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements TagHelperFactoryInterface
+-allbinary_implements(['TagHelperFactoryInterface']).
 
 static_init() ->
     put({?MODULE, 'CLASSNAME'}, "admin.taghelpers.CustomLoaderHelper"),
@@ -33,6 +34,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,9 +47,9 @@ new() ->
 % throws LicensingException
 getInstance(This, HashMap, PageContext) ->
         AbeClientInformation = 'ServiceClientInformationInterfaceFactory':getInstance(),
-        'HelperFactory':getInstance(AbeClientInformation, get({'CustomLoaderHelperFactory', 'FACTORYNAME'}), get({'CustomLoaderHelperFactory', 'CLASSNAME'}), HashMap, PageContext).
+        'HelperFactory':getInstance__LAbeClientInformationInterface_2LJString_2LJString_2LHashMap_2LPageContext_2(AbeClientInformation, get(allbinary_java:static_key('CustomLoaderHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('CustomLoaderHelperFactory', 'CLASSNAME')), HashMap, PageContext).
 
 % throws LicensingException
 getInstance(This, AbeClientInformation) ->
-        'HelperFactory':getInstance(AbeClientInformation, get({'CustomLoaderHelperFactory', 'FACTORYNAME'}), get({'CustomLoaderHelperFactory', 'CLASSNAME'})).
+        'HelperFactory':getInstance(AbeClientInformation, get(allbinary_java:static_key('CustomLoaderHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('CustomLoaderHelperFactory', 'CLASSNAME'))).
 

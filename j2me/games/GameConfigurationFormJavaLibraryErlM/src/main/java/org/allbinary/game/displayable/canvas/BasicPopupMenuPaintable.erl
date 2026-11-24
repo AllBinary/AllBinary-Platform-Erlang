@@ -36,9 +36,11 @@
 % import org.allbinary.graphics.threed.SWTJOGLProcessor
 
 -module('BasicPopupMenuPaintable').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements UpdateMyFontInterface
+-allbinary_super(['Paintable']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Paintable', Function, Arguments).
@@ -50,18 +52,19 @@ static_init() ->
 init_fields(This) ->
     put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
     put({This, drawStringUtil}, 'DrawVerticalStringUtil':getInstance()),
-    put({This, label}, undefined),
-    put({This, foregroundBasicColor}, undefined),
+    allbinary_java:init_field(This, label, undefined),
+    allbinary_java:init_field(This, foregroundBasicColor, undefined),
     put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, rectangle}, undefined),
-    put({This, 'BORDER'}, 0),
-    put({This, heightOffset}, 0),
-    put({This, offset}, 0),
-    put({This, animationInterface}, undefined),
+    allbinary_java:init_field(This, rectangle, undefined),
+    allbinary_java:init_field(This, 'BORDER', 0),
+    allbinary_java:init_field(This, heightOffset, 0),
+    allbinary_java:init_field(This, offset, 0),
+    allbinary_java:init_field(This, animationInterface, undefined),
     ok.
 
 
 new(Rectangle, BackgroundBasicColor, ForegroundBasicColor) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Rectangle, BackgroundBasicColor, ForegroundBasicColor),
@@ -71,7 +74,7 @@ new(Rectangle, BackgroundBasicColor, ForegroundBasicColor) ->
     'Paintable':'$init'(This),
     init_fields(This),
         put({This, foregroundBasicColor}, ForegroundBasicColor),
-        put({This, label}, get({'BasicPopupMenuPaintable', 'NAME'})),
+        put({This, label}, get(allbinary_java:static_key('BasicPopupMenuPaintable', 'NAME'))),
         put({This, rectangle}, Rectangle),
         case ('J2MEUtil':isJ2ME() orelse 'J2MEUtil':isHTML()) of
             true ->
@@ -91,7 +94,7 @@ updateMeasurement(This, Graphics) ->
             true ->
             put({local, 'BORDER'}, ('MyFontProcessor':defaultCharWidth(Font) / 2));
             false ->
-            case (('AndroidUtil':isAndroid() orelse 'J2MEUtil':isJ2SE()) orelse get({'SWTUtil', isSWT})) of
+            case (('AndroidUtil':isAndroid() orelse 'J2MEUtil':isJ2SE()) orelse get(allbinary_java:static_key('SWTUtil', isSWT))) of
             true ->
             put({local, 'BORDER'}, 'MyFontProcessor':defaultCharWidth(Font));
             false ->
@@ -99,7 +102,7 @@ updateMeasurement(This, Graphics) ->
         end
         end,
         put({This, 'BORDER'}, get({local, 'BORDER'})),
-        put({This, heightOffset}, ((get({get({This, rectangle}), '$class'})):getHeight(get({This, rectangle})) - (((get({Font, '$class'})):getHeight(Font) * (get({get({'BasicPopupMenuPaintable', 'NAME'}), '$class'})):length(get({'BasicPopupMenuPaintable', 'NAME'})))))),
+        put({This, heightOffset}, ((get({get({This, rectangle}), '$class'})):getHeight(get({This, rectangle})) - (((get({Font, '$class'})):getHeight(Font) * (fun(Target_N67677) -> (get({Target_N67677, '$class'})):length(Target_N67677) end)(get(allbinary_java:static_key('BasicPopupMenuPaintable', 'NAME'))))))),
         case (fun(Target_N67709) -> (get({Target_N67709, '$class'})):isAnyThreed(Target_N67709) end)('OpenGLFeatureUtil':getInstance()) of
             true ->
             put({This, heightOffset}, (get({This, heightOffset}) - ((get({Font, '$class'})):getHeight(Font) + 2))),

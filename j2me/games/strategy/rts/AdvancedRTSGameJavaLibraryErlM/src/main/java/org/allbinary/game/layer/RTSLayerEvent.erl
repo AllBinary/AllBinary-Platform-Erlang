@@ -15,17 +15,20 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('RTSLayerEvent').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryEventObject']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, rtsLayer}, get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'})),
+    put({This, rtsLayer}, get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
     ok.
 
 
 new(RtsLayer) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RtsLayer),

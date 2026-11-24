@@ -18,17 +18,20 @@
 % import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface
 
 -module('AffiliateUser').
+-allbinary_package('org.allbinary.business.user.modules.customer.affiliate').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['User']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('User', Function, Arguments).
 
 init_fields(This) ->
-    put({This, affiliateSales}, undefined),
+    allbinary_java:init_field(This, affiliateSales, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,6 +43,7 @@ new() ->
         put({This, affiliateSales}, 'AffiliateSales':new()).
 
 new(UserHashMap) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, UserHashMap),

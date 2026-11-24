@@ -19,9 +19,10 @@
 % import admin.taghelpers.HelperFactory
 
 -module('TransformInfoHelperFactory').
+-allbinary_package('taghelpers.transform.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements TagHelperFactoryInterface
+-allbinary_implements(['TagHelperFactoryInterface']).
 
 static_init() ->
     put({?MODULE, 'CLASSNAME'}, "taghelpers.transform.info.TransformInfoHelper"),
@@ -33,6 +34,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -44,5 +46,5 @@ new() ->
 
 % throws LicensingException
 getInstance(This, HashMap, PageContext) ->
-        'HelperFactory':getInstance(get({'TransformInfoHelperFactory', 'FACTORYNAME'}), get({'TransformInfoHelperFactory', 'CLASSNAME'}), HashMap, PageContext).
+        'HelperFactory':getInstance(get(allbinary_java:static_key('TransformInfoHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('TransformInfoHelperFactory', 'CLASSNAME')), HashMap, PageContext).
 

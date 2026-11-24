@@ -23,20 +23,24 @@
 % import org.allbinary.logic.communication.smtp.info.EmailInfo
 % import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('NewPasswordEmail').
+-allbinary_package('org.allbinary.logic.communication.smtp.email').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, abeClientInformation}, undefined),
-    put({This, userInterface}, undefined),
-    put({This, newPassword}, undefined),
+    allbinary_java:init_field(This, abeClientInformation, undefined),
+    allbinary_java:init_field(This, userInterface, undefined),
+    allbinary_java:init_field(This, newPassword, undefined),
     ok.
 
 
 new(AbeClientInformation, UserInterface, NewPassword) when (is_list(NewPassword) orelse NewPassword =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, UserInterface, NewPassword),
@@ -56,19 +60,19 @@ process(This) ->
 % throws Exception
 notifyStoreAdmin(This) ->
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
+            case (fun(Target_N66571) -> (get({Target_N66571, '$class'})):contains(Target_N66571, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "notifyStoreAdmin", This, "notifyStoreAdmin");
                 false -> ok
             end,
-            EmailSubject = lists:concat(["New Password For User: ", (get({get({This, userInterface}), '$class'})):getUserName(get({This, userInterface}))]),
-            EmailBody = lists:concat(["New Password: ", get({This, newPassword})]),
+            EmailSubject = allbinary_java:string_concat(["New Password For User: ", (get({get({This, userInterface}), '$class'})):getUserName(get({This, userInterface}))]),
+            EmailBody = allbinary_java:string_concat(["New Password: ", get({This, newPassword})]),
             BasicEmailInfo = 'AdminEmailInfo':new(EmailSubject, EmailBody),
             EmailInfo = 'EmailInfo':new(BasicEmailInfo),
-            AdminUserEmailEventHandler = (fun(Target_N66926) -> (get({Target_N66926, '$class'})):getInstance(Target_N66926, get({This, abeClientInformation}), get({'UserEmailEventNameData', 'NEWPASSWORD'})) end)('AdminUserEmailEventHandlerSingletons':getInstance()),
-            (get({AdminUserEmailEventHandler, '$class'})):receiveEmailInfo(AdminUserEmailEventHandler, get({'UserEmailEventNameData', 'NEWPASSWORD'}), EmailInfo)
+            AdminUserEmailEventHandler = (fun(Target_N66904) -> (get({Target_N66904, '$class'})):getInstance(Target_N66904, get({This, abeClientInformation}), get(allbinary_java:static_key('UserEmailEventNameData', 'NEWPASSWORD'))) end)('AdminUserEmailEventHandlerSingletons':getInstance()),
+            (get({AdminUserEmailEventHandler, '$class'})):receiveEmailInfo(AdminUserEmailEventHandler, get(allbinary_java:static_key('UserEmailEventNameData', 'NEWPASSWORD')), EmailInfo)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGINGERROR'})) of
+            case (fun(Target_N67044) -> (get({Target_N67044, '$class'})):contains(Target_N67044, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "emailAdmin", E);
                 false -> ok
@@ -78,19 +82,19 @@ notifyStoreAdmin(This) ->
 % throws Exception
 notifyUser(This) ->
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
+            case (fun(Target_N67232) -> (get({Target_N67232, '$class'})):contains(Target_N67232, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Email User", This, "notifyUser()");
                 false -> ok
             end,
             Subject = "New Password",
-            Body = lists:concat(["New Password: ", get({This, newPassword})]),
+            Body = allbinary_java:string_concat(["New Password: ", get({This, newPassword})]),
             BasicEmailInfo = 'AdminEmailInfo':new(Subject, Body),
             EmailInfo = 'EmailInfo':new(BasicEmailInfo),
-            UserEmailEventHandler = (fun(Target_N67787) -> (get({Target_N67787, '$class'})):getInstance(Target_N67787, get({This, abeClientInformation}), get({'UserEmailEventNameData', 'NEWPASSWORD'}), get({This, userInterface})) end)('UserEmailEventHandlerSingletons':getInstance()),
-            (get({UserEmailEventHandler, '$class'})):receiveEmailInfo(UserEmailEventHandler, get({'UserEmailEventNameData', 'NEWPASSWORD'}), EmailInfo)
+            UserEmailEventHandler = (fun(Target_N67541) -> (get({Target_N67541, '$class'})):getInstance(Target_N67541, get({This, abeClientInformation}), get(allbinary_java:static_key('UserEmailEventNameData', 'NEWPASSWORD')), get({This, userInterface})) end)('UserEmailEventHandlerSingletons':getInstance()),
+            (get({UserEmailEventHandler, '$class'})):receiveEmailInfo(UserEmailEventHandler, get(allbinary_java:static_key('UserEmailEventNameData', 'NEWPASSWORD')), EmailInfo)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGINGERROR'})) of
+            case (fun(Target_N67684) -> (get({Target_N67684, '$class'})):contains(Target_N67684, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "notifyUser", E);
                 false -> ok

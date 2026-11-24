@@ -28,10 +28,11 @@
 % import org.allbinary.logic.util.event.EventStrings
 
 -module('VisibleCellPositionsSingleton').
+-allbinary_package('org.allbinary.game.input.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements BuildingEventListenerInterface
 % implements ScrollMapEventListenerInterface
+-allbinary_implements(['BuildingEventListenerInterface', 'ScrollMapEventListenerInterface']).
 
 static_init() ->
     put({?MODULE, instance}, 'VisibleCellPositionsSingleton':new()),
@@ -44,14 +45,15 @@ init_fields(This) ->
     put({This, 'ALL_VISIBLE_TILEDLAYER'}, 'SimpleTiledLayer':new(0, 0, 0, 0)),
     put({This, simpleTiledLayer}, get({This, 'ALL_VISIBLE_TILEDLAYER'})),
     put({This, paintSimpleTiledLayer}, get({This, 'ALL_VISIBLE_TILEDLAYER'})),
-    put({This, currentIndex}, 0),
+    allbinary_java:init_field(This, currentIndex, 0),
     ok.
 
 
 getInstance() ->
-        get({'VisibleCellPositionsSingleton', instance}).
+        get(allbinary_java:static_key('VisibleCellPositionsSingleton', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

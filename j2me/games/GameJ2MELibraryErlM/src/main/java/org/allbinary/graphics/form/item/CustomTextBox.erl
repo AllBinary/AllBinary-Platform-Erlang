@@ -28,19 +28,23 @@
 % import org.allbinary.string.CommonSeps
 
 -module('CustomTextBox').
+-allbinary_package('org.allbinary.graphics.form.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements RawKeyEventListener
+-allbinary_super(['GameCommandCanvas']).
+-allbinary_implements(['RawKeyEventListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GameCommandCanvas', Function, Arguments).
 
 init_fields(This) ->
-    put({This, textFieldItem}, undefined),
+    allbinary_java:init_field(This, textFieldItem, undefined),
     put({This, inputFactory}, 'InputFactory':getInstance()),
     ok.
 
 
 new(CmdListener, Label, Text, MaxSize, Constraints, Font, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined), (is_list(Text) orelse Text =:= undefined), is_integer(MaxSize), is_integer(Constraints) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CmdListener, Label, Text, MaxSize, Constraints, Font, BackgroundBasicColor, ForegroundBasicColor),
@@ -60,16 +64,24 @@ submit(This) ->
 
 onEventRaw(This, KeyCode, DeviceId, Repeated) when is_integer(KeyCode), is_integer(DeviceId), is_boolean(Repeated) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66703) -> (get({Target_N66703, '$class'})):toString(Target_N66703) end)((fun(Target_N66710) -> (get({Target_N66710, '$class'})):appendint(Target_N66710, KeyCode) end)((fun(Target_N66717) -> (get({Target_N66717, '$class'})):append(Target_N66717, get({get({This, commonStrings}), 'START'})) end)('StringMaker':new()))), This, "onEvent"),
-        (get({This, '$class'})):keyPressedByDevice(This, KeyCode, DeviceId).
+        (get({This, '$class'})):keyPressedByDevice(This, KeyCode, DeviceId);
+onEventRaw(This, Argument1, Argument2, Argument3) ->
+    'GameCommandCanvas':onEventRaw(This, Argument1, Argument2, Argument3).
 
 keyPressed(This, KeyCode) when is_integer(KeyCode) ->
-        (get({This, '$class'})):keyPressedByDevice(This, KeyCode, 0).
+        (get({This, '$class'})):keyPressedByDevice(This, KeyCode, 0);
+keyPressed(This, Argument1) ->
+    'GameCommandCanvas':keyPressed(This, Argument1).
 
 keyReleased(This, KeyCode) when is_integer(KeyCode) ->
-        (get({This, '$class'})):keyReleasedByDevice(This, KeyCode, 0).
+        (get({This, '$class'})):keyReleasedByDevice(This, KeyCode, 0);
+keyReleased(This, Argument1) ->
+    'GameCommandCanvas':keyReleased(This, Argument1).
 
 keyRepeated(This, KeyCode) when is_integer(KeyCode) ->
-        (get({This, '$class'})):keyRepeatedByDevice(This, KeyCode, 0).
+        (get({This, '$class'})):keyRepeatedByDevice(This, KeyCode, 0);
+keyRepeated(This, Argument1) ->
+    'GameCommandCanvas':keyRepeated(This, Argument1).
 
 keyPressedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
         try
@@ -84,10 +96,14 @@ keyPressedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, gameInputStrings}), 'KEY_PRESSED'}), E)
-        end.
+        end;
+keyPressedByDevice(This, Argument1, Argument2) ->
+    'GameCommandCanvas':keyPressedByDevice(This, Argument1, Argument2).
 
 keyReleasedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
-        ok.
+        ok;
+keyReleasedByDevice(This, Argument1, Argument2) ->
+    'GameCommandCanvas':keyReleasedByDevice(This, Argument1, Argument2).
 
 paint(This, Graphics) ->
         (get({Graphics, '$class'})):setColor(Graphics, get({This, backgroundColor})),
@@ -102,7 +118,9 @@ paint(This, Graphics) ->
         'GameCommandCanvas':paint(This, Graphics).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, textFieldItem}), '$class'})):paintXY(get({This, textFieldItem}), Graphics, X, Y).
+        (get({get({This, textFieldItem}), '$class'})):paintXY(get({This, textFieldItem}), Graphics, X, Y);
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'GameCommandCanvas':paintXY(This, Argument1, Argument2, Argument3).
 
 getTextFieldItem(This) ->
         get({This, textFieldItem}).

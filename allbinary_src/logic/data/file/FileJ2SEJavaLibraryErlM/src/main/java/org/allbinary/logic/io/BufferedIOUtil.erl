@@ -21,12 +21,14 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('BufferedIOUtil').
+-allbinary_package('org.allbinary.logic.io').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,13 +43,8 @@ copy(BackupFile, BackupFileBak) ->
         put({local, line}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         TmpOut = 'BufferedWriter':new('FileWriter':new('AbFileNativeUtil':get(BackupFileBak))),
         TmpIn = 'BufferedReader':new('FileReader':new('AbFileNativeUtil':get(BackupFile))),
-        (fun Loop() -> case true of true ->
+        (fun Loop() -> case (get({TmpIn, '$class'})):ready(TmpIn) of true ->
             put({local, line}, (get({TmpIn, '$class'})):readLine(TmpIn)),
-            case (get({local, line}) =:= undefined) of
-                true ->
-                throw('$break');
-                false -> ok
-            end,
             (get({TmpOut, '$class'})):write(TmpOut, get({local, line}), 0, string:length(get({local, line}))),
             (get({TmpOut, '$class'})):newLine(TmpOut),
             Loop();

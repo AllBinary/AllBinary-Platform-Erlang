@@ -8,8 +8,9 @@
 % import org.allbinary.platform.graphics.PlatformBitmapBaseFactory
 
 -module('OpenGLBitmapFactory').
+-allbinary_package('org.allbinary.graphics').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['PlatformBitmapBaseFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PlatformBitmapBaseFactory', Function, Arguments).
@@ -19,10 +20,11 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, 'ARGB_8888'}, 'Config':new(get({'NullUtil':getInstance(), 'NULL_OBJECT'}))),
+    put({This, 'ARGB_8888'}, 'OpenGLBitmapConfig':new(get({'NullUtil':getInstance(), 'NULL_OBJECT'}))),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -34,10 +36,12 @@ new() ->
 
 
 getInstance() ->
-        get({'OpenGLBitmapFactory', instance}).
+        get(allbinary_java:static_key('OpenGLBitmapFactory', instance)).
 
 createBitmap(This, Width, Height, Config) when is_integer(Width), is_integer(Height) ->
-        'OpenGLBitmap':new(get({'NullUtil':getInstance(), 'NULL_OBJECT'})).
+        'OpenGLBitmap':new(get({'NullUtil':getInstance(), 'NULL_OBJECT'}));
+createBitmap(This, Argument1, Argument2, Argument3) ->
+    'PlatformBitmapBaseFactory':createBitmap(This, Argument1, Argument2, Argument3).
 
 % throws IOException
 decodeStream(This, InputStream) ->
@@ -45,5 +49,4 @@ decodeStream(This, InputStream) ->
 
 createBitmap(This, Image) ->
         'OpenGLBitmap':new(get({'NullUtil':getInstance(), 'NULL_OBJECT'})).
-% Java nested class Config: move it to its own module 'Config'
 

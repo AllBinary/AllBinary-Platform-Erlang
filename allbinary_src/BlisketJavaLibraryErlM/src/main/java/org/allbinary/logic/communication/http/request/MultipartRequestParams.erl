@@ -22,9 +22,13 @@
 % import org.allbinary.logic.string.StringValidationUtil
 % import org.apache.commons.fileupload.FileItem
 % import org.apache.commons.fileupload.FileUploadBase.InvalidContentTypeException
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('MultipartRequestParams').
+-allbinary_package('org.allbinary.logic.communication.http.request').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['RequestParams']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RequestParams', Function, Arguments).
@@ -36,6 +40,7 @@ init_fields(This) ->
 
 
 new(Request) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Request),
@@ -54,13 +59,13 @@ setSpecial(This) ->
 
 processMultipartRequest(This, Request) ->
         try
-            SpecialRequest = (fun(Target_N66232) -> (get({Target_N66232, '$class'})):createHashMap(Target_N66232) end)('StdUtil':getInstance()),
-            MultipartRequestList = (fun(Target_N66283) -> (get({Target_N66283, '$class'})):getFileItemStreamList(Target_N66283, Request) end)('AbFileUploadFactory':getInstance()),
+            SpecialRequest = (fun(Target_N66322) -> (get({Target_N66322, '$class'})):createHashMap(Target_N66322) end)('StdUtil':getInstance()),
+            MultipartRequestList = (fun(Target_N66373) -> (get({Target_N66373, '$class'})):getFileItemStreamList(Target_N66373, Request) end)('AbFileUploadFactory':getInstance()),
             case (MultipartRequestList =/= undefined) of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
+                case (fun(Target_N66451) -> (get({Target_N66451, '$class'})):contains(Target_N66451, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["FileItem List Size: ", (get({MultipartRequestList, '$class'})):size(MultipartRequestList)]), This, "processMultipartRequest()");
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["FileItem List Size: ", (get({MultipartRequestList, '$class'})):size(MultipartRequestList)]), This, "processMultipartRequest()");
                     false -> ok
                 end,
                 FileItemArray = (get({MultipartRequestList, '$class'})):toArray(MultipartRequestList),
@@ -68,16 +73,16 @@ processMultipartRequest(This, Request) ->
                 lists:foreach(fun(Index) ->
                     FileItem = array:get(Index, FileItemArray),
                     Name = (get({FileItem, '$class'})):getName(FileItem),
-                    case (fun(Target_N66808) -> (get({Target_N66808, '$class'})):isEmpty(Target_N66808, Name) end)('StringValidationUtil':getInstance()) of
+                    case (fun(Target_N66786) -> (get({Target_N66786, '$class'})):isEmpty(Target_N66786, Name) end)('StringValidationUtil':getInstance()) of
                         true ->
                         (get({SpecialRequest, '$class'})):put(SpecialRequest, (get({FileItem, '$class'})):getFieldName(FileItem), (get({FileItem, '$class'})):getString(FileItem));
                         false ->
                         (get({SpecialRequest, '$class'})):put(SpecialRequest, (get({FileItem, '$class'})):getFieldName(FileItem), FileItem)
                     end
                 end, lists:seq(0, Size - 1)),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
+                case (fun(Target_N67007) -> (get({Target_N67007, '$class'})):contains(Target_N67007, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Special Request Data: ", (get({SpecialRequest, '$class'})):toString(SpecialRequest)]), This, "processMultipartRequest()");
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Special Request Data: ", (get({SpecialRequest, '$class'})):toString(SpecialRequest)]), This, "processMultipartRequest()");
                     false -> ok
                 end,
                 (get({This, '$class'})):setSpecial(This),
@@ -85,7 +90,7 @@ processMultipartRequest(This, Request) ->
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
+            case (fun(Target_N67187) -> (get({Target_N67187, '$class'})):contains(Target_N67187, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Using Normal RequestParams", This, "processMultipartRequest()");
                 false -> ok

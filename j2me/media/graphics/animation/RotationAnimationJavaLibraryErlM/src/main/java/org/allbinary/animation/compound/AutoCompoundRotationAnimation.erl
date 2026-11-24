@@ -25,18 +25,22 @@
 % import org.allbinary.util.CircularIndexUtil
 
 -module('AutoCompoundRotationAnimation').
+-allbinary_package('org.allbinary.animation.compound').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CompoundAnimationInterface
+-allbinary_super(['RotationAnimation']).
+-allbinary_implements(['CompoundAnimationInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RotationAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, animationInterfaceArray}, undefined),
+    allbinary_java:init_field(This, animationInterfaceArray, undefined),
     ok.
 
 
 new(AnimationInterfaceArray, AnimationBehavior) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterfaceArray, AnimationBehavior),
@@ -49,7 +53,9 @@ new(AnimationInterfaceArray, AnimationBehavior) when (is_tuple(AnimationInterfac
         put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(array:size(get({This, animationInterfaceArray})))).
 
 setFrame(This, Index) when is_integer(Index) ->
-        (fun(Target_N66186) -> (get({Target_N66186, '$class'})):setFrame(Target_N66186, Index) end)(array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, animationInterfaceArray}))).
+        (fun(Target_N66186) -> (get({Target_N66186, '$class'})):setFrame(Target_N66186, Index) end)(array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, animationInterfaceArray})));
+setFrame(This, Argument1) ->
+    'RotationAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
         (fun(Target_N66302) -> (get({Target_N66302, '$class'})):getFrame(Target_N66302) end)(array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, animationInterfaceArray}))).
@@ -77,16 +83,22 @@ nextRotation(This) ->
         (fun(Target_N66865) -> (get({Target_N66865, '$class'})):nextRotation(Target_N66865) end)(array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, animationInterfaceArray}))).
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
-        ok.
+        ok;
+setSequence(This, Argument1) ->
+    'RotationAnimation':setSequence(This, Argument1).
 
 getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (fun(Target_N67062) -> (get({Target_N67062, '$class'})):paintXY(Target_N67062, Graphics, X, Y) end)(array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, animationInterfaceArray}))).
+        (fun(Target_N67062) -> (get({Target_N67062, '$class'})):paintXY(Target_N67062, Graphics, X, Y) end)(array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, animationInterfaceArray})));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'RotationAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 paintThreedXYZ(This, Graphics, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        (fun(Target_N67238) -> (get({Target_N67238, '$class'})):paintThreedXYZ(Target_N67238, Graphics, X, Y, Z) end)(array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, animationInterfaceArray}))).
+        (fun(Target_N67238) -> (get({Target_N67238, '$class'})):paintThreedXYZ(Target_N67238, Graphics, X, Y, Z) end)(array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, animationInterfaceArray})));
+paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4) ->
+    'RotationAnimation':paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4).
 
 getCurrentAnimation(This) ->
         array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, animationInterfaceArray})).
@@ -104,7 +116,9 @@ previousAnimation(This) ->
 setAnimation(This, Index) when is_integer(Index) ->
         Frame = (get({This, '$class'})):getFrame(This),
         (get({get({This, circularIndexUtil}), '$class'})):setIndex(get({This, circularIndexUtil}), Index),
-        (get({This, '$class'})):setFrame(This, Frame).
+        (get({This, '$class'})):setFrame(This, Frame);
+setAnimation(This, Argument1) ->
+    'RotationAnimation':setAnimation(This, Argument1).
 
 setFrameByDirection(This, Direction) ->
         (fun(Target_N67919) -> (get({Target_N67919, '$class'})):setFrameByDirection(Target_N67919, Direction) end)(array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, animationInterfaceArray}))).
@@ -116,7 +130,9 @@ adjustFrameToAngle(This, NewAngle) ->
         (get({This, '$class'})):adjustFrame(This, (get({NewAngle, '$class'})):getValue(NewAngle)).
 
 adjustFrame(This, Angle) when is_integer(Angle) ->
-        (fun(Target_N68256) -> (get({Target_N68256, '$class'})):adjustFrame(Target_N68256, Angle) end)(array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, animationInterfaceArray}))).
+        (fun(Target_N68256) -> (get({Target_N68256, '$class'})):adjustFrame(Target_N68256, Angle) end)(array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, animationInterfaceArray})));
+adjustFrame(This, Argument1) ->
+    'RotationAnimation':adjustFrame(This, Argument1).
 
 getAngleInfoP(This) ->
         (fun(Target_N68372) -> (get({Target_N68372, '$class'})):getAngleInfoP(Target_N68372) end)(array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, animationInterfaceArray}))).
@@ -125,7 +141,9 @@ getAnimationInterfaceArray(This) ->
         get({This, animationInterfaceArray}).
 
 setAnimationInterfaceArray(This, AnimationInterfaceArray) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined) ->
-        put({This, animationInterfaceArray}, AnimationInterfaceArray).
+        put({This, animationInterfaceArray}, AnimationInterfaceArray);
+setAnimationInterfaceArray(This, Argument1) ->
+    'RotationAnimation':setAnimationInterfaceArray(This, Argument1).
 
 % throws Exception
 set(This, Gl) ->

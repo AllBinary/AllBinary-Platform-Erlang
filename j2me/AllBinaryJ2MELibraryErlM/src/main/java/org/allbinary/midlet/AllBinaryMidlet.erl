@@ -33,9 +33,11 @@
 % import org.allbinary.util.ABHashtable
 
 -module('AllBinaryMidlet').
+-allbinary_package('org.allbinary.midlet').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements CommandListener
+-allbinary_super(['MIDlet']).
+-allbinary_implements(['CommandListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MIDlet', Function, Arguments).
@@ -52,19 +54,20 @@ init_fields(This) ->
     put({This, '_DISPLAY_'}, " Display: "),
     put({This, 'SETTING_NO_TITLE'}, "Setting: No Title, Display: "),
     put({This, hashtable}, (fun(Target_N66613) -> (get({Target_N66613, '$class'})):createHashtable(Target_N66613) end)('StdUtil':getInstance())),
-    put({This, midletDestroyed}, false),
+    allbinary_java:init_field(This, midletDestroyed, false),
     ok.
 
 
 getNullInstance() ->
-        case (get({'AllBinaryMidlet', 'NULL_ALLBINARY_MIDLET'}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('AllBinaryMidlet', 'NULL_ALLBINARY_MIDLET')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'AllBinaryMidlet', 'NULL_ALLBINARY_MIDLET'}, 'AllBinaryMidlet':new());
+            put(allbinary_java:static_key('AllBinaryMidlet', 'NULL_ALLBINARY_MIDLET'), 'AllBinaryMidlet':new());
             false -> ok
         end,
-        get({'AllBinaryMidlet', 'NULL_ALLBINARY_MIDLET'}).
+        get(allbinary_java:static_key('AllBinaryMidlet', 'NULL_ALLBINARY_MIDLET')).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -77,15 +80,10 @@ new() ->
 
 setDisplay(This, NewDisplay) ->
         put({local, title}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        case (NewDisplay =/= get({'NullCanvas', 'NULL_CANVAS'})) of
+        case (NewDisplay =/= get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))) of
             true ->
             put({local, title}, (get({NewDisplay, '$class'})):getTitle(NewDisplay)),
-            case (get({local, title}) =/= undefined) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67082) -> (get({Target_N67082, '$class'})):toString(Target_N67082) end)((fun(Target_N67089) -> (get({Target_N67089, '$class'})):append(Target_N67089, (fun(Target_N67173) -> (get({Target_N67173, '$class'})):toString(Target_N67173, NewDisplay) end)('StringUtil':getInstance())) end)((fun(Target_N67096) -> (get({Target_N67096, '$class'})):append(Target_N67096, get({This, '_DISPLAY_'})) end)((fun(Target_N67103) -> (get({Target_N67103, '$class'})):append(Target_N67103, get({local, title})) end)((fun(Target_N67110) -> (get({Target_N67110, '$class'})):append(Target_N67110, get({This, 'SETTING_'})) end)('StringMaker':new()))))), This, get({This, 'SET_DISPLAY'}));
-                false ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66947) -> (get({Target_N66947, '$class'})):toString(Target_N66947) end)((fun(Target_N66954) -> (get({Target_N66954, '$class'})):append(Target_N66954, (fun(Target_N66997) -> (get({Target_N66997, '$class'})):toString(Target_N66997, NewDisplay) end)('StringUtil':getInstance())) end)((fun(Target_N66961) -> (get({Target_N66961, '$class'})):append(Target_N66961, get({This, 'SETTING_NO_TITLE'})) end)('StringMaker':new()))), This, get({This, 'SET_DISPLAY'}))
-            end;
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66923) -> (get({Target_N66923, '$class'})):toString(Target_N66923) end)((fun(Target_N66930) -> (get({Target_N66930, '$class'})):append(Target_N66930, (fun(Target_N67014) -> (get({Target_N67014, '$class'})):toString(Target_N67014, NewDisplay) end)('StringUtil':getInstance())) end)((fun(Target_N66937) -> (get({Target_N66937, '$class'})):append(Target_N66937, get({This, '_DISPLAY_'})) end)((fun(Target_N66944) -> (get({Target_N66944, '$class'})):append(Target_N66944, get({local, title})) end)((fun(Target_N66951) -> (get({Target_N66951, '$class'})):append(Target_N66951, get({This, 'SETTING_'})) end)('StringMaker':new()))))), This, get({This, 'SET_DISPLAY'}));
             false -> ok
         end,
         Display = (get({This, '$class'})):getDisplay(This),
@@ -95,10 +93,12 @@ getDisplay(This) ->
         'Display':getDisplay(This).
 
 getCurrentDisplayable(This) ->
-        (fun(Target_N67421) -> (get({Target_N67421, '$class'})):getCurrent(Target_N67421) end)('Display':getDisplay(This)).
+        (fun(Target_N67263) -> (get({Target_N67263, '$class'})):getCurrent(Target_N67263) end)('Display':getDisplay(This)).
 
 setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
-        put({This, midletDestroyed}, Destroyed).
+        put({This, midletDestroyed}, Destroyed);
+setDestroyed(This, Argument1) ->
+    'MIDlet':setDestroyed(This, Argument1).
 
 isDestroyed(This) ->
         get({This, midletDestroyed}).
@@ -111,7 +111,9 @@ pauseApp(This) ->
         'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 destroyAppInRunnable(This, Unconditional, IsProgress) when is_boolean(Unconditional), is_boolean(IsProgress) ->
-        ok.
+        ok;
+destroyAppInRunnable(This, Argument1, Argument2) ->
+    'MIDlet':destroyAppInRunnable(This, Argument1, Argument2).
 
 destroyApp(This, Unconditional) when is_boolean(Unconditional) ->
         METHOD_NAME = "AllBinaryMidlet::destroyApp",
@@ -121,16 +123,18 @@ destroyApp(This, Unconditional) when is_boolean(Unconditional) ->
             (get({This, '$class'})):setDestroyed(This, true)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, METHOD_NAME, E)
-        end.
+        end;
+destroyApp(This, Argument1) ->
+    'MIDlet':destroyApp(This, Argument1).
 
 % throws Exception
 setStartStateHashtable(This, Hashtable) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68193) -> (get({Target_N68193, '$class'})):toString(Target_N68193) end)((fun(Target_N68200) -> (get({Target_N68200, '$class'})):append(Target_N68200, (fun(Target_N68256) -> (get({Target_N68256, '$class'})):toString(Target_N68256, Hashtable) end)('StringUtil':getInstance())) end)((fun(Target_N68207) -> (get({Target_N68207, '$class'})):append(Target_N68207, get({'CommonLabels':getInstance(), 'START_LABEL'})) end)('StringMaker':new()))), This, "setStartStateHashtable"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68035) -> (get({Target_N68035, '$class'})):toString(Target_N68035) end)((fun(Target_N68042) -> (get({Target_N68042, '$class'})):append(Target_N68042, (fun(Target_N68098) -> (get({Target_N68098, '$class'})):toString(Target_N68098, Hashtable) end)('StringUtil':getInstance())) end)((fun(Target_N68049) -> (get({Target_N68049, '$class'})):append(Target_N68049, get({'CommonLabels':getInstance(), 'START_LABEL'})) end)('StringMaker':new()))), This, "setStartStateHashtable"),
         put({This, hashtable}, Hashtable).
 
 % throws Exception
 getStartStateHashtable(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68437) -> (get({Target_N68437, '$class'})):toString(Target_N68437) end)((fun(Target_N68444) -> (get({Target_N68444, '$class'})):append(Target_N68444, (fun(Target_N68500) -> (get({Target_N68500, '$class'})):toString(Target_N68500, get({This, hashtable})) end)('StringUtil':getInstance())) end)((fun(Target_N68451) -> (get({Target_N68451, '$class'})):append(Target_N68451, get({'CommonLabels':getInstance(), 'START_LABEL'})) end)('StringMaker':new()))), This, "getStartStateHashtable"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68279) -> (get({Target_N68279, '$class'})):toString(Target_N68279) end)((fun(Target_N68286) -> (get({Target_N68286, '$class'})):append(Target_N68286, (fun(Target_N68342) -> (get({Target_N68342, '$class'})):toString(Target_N68342, get({This, hashtable})) end)('StringUtil':getInstance())) end)((fun(Target_N68293) -> (get({Target_N68293, '$class'})):append(Target_N68293, get({'CommonLabels':getInstance(), 'START_LABEL'})) end)('StringMaker':new()))), This, "getStartStateHashtable"),
         get({This, hashtable}).
 
 % throws Exception

@@ -18,19 +18,20 @@
 % import org.allbinary.input.motion.gesture.observer.MotionGestureEvent
 
 -module('MirrorMotionGestureEventUtil').
+-allbinary_package('org.allbinary.input.motion.gesture').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'MirrorMotionGestureEventUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, motionEventCircularPool}, undefined),
+    allbinary_java:init_field(This, motionEventCircularPool, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,7 +39,7 @@ new() ->
 
 '$init'(This) ->
     init_fields(This),
-        put({This, motionEventCircularPool}, 'MotionEventCircularPool':createPool(get({'Integer', 'MAX_VALUE'}))).
+        put({This, motionEventCircularPool}, 'MotionEventCircularPool':createPool('Integer':'MAX_VALUE'())).
 
 % throws Exception
 mirrorVerticle(This, MotionGestureEvent, HalfWidth) when is_integer(HalfWidth) ->
@@ -63,5 +64,5 @@ getNewX(This, X, HalfWidth) when is_integer(X), is_integer(HalfWidth) ->
         get({local, newX}).
 
 getInstance() ->
-        get({'MirrorMotionGestureEventUtil', instance}).
+        get(allbinary_java:static_key('MirrorMotionGestureEventUtil', instance)).
 

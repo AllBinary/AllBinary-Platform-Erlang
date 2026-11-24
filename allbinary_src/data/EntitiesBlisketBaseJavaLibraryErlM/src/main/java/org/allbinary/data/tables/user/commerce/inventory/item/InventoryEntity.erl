@@ -27,10 +27,15 @@
 % import org.allbinary.logic.communication.sql.AbSqlBean
 % import org.allbinary.logic.string.StringMaker
 % import org.allbinary.logic.string.StringValidationUtil
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('InventoryEntity').
+-allbinary_package('org.allbinary.data.tables.user.commerce.inventory.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements InventoryEntityInterface
+-allbinary_super(['AbSqlBean']).
+-allbinary_implements(['InventoryEntityInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbSqlBean', Function, Arguments).
@@ -43,6 +48,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -56,15 +62,15 @@ new() ->
 insert(This, Values) ->
         try
             'AbSqlBean':insert(This, Values),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66474) -> (get({Target_N66474, '$class'})):contains(Target_N66474, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({'InventoryEntity', 'INSERT'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66604) -> (get({Target_N66604, '$class'})):contains(Target_N66604, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({'InventoryEntity', 'INSERT'}), E);
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')), E);
                 false -> ok
             end
         end.
@@ -72,28 +78,30 @@ insert(This, Values) ->
 delete(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         try
             'AbSqlBean':deleteWhere(This, get({get({This, basicItemData}), 'ID'}), Value),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66847) -> (get({Target_N66847, '$class'})):contains(Target_N66847, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({get({This, commonStrings}), delete}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66988) -> (get({Target_N66988, '$class'})):contains(Target_N66988, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), delete}), E);
                 false -> ok
             end
-        end.
+        end;
+delete(This, Argument1) ->
+    'AbSqlBean':delete(This, Argument1).
 
 % throws Exception
 getItems(This, StoreFrontInterface) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+        case (fun(Target_N67192) -> (get({Target_N67192, '$class'})):contains(Target_N67192, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Getting Items For: ", (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)]), This, "getItems");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Getting Items For: ", (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)]), This, "getItems");
             false -> ok
         end,
         ItemVector = 'BasicArrayListD':new(),
-        KeysAndValues = (fun(Target_N67829) -> (get({Target_N67829, '$class'})):createHashMap(Target_N67829) end)('StdUtil':getInstance()),
+        KeysAndValues = (fun(Target_N67359) -> (get({Target_N67359, '$class'})):createHashMap(Target_N67359) end)('StdUtil':getInstance()),
         ItemHashMapVector = 'AbSqlBean':getRows(This, KeysAndValues),
         Size = (get({ItemHashMapVector, '$class'})):size(ItemHashMapVector),
         lists:foreach(fun(I) ->
@@ -101,7 +109,7 @@ getItems(This, StoreFrontInterface) ->
             case (ItemHashMap =/= undefined) of
                 true ->
                 Category = (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'CATEGORY'})),
-                case ((not (fun(Target_N68148) -> (get({Target_N68148, '$class'})):isEmpty(Target_N68148, Category) end)('StringValidationUtil':getInstance())) andalso lists:prefix((get({StoreFrontInterface, '$class'})):getCategoryPath(StoreFrontInterface), Category)) of
+                case ((not (fun(Target_N67678) -> (get({Target_N67678, '$class'})):isEmpty(Target_N67678, Category) end)('StringValidationUtil':getInstance())) andalso lists:prefix((get({StoreFrontInterface, '$class'})):getCategoryPath(StoreFrontInterface), Category)) of
                     true ->
                     (get({ItemVector, '$class'})):add(ItemVector, 'BasicItem':new(ItemHashMap));
                     false -> ok
@@ -114,7 +122,7 @@ getItems(This, StoreFrontInterface) ->
 % throws MoneyException
 getItem(This, Id) when (is_list(Id) orelse Id =:= undefined) ->
         try
-        KeysAndValues = (fun(Target_N68431) -> (get({Target_N68431, '$class'})):createHashMap(Target_N68431) end)('StdUtil':getInstance()),
+        KeysAndValues = (fun(Target_N67961) -> (get({Target_N67961, '$class'})):createHashMap(Target_N67961) end)('StdUtil':getInstance()),
         (get({KeysAndValues, '$class'})):put(KeysAndValues, get({get({This, basicItemData}), 'ID'}), Id),
         ItemHashMap = 'AbSqlBean':getRow(This, KeysAndValues),
         case (ItemHashMap =/= undefined) of
@@ -123,10 +131,14 @@ getItem(This, Id) when (is_list(Id) orelse Id =:= undefined) ->
             false ->
             throw({'$return', undefined})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getItem(This, Argument1) ->
+    'AbSqlBean':getItem(This, Argument1).
 
 getWeight(This, Id) when (is_list(Id) orelse Id =:= undefined) ->
-        'AbSqlBean':getField(This, get({get({This, basicItemData}), 'ID'}), Id, get({get({This, basicItemData}), 'WEIGHT'})).
+        'AbSqlBean':getField(This, get({get({This, basicItemData}), 'ID'}), Id, get({get({This, basicItemData}), 'WEIGHT'}));
+getWeight(This, Argument1) ->
+    'AbSqlBean':getWeight(This, Argument1).
 
 createTableStatement(This) ->
         StringBuffer = 'StringMaker':new(),
@@ -206,5 +218,7 @@ dropTable(This) ->
         'AbSqlBean':dropTable(This).
 
 deleteWhere(This, Key, Value) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
-        'AbSqlBean':deleteWhere(This, Key, Value).
+        'AbSqlBean':deleteWhere(This, Key, Value);
+deleteWhere(This, Argument1, Argument2) ->
+    'AbSqlBean':deleteWhere(This, Argument1, Argument2).
 

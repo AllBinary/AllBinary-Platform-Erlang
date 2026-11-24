@@ -19,7 +19,9 @@
 % import org.allbinary.logic.math.PrimitiveIntUtil
 
 -module('ImageAnimationFactory').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BaseImageAnimationFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseImageAnimationFactory', Function, Arguments).
@@ -33,6 +35,7 @@ createFactory(Image) ->
         'ImageAnimationFactory':new(Image, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), 0, 0, 'AnimationBehaviorFactory':getInstance()).
 
 new(Image, Width, Height, Dx, Dy, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, Width, Height, Dx, Dy, AnimationBehaviorFactory),
@@ -54,5 +57,7 @@ getInstance(This, InstanceId) when is_integer(InstanceId) ->
             false ->
             throw({'$return', 'ImageAnimation':new(get({local, scaledImage}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getInstance(This, Argument1) ->
+    'BaseImageAnimationFactory':getInstance(This, Argument1).
 

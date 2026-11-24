@@ -24,21 +24,25 @@
 % import org.allbinary.string.CommonSeps
 % import org.allbinary.string.CommonStrings
 % import tags.HelperTag
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('MultipartRequestParamForwardHelper').
+-allbinary_package('admin.taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, pageContext}, undefined),
-    put({This, requestMapInterface}, undefined),
-    put({This, page}, undefined),
-    put({This, command}, undefined),
-    put({This, paramVector}, undefined),
+    allbinary_java:init_field(This, pageContext, undefined),
+    allbinary_java:init_field(This, requestMapInterface, undefined),
+    allbinary_java:init_field(This, page, undefined),
+    allbinary_java:init_field(This, command, undefined),
+    allbinary_java:init_field(This, paramVector, undefined),
     ok.
 
 
 new(ParentHelperTag, Page, Command, ParamVector, PageContext) when (is_list(Page) orelse Page =:= undefined), (is_list(Command) orelse Command =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ParentHelperTag, Page, Command, ParamVector, PageContext),
@@ -50,7 +54,7 @@ new(ParentHelperTag, Page, Command, ParamVector, PageContext) when (is_list(Page
         put({This, page}, Page),
         put({This, command}, Command),
         put({This, paramVector}, ParamVector),
-        put({This, requestMapInterface}, (fun(Target_N66251) -> (get({Target_N66251, '$class'})):getRequestMapInterface(Target_N66251, ParentHelperTag) end)('InventoryItemViewParentTagHelper':getInstance())).
+        put({This, requestMapInterface}, (fun(Target_N66341) -> (get({Target_N66341, '$class'})):getRequestMapInterface(Target_N66341, ParentHelperTag) end)('InventoryItemViewParentTagHelper':getInstance())).
 
 % throws Exception
 forward(This) ->
@@ -66,7 +70,7 @@ forward(This) ->
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N66778) -> (get({Target_N66778, '$class'})):contains(Target_N66778, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "forward()", E);
                 false -> ok
@@ -99,8 +103,8 @@ getParams(This) ->
 shouldForward(This) ->
         try
         HashMap = (get({get({This, requestMapInterface}), '$class'})):getRequestHashMap(get({This, requestMapInterface})),
-        RequestCommand = (get({HashMap, '$class'})):get(HashMap, get({get({'MultipartRequestParamForwardHelper', 'GLOBALS2'}), 'ADMINCOMMAND'})),
-        case ((fun(Target_N67895) -> (get({Target_N67895, '$class'})):isEmpty(Target_N67895, get({This, command})) end)('StringValidationUtil':getInstance()) orelse (((not (fun(Target_N67944) -> (get({Target_N67944, '$class'})):isEmpty(Target_N67944, RequestCommand) end)('StringValidationUtil':getInstance())) andalso ((get({get({This, command}), '$class'})):compareTo(get({This, command}), RequestCommand) =:= 0)))) of
+        RequestCommand = (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('GLOBALS2', 'ADMINCOMMAND'))),
+        case ((fun(Target_N67873) -> (get({Target_N67873, '$class'})):isEmpty(Target_N67873, get({This, command})) end)('StringValidationUtil':getInstance()) orelse (((not (fun(Target_N67922) -> (get({Target_N67922, '$class'})):isEmpty(Target_N67922, RequestCommand) end)('StringValidationUtil':getInstance())) andalso ((get({get({This, command}), '$class'})):compareTo(get({This, command}), RequestCommand) =:= 0)))) of
             true ->
             throw({'$return', true});
             false -> ok

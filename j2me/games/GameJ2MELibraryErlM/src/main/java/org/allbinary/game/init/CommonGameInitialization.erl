@@ -24,7 +24,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('CommonGameInitialization').
+-allbinary_package('org.allbinary.game.init').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BaseGameInitialization']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseGameInitialization', Function, Arguments).
@@ -35,6 +37,7 @@ init_fields(This) ->
 
 
 new(ResourceInitializationArray, Portion) when (is_tuple(ResourceInitializationArray) orelse ResourceInitializationArray =:= undefined), is_integer(Portion) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ResourceInitializationArray, Portion),
@@ -62,7 +65,9 @@ init(This, AbeClientInformation, CommandListener, Level) when is_integer(Level) 
             (fun(Target_N66478) -> (get({Target_N66478, '$class'})):init(Target_N66478) end)(array:get(get({This, 'GAME_RESOURCES'}), get({This, resourceInitializationArray})));
             false -> ok
         end,
-        'BaseGameInitialization':resourceInitialization(This, Level).
+        'BaseGameInitialization':resourceInitialization(This, Level);
+init(This, Argument1, Argument2, Argument3) ->
+    'BaseGameInitialization':init(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 initGame(This) ->

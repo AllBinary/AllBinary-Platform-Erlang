@@ -23,21 +23,26 @@
 % import org.allbinary.string.CommonStrings
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('BasicItemView').
+-allbinary_package('org.allbinary.business.user.commerce.inventory.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, basicItemData}, 'BasicItemData':getInstance()),
-    put({This, itemInterface}, undefined),
-    put({This, vector}, undefined),
+    allbinary_java:init_field(This, itemInterface, undefined),
+    allbinary_java:init_field(This, vector, undefined),
     ok.
 
 
 new(ItemInterface, Vector) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ItemInterface, Vector),
@@ -50,7 +55,7 @@ new(ItemInterface, Vector) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRODUCTSEARCHLOGGING'})) of
+        case (fun(Target_N66343) -> (get({Target_N66343, '$class'})):contains(Target_N66343, get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "toXmlNode");
             false -> ok
@@ -69,7 +74,7 @@ toXmlNode(This, Document) ->
             put({local, value}, (get({StringUtil, '$class'})):getNonNull(StringUtil, get({local, value}))),
             (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, get({local, value})))
         end, lists:seq(0, Size2 - 1)),
-        TotalNode = 'ModDomHelper':createNameValueNodes(Document, get({get({This, basicItemData}), 'TOTAL'}), (fun(Target_N67250) -> (get({Target_N67250, '$class'})):toString(Target_N67250) end)((get({get({This, itemInterface}), '$class'})):getTotal(get({This, itemInterface})))),
+        TotalNode = 'ModDomHelper':createNameValueNodes(Document, get({get({This, basicItemData}), 'TOTAL'}), (fun(Target_N67228) -> (get({Target_N67228, '$class'})):toString(Target_N67228) end)((get({get({This, itemInterface}), '$class'})):getTotal(get({This, itemInterface})))),
         (get({Node, '$class'})):appendChild(Node, TotalNode),
         Size = (get({get({This, vector}), '$class'})):size(get({This, vector})),
         lists:foreach(fun(Index) ->

@@ -14,7 +14,9 @@
 % package org.allbinary.business.init.db
 
 -module('UserDbInitInfo').
+-allbinary_package('org.allbinary.business.init.db').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['DbInitInfo']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('DbInitInfo', Function, Arguments).
@@ -24,6 +26,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -33,6 +36,7 @@ new() ->
         'DbInitInfo':'$init'(This, undefined, false).
 
 new(Read) when is_boolean(Read) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Read),

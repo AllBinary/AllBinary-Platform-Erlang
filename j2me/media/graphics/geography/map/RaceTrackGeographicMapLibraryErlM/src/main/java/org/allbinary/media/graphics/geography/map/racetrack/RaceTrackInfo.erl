@@ -15,21 +15,23 @@
 % import org.allbinary.graphics.color.BasicColor
 
 -module('RaceTrackInfo').
+-allbinary_package('org.allbinary.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, id}, undefined),
-    put({This, name}, undefined),
-    put({This, raceTrackFrictionProperties}, undefined),
-    put({This, foregroundBasicColor}, undefined),
-    put({This, backgroundBasicColor}, undefined),
-    put({This, qualifyTime}, 0),
-    put({This, worstContinuePosition}, 0),
-    put({This, totalLaps}, 0),
+    allbinary_java:init_field(This, id, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, raceTrackFrictionProperties, undefined),
+    allbinary_java:init_field(This, foregroundBasicColor, undefined),
+    allbinary_java:init_field(This, backgroundBasicColor, undefined),
+    allbinary_java:init_field(This, qualifyTime, 0),
+    allbinary_java:init_field(This, worstContinuePosition, 0),
+    allbinary_java:init_field(This, totalLaps, 0),
     ok.
 
 
 new(Id, Name, RaceTrackFrictionProperties, ForegroundBasicColor, BackgroundBasicColor, QualifyTime, WorstContinuePosition, TotalLaps) when (is_list(Name) orelse Name =:= undefined), is_integer(QualifyTime), is_integer(WorstContinuePosition), is_integer(TotalLaps) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Id, Name, RaceTrackFrictionProperties, ForegroundBasicColor, BackgroundBasicColor, QualifyTime, WorstContinuePosition, TotalLaps),

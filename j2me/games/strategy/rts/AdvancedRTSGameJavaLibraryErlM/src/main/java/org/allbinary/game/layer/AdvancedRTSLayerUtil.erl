@@ -17,8 +17,8 @@
 % import org.allbinary.util.ABHashtable
 
 -module('AdvancedRTSLayerUtil').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AdvancedRTSLayerUtil':new()),
@@ -28,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,10 +39,10 @@ new() ->
 
 
 getInstance() ->
-        get({'AdvancedRTSLayerUtil', instance}).
+        get(allbinary_java:static_key('AdvancedRTSLayerUtil', instance)).
 
 createFakeRTSLayerHashtable(This, BaseRaceTrackGeographicMap) ->
         Hashtable = (fun(Target_N65848) -> (get({Target_N65848, '$class'})):createFakeRTSLayerHashtable(Target_N65848, BaseRaceTrackGeographicMap) end)('RTSLayerUtil':getInstance()),
-        (get({Hashtable, '$class'})):put(Hashtable, get({'WorkWaypoint', 'ID'}), (fun(Target_N65954) -> (get({Target_N65954, '$class'})):getAt(Target_N65954, 50) end)('SmallIntegerSingletonFactory':getInstance())),
+        (get({Hashtable, '$class'})):put(Hashtable, get(allbinary_java:static_key('WorkWaypoint', 'ID')), (fun(Target_N65954) -> (get({Target_N65954, '$class'})):getAt(Target_N65954, 50) end)('SmallIntegerSingletonFactory':getInstance())),
         Hashtable.
 

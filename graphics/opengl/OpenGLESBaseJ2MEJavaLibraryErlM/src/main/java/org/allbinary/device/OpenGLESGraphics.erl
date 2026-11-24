@@ -8,17 +8,20 @@
 % import org.allbinary.string.CommonStrings
 
 -module('OpenGLESGraphics').
+-allbinary_package('org.allbinary.device').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements OpenGLSurfaceChangedInterface
 % implements GraphicsInterface
+-allbinary_implements(['OpenGLSurfaceChangedInterface', 'GraphicsInterface']).
 
 init_fields(This) ->
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, gl}, get({'NullGL10', 'NULL_GL10'})),
+    put({This, gl}, get(allbinary_java:static_key('NullGL10', 'NULL_GL10'))),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

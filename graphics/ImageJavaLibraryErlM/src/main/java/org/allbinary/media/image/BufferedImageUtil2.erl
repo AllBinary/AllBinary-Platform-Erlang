@@ -1,11 +1,11 @@
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
-% import java.awt
+% import java.awt.Graphics2D
 % import java.awt.image.BufferedImage
 
 -module('BufferedImageUtil2').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'BufferedImageUtil2':new()),
@@ -16,6 +16,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -26,7 +27,7 @@ new() ->
 
 
 getInstance() ->
-        get({'BufferedImageUtil2', instance}).
+        get(allbinary_java:static_key('BufferedImageUtil2', instance)).
 
 createSpriteImage(This, BufferedImageArray) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined) ->
         put({local, columns}, array:size(BufferedImageArray)),
@@ -43,7 +44,7 @@ createSpriteImage(This, BufferedImageArray) when (is_tuple(BufferedImageArray) o
             put({local, rows}, get({local, rows}) + 1);
             false -> ok
         end,
-        BufferedImage = (get({get({This, imageUtil}), '$class'})):create(get({This, imageUtil}), ((fun(Target_N66114) -> (get({Target_N66114, '$class'})):getWidth(Target_N66114, undefined) end)(array:get(0, BufferedImageArray)) * get({local, columns})), ((fun(Target_N66157) -> (get({Target_N66157, '$class'})):getHeight(Target_N66157, undefined) end)(array:get(0, BufferedImageArray)) * get({local, rows}))),
+        BufferedImage = (get({get({This, imageUtil}), '$class'})):create(get({This, imageUtil}), ((fun(Target_N66115) -> (get({Target_N66115, '$class'})):getWidth(Target_N66115, undefined) end)(array:get(0, BufferedImageArray)) * get({local, columns})), ((fun(Target_N66158) -> (get({Target_N66158, '$class'})):getHeight(Target_N66158, undefined) end)(array:get(0, BufferedImageArray)) * get({local, rows}))),
         G = (get({BufferedImage, '$class'})):createGraphics(BufferedImage),
         put({local, columnIndex}, 0),
         put({local, rowIndex}, 0),
@@ -54,7 +55,7 @@ createSpriteImage(This, BufferedImageArray) when (is_tuple(BufferedImageArray) o
                 put({local, columnIndex}, 0);
                 false -> ok
             end,
-            (get({G, '$class'})):drawImage(G, array:get(Index, BufferedImageArray), ((fun(Target_N66481) -> (get({Target_N66481, '$class'})):getWidth(Target_N66481, undefined) end)(array:get(Index, BufferedImageArray)) * get({local, columnIndex})), ((fun(Target_N66528) -> (get({Target_N66528, '$class'})):getHeight(Target_N66528, undefined) end)(array:get(Index, BufferedImageArray)) * get({local, rowIndex})), (fun(Target_N66571) -> (get({Target_N66571, '$class'})):getWidth(Target_N66571, undefined) end)(array:get(Index, BufferedImageArray)), (fun(Target_N66605) -> (get({Target_N66605, '$class'})):getHeight(Target_N66605, undefined) end)(array:get(Index, BufferedImageArray)), undefined),
+            (get({G, '$class'})):drawImage(G, array:get(Index, BufferedImageArray), ((fun(Target_N66482) -> (get({Target_N66482, '$class'})):getWidth(Target_N66482, undefined) end)(array:get(Index, BufferedImageArray)) * get({local, columnIndex})), ((fun(Target_N66529) -> (get({Target_N66529, '$class'})):getHeight(Target_N66529, undefined) end)(array:get(Index, BufferedImageArray)) * get({local, rowIndex})), (fun(Target_N66572) -> (get({Target_N66572, '$class'})):getWidth(Target_N66572, undefined) end)(array:get(Index, BufferedImageArray)), (fun(Target_N66606) -> (get({Target_N66606, '$class'})):getHeight(Target_N66606, undefined) end)(array:get(Index, BufferedImageArray)), undefined),
             put({local, columnIndex}, get({local, columnIndex}) + 1)
         end, lists:seq(0, array:size(BufferedImageArray) - 1)),
         (get({G, '$class'})):dispose(G),

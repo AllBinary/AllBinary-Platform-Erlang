@@ -15,9 +15,10 @@
 % import org.allbinary.layer.AllBinaryLayerManager
 
 -module('NullTickable').
+-allbinary_package('org.allbinary.game.tick').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements TickableInterface
+-allbinary_implements(['TickableInterface']).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'NullTickable':new()),
@@ -28,6 +29,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,7 +40,7 @@ new() ->
 
 
 getInstance() ->
-        get({'NullTickable', 'SINGLETON'}).
+        get(allbinary_java:static_key('NullTickable', 'SINGLETON')).
 
 % throws Exception
 processTick(This, AllBinaryLayerManager) ->

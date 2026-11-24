@@ -14,7 +14,9 @@
 % package org.allbinary.business.user.commerce.money.payment
 
 -module('PaymentException').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Exception']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Exception', Function, Arguments).
@@ -24,6 +26,7 @@ init_fields(This) ->
 
 
 new(Error) when (is_list(Error) orelse Error =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Error),

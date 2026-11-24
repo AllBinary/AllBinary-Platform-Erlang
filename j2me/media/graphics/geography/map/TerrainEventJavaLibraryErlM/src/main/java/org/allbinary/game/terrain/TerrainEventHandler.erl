@@ -22,8 +22,9 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('TerrainEventHandler').
+-allbinary_package('org.allbinary.game.terrain').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BasicEventHandler']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicEventHandler', Function, Arguments).
@@ -38,19 +39,20 @@ init_fields(This) ->
 
 
 init() ->
-        put({'TerrainEventHandler', hashtable}, (fun(Target_N65947) -> (get({Target_N65947, '$class'})):createHashtable(Target_N65947) end)('StdUtil':getInstance())).
+        put(allbinary_java:static_key('TerrainEventHandler', hashtable), (fun(Target_N65947) -> (get({Target_N65947, '$class'})):createHashtable(Target_N65947) end)('StdUtil':getInstance())).
 
 getInstance(AnyType) ->
-        put({local, eventHandlerCanBeNull}, (get({get({'TerrainEventHandler', hashtable}), '$class'})):get(get({'TerrainEventHandler', hashtable}), AnyType)),
+        put({local, eventHandlerCanBeNull}, (fun(Target_N66013) -> (get({Target_N66013, '$class'})):get(Target_N66013, AnyType) end)(get(allbinary_java:static_key('TerrainEventHandler', hashtable)))),
         case (get({local, eventHandlerCanBeNull}) =:= undefined) of
             true ->
             put({local, eventHandlerCanBeNull}, 'TerrainEventHandler':new()),
-            (get({get({'TerrainEventHandler', hashtable}), '$class'})):put(get({'TerrainEventHandler', hashtable}), AnyType, get({local, eventHandlerCanBeNull}));
+            (fun(Target_N66120) -> (get({Target_N66120, '$class'})):put(Target_N66120, AnyType, get({local, eventHandlerCanBeNull})) end)(get(allbinary_java:static_key('TerrainEventHandler', hashtable)));
             false -> ok
         end,
         get({local, eventHandlerCanBeNull}).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

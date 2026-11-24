@@ -19,20 +19,25 @@
 % import org.allbinary.logic.communication.http.request.AbResponseHandler
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.system.security.licensing.LicensingException
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('BillingAddressTag').
+-allbinary_package('admin.tags').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TableTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TableTag', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, value}, undefined),
+    allbinary_java:init_field(This, value, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,31 +50,37 @@ new() ->
         (get({This, '$class'})):setTagRequestHelperFactory(This, 'BillingAddressHelperFactory':new()).
 
 setValue(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, value}, Value).
+        put({This, value}, Value);
+setValue(This, Argument1) ->
+    'TableTag':setValue(This, Argument1).
 
 % throws LicensingException
 set(This) ->
         try
-            AnyType = (fun(Target_N66066) -> (get({Target_N66066, '$class'})):getInstance(Target_N66066, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('BillingAddressHelperFactory':new()),
+        try
+            AnyType = (fun(Target_N66156) -> (get({Target_N66156, '$class'})):getInstance(Target_N66156, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('BillingAddressHelperFactory':new()),
             AddressHelperClass = get({AnyType, '$class'}),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "set", undefined),
+            Method = 'Class':getMethod(AddressHelperClass, "set", undefined),
             Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws LicensingException
 setToShippingAddress(This) ->
         try
-            AnyType = (fun(Target_N66715) -> (get({Target_N66715, '$class'})):getInstance(Target_N66715, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('BillingAddressHelperFactory':new()),
+        try
+            AnyType = (fun(Target_N66693) -> (get({Target_N66693, '$class'})):getInstance(Target_N66693, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('BillingAddressHelperFactory':new()),
             AddressHelperClass = get({AnyType, '$class'}),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "setToShippingAddress", undefined),
+            Method = 'Class':getMethod(AddressHelperClass, "setToShippingAddress", undefined),
             Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws JspTagException
 doStartTag(This) ->
@@ -79,12 +90,12 @@ doStartTag(This) ->
                 true ->
                 case ((get({This, '$class'})):getCommand(This) =/= undefined) of
                     true ->
-                    case ((fun(Target_N67406) -> (get({Target_N67406, '$class'})):compareTo(Target_N67406, get({'BillingAddressData', 'SELECT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N67272) -> (get({Target_N67272, '$class'})):compareTo(Target_N67272, get(allbinary_java:static_key('BillingAddressData', 'SELECT'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                         true ->
                         (get({This, '$class'})):set(This),
                         throw({'$return', get({This, 'EVAL_BODY_INCLUDE'})});
                         false ->
-                        case ((fun(Target_N67456) -> (get({Target_N67456, '$class'})):compareTo(Target_N67456, get({'BillingAddressData', 'SETTOSHIPPINGADDRESS'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                        case ((fun(Target_N67322) -> (get({Target_N67322, '$class'})):compareTo(Target_N67322, get(allbinary_java:static_key('BillingAddressData', 'SETTOSHIPPINGADDRESS'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                         true ->
                         (get({This, '$class'})):setToShippingAddress(This);
                         false ->
@@ -95,10 +106,10 @@ doStartTag(This) ->
                 end;
                 false -> ok
             end,
-            get({'BillingAddressTag', 'SKIP_BODY'})
+            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'BillingAddressTag', 'SKIP_BODY'})
+            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

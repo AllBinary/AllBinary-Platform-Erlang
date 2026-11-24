@@ -18,18 +18,21 @@
 % import org.allbinary.math.AngleInfo
 
 -module('AdjustedImageBaseRotationAnimation').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ImageBaseRotationAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ImageBaseRotationAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, dx}, 0),
-    put({This, dy}, 0),
+    allbinary_java:init_field(This, dx, 0),
+    allbinary_java:init_field(This, dy, 0),
     ok.
 
 
 new(Image, AngleInfo, TotalAngle, Dx, Dy, AnimationBehavior) when is_integer(TotalAngle), is_integer(Dx), is_integer(Dy) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, AngleInfo, TotalAngle, Dx, Dy, AnimationBehavior),
@@ -43,8 +46,12 @@ new(Image, AngleInfo, TotalAngle, Dx, Dy, AnimationBehavior) when is_integer(Tot
 % throws Exception
 init(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
         put({This, dx}, Dx),
-        put({This, dy}, Dy).
+        put({This, dy}, Dy);
+init(This, Argument1, Argument2) ->
+    'ImageBaseRotationAnimation':init(This, Argument1, Argument2).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        'ImageBaseRotationAnimation':paintXY(This, Graphics, (X + get({This, dx})), (Y + get({This, dy}))).
+        'ImageBaseRotationAnimation':paintXY(This, Graphics, (X + get({This, dx})), (Y + get({This, dy})));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'ImageBaseRotationAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

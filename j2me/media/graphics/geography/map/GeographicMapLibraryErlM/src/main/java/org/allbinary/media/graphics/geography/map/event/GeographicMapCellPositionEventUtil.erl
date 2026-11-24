@@ -16,15 +16,17 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking
 
 -module('GeographicMapCellPositionEventUtil').
+-allbinary_package('org.allbinary.media.graphics.geography.map.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, geographicMapCellPositionEvent}, undefined),
+    allbinary_java:init_field(This, geographicMapCellPositionEvent, undefined),
     put({This, geographicMapCellPositionEventHandler}, 'GeographicMapCellPositionEventHandler':getInstance()),
     ok.
 
 
 new(AnyType) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType),

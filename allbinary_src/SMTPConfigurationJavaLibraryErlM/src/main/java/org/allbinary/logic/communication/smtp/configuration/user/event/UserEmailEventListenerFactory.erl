@@ -18,6 +18,7 @@
 % import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 
 -module('UserEmailEventListenerFactory').
+-allbinary_package('org.allbinary.logic.communication.smtp.configuration.user.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -25,6 +26,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

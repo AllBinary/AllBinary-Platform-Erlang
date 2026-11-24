@@ -2,24 +2,25 @@
 % package org.allbinary.game
 
 -module('BasicGameInfoFactory').
+-allbinary_package('org.allbinary.game').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'BasicGameInfoFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, currentReleaseIndex}, 0),
-    put({This, currentDestroyIndex}, 0),
-    put({This, total}, 0),
+    allbinary_java:init_field(This, currentReleaseIndex, 0),
+    allbinary_java:init_field(This, currentDestroyIndex, 0),
+    allbinary_java:init_field(This, total, 0),
     ok.
 
 
 getInstance() ->
-        get({'BasicGameInfoFactory', 'SINGLETON'}).
+        get(allbinary_java:static_key('BasicGameInfoFactory', 'SINGLETON')).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -16,8 +16,9 @@
 % import java.io.OutputStream
 
 -module('NullOutputStream').
+-allbinary_package('org.allbinary.logic.io').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['OutputStream']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('OutputStream', Function, Arguments).
@@ -30,6 +31,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,11 +44,15 @@ new() ->
 
 % throws IOException
 write(This, B) when is_integer(B) ->
-        ok.
+        ok;
+write(This, Argument1) ->
+    'OutputStream':write(This, Argument1).
 
 % throws IOException
 write(This, B, Off, Len) when (is_tuple(B) orelse B =:= undefined), is_integer(Off), is_integer(Len) ->
-        ok.
+        ok;
+write(This, Argument1, Argument2, Argument3) ->
+    'OutputStream':write(This, Argument1, Argument2, Argument3).
 
 close(This) ->
         ok.

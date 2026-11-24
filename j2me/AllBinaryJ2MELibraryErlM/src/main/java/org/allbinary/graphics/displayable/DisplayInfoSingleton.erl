@@ -32,8 +32,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('DisplayInfoSingleton').
+-allbinary_package('org.allbinary.graphics.displayable').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'DisplayInfoSingleton':new()),
@@ -50,17 +50,17 @@ init_fields(This) ->
     put({This, last}, array:new(4, {default, 0})),
     put({This, lastHalf}, array:new(4, {default, 0})),
     put({This, full}, array:new(4, {default, 0})),
-    put({This, top}, 0),
-    put({This, left}, 0),
-    put({This, xOffset}, 0),
-    put({This, yOffset}, 0),
-    put({This, scaleLargestTo}, 0.0),
+    allbinary_java:init_field(This, top, 0),
+    allbinary_java:init_field(This, left, 0),
+    allbinary_java:init_field(This, xOffset, 0),
+    allbinary_java:init_field(This, yOffset, 0),
+    allbinary_java:init_field(This, scaleLargestTo, 0.0),
     put({This, 'WIDTH'}, 0),
     put({This, 'HEIGHT'}, 1),
     put({This, 'CUSTOM_WIDTH'}, 2),
     put({This, 'CUSTOM_HEIGHT'}, 3),
     put({This, scalableListener}, 'BaseScalable':new()),
-    put({This, displayRatio}, 0.0),
+    allbinary_java:init_field(This, displayRatio, 0.0),
     put({This, ratio}, 1.0),
     put({This, 'SET_LAST_SIZE_METHOD_NAME'}, "setLastSize"),
     put({This, 'FULL_WIDTH'}, " FullWidth: "),
@@ -82,9 +82,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'DisplayInfoSingleton', 'SINGLETON'}).
+        get(allbinary_java:static_key('DisplayInfoSingleton', 'SINGLETON')).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

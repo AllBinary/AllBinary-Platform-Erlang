@@ -23,22 +23,25 @@
 % import org.allbinary.view.ViewPositionBase
 
 -module('AnimationDamageFloaters').
+-allbinary_package('org.allbinary.game.combat.damage').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['DamageFloaters']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('DamageFloaters', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, layerInterface}, undefined),
-    put({This, animationInterfaceArray}, undefined),
-    put({This, circularIndexUtil}, undefined),
-    put({This, dx}, 0),
-    put({This, dy}, 0),
+    allbinary_java:init_field(This, layerInterface, undefined),
+    allbinary_java:init_field(This, animationInterfaceArray, undefined),
+    allbinary_java:init_field(This, circularIndexUtil, undefined),
+    allbinary_java:init_field(This, dx, 0),
+    allbinary_java:init_field(This, dy, 0),
     ok.
 
 
 new(LayerInterface, AnimationInterfaceArray, Dx, Dy) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined), is_integer(Dx), is_integer(Dy) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, LayerInterface, AnimationInterfaceArray, Dx, Dy),
@@ -59,7 +62,9 @@ new(LayerInterface, AnimationInterfaceArray, Dx, Dy) when (is_tuple(AnimationInt
 add(This, Damage) when is_integer(Damage) ->
         I = (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})),
         (fun(Target_N66533) -> (get({Target_N66533, '$class'})):setFrame(Target_N66533, 0) end)(array:get(I, get({This, animationInterfaceArray}))),
-        (get({get({This, circularIndexUtil}), '$class'})):next(get({This, circularIndexUtil})).
+        (get({get({This, circularIndexUtil}), '$class'})):next(get({This, circularIndexUtil}));
+add(This, Argument1) ->
+    'DamageFloaters':add(This, Argument1).
 
 paint(This, Graphics) ->
         try

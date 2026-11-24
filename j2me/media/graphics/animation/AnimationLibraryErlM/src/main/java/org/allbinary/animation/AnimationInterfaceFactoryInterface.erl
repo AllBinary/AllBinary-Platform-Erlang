@@ -15,7 +15,9 @@
 % import org.allbinary.media.ScaleProperties
 
 -module('AnimationInterfaceFactoryInterface').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicAnimationInterfaceFactoryInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

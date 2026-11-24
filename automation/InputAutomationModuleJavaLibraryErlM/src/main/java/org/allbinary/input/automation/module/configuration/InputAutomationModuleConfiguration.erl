@@ -33,18 +33,20 @@
 % import org.w3c.dom.NodeList
 
 -module('InputAutomationModuleConfiguration').
+-allbinary_package('org.allbinary.input.automation.module.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, className}, undefined),
-    put({This, name}, undefined),
-    put({This, inputAutomationModuleInterface}, undefined),
+    allbinary_java:init_field(This, className, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, inputAutomationModuleInterface, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -55,6 +57,7 @@ new() ->
         ok.
 
 new(AbeClientInformation, Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, Node),
@@ -65,6 +68,7 @@ new(AbeClientInformation, Node) ->
         (get({This, '$class'})):init(This, AbeClientInformation, Node).
 
 new(AbeClientInformation, Name, ClassName) when (is_list(Name) orelse Name =:= undefined), (is_list(ClassName) orelse ClassName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, Name, ClassName),
@@ -77,6 +81,7 @@ new(AbeClientInformation, Name, ClassName) when (is_list(Name) orelse Name =:= u
         (get({This, '$class'})):init(This, AbeClientInformation).
 
 new(InputAutomationModuleInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, InputAutomationModuleInterface),
@@ -92,7 +97,7 @@ init(This, AbeClientInformation, Node) ->
         NodeList = (get({Node, '$class'})):getChildNodes(Node),
         case (NodeList =/= undefined) of
             true ->
-            ClassNameNode = 'DomSearchHelper':getNode(get({'DynamicObjectData', 'NAME'}), NodeList),
+            ClassNameNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('DynamicObjectData', 'NAME')), NodeList),
             case (ClassNameNode =/= undefined) of
                 true ->
                 (get({This, '$class'})):setClassName(This, 'DomNodeHelper':getTextNodeValue(ClassNameNode)),
@@ -101,13 +106,13 @@ init(This, AbeClientInformation, Node) ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Class Node Null", This, get({get({This, commonStrings}), 'INIT'}))
             end;
             false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({'InputAutomationData', 'NAME'}), " Node Has No Children"]), This, "Contructor")
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get(allbinary_java:static_key('InputAutomationData', 'NAME')), " Node Has No Children"]), This, "Contructor")
         end.
 
 init(This, AbeClientInformation) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Name: ", (get({This, '$class'})):getName(This)]), This, get({get({This, commonStrings}), 'INIT'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["ClassName: ", get({This, className})]), This, get({get({This, commonStrings}), 'INIT'})),
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Name: ", (get({This, '$class'})):getName(This)]), This, get({get({This, commonStrings}), 'INIT'})),
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["ClassName: ", get({This, className})]), This, get({get({This, commonStrings}), 'INIT'})),
             (get({This, '$class'})):setInputAutomationModuleInterface(This, (fun(Target_N67473) -> (get({Target_N67473, '$class'})):getInstance(Target_N67473, AbeClientInformation, (get({This, '$class'})):getClassName(This)) end)((fun(Target_N67480) -> (get({Target_N67480, '$class'})):getInstance(Target_N67480) end)('AbeFactory':getInstance())))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), E),
@@ -116,8 +121,8 @@ init(This, AbeClientInformation) ->
 
 % throws Exception
 toDomNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'InputAutomationModuleData', 'NAME'})),
-        ClassNameNode = 'ModDomHelper':createTextNode(Document, get({'DynamicObjectData', 'NAME'}), (get({This, '$class'})):getClassName(This)),
+        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('InputAutomationModuleData', 'NAME'))),
+        ClassNameNode = 'ModDomHelper':createTextNode(Document, get(allbinary_java:static_key('DynamicObjectData', 'NAME')), (get({This, '$class'})):getClassName(This)),
         (get({Node, '$class'})):appendChild(Node, ClassNameNode),
         Node.
 
@@ -125,21 +130,21 @@ getName(This) ->
         get({This, name}).
 
 setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Name: ", Name]), This, "setName"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Name: ", Name]), This, "setName"),
         put({This, name}, Name).
 
 getClassName(This) ->
         get({This, className}).
 
 setClassName(This, ClassName) when (is_list(ClassName) orelse ClassName =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["ClassName : ", ClassName]), This, "setClassName"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["ClassName : ", ClassName]), This, "setClassName"),
         put({This, className}, ClassName).
 
 getInputAutomationModuleInterface(This) ->
         get({This, inputAutomationModuleInterface}).
 
 setInputAutomationModuleInterface(This, InputAutomationModuleInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["InputAutomationModuleFactoryInterface : ", InputAutomationModuleInterface]), This, "setInputAutomationModuleInterface"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["InputAutomationModuleFactoryInterface : ", InputAutomationModuleInterface]), This, "setInputAutomationModuleInterface"),
         put({This, inputAutomationModuleInterface}, InputAutomationModuleInterface),
         (get({This, '$class'})):setName(This, (get({get({This, inputAutomationModuleInterface}), '$class'})):getName(get({This, inputAutomationModuleInterface}))).
 

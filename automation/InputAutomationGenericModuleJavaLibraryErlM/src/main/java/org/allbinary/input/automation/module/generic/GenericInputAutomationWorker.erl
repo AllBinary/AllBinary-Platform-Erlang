@@ -31,7 +31,9 @@
 % import org.allbinary.media.image.comparison.motion.MotionRectanglesWorker
 
 -module('GenericInputAutomationWorker').
+-allbinary_package('org.allbinary.input.automation.module.generic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AbstractInputAutomationWorker']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbstractInputAutomationWorker', Function, Arguments).
@@ -40,12 +42,13 @@ init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, 'PROCESS_DATA_WORKER_RESULTS'}, "processDataWorkerResults"),
     put({This, lastFrame}, (-1)),
-    put({This, frame}, undefined),
-    put({This, genericProfile}, undefined),
+    allbinary_java:init_field(This, frame, undefined),
+    allbinary_java:init_field(This, genericProfile, undefined),
     ok.
 
 
 new(InputAutomationActionInterface, GenericProfile, MotionRectangleConstraintsInterface, ImageComparatorConstraintsInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, InputAutomationActionInterface, GenericProfile, MotionRectangleConstraintsInterface, ImageComparatorConstraintsInterface),
@@ -64,12 +67,12 @@ new(InputAutomationActionInterface, GenericProfile, MotionRectangleConstraintsIn
         Size = (get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->
             GenericProfileDataWorkerType = (get({Vector, '$class'})):get(Vector, Index),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Adding Listener: ", GenericProfileDataWorkerType]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            case (GenericProfileDataWorkerType =:= get({'GenericProfileDataWorkerType', 'COMPARISON'})) of
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Adding Listener: ", GenericProfileDataWorkerType]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
+            case (GenericProfileDataWorkerType =:= get(allbinary_java:static_key('GenericProfileDataWorkerType', 'COMPARISON'))) of
                 true ->
                 (fun(Target_N67081) -> (get({Target_N67081, '$class'})):addListenerInterface(Target_N67081, (get({This, '$class'})):getImageComparisonWorker(This)) end)((get({This, '$class'})):getCaptureWorker(This));
                 false ->
-                case (GenericProfileDataWorkerType =:= get({'GenericProfileDataWorkerType', 'MOTION'})) of
+                case (GenericProfileDataWorkerType =:= get(allbinary_java:static_key('GenericProfileDataWorkerType', 'MOTION'))) of
                 true ->
                 (fun(Target_N67036) -> (get({Target_N67036, '$class'})):addListenerInterface(Target_N67036, (get({This, '$class'})):getMotionRectanglesWorker(This)) end)((get({This, '$class'})):getImageComparisonWorker(This));
                 false -> ok
@@ -89,15 +92,15 @@ processDataWorkerResults(This) ->
             (get({This, '$class'})):setFrame(This, array:get((array:size(KeyArray) - 1), KeyArray)),
             case ((get({This, '$class'})):getFrame(This) > get({This, lastFrame})) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Processing new frame: ", (get({This, '$class'})):getFrame(This)]), This, get({This, 'PROCESS_DATA_WORKER_RESULTS'})),
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Processing new frame: ", (get({This, '$class'})):getFrame(This)]), This, get({This, 'PROCESS_DATA_WORKER_RESULTS'})),
                 HashMap = (fun(Target_N67817) -> (get({Target_N67817, '$class'})):getHashMap(Target_N67817) end)((fun(Target_N67824) -> (get({Target_N67824, '$class'})):getGenericProfileActions(Target_N67824) end)((get({This, '$class'})):getGenericProfile(This))),
                 Set = (get({HashMap, '$class'})):keySet(HashMap),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat(["Processing ", (get({Set, '$class'})):size(Set)]), "Actions"]), This, get({This, 'PROCESS_DATA_WORKER_RESULTS'})),
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat(["Processing ", (get({Set, '$class'})):size(Set)]), "Actions"]), This, get({This, 'PROCESS_DATA_WORKER_RESULTS'})),
                 ActionNameArray = (get({Set, '$class'})):toArray(Set),
                 Size = array:size(ActionNameArray),
                 lists:foreach(fun(Index) ->
                     ActionNameString = array:get(Index, ActionNameArray),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Processing Action: ", ActionNameString]), This, get({This, 'PROCESS_DATA_WORKER_RESULTS'})),
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Processing Action: ", ActionNameString]), This, get({This, 'PROCESS_DATA_WORKER_RESULTS'})),
                     GenericProfileAction = (get({HashMap, '$class'})):get(HashMap, ActionNameString),
                     GenericProfileActionScript = (get({GenericProfileAction, '$class'})):getGenericProfileActionScript(GenericProfileAction),
                     Vector = (get({GenericProfileActionScript, '$class'})):getProfileActionConditionInterfaceVector(GenericProfileActionScript),

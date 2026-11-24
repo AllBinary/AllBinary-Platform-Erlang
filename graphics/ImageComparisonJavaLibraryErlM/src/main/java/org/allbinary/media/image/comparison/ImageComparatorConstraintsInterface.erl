@@ -12,11 +12,13 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.media.image.comparison
-% import java.awt
+% import java.awt.Rectangle
+% import java.awt.Color
 % import java.awt.image.BufferedImage
 % import org.allbinary.graphics.GPoint
 
 -module('ImageComparatorConstraintsInterface').
+-allbinary_package('org.allbinary.media.image.comparison').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 
@@ -28,6 +30,12 @@ isCollisionWithAvoidRectangles(This, Rectangle) ->
     erlang:error({abstract_method, isCollisionWithAvoidRectangles})
 % unreachable Java overload isCollisionWithAvoidRectangles(GPoint point) has the same guards as an earlier clause
 .
+
+isCollisionWithAvoidRectangles__LRectangle_2(This, Rectangle) ->
+    erlang:error({abstract_method, isCollisionWithAvoidRectangles}).
+
+isCollisionWithAvoidRectangles__LGPoint_2(This, Point) ->
+    erlang:error({abstract_method, isCollisionWithAvoidRectangles}).
 
 
 isColorAllowed(This, Frame, Point, Color) when is_integer(Frame) ->

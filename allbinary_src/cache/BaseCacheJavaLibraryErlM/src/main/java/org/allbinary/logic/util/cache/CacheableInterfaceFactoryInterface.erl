@@ -14,6 +14,7 @@
 % package org.allbinary.logic.util.cache
 
 -module('CacheableInterfaceFactoryInterface').
+-allbinary_package('org.allbinary.logic.util.cache').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

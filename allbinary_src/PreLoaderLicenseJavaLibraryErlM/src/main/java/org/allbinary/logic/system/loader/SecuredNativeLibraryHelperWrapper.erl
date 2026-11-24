@@ -17,17 +17,20 @@
 % import org.allbinary.logic.system.security.licensing.LicensingException
 
 -module('SecuredNativeLibraryHelperWrapper').
+-allbinary_package('org.allbinary.logic.system.loader').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['NativeLibraryHelperWrapper']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('NativeLibraryHelperWrapper', Function, Arguments).
 
 init_fields(This) ->
-    put({This, securedNativeLibraryInterface}, undefined),
+    allbinary_java:init_field(This, securedNativeLibraryInterface, undefined),
     ok.
 
 
 new(SecuredNativeLibraryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, SecuredNativeLibraryInterface),

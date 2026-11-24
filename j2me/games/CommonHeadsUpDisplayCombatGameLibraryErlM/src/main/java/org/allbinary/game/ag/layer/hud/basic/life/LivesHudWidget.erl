@@ -21,20 +21,24 @@
 % import org.allbinary.graphics.paint.PaintableInterface
 
 -module('LivesHudWidget').
+-allbinary_package('org.allbinary.game.ag.layer.hud.basic.life').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements PaintableInterface
+-allbinary_super(['BasicHud']).
+-allbinary_implements(['PaintableInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicHud', Function, Arguments).
 
 init_fields(This) ->
-    put({This, lifeInterface}, undefined),
-    put({This, xArray}, undefined),
-    put({This, animationInterface}, undefined),
+    allbinary_java:init_field(This, lifeInterface, undefined),
+    allbinary_java:init_field(This, xArray, undefined),
+    allbinary_java:init_field(This, animationInterface, undefined),
     ok.
 
 
 new(AnimationInterface, LifeInterface, Location, Direction) when is_integer(Location), is_integer(Direction) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterface, LifeInterface, Location, Direction),
@@ -63,7 +67,9 @@ onDisplayChangeEvent(This, DisplayChangeEvent) ->
 
 setX(This, X) when is_integer(X) ->
         'BasicHud':setX(This, X),
-        put({This, myFontProcessor}, get({This, updateMyFontProcessor})).
+        put({This, myFontProcessor}, get({This, updateMyFontProcessor}));
+setX(This, Argument1) ->
+    'BasicHud':setX(This, Argument1).
 
 paint(This, Graphics) ->
         (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),

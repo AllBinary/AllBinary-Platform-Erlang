@@ -38,19 +38,23 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('MultipassNoCacheWaypoint').
+-allbinary_package('org.allbinary.game.layer.waypoint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements BuildingEventListenerInterface
+-allbinary_super(['WaypointBase']).
+-allbinary_implements(['BuildingEventListenerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('WaypointBase', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, ownerLayer}, undefined),
+    allbinary_java:init_field(This, ownerLayer, undefined),
     ok.
 
 
 new(OwnerLayer, Sound) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayer, Sound),
@@ -75,16 +79,16 @@ getPathFindingInfo(This, GeographicMapCellPosition) ->
         EndGeographicMapCellPosition = (get({This, '$class'})):getEndGeographicMapCellPosition(This, StartGeographicMapCellPosition),
         case (EndGeographicMapCellPosition =:= undefined) of
             true ->
-            throw({'$return', get({'PathFindingInfo', 'NULL_PATH_FINDING_INFO'})});
+            throw({'$return', get(allbinary_java:static_key('PathFindingInfo', 'NULL_PATH_FINDING_INFO'))});
             false -> ok
         end,
         case (StartGeographicMapCellPosition =:= EndGeographicMapCellPosition) of
             true ->
             case (get({get({This, ownerLayer}), '$class'})):shouldHandleStartSameAsEnd(get({This, ownerLayer})) of
                 true ->
-                throw({'$return', get({'PathFindingInfo', 'NULL_PATH_FINDING_INFO'})});
+                throw({'$return', get(allbinary_java:static_key('PathFindingInfo', 'NULL_PATH_FINDING_INFO'))});
                 false ->
-                erlang:error({'Exception', lists:concat(["Start should not be End: ", EndGeographicMapCellPosition])})
+                erlang:error({'Exception', allbinary_java:string_concat(["Start should not be End: ", EndGeographicMapCellPosition])})
             end;
             false -> ok
         end,
@@ -107,7 +111,7 @@ getPathsList(This, GeographicMapCellPosition, PathFindingInfo, MultipassState) -
         try
             case (PathFindingInfo =:= undefined) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["pathFindingInfo: ", PathFindingInfo]), This, "getPathsList"),
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["pathFindingInfo: ", PathFindingInfo]), This, "getPathsList"),
                 throw({'$return', (fun(Target_N67870) -> (get({Target_N67870, '$class'})):getImmutableInstance(Target_N67870) end)('BasicArrayListUtil':getInstance())});
                 false -> ok
             end,
@@ -124,11 +128,11 @@ getPathsList(This, GeographicMapCellPosition, PathFindingInfo, MultipassState) -
                 throw({'$return', List});
                 false -> ok
             end,
-            (fun(Target_N68257) -> (get({Target_N68257, '$class'})):getImmutableInstance(Target_N68257) end)('BasicArrayListUtil':getInstance())
+            throw({'$return', (fun(Target_N68257) -> (get({Target_N68257, '$class'})):getImmutableInstance(Target_N68257) end)('BasicArrayListUtil':getInstance())})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "getPathsList", E),
-            (fun(Target_N68404) -> (get({Target_N68404, '$class'})):getImmutableInstance(Target_N68404) end)('BasicArrayListUtil':getInstance())
+            throw({'$return', (fun(Target_N68404) -> (get({Target_N68404, '$class'})):getImmutableInstance(Target_N68404) end)('BasicArrayListUtil':getInstance())})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -138,14 +142,14 @@ getEndGeographicMapCellPosition(This, StartGeographicMapCellPosition) ->
         put({local, endGeographicMapCellPosition}, (fun(Target_N68645) -> (get({Target_N68645, '$class'})):getRandom(Target_N68645, EndList) end)('BasicArrayListUtil':getInstance())),
         case (StartGeographicMapCellPosition =:= get({local, endGeographicMapCellPosition})) of
             true ->
-            lists:foreach(fun(Index) ->
+            try lists:foreach(fun(Index) ->
                 put({local, endGeographicMapCellPosition}, (get({EndList, '$class'})):get(EndList, Index)),
                 case (StartGeographicMapCellPosition =/= get({local, endGeographicMapCellPosition})) of
                     true ->
                     throw('$break');
                     false -> ok
                 end
-            end, lists:seq(((get({EndList, '$class'})):size(EndList) - 1), 0, -1));
+            end, lists:seq(((get({EndList, '$class'})):size(EndList) - 1), 0, -1)) catch throw:'$break' -> ok end;
             false -> ok
         end,
         get({local, endGeographicMapCellPosition}).
@@ -172,7 +176,7 @@ visit(This, UnitLayer) ->
         case (Size > 0) of
             true ->
             UnitWaypointBehavior = (get({UnitLayer, '$class'})):getWaypointBehavior(UnitLayer),
-            (fun Loop() -> case ((fun(Target_N69693) -> (get({Target_N69693, '$class'})):size(Target_N69693) end)((get({This, '$class'})):getConnectedWaypointList(This)) > 0) of true ->
+            try (fun Loop() -> case ((fun(Target_N69693) -> (get({Target_N69693, '$class'})):size(Target_N69693) end)((get({This, '$class'})):getConnectedWaypointList(This)) > 0) of true ->
                 RtsLayer = (fun(Target_N69488) -> (get({Target_N69488, '$class'})):get(Target_N69488, 0) end)((get({This, '$class'})):getConnectedWaypointList(This)),
                 case (get({RtsLayer, '$class'})):isDestroyed(RtsLayer) of
                     true ->
@@ -183,7 +187,7 @@ visit(This, UnitLayer) ->
                     throw('$break')
                 end,
                 Loop();
-            false -> ok end end)();
+            false -> ok end end)() catch throw:'$break' -> ok end;
             false -> ok
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

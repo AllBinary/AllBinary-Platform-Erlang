@@ -29,7 +29,9 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('PathFinder').
+-allbinary_package('org.allbinary.media.graphics.geography.pathfinding').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GeographicPathFinderBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GeographicPathFinderBase', Function, Arguments).
@@ -41,10 +43,11 @@ init_fields(This) ->
     put({This, openPriorityQueue}, 'ABPriorityQueue':new()),
     put({This, closedSet}, 'ABHashSet':new()),
     put({This, geographicMapInterface}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    put({This, costArray}, get({'PathFindingNodeCost', 'NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY'})),
+    put({This, costArray}, get(allbinary_java:static_key('PathFindingNodeCost', 'NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY'))),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -75,12 +78,16 @@ init(This, GeographicMapInterface) ->
 
 searchTotalPath(This, StartPathFindingNodeList, EndPathFindingNodeList, TotalPaths) when is_integer(TotalPaths) ->
         try
-            (get({This, '$class'})):search(This, (get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, 0), (get({EndPathFindingNodeList, '$class'})):get(EndPathFindingNodeList, 0))
+        try
+            throw({'$return', (get({This, '$class'})):search(This, (get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, 0), (get({EndPathFindingNodeList, '$class'})):get(EndPathFindingNodeList, 0))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "search", E),
-            (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))
-        end.
+            throw({'$return', (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+searchTotalPath(This, Argument1, Argument2, Argument3) ->
+    'GeographicPathFinderBase':searchTotalPath(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 searchTotalPathN(This, StartPathFindingNodeList, EndPathFindingNodeList, TotalPaths, MultipassState) when is_integer(TotalPaths) ->
@@ -101,7 +108,9 @@ searchTotalPathN(This, StartPathFindingNodeList, EndPathFindingNodeList, TotalPa
         end
         end,
         (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+searchTotalPathN(This, Argument1, Argument2, Argument3, Argument4) ->
+    'GeographicPathFinderBase':searchTotalPathN(This, Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 search(This, StartPathFindingNode, EndPathFindingNode) ->

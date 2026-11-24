@@ -26,8 +26,11 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('HighScoresCanvasLevelChangeInputProcessor').
+-allbinary_package('org.allbinary.game.score').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['HighScoresCanvasInputProcessor']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HighScoresCanvasInputProcessor', Function, Arguments).
@@ -36,12 +39,13 @@ init_fields(This) ->
     put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
     put({This, 'INSTRUCTIONS'}, "(Right = Next Track, Left = Previous Track)"),
     put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     put({This, fontHeight}, 0),
     ok.
 
 
 new(HighScoresCanvas) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HighScoresCanvas),
@@ -68,11 +72,11 @@ update(This) ->
         lists:foreach(fun(Index) ->
             AnyType = array:get(Index, get({List, objectArray})),
             Key = 'GameKeyEventUtil':getKey(AnyType),
-            case (Key =:= get({'Canvas', 'RIGHT'})) of
+            case (Key =:= get(allbinary_java:static_key('Canvas', 'RIGHT'))) of
                 true ->
                 (fun(Target_N66914) -> (get({Target_N66914, '$class'})):nextGameLevel(Target_N66914) end)((fun(Target_N66921) -> (get({Target_N66921, '$class'})):getGameInfo(Target_N66921) end)((get({This, '$class'})):getHighScoresCanvas(This)));
                 false ->
-                case (Key =:= get({'Canvas', 'LEFT'})) of
+                case (Key =:= get(allbinary_java:static_key('Canvas', 'LEFT'))) of
                 true ->
                 (fun(Target_N66871) -> (get({Target_N66871, '$class'})):previousGameLevel(Target_N66871) end)((fun(Target_N66878) -> (get({Target_N66878, '$class'})):getGameInfo(Target_N66878) end)((get({This, '$class'})):getHighScoresCanvas(This)));
                 false -> ok

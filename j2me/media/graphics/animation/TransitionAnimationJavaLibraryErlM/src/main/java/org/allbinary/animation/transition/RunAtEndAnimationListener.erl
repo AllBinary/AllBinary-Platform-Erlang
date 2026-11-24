@@ -14,15 +14,18 @@
 % package org.allbinary.animation.transition
 
 -module('RunAtEndAnimationListener').
+-allbinary_package('org.allbinary.animation.transition').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AnimationListenerInterface
+-allbinary_implements(['AnimationListenerInterface']).
 
 init_fields(This) ->
-    put({This, runnable}, undefined),
+    allbinary_java:init_field(This, runnable, undefined),
     ok.
 
 
 new(Runnable) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Runnable),

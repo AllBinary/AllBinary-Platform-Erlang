@@ -17,15 +17,18 @@
 % import org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface
 
 -module('MachineAccessControlAddress').
+-allbinary_package('org.allbinary.logic.system.hardware.components.linux').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements HardwareComponentInterface
 % implements MachineAccessControlAddressInterface
+-allbinary_implements(['HardwareComponentInterface', 'MachineAccessControlAddressInterface']).
 
 init_fields(This) ->
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

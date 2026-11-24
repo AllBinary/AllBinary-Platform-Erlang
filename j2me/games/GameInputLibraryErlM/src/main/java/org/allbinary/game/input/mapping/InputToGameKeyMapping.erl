@@ -27,8 +27,9 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('InputToGameKeyMapping').
+-allbinary_package('org.allbinary.game.input.mapping').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['InputMapping']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('InputMapping', Function, Arguments).
@@ -46,14 +47,15 @@ init_fields(This) ->
 
 
 getNullInstance() ->
-        case (get({'InputToGameKeyMapping', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('InputToGameKeyMapping', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'InputToGameKeyMapping', instance}, 'InputToGameKeyMapping':new());
+            put(allbinary_java:static_key('InputToGameKeyMapping', instance), 'InputToGameKeyMapping':new());
             false -> ok
         end,
-        get({'InputToGameKeyMapping', instance}).
+        get(allbinary_java:static_key('InputToGameKeyMapping', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -125,7 +127,9 @@ getReverseInstance(This, Id) when is_integer(Id) ->
                 false -> ok
             end
         end, lists:seq(0, array:size(get({This, platformToGameKeyMapping})) - 1)),
-        List.
+        List;
+getReverseInstance(This, Argument1) ->
+    'InputMapping':getReverseInstance(This, Argument1).
 
 % throws Exception
 initGameKey(This, Canvas, GameKey) ->
@@ -205,7 +209,9 @@ getInstanceForCanvas(This, Canvas, Id) when is_integer(Id) ->
             throw({'$return', get({get({This, gameKeyFactory}), 'NONE'})})
         end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getInstanceForCanvas(This, Argument1, Argument2) ->
+    'InputMapping':getInstanceForCanvas(This, Argument1, Argument2).
 
 getInstance(This, Id) when is_integer(Id) ->
         try
@@ -220,5 +226,7 @@ getInstance(This, Id) when is_integer(Id) ->
             throw({'$return', get({get({This, gameKeyFactory}), 'NONE'})})
         end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getInstance(This, Argument1) ->
+    'InputMapping':getInstance(This, Argument1).
 

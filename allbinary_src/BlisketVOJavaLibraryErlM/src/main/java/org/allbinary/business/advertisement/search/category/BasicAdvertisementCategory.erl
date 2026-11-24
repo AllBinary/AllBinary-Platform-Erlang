@@ -14,15 +14,18 @@
 % package org.allbinary.business.advertisement.search.category
 
 -module('BasicAdvertisementCategory').
+-allbinary_package('org.allbinary.business.advertisement.search.category').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AdvertisementCategoryInterface
+-allbinary_implements(['AdvertisementCategoryInterface']).
 
 init_fields(This) ->
-    put({This, categoryId}, undefined),
+    allbinary_java:init_field(This, categoryId, undefined),
     ok.
 
 
 new(CategoryId) when (is_list(CategoryId) orelse CategoryId =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryId),

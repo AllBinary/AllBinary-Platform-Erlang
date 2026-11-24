@@ -21,10 +21,12 @@
 % import org.allbinary.logic.visual.media.MediaIOUtil
 % import org.allbinary.logic.visual.media.MediaTypeData
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('UploadMediaSingleton').
+-allbinary_package('org.allbinary.logic.communication.http.file.upload.media').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, uploadMedia}, undefined),
@@ -33,12 +35,13 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, readerFileTypesHashMap}, undefined),
-    put({This, writerFileTypesHashMap}, undefined),
+    allbinary_java:init_field(This, readerFileTypesHashMap, undefined),
+    allbinary_java:init_field(This, writerFileTypesHashMap, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -46,8 +49,8 @@ new() ->
 
 '$init'(This) ->
     init_fields(This),
-        put({This, readerFileTypesHashMap}, (fun(Target_N66083) -> (get({Target_N66083, '$class'})):createHashMap(Target_N66083) end)('StdUtil':getInstance())),
-        put({This, writerFileTypesHashMap}, (fun(Target_N66127) -> (get({Target_N66127, '$class'})):createHashMap(Target_N66127) end)('StdUtil':getInstance())),
+        put({This, readerFileTypesHashMap}, (fun(Target_N66173) -> (get({Target_N66173, '$class'})):createHashMap(Target_N66173) end)('StdUtil':getInstance())),
+        put({This, writerFileTypesHashMap}, (fun(Target_N66217) -> (get({Target_N66217, '$class'})):createHashMap(Target_N66217) end)('StdUtil':getInstance())),
         HashMap = 'MediaData':toHashMap(),
         Set = (get({HashMap, '$class'})):keySet(HashMap),
         MediaDataNameArray = (get({Set, '$class'})):toArray(Set),
@@ -67,7 +70,7 @@ new() ->
         lists:foreach(fun(Index) ->
             (get({get({This, writerFileTypesHashMap}), '$class'})):put(get({This, writerFileTypesHashMap}), array:get(Index, WriterFileTypes), RESIZABLE_MEDIA)
         end, lists:seq(0, array:size(WriterFileTypes) - 1)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
+        case (fun(Target_N67181) -> (get({Target_N67181, '$class'})):contains(Target_N67181, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, "Supported Media Readers: "),
@@ -79,12 +82,12 @@ new() ->
         end.
 
 getInstance() ->
-        case (get({'UploadMediaSingleton', uploadMedia}) =:= undefined) of
+        case (get(allbinary_java:static_key('UploadMediaSingleton', uploadMedia)) =:= undefined) of
             true ->
-            put({'UploadMediaSingleton', uploadMedia}, 'UploadMediaSingleton':new());
+            put(allbinary_java:static_key('UploadMediaSingleton', uploadMedia), 'UploadMediaSingleton':new());
             false -> ok
         end,
-        get({'UploadMediaSingleton', uploadMedia}).
+        get(allbinary_java:static_key('UploadMediaSingleton', uploadMedia)).
 
 isReaderSupported(This, MediaFileType) when (is_list(MediaFileType) orelse MediaFileType =:= undefined) ->
         (get({get({This, readerFileTypesHashMap}), '$class'})):containsKey(get({This, readerFileTypesHashMap}), MediaFileType).

@@ -17,18 +17,21 @@
 % import org.allbinary.animation.AnimationBehavior
 
 -module('AdjustedImageAnimation').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ImageAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ImageAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, dx}, 0),
-    put({This, dy}, 0),
+    allbinary_java:init_field(This, dx, 0),
+    allbinary_java:init_field(This, dy, 0),
     ok.
 
 
 new(Image, Dx, Dy, AnimationBehavior) when is_integer(Dx), is_integer(Dy) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, Dx, Dy, AnimationBehavior),
@@ -42,19 +45,27 @@ new(Image, Dx, Dy, AnimationBehavior) when is_integer(Dx), is_integer(Dy) ->
 % throws Exception
 init(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
         (get({This, '$class'})):setDx(This, Dx),
-        (get({This, '$class'})):setDy(This, Dy).
+        (get({This, '$class'})):setDy(This, Dy);
+init(This, Argument1, Argument2) ->
+    'ImageAnimation':init(This, Argument1, Argument2).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        'ImageAnimation':paintXY(This, Graphics, (X + get({This, dx})), (Y + get({This, dy}))).
+        'ImageAnimation':paintXY(This, Graphics, (X + get({This, dx})), (Y + get({This, dy})));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'ImageAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 setDx(This, Dx) when is_integer(Dx) ->
-        put({This, dx}, Dx).
+        put({This, dx}, Dx);
+setDx(This, Argument1) ->
+    'ImageAnimation':setDx(This, Argument1).
 
 getDx(This) ->
         get({This, dx}).
 
 setDy(This, Dy) when is_integer(Dy) ->
-        put({This, dy}, Dy).
+        put({This, dy}, Dy);
+setDy(This, Argument1) ->
+    'ImageAnimation':setDy(This, Argument1).
 
 getDy(This) ->
         get({This, dy}).

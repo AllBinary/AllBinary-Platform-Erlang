@@ -15,19 +15,23 @@
 % import javax.servlet.jsp.JspTagException
 % import org.allbinary.logic.communication.http.request.AbResponseHandler
 % import tags.StoreValidationTransformTag
+% import org.allbinary.globals.GLOBALS2
 
 -module('UserNameOrderHistoryTag').
+-allbinary_package('tags.admin').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['StoreValidationTransformTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('StoreValidationTransformTag', Function, Arguments).
 
 init_fields(This) ->
-    put({This, status}, undefined),
+    allbinary_java:init_field(This, status, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,7 +42,9 @@ new() ->
         init_fields(This).
 
 setStatus(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, status}, Value).
+        put({This, status}, Value);
+setStatus(This, Argument1) ->
+    'StoreValidationTransformTag':setStatus(This, Argument1).
 
 % throws JspTagException
 doStartTag(This) ->
@@ -48,11 +54,11 @@ doStartTag(This) ->
             (get({This, '$class'})):setObjectFile(This, "views.admin.orderhistory.UserNameOrderHistoryView"),
             case ((get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                case ((fun(Target_N65899) -> (get({Target_N65899, '$class'})):compareTo(Target_N65899, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'VIEW'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                case ((fun(Target_N65924) -> (get({Target_N65924, '$class'})):compareTo(Target_N65924, get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     ok;
                     false ->
-                    erlang:error({'Exception', lists:concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
                 end,
                 throw({'$return', 'StoreValidationTransformTag':doStartTag(This)});
                 false -> ok
@@ -60,7 +66,7 @@ doStartTag(This) ->
             erlang:error({'Exception', "Command Null"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            get({'UserNameOrderHistoryTag', 'SKIP_BODY'})
+            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

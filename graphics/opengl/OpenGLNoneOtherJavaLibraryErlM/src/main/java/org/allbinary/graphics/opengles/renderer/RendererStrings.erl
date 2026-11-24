@@ -14,8 +14,8 @@
 % package org.allbinary.graphics.opengles.renderer
 
 -module('RendererStrings').
+-allbinary_package('org.allbinary.graphics.opengles.renderer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'RendererStrings':new()),
@@ -30,6 +30,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,5 +41,5 @@ new() ->
 
 
 getInstance() ->
-        get({'RendererStrings', instance}).
+        get(allbinary_java:static_key('RendererStrings', instance)).
 

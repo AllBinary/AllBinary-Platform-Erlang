@@ -19,8 +19,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ResourceUtil').
+-allbinary_package('org.allbinary.data.resource').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ResourceUtil':new()),
@@ -32,9 +32,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'ResourceUtil', instance}).
+        get(allbinary_java:static_key('ResourceUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -59,7 +60,7 @@ getResourceAsStream(This, Resource) when (is_list(Resource) orelse Resource =:= 
                 case (get({local, inputStream}) =:= undefined) of
                     true ->
                     StringMaker = 'StringMaker':new(),
-                    Index = (get({Resource, '$class'})):lastIndexOf(Resource, $/),
+                    Index = allbinary_java:last_index_of(Resource, $/),
                     put({local, resourcePath}, string:slice(Resource, (Index + 1))),
                     put({local, inputStream}, (get({get({Resource, '$class'}), '$class'})):getResourceAsStream(get({Resource, '$class'}), get({local, resourcePath}))),
                     case (get({local, inputStream}) =:= undefined) of

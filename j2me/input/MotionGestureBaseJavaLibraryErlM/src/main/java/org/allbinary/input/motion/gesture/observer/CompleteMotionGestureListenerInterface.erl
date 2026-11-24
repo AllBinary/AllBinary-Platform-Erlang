@@ -15,6 +15,7 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('CompleteMotionGestureListenerInterface').
+-allbinary_package('org.allbinary.input.motion.gesture.observer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

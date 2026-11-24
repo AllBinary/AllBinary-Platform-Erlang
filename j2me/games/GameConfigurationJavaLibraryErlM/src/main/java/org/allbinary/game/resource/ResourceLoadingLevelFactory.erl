@@ -14,24 +14,25 @@
 % package org.allbinary.game.resource
 
 -module('ResourceLoadingLevelFactory').
+-allbinary_package('org.allbinary.game.resource').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ResourceLoadingLevelFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'LOAD_EARLY'}, 'ResourceLoadingLevel':new("Load Early", get({'Integer', 'MAX_VALUE'}))),
-    put({This, 'LOAD_TOUCH'}, 'ResourceLoadingLevel':new("Load Touch", (get({'Integer', 'MAX_VALUE'}) - 1))),
-    put({This, 'LOAD_GAME'}, 'ResourceLoadingLevel':new("Load Game", (get({'Integer', 'MAX_VALUE'}) - 2))),
-    put({This, 'LEVEL'}, 'ResourceLoadingLevel':new("Level", (get({'Integer', 'MAX_VALUE'}) - 99))),
-    put({This, 'MAX_LEVEL'}, 'ResourceLoadingLevel':new("Max Level", (get({'Integer', 'MAX_VALUE'}) - 100))),
+    put({This, 'LOAD_EARLY'}, 'ResourceLoadingLevel':new("Load Early", 'Integer':'MAX_VALUE'())),
+    put({This, 'LOAD_TOUCH'}, 'ResourceLoadingLevel':new("Load Touch", ('Integer':'MAX_VALUE'() - 1))),
+    put({This, 'LOAD_GAME'}, 'ResourceLoadingLevel':new("Load Game", ('Integer':'MAX_VALUE'() - 2))),
+    put({This, 'LEVEL'}, 'ResourceLoadingLevel':new("Level", ('Integer':'MAX_VALUE'() - 99))),
+    put({This, 'MAX_LEVEL'}, 'ResourceLoadingLevel':new("Max Level", ('Integer':'MAX_VALUE'() - 100))),
     put({This, 'LOAD_ALL'}, 'ResourceLoadingLevel':new("Load All", (-1))),
     put({This, 'RESOURCE_LOADING_LEVEL_ARRAY'}, array:from_list([get({This, 'LOAD_ALL'}), get({This, 'MAX_LEVEL'}), get({This, 'LEVEL'}), get({This, 'LOAD_GAME'}), get({This, 'LOAD_TOUCH'}), get({This, 'LOAD_EARLY'})])),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,7 +43,7 @@ new() ->
 
 
 getInstance() ->
-        get({'ResourceLoadingLevelFactory', instance}).
+        get(allbinary_java:static_key('ResourceLoadingLevelFactory', instance)).
 
 getLevelString(This, Level) when is_integer(Level) ->
         try

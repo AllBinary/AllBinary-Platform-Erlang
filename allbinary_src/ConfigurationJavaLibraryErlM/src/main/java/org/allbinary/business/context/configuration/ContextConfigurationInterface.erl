@@ -15,6 +15,7 @@
 % import org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface
 
 -module('ContextConfigurationInterface').
+-allbinary_package('org.allbinary.business.context.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

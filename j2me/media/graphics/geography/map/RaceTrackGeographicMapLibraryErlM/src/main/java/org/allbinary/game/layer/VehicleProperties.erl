@@ -15,15 +15,17 @@
 % import org.allbinary.game.physics.velocity.VelocityProperties
 
 -module('VehicleProperties').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, velocityProperties}, undefined),
-    put({This, vehicleFrictionProperties}, undefined),
+    allbinary_java:init_field(This, velocityProperties, undefined),
+    allbinary_java:init_field(This, vehicleFrictionProperties, undefined),
     ok.
 
 
 new(VelocityProperties, VehicleFrictionProperties) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, VelocityProperties, VehicleFrictionProperties),

@@ -17,17 +17,18 @@
 % import org.allbinary.graphics.opengles.NullOpenGLProcessorFactory
 
 -module('ShaderComposite').
+-allbinary_package('org.allbinary.graphics.opengles.shader').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, disableProgramShaderOpenGLProcessor}, undefined),
-    put({This, requiresOpenGLVersion}, undefined),
-    put({This, shaderArray}, undefined),
-    put({This, shaderInitializer}, undefined),
-    put({This, compositeShaderUpdater}, undefined),
-    put({This, modelViewProjection}, undefined),
-    put({This, colorOpenGLProcessor}, undefined),
-    put({This, vertexOpenGLProcessor}, undefined),
+    allbinary_java:init_field(This, disableProgramShaderOpenGLProcessor, undefined),
+    allbinary_java:init_field(This, requiresOpenGLVersion, undefined),
+    allbinary_java:init_field(This, shaderArray, undefined),
+    allbinary_java:init_field(This, shaderInitializer, undefined),
+    allbinary_java:init_field(This, compositeShaderUpdater, undefined),
+    allbinary_java:init_field(This, modelViewProjection, undefined),
+    allbinary_java:init_field(This, colorOpenGLProcessor, undefined),
+    allbinary_java:init_field(This, vertexOpenGLProcessor, undefined),
     put({This, useProgramShaderOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
     put({This, shaderMatrixOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
     put({This, colorEnableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
@@ -42,11 +43,12 @@ init_fields(This) ->
     put({This, uniformLightColorOpenGLProcessor}, 'NullOpenGLTextureProcessor':getInstance()),
     put({This, uniformCameraPositionOpenGLProcessor}, 'NullOpenGLTextureProcessor':getInstance()),
     put({This, uniformTextureUnitOpenGLProcessor}, 'NullOpenGLTextureProcessor':getInstance()),
-    put({This, programHandle}, 0),
+    allbinary_java:init_field(This, programHandle, 0),
     ok.
 
 
 new(RequiresOpenGLVersion, ShaderArray, CompositeShaderUpdater, ShaderInitializer, ModelViewProjection, ColorOpenGLProcessor, VertexOpenGLProcessor, DisableProgramShaderOpenGLProcessor) when (is_list(RequiresOpenGLVersion) orelse RequiresOpenGLVersion =:= undefined), (is_tuple(ShaderArray) orelse ShaderArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RequiresOpenGLVersion, ShaderArray, CompositeShaderUpdater, ShaderInitializer, ModelViewProjection, ColorOpenGLProcessor, VertexOpenGLProcessor, DisableProgramShaderOpenGLProcessor),

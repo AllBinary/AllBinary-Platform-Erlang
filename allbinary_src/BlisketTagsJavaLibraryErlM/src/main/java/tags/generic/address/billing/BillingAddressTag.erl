@@ -17,9 +17,12 @@
 % import org.allbinary.logic.communication.http.request.AbResponseHandler
 % import org.allbinary.logic.system.security.licensing.LicensingException
 % import tags.StoreValidationTransformTag
+% import org.allbinary.globals.GLOBALS2
 
 -module('BillingAddressTag').
+-allbinary_package('tags.generic.address.billing').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['StoreValidationTransformTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('StoreValidationTransformTag', Function, Arguments).
@@ -29,6 +32,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,42 +49,42 @@ doStartTag(This) ->
         try
             case ((get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                case ((fun(Target_N65821) -> (get({Target_N65821, '$class'})):compareTo(Target_N65821, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'VIEW'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                case ((fun(Target_N65846) -> (get({Target_N65846, '$class'})):compareTo(Target_N65846, get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     (get({This, '$class'})):setName(This, "Basic Billing Address View"),
                     (get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.ValidationView");
                     false ->
-                    case ((fun(Target_N65895) -> (get({Target_N65895, '$class'})):compareTo(Target_N65895, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'EDIT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65896) -> (get({Target_N65896, '$class'})):compareTo(Target_N65896, get(allbinary_java:static_key('GLOBALS2', 'EDIT'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     (get({This, '$class'})):setName(This, "Basic Billing Address View"),
                     (get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.EditValidationView");
                     false ->
-                    case ((fun(Target_N65969) -> (get({Target_N65969, '$class'})):compareTo(Target_N65969, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'NEW'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65946) -> (get({Target_N65946, '$class'})):compareTo(Target_N65946, get(allbinary_java:static_key('GLOBALS2', 'NEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     (get({This, '$class'})):setName(This, "Basic Billing Address View"),
                     (get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.NewValidationView");
                     false ->
-                    case ((fun(Target_N66043) -> (get({Target_N66043, '$class'})):compareTo(Target_N66043, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65996) -> (get({Target_N65996, '$class'})):compareTo(Target_N65996, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     (get({This, '$class'})):setName(This, "Basic Billing Address View"),
                     (get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.AddValidationView");
                     false ->
-                    case ((fun(Target_N66096) -> (get({Target_N66096, '$class'})):compareTo(Target_N66096, get({get({This, commonStrings}), 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66049) -> (get({Target_N66049, '$class'})):compareTo(Target_N66049, get({get({This, commonStrings}), 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     (get({This, '$class'})):setName(This, "Basic Billing Address View"),
                     (get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.DeleteValidationView");
                     false ->
-                    case ((fun(Target_N66149) -> (get({Target_N66149, '$class'})):compareTo(Target_N66149, get({'BillingAddressData', 'SELECT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66102) -> (get({Target_N66102, '$class'})):compareTo(Target_N66102, get(allbinary_java:static_key('BillingAddressData', 'SELECT'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     (get({This, '$class'})):setName(This, "Basic Billing Address View"),
                     (get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.SelectValidationView");
                     false ->
-                    case ((fun(Target_N66199) -> (get({Target_N66199, '$class'})):compareTo(Target_N66199, get({'BillingAddressData', 'SETTOSHIPPINGADDRESS'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66152) -> (get({Target_N66152, '$class'})):compareTo(Target_N66152, get(allbinary_java:static_key('BillingAddressData', 'SETTOSHIPPINGADDRESS'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     (get({This, '$class'})):setName(This, "Basic Billing Address View"),
                     (get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.SetValidationView");
                     false ->
-                    erlang:error({'Exception', lists:concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
                 end
                 end
                 end
@@ -94,7 +98,7 @@ doStartTag(This) ->
             erlang:error({'Exception', "Command Null"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'BillingAddressTag', 'SKIP_BODY'})
+            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

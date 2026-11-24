@@ -15,6 +15,7 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('BasicStoreFrontInterface').
+-allbinary_package('org.allbinary.business.context.modules.storefronts').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

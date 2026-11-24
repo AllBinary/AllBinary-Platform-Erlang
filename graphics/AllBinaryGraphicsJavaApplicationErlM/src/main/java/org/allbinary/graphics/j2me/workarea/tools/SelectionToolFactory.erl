@@ -15,13 +15,16 @@
 % import org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel
 
 -module('SelectionToolFactory').
+-allbinary_package('org.allbinary.graphics.j2me.workarea.tools').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements GraphicsItemInterfaceFactoryInterface
+-allbinary_implements(['GraphicsItemInterfaceFactoryInterface']).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

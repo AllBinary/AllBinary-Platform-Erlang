@@ -24,8 +24,8 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('AssignWaypointsUtil').
+-allbinary_package('org.allbinary.game.input.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AssignWaypointsUtil':new()),
@@ -33,10 +33,11 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'WAYPOINT_EVENT'}, 'RTSLayerEvent':new(get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'}))),
+    put({This, 'WAYPOINT_EVENT'}, 'RTSLayerEvent':new(get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER')))),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -47,21 +48,21 @@ new() ->
 
 
 getInstance() ->
-        get({'AssignWaypointsUtil', instance}).
+        get(allbinary_java:static_key('AssignWaypointsUtil', instance)).
 
 set(This, UnitLayer, OwnerAdvancedRTSGameLayer) ->
         try
             List = (fun(Target_N66139) -> (get({Target_N66139, '$class'})):getOwnedWaypointList(Target_N66139) end)((get({OwnerAdvancedRTSGameLayer, '$class'})):getWaypointBehavior(OwnerAdvancedRTSGameLayer)),
             UnitWaypointBehavior = (get({UnitLayer, '$class'})):getWaypointBehavior(UnitLayer),
             lists:foreach(fun(Index) ->
-                put({local, waypointLayer}, (get({List, '$class'})):get(List, Index)),
-                (get({get({This, 'WAYPOINT_EVENT'}), '$class'})):setRtsLayer(get({This, 'WAYPOINT_EVENT'}), get({local, waypointLayer})),
+                OwnedWaypointLayer = (get({List, '$class'})):get(List, Index),
+                (get({get({This, 'WAYPOINT_EVENT'}), '$class'})):setRtsLayer(get({This, 'WAYPOINT_EVENT'}), OwnedWaypointLayer),
                 (get({UnitWaypointBehavior, '$class'})):onWaypointEvent(UnitWaypointBehavior, get({This, 'WAYPOINT_EVENT'}))
             end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1)),
-            put({local, waypointLayer}, (fun(Target_N66477) -> (get({Target_N66477, '$class'})):getWaypointLayer(Target_N66477) end)('PrimaryWaypointHelper':getInstance())),
-            case (get({local, waypointLayer}) =/= get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'})) of
+            WaypointLayer = (fun(Target_N66477) -> (get({Target_N66477, '$class'})):getWaypointLayer(Target_N66477) end)('PrimaryWaypointHelper':getInstance()),
+            case (WaypointLayer =/= get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))) of
                 true ->
-                (get({get({This, 'WAYPOINT_EVENT'}), '$class'})):setRtsLayer(get({This, 'WAYPOINT_EVENT'}), get({local, waypointLayer})),
+                (get({get({This, 'WAYPOINT_EVENT'}), '$class'})):setRtsLayer(get({This, 'WAYPOINT_EVENT'}), WaypointLayer),
                 (get({UnitWaypointBehavior, '$class'})):onWaypointEvent(UnitWaypointBehavior, get({This, 'WAYPOINT_EVENT'}));
                 false -> ok
             end

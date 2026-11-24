@@ -16,14 +16,17 @@
 % import org.allbinary.logic.util.visitor.VisitorInterface
 
 -module('DirectoryBooleanFileVisitor').
+-allbinary_package('org.allbinary.logic.io.file.directory').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements VisitorInterface
+-allbinary_implements(['VisitorInterface']).
 
 init_fields(This) ->
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,5 +40,18 @@ visit(This, AnyType) ->
         (get({This, '$class'})):visit(This, AnyType)
 % unreachable Java overload visit(AbFile file) has the same guards as an earlier clause
 .
+
+visit__LAny_2(This, AnyType) ->
+        (get({This, '$class'})):visit(This, AnyType).
+
+visit__LAbFile_2(This, File) ->
+        try
+        case (get({File, '$class'})):isDirectory(File) of
+            true ->
+            throw({'$return', true});
+            false -> ok
+        end,
+        false
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 

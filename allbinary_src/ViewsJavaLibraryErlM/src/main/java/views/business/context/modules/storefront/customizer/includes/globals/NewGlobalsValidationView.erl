@@ -20,10 +20,16 @@
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
 % import views.business.context.modules.storefront.customizer.CustomizerUtil
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
+% import views.ValidationOnlyTempUtil
 
 -module('NewGlobalsValidationView').
+-allbinary_package('views.business.context.modules.storefront.customizer.includes.globals').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ValidationComponentInterface
+-allbinary_super(['GlobalsView']).
+-allbinary_implements(['ValidationComponentInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GlobalsView', Function, Arguments).
@@ -34,6 +40,7 @@ init_fields(This) ->
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -49,31 +56,35 @@ toXmlDoc(This) ->
 
 isValid(This) ->
         try
+        try
             begin
-                (fun(Target_N66085) -> (get({Target_N66085, '$class'})):insert(Target_N66085, (get({This, '$class'})):getTransformInfoInterface(This), This) end)('CustomizerUtil':getInstance())
+                (fun(Target_N66190) -> (get({Target_N66190, '$class'})):insert(Target_N66190, (get({This, '$class'})):getTransformInfoInterface(This), This) end)('CustomizerUtil':getInstance())
             end,
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N66289) -> (get({Target_N66289, '$class'})):contains(Target_N66289, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
                 false -> ok
             end,
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 validationInfo(This) ->
         try
+        try
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
+            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N66566) -> (get({Target_N66566, '$class'})):contains(Target_N66566, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
                 false -> ok
             end,
-            "Error Getting Validation Info"
-        end.
+            throw({'$return', "Error Getting Validation Info"})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toValidationInfoDoc(This) ->
         undefined.
@@ -83,7 +94,7 @@ toValidationInfoNode(This, Document) ->
 
 % throws Exception
 view(This) ->
-        (fun(Target_N66946) -> (get({Target_N66946, '$class'})):view(Target_N66946, This) end)((get({get({get({This, views}), 'ValidationOnlyTempUtil'}), '$class'})):getInstance(get({get({This, views}), 'ValidationOnlyTempUtil'}))).
+        (fun(Target_N66827) -> (get({Target_N66827, '$class'})):view(Target_N66827, This) end)('ValidationOnlyTempUtil':getInstance()).
 
 % throws Exception
 getTransformInfoInterface(This) ->

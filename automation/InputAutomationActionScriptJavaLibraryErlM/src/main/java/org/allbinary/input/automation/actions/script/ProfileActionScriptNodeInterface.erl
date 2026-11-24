@@ -16,7 +16,9 @@
 % import org.allbinary.data.tree.dom.DomNodeInterface
 
 -module('ProfileActionScriptNodeInterface').
+-allbinary_package('org.allbinary.input.automation.actions.script').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['DomNodeInterface', 'MutableTreeNode']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

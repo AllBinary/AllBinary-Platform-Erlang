@@ -17,8 +17,8 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('ShaderManager').
+-allbinary_package('org.allbinary.graphics.opengles.shader').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ShaderManager':new((-1), (-1))),
@@ -27,15 +27,16 @@ static_init() ->
 init_fields(This) ->
     put({This, 'LOAD_SHADER'}, "loadShader"),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'GL_VERTEX_SHADER'}, 0),
-    put({This, 'GL_FRAGMENT_SHADER'}, 0),
+    allbinary_java:init_field(This, 'GL_VERTEX_SHADER', 0),
+    allbinary_java:init_field(This, 'GL_FRAGMENT_SHADER', 0),
     ok.
 
 
 getInstance() ->
-        get({'ShaderManager', instance}).
+        get(allbinary_java:static_key('ShaderManager', instance)).
 
 new(GL_VERTEX_SHADER, GL_FRAGMENT_SHADER) when is_integer(GL_VERTEX_SHADER), is_integer(GL_FRAGMENT_SHADER) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GL_VERTEX_SHADER, GL_FRAGMENT_SHADER),

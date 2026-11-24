@@ -47,14 +47,17 @@
 % import org.allbinary.util.BasicArrayListD
 % import org.apache.commons.lang3.StringEscapeUtils
 % import org.w3c.dom.Document
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('StoreFront').
+-allbinary_package('org.allbinary.business.context.modules.storefront').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements StoreFrontInterface
+-allbinary_implements(['StoreFrontInterface']).
 
 static_init() ->
-    put({?MODULE, 'RESOURCES'}, lists:concat([" Resources", get({'AbPathData':getInstance(), 'SEPARATOR'})])),
+    put({?MODULE, 'RESOURCES'}, allbinary_java:string_concat([" Resources", get({'AbPathData':getInstance(), 'SEPARATOR'})])),
     ok.
 
 init_fields(This) ->
@@ -77,7 +80,7 @@ init_fields(This) ->
     put({This, staticPath}, get({get({This, abPathUtil}), 'NO_ABPATH'})),
     put({This, categoryPath}, get({get({This, abPathUtil}), 'NO_ABPATH'})),
     put({This, inventoryControl}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, contextConfigurationInterface}, undefined),
+    allbinary_java:init_field(This, contextConfigurationInterface, undefined),
     put({This, subStores}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
     put({This, tagLocation}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
     put({This, packageLocation}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
@@ -100,6 +103,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -110,6 +114,7 @@ new() ->
         put({This, contextConfigurationInterface}, 'ContextConfiguration':new()).
 
 new(Request) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Request),
@@ -117,20 +122,20 @@ new(Request) ->
 
 '$init'(This, Request) ->
     init_fields(This),
-        (get({This, '$class'})):getFormData(This, (fun(Target_N68648) -> (get({Target_N68648, '$class'})):toHashMap(Target_N68648) end)('RequestParams':new(Request))),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
+        (get({This, '$class'})):getFormData(This, (fun(Target_N68738) -> (get({Target_N68738, '$class'})):toHashMap(Target_N68738) end)('RequestParams':new(Request))),
+        case (fun(Target_N68775) -> (get({Target_N68775, '$class'})):contains(Target_N68775, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "TWB- needs update for adding and updating context configuration - currently defaults to admin context config", This, "StoreFront");
             false -> ok
         end,
-        (get({This, '$class'})):setContextConfigurationInterface(This, (fun(Target_N68908) -> (get({Target_N68908, '$class'})):getInstance(Target_N68908, "Admin") end)('ContextConfigurationInterfaceFactory':getInstance()))
+        (get({This, '$class'})):setContextConfigurationInterface(This, (fun(Target_N68886) -> (get({Target_N68886, '$class'})):getInstance(Target_N68886, "Admin") end)('ContextConfigurationInterfaceFactory':getInstance()))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 isColumn(This, ColumnName) when (is_list(ColumnName) orelse ColumnName =:= undefined) ->
         try
-        case (((get({ColumnName, '$class'})):compareTo(ColumnName, get({'StoreFrontData':getInstance(), 'NAME'})) =:= 0) orelse ((get({ColumnName, '$class'})):compareTo(ColumnName, get({'UserData', 'MAINEMAIL'})) =:= 0)) of
+        case (((get({ColumnName, '$class'})):compareTo(ColumnName, get({'StoreFrontData':getInstance(), 'NAME'})) =:= 0) orelse ((get({ColumnName, '$class'})):compareTo(ColumnName, get(allbinary_java:static_key('UserData', 'MAINEMAIL'))) =:= 0)) of
             true ->
             throw({'$return', true});
             false ->
@@ -152,13 +157,13 @@ get(This, Key, HashMap) when (is_list(Key) orelse Key =:= undefined) ->
 create(This, Append, Key, HashMap) when (is_list(Append) orelse Append =:= undefined), (is_list(Key) orelse Key =:= undefined) ->
         try
         Path = (get({HashMap, '$class'})):get(HashMap, Key),
-        case (fun(Target_N70030) -> (get({Target_N70030, '$class'})):isEmpty(Target_N70030, Path) end)('StringValidationUtil':getInstance()) of
+        case (fun(Target_N70008) -> (get({Target_N70008, '$class'})):isEmpty(Target_N70008, Path) end)('StringValidationUtil':getInstance()) of
             true ->
             throw({'$return', get({This, 'EMPTY_STRING'})});
             false ->
             case (get({This, '$class'})):isColumn(This, Path) of
                 true ->
-                throw({'$return', lists:concat([(get({HashMap, '$class'})):get(HashMap, Path), Append])});
+                throw({'$return', allbinary_java:string_concat([(get({HashMap, '$class'})):get(HashMap, Path), Append])});
                 false ->
                 throw({'$return', Path})
             end
@@ -178,9 +183,9 @@ getFormData(This, StoreHashMap) ->
         put({This, testHomeHostNamePath}, (get({This, '$class'})):createPath(This, get({StoreFrontData, 'TESTHOMEHOSTNAMEPATH'}), StoreHashMap)),
         put({This, testHostName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTHOSTNAME'}))),
         put({This, testHostNamePath}, (get({This, '$class'})):createPath(This, get({StoreFrontData, 'TESTHOSTNAMEPATH'}), StoreHashMap)),
-        put({This, imagePath}, (get({This, '$class'})):createPath(This, get({'StoreFront', 'RESOURCES'}), get({StoreFrontData, 'IMAGEPATH'}), StoreHashMap)),
-        put({This, staticPath}, (get({This, '$class'})):createPath(This, lists:concat([" Products", get({'AbPathData':getInstance(), 'SEPARATOR'})]), get({StoreFrontData, 'STATICPATH'}), StoreHashMap)),
-        put({This, categoryPath}, (get({This, '$class'})):createPath(This, get({'StoreFront', 'RESOURCES'}), get({StoreFrontData, 'CATEGORYPATH'}), StoreHashMap)),
+        put({This, imagePath}, (get({This, '$class'})):createPath(This, get(allbinary_java:static_key('StoreFront', 'RESOURCES')), get({StoreFrontData, 'IMAGEPATH'}), StoreHashMap)),
+        put({This, staticPath}, (get({This, '$class'})):createPath(This, allbinary_java:string_concat([" Products", get({'AbPathData':getInstance(), 'SEPARATOR'})]), get({StoreFrontData, 'STATICPATH'}), StoreHashMap)),
+        put({This, categoryPath}, (get({This, '$class'})):createPath(This, get(allbinary_java:static_key('StoreFront', 'RESOURCES')), get({StoreFrontData, 'CATEGORYPATH'}), StoreHashMap)),
         put({This, inventoryControl}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'INVENTORYCONTROL'}))),
         put({This, subStores}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'SUBSTORES'}))),
         put({This, tagLocation}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TAGLOCATION'}))),
@@ -198,7 +203,7 @@ getFormData(This, StoreHashMap) ->
 
 isNameValid(This) ->
         try
-        case (not (fun(Target_N72206) -> (get({Target_N72206, '$class'})):isValidRequired(Target_N72206, get({This, name}), get({This, 'MINSTORENAMELENGTH'}), get({This, 'MAXCHAR'})) end)('StringValidationUtil':getInstance())) of
+        case (not (fun(Target_N72184) -> (get({Target_N72184, '$class'})):isValidRequired(Target_N72184, get({This, name}), get({This, 'MINSTORENAMELENGTH'}), get({This, 'MAXCHAR'})) end)('StringValidationUtil':getInstance())) of
             true ->
             throw({'$return', false});
             false ->
@@ -220,7 +225,7 @@ isNameValid(This) ->
                 true ->
                 HashMap = 'SpecialCharacterUtil':getHashMap(),
                 (get({HashMap, '$class'})):put(HashMap, array:from_list([get({'CommonSeps':getInstance(), 'SPACE'})]), get({This, 'ONE_EMPTY_STRING_ARRAY'})),
-                put({This, name}, (fun(Target_N72757) -> (get({Target_N72757, '$class'})):all(Target_N72757, get({This, name})) end)('Replace':new(HashMap)));
+                put({This, name}, (fun(Target_N72735) -> (get({Target_N72735, '$class'})):all(Target_N72735, get({This, name})) end)('Replace':new(HashMap)));
                 false -> ok
             end
         end,
@@ -377,6 +382,7 @@ nameValidationInfo(This) ->
 
 validationInfo(This) ->
         try
+        try
             StringValidationUtil = 'StringValidationUtil':getInstance(),
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):nameValidationInfo(This)),
@@ -417,115 +423,116 @@ validationInfo(This) ->
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, testHomeHostName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Test home host name is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test home host name is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (get({get({This, testHomeHostNamePath}), '$class'})):toString(get({This, testHomeHostNamePath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Test home host name path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test home host name path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, testHostName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Test host name is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test host name is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (get({get({This, testHostNamePath}), '$class'})):toString(get({This, testHostNamePath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Test host name path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test host name path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({get({This, imagePath}), '$class'})):toString(get({This, imagePath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Image path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Image path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({get({This, staticPath}), '$class'})):toString(get({This, staticPath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Static path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Static path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({get({This, categoryPath}), '$class'})):toString(get({This, categoryPath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Category path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Category path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryControl}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Inventory control is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Inventory control is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, subStores}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Sub stores is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Sub stores is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, tagLocation}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Tag location is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Tag location is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, packageLocation}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Package location is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Package location is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, ftp}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Ftp is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Ftp is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (get({get({This, ftpPath}), '$class'})):toString(get({This, ftpPath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Ftp path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Ftp path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, ftpUserName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Ftp username is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Ftp username is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, ftpPassword}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Ftp password is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Ftp password is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, testFtp}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Test ftp is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test ftp is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (get({get({This, testFtpPath}), '$class'})):toString(get({This, testFtpPath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Test ftp Path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test ftp Path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, testFtpUserName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Test ftp username is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test ftp username is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
             case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, testFtpPassword}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Test ftp password is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test ftp password is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
+            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N79229) -> (get({Target_N79229, '$class'})):contains(Target_N79229, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
                 false -> ok
             end,
-            "Error Validating Form"
-        end.
+            throw({'$return', "Error Validating Form"})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getTestHtmlPath(This) ->
-        ((get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):getTestHtmlPath(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) + (get({This, '$class'})):getCurrentHostNamePath(This)).
+        ('URLGLOBALS':getTestHtmlPath() + (get({This, '$class'})):getCurrentHostNamePath(This)).
 
 getCurrentHostName(This) ->
         put({local, location}, get({This, 'EMPTY_STRING'})),
-        case (get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):isTestingMode(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) of
+        case 'URLGLOBALS':isTestingMode() of
             true ->
             put({local, location}, (get({This, '$class'})):getTestHostName(This));
             false ->
@@ -535,7 +542,7 @@ getCurrentHostName(This) ->
 
 getCurrentHostNamePath(This) ->
         put({local, location}, get({This, 'EMPTY_STRING'})),
-        case (get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):isTestingMode(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) of
+        case 'URLGLOBALS':isTestingMode() of
             true ->
             put({local, location}, (get({This, '$class'})):getTestHostNamePath(This));
             false ->
@@ -545,7 +552,7 @@ getCurrentHostNamePath(This) ->
 
 getCurrentHomeHostName(This) ->
         put({local, location}, get({This, 'EMPTY_STRING'})),
-        case (get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):isTestingMode(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) of
+        case 'URLGLOBALS':isTestingMode() of
             true ->
             put({local, location}, (get({This, '$class'})):getTestHomeHostName(This));
             false ->
@@ -555,7 +562,7 @@ getCurrentHomeHostName(This) ->
 
 getCurrentHomeHostNamePath(This) ->
         put({local, location}, get({This, 'EMPTY_STRING'})),
-        case (get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):isTestingMode(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) of
+        case 'URLGLOBALS':isTestingMode() of
             true ->
             put({local, location}, (get({This, '$class'})):getTestHomeHostNamePath(This));
             false ->
@@ -605,12 +612,14 @@ getInventoryControl(This) ->
 % throws Exception
 getSubStores(This) ->
         try
+        try
             Tokenizer = 'Tokenizer':new(get({'CommonSeps':getInstance(), 'SEMICOLON'})),
             SubStoreVector = (get({Tokenizer, '$class'})):getTokensFromString(Tokenizer, get({This, subStores}), 'BasicArrayListD':new()),
-            SubStoreVector
+            throw({'$return', SubStoreVector})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getTagLocation(This) ->
         get({This, tagLocation}).
@@ -744,7 +753,7 @@ setTestFtpPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
 % throws Exception
 createDirectories(This) ->
         try
-        StoreAbPath = 'AbPath':new(((get({get({'StoreFront', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'StoreFront', 'URLGLOBALS'})) + (get({This, '$class'})):getCurrentHomeHostNamePath(This)), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        StoreAbPath = 'AbPath':new(('URLGLOBALS':getWebappPath() + (get({This, '$class'})):getCurrentHomeHostNamePath(This)), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         case (not (get({get({This, directory}), '$class'})):create(get({This, directory}), StoreAbPath)) of
             true ->
             throw({'$return', false});
@@ -773,12 +782,12 @@ install(This, Current, Total) when is_integer(Current), is_integer(Total) ->
             end,
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'StoreFront', 'URLGLOBALS'}), '$class'})):getMainPath(get({'StoreFront', 'URLGLOBALS'}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'StoreFront', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'StoreFront', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})),
+            (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
+            (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
             ViewPath = (get({StringBuffer, '$class'})):toString(StringBuffer),
             (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
             (get({StringBuffer, '$class'})):append(StringBuffer, ViewPath),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'StoreFront', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'StoreFront', 'FREEBLISKET_PATH_GLOBALS'})), 'INSTALLPATH'})),
+            (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'INSTALLPATH'})),
             FromDirectoryAbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
             (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
             (get({StringBuffer, '$class'})):append(StringBuffer, ViewPath),
@@ -794,7 +803,7 @@ install(This, Current, Total) when is_integer(Current), is_integer(Total) ->
                 true ->
                 case (not (get({get({This, directory}), '$class'})):create(get({This, directory}), ToDirectoryAbPath)) of
                     true ->
-                    erlang:error({'Exception', lists:concat(["Unable to create store view directory: ", (get({ToDirectoryAbPath, '$class'})):toString(ToDirectoryAbPath)])});
+                    erlang:error({'Exception', allbinary_java:string_concat(["Unable to create store view directory: ", (get({ToDirectoryAbPath, '$class'})):toString(ToDirectoryAbPath)])});
                     false -> ok
                 end;
                 false -> ok
@@ -829,7 +838,7 @@ install(This, Current, Total) when is_integer(Current), is_integer(Total) ->
             end
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N86364) -> (get({Target_N86364, '$class'})):contains(Target_N86364, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "install()", E);
                 false -> ok
@@ -839,7 +848,7 @@ install(This, Current, Total) when is_integer(Current), is_integer(Total) ->
 
 % throws Exception
 installViews(This, FromDirectoryAbPath, ToDirectoryAbPath, Current, Total) when is_integer(Current), is_integer(Total) ->
-        (fun(Target_N86973) -> (get({Target_N86973, '$class'})):copyDirectoryPortion(Target_N86973, FromDirectoryAbPath, ToDirectoryAbPath, true, false, Current, Total) end)('FileUtil':getInstance()).
+        (fun(Target_N86607) -> (get({Target_N86607, '$class'})):copyDirectoryPortion(Target_N86607, FromDirectoryAbPath, ToDirectoryAbPath, true, false, Current, Total) end)('FileUtil':getInstance()).
 
 % throws Exception
 installResources(This, FromDirectoryAbPath, Current, Total) when is_integer(Current), is_integer(Total) ->
@@ -850,24 +859,24 @@ installResources(This, FromDirectoryAbPath, Current, Total) when is_integer(Curr
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
         InstallCategoryAbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'StoreFront', 'URLGLOBALS'}), '$class'})):getMainPath(get({'StoreFront', 'URLGLOBALS'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getCurrentHomeHostNamePath(This)),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getCategoryPath(This)),
         CategoryAbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        (fun(Target_N87760) -> (get({Target_N87760, '$class'})):copyDirectoryPortion(Target_N87760, InstallCategoryAbPath, CategoryAbPath, true, false, Current, Total) end)('FileUtil':getInstance()).
+        (fun(Target_N87394) -> (get({Target_N87394, '$class'})):copyDirectoryPortion(Target_N87394, InstallCategoryAbPath, CategoryAbPath, true, false, Current, Total) end)('FileUtil':getInstance()).
 
 % throws Exception
 installMedia(This, FromDirectoryAbPath, Current, Total) when is_integer(Current), is_integer(Total) ->
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({FromDirectoryAbPath, '$class'})):toString(FromDirectoryAbPath)),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'StoreFront', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'StoreFront', 'FREEBLISKET_PATH_GLOBALS'})), 'TEMPLATEPATH'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'TEMPLATEPATH'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, "images"),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
         ViewStoreImagesDirectoryAbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        StoreAbPath = 'AbPath':new(((get({get({'StoreFront', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'StoreFront', 'URLGLOBALS'})) + (get({This, '$class'})):getCurrentHomeHostNamePath(This)), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        (fun(Target_N88385) -> (get({Target_N88385, '$class'})):copyDirectoryPortion(Target_N88385, ViewStoreImagesDirectoryAbPath, StoreAbPath, true, false, Current, Total) end)('FileUtil':getInstance()).
+        StoreAbPath = 'AbPath':new(('URLGLOBALS':getWebappPath() + (get({This, '$class'})):getCurrentHomeHostNamePath(This)), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        (fun(Target_N88019) -> (get({Target_N88019, '$class'})):copyDirectoryPortion(Target_N88019, ViewStoreImagesDirectoryAbPath, StoreAbPath, true, false, Current, Total) end)('FileUtil':getInstance()).
 
 % throws Exception
 toVector(This) ->
@@ -898,8 +907,8 @@ toVector(This) ->
         (get({DataVector, '$class'})):add(DataVector, (get({get({This, testFtpPath}), '$class'})):toString(get({This, testFtpPath}))),
         (get({DataVector, '$class'})):add(DataVector, get({This, testFtpUserName})),
         (get({DataVector, '$class'})):add(DataVector, get({This, testFtpPassword})),
-        Calendar = 'Calendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N89656) -> (get({Target_N89656, '$class'})):toString(Target_N89656) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+        Calendar = 'JavaCalendar':getInstance(),
+        Time = allbinary_java:to_string((fun(Target_N89290) -> (get({Target_N89290, '$class'})):toString(Target_N89290) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
         (get({DataVector, '$class'})):add(DataVector, Time),
         (get({DataVector, '$class'})):add(DataVector, Time),
         DataVector.
@@ -907,7 +916,7 @@ toVector(This) ->
 % throws Exception
 toHashMap(This) ->
         StoreFrontData = 'StoreFrontData':getInstance(),
-        DataHashMap = (fun(Target_N89896) -> (get({Target_N89896, '$class'})):createHashMap(Target_N89896) end)('StdUtil':getInstance()),
+        DataHashMap = (fun(Target_N89530) -> (get({Target_N89530, '$class'})):createHashMap(Target_N89530) end)('StdUtil':getInstance()),
         (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'NAME'}), get({This, name})),
         (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'HOMEHOSTNAME'}), get({This, homeHostName})),
         (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'HOMEHOSTNAMEPATH'}), (get({get({This, homeHostNamePath}), '$class'})):toString(get({This, homeHostNamePath}))),
@@ -934,8 +943,8 @@ toHashMap(This) ->
         (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'TESTFTPPATH'}), (get({get({This, testFtpPath}), '$class'})):toString(get({This, testFtpPath}))),
         (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'TESTFTPUSERNAME'}), get({This, testFtpUserName})),
         (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'TESTFTPPASSWORD'}), get({This, testFtpPassword})),
-        Calendar = 'Calendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N91397) -> (get({Target_N91397, '$class'})):toString(Target_N91397) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+        Calendar = 'JavaCalendar':getInstance(),
+        Time = allbinary_java:to_string((fun(Target_N91031) -> (get({Target_N91031, '$class'})):toString(Target_N91031) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
         (get({DataHashMap, '$class'})):put(DataHashMap, get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
         DataHashMap.
 

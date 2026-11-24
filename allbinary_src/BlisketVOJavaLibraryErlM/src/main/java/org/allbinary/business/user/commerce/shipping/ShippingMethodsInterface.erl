@@ -17,6 +17,7 @@
 % import org.allbinary.business.user.commerce.shipping.modules.ShippingInterface
 
 -module('ShippingMethodsInterface').
+-allbinary_package('org.allbinary.business.user.commerce.shipping').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

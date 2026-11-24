@@ -15,7 +15,9 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('AbFilePath').
+-allbinary_package('org.allbinary.logic.io.path').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AbPath']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbPath', Function, Arguments).
@@ -25,6 +27,7 @@ init_fields(This) ->
 
 
 new(APath) when (is_list(APath) orelse APath =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, APath),

@@ -14,16 +14,18 @@
 % package org.allbinary.media.image.analysis
 
 -module('ImageColorRangeResults').
+-allbinary_package('org.allbinary.media.image.analysis').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, colorRangeInterface}, undefined),
-    put({This, matchingPixelsChecked}, 0),
-    put({This, totalPixelsChecked}, 0),
+    allbinary_java:init_field(This, colorRangeInterface, undefined),
+    allbinary_java:init_field(This, matchingPixelsChecked, 0),
+    allbinary_java:init_field(This, totalPixelsChecked, 0),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

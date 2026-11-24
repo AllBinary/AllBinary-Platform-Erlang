@@ -7,8 +7,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ToastUtil').
+-allbinary_package('org.allbinary.android').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ToastUtil':new()),
@@ -19,6 +19,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -29,10 +30,9 @@ new() ->
 
 
 getInstance() ->
-        get({'ToastUtil', instance}).
+        get(allbinary_java:static_key('ToastUtil', instance)).
 
 makeToast(This, View, Context, Message, Time) when (is_list(Message) orelse Message =:= undefined), is_integer(Time) ->
-        ok % Java nested type MakeToast: move it to its own module
-,
-        (get({View, '$class'})):post(View, 'MakeToast':new(Message)).
+        (get({View, '$class'})):post(View, 'MakeToast':new(Context, Message, Time)).
+% Java nested class MakeToast: move it to its own module 'MakeToast'
 

@@ -14,17 +14,20 @@
 % package org.allbinary.input.automation.actions.script
 % import java.awt.event.ActionEvent
 % import java.awt.event.ActionListener
-% import javax.swing
+% import javax.swing.JPopupMenu
+% import javax.swing.JMenuItem
 % import javax.swing.tree.DefaultMutableTreeNode
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonStrings
 % import org.w3c.dom.Node
 
 -module('ProfileActionScriptItem').
+-allbinary_package('org.allbinary.input.automation.actions.script').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements ProfileActionScriptItemInterface
 % implements ActionListener
+-allbinary_super(['DefaultMutableTreeNode']).
+-allbinary_implements(['ProfileActionScriptItemInterface', 'ActionListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('DefaultMutableTreeNode', Function, Arguments).
@@ -47,11 +50,12 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, jPopupMenu}, undefined),
+    allbinary_java:init_field(This, jPopupMenu, undefined),
     ok.
 
 
 new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Node),
@@ -61,9 +65,10 @@ new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
         'DefaultMutableTreeNode':'$init'(This, Label),
         init_fields(This),
         (get({This, '$class'})):init(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Label: ", Label]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Label: ", Label]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
 
 new(Label) when (is_list(Label) orelse Label =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label),
@@ -73,16 +78,16 @@ new(Label) when (is_list(Label) orelse Label =:= undefined) ->
         'DefaultMutableTreeNode':'$init'(This, Label),
         init_fields(This),
         (get({This, '$class'})):init(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Label: ", Label]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Label: ", Label]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
 
 init(This) ->
         (get({This, '$class'})):setJPopupMenu(This, 'JPopupMenu':new()),
-        JMenuItemEdit = 'JMenuItem':new(get({'ProfileActionScriptItem', 'EDIT'})),
-        JMenuItemDelete = 'JMenuItem':new(get({'ProfileActionScriptItem', 'DELETE'})),
+        JMenuItemEdit = 'JMenuItem':new(get(allbinary_java:static_key('ProfileActionScriptItem', 'EDIT'))),
+        JMenuItemDelete = 'JMenuItem':new(get(allbinary_java:static_key('ProfileActionScriptItem', 'DELETE'))),
         (get({JMenuItemEdit, '$class'})):addActionListener(JMenuItemEdit, This),
         (get({JMenuItemDelete, '$class'})):addActionListener(JMenuItemDelete, This),
-        (fun(Target_N66922) -> (get({Target_N66922, '$class'})):add(Target_N66922, JMenuItemEdit) end)((get({This, '$class'})):getJPopupMenu(This)),
-        (fun(Target_N66956) -> (get({Target_N66956, '$class'})):add(Target_N66956, JMenuItemDelete) end)((get({This, '$class'})):getJPopupMenu(This)).
+        (fun(Target_N66938) -> (get({Target_N66938, '$class'})):add(Target_N66938, JMenuItemEdit) end)((get({This, '$class'})):getJPopupMenu(This)),
+        (fun(Target_N66972) -> (get({Target_N66972, '$class'})):add(Target_N66972, JMenuItemDelete) end)((get({This, '$class'})):getJPopupMenu(This)).
 
 % throws Exception
 process(This, Frame) ->
@@ -95,7 +100,7 @@ showDialog(This) ->
         erlang:error({'RuntimeException'}).
 
 actionPerformed(This, ActionEvent) ->
-        case ((fun(Target_N67177) -> (get({Target_N67177, '$class'})):compareTo(Target_N67177, get({'ProfileActionScriptItem', 'EDIT'})) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
+        case ((fun(Target_N67193) -> (get({Target_N67193, '$class'})):compareTo(Target_N67193, get(allbinary_java:static_key('ProfileActionScriptItem', 'EDIT'))) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
             true ->
             (get({This, '$class'})):showDialog(This);
             false -> ok

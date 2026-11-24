@@ -20,8 +20,8 @@
 % import playn.core.PlayN
 
 -module('PreLogUtil').
+-allbinary_package('org.allbinary.logic.communication.log').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'LOG_SUCCESS'}, "org.allbinary: "),
@@ -32,6 +32,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -50,7 +51,7 @@ put(SpecialMessage, AnyType, FunctionName) when (is_list(SpecialMessage) orelse 
         end,
         put({local, className}, (fun(Target_N65913) -> (get({Target_N65913, '$class'})):toString(Target_N65913) end)((fun(Target_N65920) -> (get({Target_N65920, '$class'})):append(Target_N65920, (fun(Target_N65995) -> (get({Target_N65995, '$class'})):toString(Target_N65995, AnyType) end)('StringUtil':getInstance())) end)((fun(Target_N65927) -> (get({Target_N65927, '$class'})):append(Target_N65927, get({'CommonSeps':getInstance(), 'FORWARD_SLASH'})) end)((fun(Target_N65934) -> (get({Target_N65934, '$class'})):append(Target_N65934, get({local, className})) end)('StringMaker':new()))))),
         Message = (fun(Target_N66053) -> (get({Target_N66053, '$class'})):getS(Target_N66053, get({local, className}), FunctionName, SpecialMessage) end)('LogFormatUtil':getInstance()),
-        (fun(Target_N66123) -> (get({Target_N66123, '$class'})):debug(Target_N66123, lists:concat([get({'PreLogUtil', 'LOG_SUCCESS'}), Message])) end)((fun(Target_N66130) -> (get({Target_N66130, '$class'})):log(Target_N66130) end)('PlayN':getInstance())).
+        (fun(Target_N66123) -> (get({Target_N66123, '$class'})):debug(Target_N66123, allbinary_java:string_concat([get(allbinary_java:static_key('PreLogUtil', 'LOG_SUCCESS')), Message])) end)((fun(Target_N66130) -> (get({Target_N66130, '$class'})):log(Target_N66130) end)('PlayN':getInstance())).
 
 putOE(SpecialMessage, AnyType, FunctionName, Exception) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
         put({local, className}, 'PreLogUtil':getClassName(AnyType)),
@@ -61,16 +62,16 @@ putOE(SpecialMessage, AnyType, FunctionName, Exception) when (is_list(SpecialMes
         end,
         put({local, className}, (fun(Target_N66479) -> (get({Target_N66479, '$class'})):toString(Target_N66479) end)((fun(Target_N66486) -> (get({Target_N66486, '$class'})):append(Target_N66486, (fun(Target_N66561) -> (get({Target_N66561, '$class'})):toString(Target_N66561, AnyType) end)('StringUtil':getInstance())) end)((fun(Target_N66493) -> (get({Target_N66493, '$class'})):append(Target_N66493, get({'CommonSeps':getInstance(), 'FORWARD_SLASH'})) end)((fun(Target_N66500) -> (get({Target_N66500, '$class'})):append(Target_N66500, get({local, className})) end)('StringMaker':new()))))),
         Message = (fun(Target_N66619) -> (get({Target_N66619, '$class'})):get(Target_N66619, get({local, className}), FunctionName, SpecialMessage, Exception) end)('LogFormatUtil':getInstance()),
-        (fun(Target_N66697) -> (get({Target_N66697, '$class'})):error(Target_N66697, lists:concat([get({'PreLogUtil', 'LOG_SUCCESS'}), Message]), Exception) end)((fun(Target_N66704) -> (get({Target_N66704, '$class'})):log(Target_N66704) end)('PlayN':getInstance())).
+        (fun(Target_N66697) -> (get({Target_N66697, '$class'})):error(Target_N66697, allbinary_java:string_concat([get(allbinary_java:static_key('PreLogUtil', 'LOG_SUCCESS')), Message]), Exception) end)((fun(Target_N66704) -> (get({Target_N66704, '$class'})):log(Target_N66704) end)('PlayN':getInstance())).
 
 putS(SpecialMessage, ClassName, FunctionName) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(ClassName) orelse ClassName =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
         Message = (fun(Target_N66932) -> (get({Target_N66932, '$class'})):getS(Target_N66932, ClassName, FunctionName, SpecialMessage) end)('LogFormatUtil':getInstance()),
-        (fun(Target_N67002) -> (get({Target_N67002, '$class'})):debug(Target_N67002, lists:concat([get({'PreLogUtil', 'LOG_SUCCESS'}), Message])) end)((fun(Target_N67009) -> (get({Target_N67009, '$class'})):log(Target_N67009) end)('PlayN':getInstance())).
+        (fun(Target_N67002) -> (get({Target_N67002, '$class'})):debug(Target_N67002, allbinary_java:string_concat([get(allbinary_java:static_key('PreLogUtil', 'LOG_SUCCESS')), Message])) end)((fun(Target_N67009) -> (get({Target_N67009, '$class'})):log(Target_N67009) end)('PlayN':getInstance())).
 
 putSE(SpecialMessage, ClassName, FunctionName, Exception) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(ClassName) orelse ClassName =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
         Message = (fun(Target_N67193) -> (get({Target_N67193, '$class'})):get(Target_N67193, ClassName, FunctionName, SpecialMessage, Exception) end)('LogFormatUtil':getInstance()),
-        (fun(Target_N67271) -> (get({Target_N67271, '$class'})):error(Target_N67271, lists:concat([get({'PreLogUtil', 'LOG_SUCCESS'}), Message]), Exception) end)((fun(Target_N67278) -> (get({Target_N67278, '$class'})):log(Target_N67278) end)('PlayN':getInstance())).
+        (fun(Target_N67271) -> (get({Target_N67271, '$class'})):error(Target_N67271, allbinary_java:string_concat([get(allbinary_java:static_key('PreLogUtil', 'LOG_SUCCESS')), Message]), Exception) end)((fun(Target_N67278) -> (get({Target_N67278, '$class'})):log(Target_N67278) end)('PlayN':getInstance())).
 
 getClassName(AnyType) ->
-    erlang:error({abstract_method, getClassName}).
+    erlang:error({'UnsupportedOperationException', "native method PreLogUtil.getClassName has a parameter or result type the Erlang JNI runtime does not pass"}).
 

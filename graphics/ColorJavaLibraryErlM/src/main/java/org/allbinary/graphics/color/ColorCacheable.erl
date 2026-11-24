@@ -12,20 +12,23 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.color
-% import java.awt
+% import java.awt.Color
 % import org.allbinary.logic.util.cache.CacheableInterface
 
 -module('ColorCacheable').
+-allbinary_package('org.allbinary.graphics.color').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CacheableInterface
+-allbinary_implements(['CacheableInterface']).
 
 init_fields(This) ->
-    put({This, key}, undefined),
-    put({This, color}, undefined),
+    allbinary_java:init_field(This, key, undefined),
+    allbinary_java:init_field(This, color, undefined),
     ok.
 
 
 new(Key) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Key),

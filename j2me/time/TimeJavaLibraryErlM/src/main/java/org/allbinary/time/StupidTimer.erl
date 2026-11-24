@@ -10,6 +10,7 @@
 % import org.allbinary.thread.ThreadObjectUtil
 
 -module('StupidTimer').
+-allbinary_package('org.allbinary.time').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -20,6 +21,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,7 +42,7 @@ visit(This, VisitorInterface, TimeDelayHelper) ->
         WAITING_FOR = "Waiting for: ",
         'PreLogUtil':put((fun(Target_N66302) -> (get({Target_N66302, '$class'})):toString(Target_N66302) end)((fun(Target_N66309) -> (get({Target_N66309, '$class'})):append(Target_N66309, (fun(Target_N66349) -> (get({Target_N66349, '$class'})):toString(Target_N66349, VisitorInterface) end)('StringUtil':getInstance())) end)((fun(Target_N66316) -> (get({Target_N66316, '$class'})):append(Target_N66316, WAITING_FOR) end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'VISIT'})),
         put({local, index}, 0),
-        (fun Loop() -> case (get({This, '$class'})):visitBool(This, VisitorInterface) of true ->
+        try (fun Loop() -> case (get({This, '$class'})):visitBool(This, VisitorInterface) of true ->
             case ((get({local, index}) rem 10) =:= 0) of
                 true ->
                 'PreLogUtil':put((fun(Target_N66505) -> (get({Target_N66505, '$class'})):toString(Target_N66505) end)((fun(Target_N66512) -> (get({Target_N66512, '$class'})):appendint(Target_N66512, get({local, index})) end)((fun(Target_N66519) -> (get({Target_N66519, '$class'})):append(Target_N66519, WAITING_FOR) end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'VISIT'}));
@@ -57,7 +59,7 @@ visit(This, VisitorInterface, TimeDelayHelper) ->
                 false -> ok
             end,
             Loop();
-        false -> ok end end)(),
+        false -> ok end end)() catch throw:'$break' -> ok end,
         case get({local, tookTooLong}) of
             true ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'VISIT'}), {'Exception', (fun(Target_N66892) -> (get({Target_N66892, '$class'})):toString(Target_N66892) end)((fun(Target_N66899) -> (get({Target_N66899, '$class'})):append(Target_N66899, (fun(Target_N66935) -> (get({Target_N66935, '$class'})):toString(Target_N66935, VisitorInterface) end)('StringUtil':getInstance())) end)((fun(Target_N66906) -> (get({Target_N66906, '$class'})):append(Target_N66906, "Took Too Long: ") end)('StringMaker':new())))});

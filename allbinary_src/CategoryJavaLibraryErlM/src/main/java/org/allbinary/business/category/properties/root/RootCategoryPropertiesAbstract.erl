@@ -24,16 +24,19 @@
 % import org.w3c.dom.Node
 
 -module('RootCategoryPropertiesAbstract').
+-allbinary_package('org.allbinary.business.category.properties.root').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements RootCategoryPropertiesInterface
+-allbinary_implements(['RootCategoryPropertiesInterface']).
 
 init_fields(This) ->
     put({This, category}, get({'CategoryData':getInstance(), 'ROOTCATEGORY'})),
-    put({This, fileName}, lists:concat([lists:concat([get({This, category}), get({'AbPathData':getInstance(), 'EXTENSION_SEP'})]), get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'})])),
+    put({This, fileName}, allbinary_java:string_concat([allbinary_java:string_concat([get({This, category}), get({'AbPathData':getInstance(), 'EXTENSION_SEP'})]), get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'})])),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

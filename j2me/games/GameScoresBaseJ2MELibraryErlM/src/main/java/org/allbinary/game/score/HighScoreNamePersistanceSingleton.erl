@@ -37,8 +37,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('HighScoreNamePersistanceSingleton').
+-allbinary_package('org.allbinary.game.score').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'HighScoreNamePersistanceSingleton':new()),
@@ -55,6 +55,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -65,7 +66,7 @@ new() ->
 
 
 getInstance() ->
-        get({'HighScoreNamePersistanceSingleton', 'SINGLETON'}).
+        get(allbinary_java:static_key('HighScoreNamePersistanceSingleton', 'SINGLETON')).
 
 clear(This) ->
         put({This, name}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
@@ -84,7 +85,7 @@ getRecordId(This, AbeClientInformation) ->
 
 % throws Exception
 delete(This, AbeClientInformation, GameInfo, DeleteId) when is_integer(DeleteId) ->
-        put({local, recordStore}, get({'NullRecordStore', 'NULL_RECORD_STORE'})),
+        put({local, recordStore}, get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
         try
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67366) -> (get({Target_N67366, '$class'})):toString(Target_N67366) end)((fun(Target_N67373) -> (get({Target_N67373, '$class'})):appendint(Target_N67373, DeleteId) end)((fun(Target_N67380) -> (get({Target_N67380, '$class'})):append(Target_N67380, "Deleting: ") end)('StringMaker':new()))), This, get({get({This, commonStrings}), delete})),
             put({local, recordStore}, 'RecordStore':openRecordStore((get({This, '$class'})):getRecordId(This, AbeClientInformation), true)),
@@ -104,13 +105,13 @@ getIds(This) ->
         get({This, nameBasicArrayList}).
 
 load(This, AbeClientInformation, GameInfo) ->
-        put({local, recordStore}, get({'NullRecordStore', 'NULL_RECORD_STORE'})),
+        put({local, recordStore}, get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
         try
             case (get({This, name}) =:= get({'StringUtil':getInstance(), 'EMPTY_STRING'})) of
                 true ->
                 LOADING_ID = "Loading id: ",
                 put({local, recordStore}, 'RecordStore':openRecordStore((get({This, '$class'})):getRecordId(This, AbeClientInformation), true)),
-                RecordEnum = (get({get({local, recordStore}), '$class'})):enumerateRecords(get({local, recordStore}), get({'NullRecordFilter', 'NULL_RECORD_FILTER'}), get({'NullRecordComparator', 'NULL_RECORD_COMPARATOR'}), true),
+                RecordEnum = (get({get({local, recordStore}), '$class'})):enumerateRecords(get({local, recordStore}), get(allbinary_java:static_key('NullRecordFilter', 'NULL_RECORD_FILTER')), get(allbinary_java:static_key('NullRecordComparator', 'NULL_RECORD_COMPARATOR')), true),
                 SmallIntegerSingletonFactory = 'SmallIntegerSingletonFactory':getInstance(),
                 put({local, recordAsBytes}, undefined),
                 put({local, byteArrayInputStream}, undefined),
@@ -148,7 +149,7 @@ load(This, AbeClientInformation, GameInfo) ->
         get({This, name}).
 
 save(This, AbeClientInformation, GameInfo, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({local, recordStore}, get({'NullRecordStore', 'NULL_RECORD_STORE'})),
+        put({local, recordStore}, get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
         try
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69439) -> (get({Target_N69439, '$class'})):toString(Target_N69439) end)((fun(Target_N69446) -> (get({Target_N69446, '$class'})):append(Target_N69446, Name) end)((fun(Target_N69453) -> (get({Target_N69453, '$class'})):append(Target_N69453, "Saving: ") end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'SAVE'})),
             put({local, recordStore}, 'RecordStore':openRecordStore((get({This, '$class'})):getRecordId(This, AbeClientInformation), true)),

@@ -15,6 +15,7 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('ImageCacheable').
+-allbinary_package('org.allbinary.logic.util.cache').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -23,6 +24,7 @@ init_fields(This) ->
 
 
 new(Name, AnyType) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, AnyType),

@@ -28,7 +28,9 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('ScrollMapPlayerGameInput').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['PlayerGameInput']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PlayerGameInput', Function, Arguments).
@@ -36,16 +38,17 @@
 init_fields(This) ->
     put({This, inputProcessorArray}, array:new(get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})),
     put({This, border}, 150),
-    put({This, inputList}, undefined),
+    allbinary_java:init_field(This, inputList, undefined),
     put({This, isSingleKeyProcessing}, ((fun(Target_N66191) -> (get({Target_N66191, '$class'})):isFeature(Target_N66191, get({'InputFeatureFactory':getInstance(), 'SINGLE_KEY_REPEAT_PRESS'})) end)('Features':getInstance()) orelse (fun(Target_N66242) -> (get({Target_N66242, '$class'})):isFeature(Target_N66242, get({'InputFeatureFactory':getInstance(), 'SINGLE_KEY_PRESS'})) end)('Features':getInstance()))),
-    put({This, geographicMapInterface}, undefined),
-    put({This, maxBottom}, 0),
-    put({This, maxRight}, 0),
+    allbinary_java:init_field(This, geographicMapInterface, undefined),
+    allbinary_java:init_field(This, maxBottom, 0),
+    allbinary_java:init_field(This, maxRight, 0),
     put({This, scrollMapEvent}, 'ScrollMapEvent':new(This)),
     ok.
 
 
 new(GeographicMapInterface, List, PlayerInputId) when is_integer(PlayerInputId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GeographicMapInterface, List, PlayerInputId),
@@ -64,7 +67,9 @@ move(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
         TerrainTiledLayer = (get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface})),
         (get({TerrainTiledLayer, '$class'})):moveDXY(TerrainTiledLayer, (-Dx), (-Dy)),
         (get({get({This, scrollMapEvent}), '$class'})):setDxDy(get({This, scrollMapEvent}), (-Dx), (-Dy)),
-        (fun(Target_N66795) -> (get({Target_N66795, '$class'})):fireEvent(Target_N66795, get({This, scrollMapEvent})) end)('ScrollMapEventHandler':getInstance()).
+        (fun(Target_N66795) -> (get({Target_N66795, '$class'})):fireEvent(Target_N66795, get({This, scrollMapEvent})) end)('ScrollMapEventHandler':getInstance());
+move(This, Argument1, Argument2) ->
+    'PlayerGameInput':move(This, Argument1, Argument2).
 
 init(This) ->
         put({This, maxBottom}, (get({This, '$class'})):getSpecialHeight(This)),
@@ -88,17 +93,17 @@ scrollMiddleX(This) ->
 scrollY(This, Anchor) when is_integer(Anchor) ->
         TerrainTiledLayer = (get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface})),
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        case (Anchor =:= get({'Graphics', 'TOP'})) of
+        case (Anchor =:= get(allbinary_java:static_key('Graphics', 'TOP'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Top", This, "scrollY");
             false ->
-            case (Anchor =:= get({'Graphics', 'BOTTOM'})) of
+            case (Anchor =:= get(allbinary_java:static_key('Graphics', 'BOTTOM'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Bottom", This, "scrollY"),
             put({local, diffY}, (((get({TerrainTiledLayer, '$class'})):getHeight(TerrainTiledLayer) - (get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo)))),
             (get({This, '$class'})):move(This, 0, get({local, diffY}));
             false ->
-            case (Anchor =:= get({'Graphics', 'VCENTER'})) of
+            case (Anchor =:= get(allbinary_java:static_key('Graphics', 'VCENTER'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Center", This, "scrollY"),
             put({local, diffY}, ((((get({TerrainTiledLayer, '$class'})):getHeight(TerrainTiledLayer) - (get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo))) / 2)),
@@ -107,7 +112,9 @@ scrollY(This, Anchor) when is_integer(Anchor) ->
             erlang:error({'Exception', "No Such Anchor Supported"})
         end
         end
-        end.
+        end;
+scrollY(This, Argument1) ->
+    'PlayerGameInput':scrollY(This, Argument1).
 
 % throws Exception
 up(This) ->
@@ -146,15 +153,17 @@ left(This) ->
         end.
 
 initInputProcessors(This) ->
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'UP'}), 'ScrollMapUpGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'DOWN'}), 'ScrollMapDownGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'KEY_NUM9'}), 'ScrollMapRightGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'KEY_NUM7'}), 'ScrollMapLeftGameInputProcessor':new(This), get({This, inputProcessorArray}))),
+        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'UP')), 'ScrollMapUpGameInputProcessor':new(This), get({This, inputProcessorArray}))),
+        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'DOWN')), 'ScrollMapDownGameInputProcessor':new(This), get({This, inputProcessorArray}))),
+        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_NUM9')), 'ScrollMapRightGameInputProcessor':new(This), get({This, inputProcessorArray}))),
+        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_NUM7')), 'ScrollMapLeftGameInputProcessor':new(This), get({This, inputProcessorArray}))),
         'GameInputProcessorUtil':init(get({This, inputProcessorArray})).
 
 % throws Exception
 processInputKey(This, Key) when is_integer(Key) ->
-        (fun(Target_N68969) -> (get({Target_N68969, '$class'})):processEvent(Target_N68969, 'AllBinaryGameLayerManager':getNullInstance(), get({'GameKeyEvent', 'NONE'})) end)(array:get(Key, get({This, inputProcessorArray}))).
+        (fun(Target_N68969) -> (get({Target_N68969, '$class'})):processEvent(Target_N68969, 'AllBinaryGameLayerManager':getNullInstance(), get(allbinary_java:static_key('GameKeyEvent', 'NONE'))) end)(array:get(Key, get({This, inputProcessorArray})));
+processInputKey(This, Argument1) ->
+    'PlayerGameInput':processInputKey(This, Argument1).
 
 % throws Exception
 processInput(This, LayerManager) ->
@@ -209,7 +218,9 @@ keepOnMapMaxY(This, NewY) when is_integer(NewY) ->
             false ->
             throw({'$return', true})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+keepOnMapMaxY(This, Argument1) ->
+    'PlayerGameInput':keepOnMapMaxY(This, Argument1).
 
 keepOnMapMinY(This, NewY) when is_integer(NewY) ->
         try
@@ -220,7 +231,9 @@ keepOnMapMinY(This, NewY) when is_integer(NewY) ->
             false ->
             throw({'$return', true})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+keepOnMapMinY(This, Argument1) ->
+    'PlayerGameInput':keepOnMapMinY(This, Argument1).
 
 keepOnMapMaxX(This, NewX) when is_integer(NewX) ->
         try
@@ -231,7 +244,9 @@ keepOnMapMaxX(This, NewX) when is_integer(NewX) ->
             false ->
             throw({'$return', true})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+keepOnMapMaxX(This, Argument1) ->
+    'PlayerGameInput':keepOnMapMaxX(This, Argument1).
 
 keepOnMapMinX(This, NewX) when is_integer(NewX) ->
         try
@@ -242,5 +257,7 @@ keepOnMapMinX(This, NewX) when is_integer(NewX) ->
             false ->
             throw({'$return', true})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+keepOnMapMinX(This, Argument1) ->
+    'PlayerGameInput':keepOnMapMinX(This, Argument1).
 

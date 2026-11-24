@@ -14,6 +14,7 @@
 % package org.allbinary.logic.control.crypt.jcehelper
 
 -module('AbCrypt').
+-allbinary_package('org.allbinary.logic.control.crypt.jcehelper').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -21,6 +22,7 @@ init_fields(This) ->
 
 
 new(Algorithm, Key) when (is_list(Algorithm) orelse Algorithm =:= undefined), (is_list(Key) orelse Key =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Algorithm, Key),

@@ -26,49 +26,54 @@
 % import org.allbinary.logic.string.StringValidationUtil
 % import org.allbinary.string.CommonPhoneStrings
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('BasicItem').
+-allbinary_package('org.allbinary.business.user.commerce.inventory.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ItemInterface
+-allbinary_implements(['ItemInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, basicItemData}, 'BasicItemData':getInstance()),
-    put({This, itemId}, undefined),
-    put({This, number}, undefined),
-    put({This, inBaskets}, undefined),
-    put({This, weight}, undefined),
-    put({This, enabled}, undefined),
-    put({This, newOrUsed}, undefined),
-    put({This, summary}, undefined),
-    put({This, distributor}, undefined),
-    put({This, idUsedByDistributor}, undefined),
-    put({This, producedBy}, undefined),
-    put({This, productionDate}, undefined),
-    put({This, startProductionDate}, undefined),
-    put({This, description}, undefined),
-    put({This, keywords}, undefined),
-    put({This, category}, undefined),
-    put({This, type}, undefined),
-    put({This, smallImage}, undefined),
-    put({This, mediumImage}, undefined),
-    put({This, largeImage}, undefined),
-    put({This, price}, undefined),
-    put({This, comment}, undefined),
-    put({This, customs}, undefined),
-    put({This, downloads}, undefined),
-    put({This, groups}, undefined),
-    put({This, options}, undefined),
-    put({This, permissions}, undefined),
-    put({This, specials}, undefined),
-    put({This, downloadable}, false),
-    put({This, timeEntered}, undefined),
-    put({This, lastModified}, undefined),
+    allbinary_java:init_field(This, itemId, undefined),
+    allbinary_java:init_field(This, number, undefined),
+    allbinary_java:init_field(This, inBaskets, undefined),
+    allbinary_java:init_field(This, weight, undefined),
+    allbinary_java:init_field(This, enabled, undefined),
+    allbinary_java:init_field(This, newOrUsed, undefined),
+    allbinary_java:init_field(This, summary, undefined),
+    allbinary_java:init_field(This, distributor, undefined),
+    allbinary_java:init_field(This, idUsedByDistributor, undefined),
+    allbinary_java:init_field(This, producedBy, undefined),
+    allbinary_java:init_field(This, productionDate, undefined),
+    allbinary_java:init_field(This, startProductionDate, undefined),
+    allbinary_java:init_field(This, description, undefined),
+    allbinary_java:init_field(This, keywords, undefined),
+    allbinary_java:init_field(This, category, undefined),
+    allbinary_java:init_field(This, type, undefined),
+    allbinary_java:init_field(This, smallImage, undefined),
+    allbinary_java:init_field(This, mediumImage, undefined),
+    allbinary_java:init_field(This, largeImage, undefined),
+    allbinary_java:init_field(This, price, undefined),
+    allbinary_java:init_field(This, comment, undefined),
+    allbinary_java:init_field(This, customs, undefined),
+    allbinary_java:init_field(This, downloads, undefined),
+    allbinary_java:init_field(This, groups, undefined),
+    allbinary_java:init_field(This, options, undefined),
+    allbinary_java:init_field(This, permissions, undefined),
+    allbinary_java:init_field(This, specials, undefined),
+    allbinary_java:init_field(This, downloadable, false),
+    allbinary_java:init_field(This, timeEntered, undefined),
+    allbinary_java:init_field(This, lastModified, undefined),
     ok.
 
 
 new(ItemHashMap) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ItemHashMap),
@@ -76,7 +81,7 @@ new(ItemHashMap) ->
 
 '$init'(This, ItemHashMap) ->
     init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRODUCTSEARCHLOGGING'})) of
+        case (fun(Target_N67156) -> (get({Target_N67156, '$class'})):contains(Target_N67156, get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "Constructor(HashMap)");
             false -> ok
@@ -112,6 +117,7 @@ new(ItemHashMap) ->
         put({This, specials}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'SPECIALS'}))).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -119,13 +125,13 @@ new() ->
 
 '$init'(This) ->
     init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRODUCTSEARCHLOGGING'})) of
+        case (fun(Target_N69307) -> (get({Target_N69307, '$class'})):contains(Target_N69307, get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
             false -> ok
         end,
         EMPTY = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-        put({This, itemId}, (fun(Target_N69636) -> (get({Target_N69636, '$class'})):getNext(Target_N69636) end)('ProductIdGenerator':new())),
+        put({This, itemId}, (fun(Target_N69502) -> (get({Target_N69502, '$class'})):getNext(Target_N69502) end)('ProductIdGenerator':new())),
         put({This, number}, get({'CommonPhoneStrings':getInstance(), 'ZERO'})),
         put({This, inBaskets}, EMPTY),
         put({This, weight}, EMPTY),
@@ -226,7 +232,7 @@ setCustoms(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
 
 setDownloads(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         put({This, downloads}, Value),
-        case (not (fun(Target_N72207) -> (get({Target_N72207, '$class'})):isEmpty(Target_N72207, get({This, downloads})) end)('StringValidationUtil':getInstance())) of
+        case (not (fun(Target_N72073) -> (get({Target_N72073, '$class'})):isEmpty(Target_N72073, get({This, downloads})) end)('StringValidationUtil':getInstance())) of
             true ->
             DownloadInteger = allbinary_java:to_string(get({This, downloads})),
             case ((get({DownloadInteger, '$class'})):intValue(DownloadInteger) =/= 0) of
@@ -351,12 +357,12 @@ getTotal(This) ->
         ItemTotal.
 
 toHashMap(This) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRODUCTSEARCHLOGGING'})) of
+        case (fun(Target_N74219) -> (get({Target_N74219, '$class'})):contains(Target_N74219, get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "toHashMap");
             false -> ok
         end,
-        HashMap = (fun(Target_N74587) -> (get({Target_N74587, '$class'})):createHashMap(Target_N74587) end)('StdUtil':getInstance()),
+        HashMap = (fun(Target_N74341) -> (get({Target_N74341, '$class'})):createHashMap(Target_N74341) end)('StdUtil':getInstance()),
         (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'ID'}), get({This, itemId})),
         (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'NUMBER'}), get({This, number})),
         (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'INBASKETS'}), get({This, inBaskets})),
@@ -376,8 +382,8 @@ toHashMap(This) ->
         (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'SMALLIMAGE'}), get({This, smallImage})),
         (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'MEDIUMIMAGE'}), get({This, mediumImage})),
         (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'LARGEIMAGE'}), get({This, largeImage})),
-        Calendar = 'Calendar':getInstance(),
-        Time = (fun(Target_N75647) -> (get({Target_N75647, '$class'})):toString(Target_N75647) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar)),
+        Calendar = 'JavaCalendar':getInstance(),
+        Time = (fun(Target_N75401) -> (get({Target_N75401, '$class'})):toString(Target_N75401) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar)),
         (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
         (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'PRICE'}), (get({get({This, price}), '$class'})):toString(get({This, price}))),
         (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'COMMENT'}), get({This, comment})),
@@ -390,7 +396,7 @@ toHashMap(This) ->
         HashMap.
 
 toVector(This) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRODUCTSEARCHLOGGING'})) of
+        case (fun(Target_N75968) -> (get({Target_N75968, '$class'})):contains(Target_N75968, get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "toVector");
             false -> ok
@@ -415,8 +421,8 @@ toVector(This) ->
         (get({Values, '$class'})):add(Values, (get({This, '$class'})):getSmallImage(This)),
         (get({Values, '$class'})):add(Values, (get({This, '$class'})):getMediumImage(This)),
         (get({Values, '$class'})):add(Values, (get({This, '$class'})):getLargeImage(This)),
-        Calendar = 'Calendar':getInstance(),
-        Time = (fun(Target_N77176) -> (get({Target_N77176, '$class'})):toString(Target_N77176) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar)),
+        Calendar = 'JavaCalendar':getInstance(),
+        Time = (fun(Target_N76818) -> (get({Target_N76818, '$class'})):toString(Target_N76818) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar)),
         (get({Values, '$class'})):add(Values, Time),
         (get({Values, '$class'})):add(Values, Time),
         (get({Values, '$class'})):add(Values, (get({get({This, price}), '$class'})):toString(get({This, price}))),

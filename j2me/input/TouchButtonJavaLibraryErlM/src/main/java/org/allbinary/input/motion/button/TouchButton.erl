@@ -27,7 +27,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('TouchButton').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Paintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Paintable', Function, Arguments).
@@ -35,25 +37,28 @@
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, touchButtonInput}, undefined),
-    put({This, animationInterface}, undefined),
-    put({This, hintAnimationInterface}, undefined),
-    put({This, rawRectangle}, undefined),
-    put({This, xBorder}, 0),
-    put({This, yBorder}, 0),
-    put({This, rectangleP}, get({'RectangleFactory', 'SINGLETON'})),
-    put({This, cellPositionP}, undefined),
-    put({This, animationX}, 0),
-    put({This, animationY}, 0),
-    put({This, hintAnimationY}, 0),
+    allbinary_java:init_field(This, touchButtonInput, undefined),
+    allbinary_java:init_field(This, animationInterface, undefined),
+    allbinary_java:init_field(This, hintAnimationInterface, undefined),
+    allbinary_java:init_field(This, rawRectangle, undefined),
+    allbinary_java:init_field(This, xBorder, 0),
+    allbinary_java:init_field(This, yBorder, 0),
+    put({This, rectangleP}, get(allbinary_java:static_key('RectangleFactory', 'SINGLETON'))),
+    allbinary_java:init_field(This, cellPositionP, undefined),
+    allbinary_java:init_field(This, animationX, 0),
+    allbinary_java:init_field(This, animationY, 0),
+    allbinary_java:init_field(This, hintAnimationY, 0),
     ok.
 
 
 % throws Exception
 createButton(TouchButtonInput, TouchButtonResource, RawRectangle, CellPosition, XBorder, YBorder) when is_integer(XBorder), is_integer(YBorder) ->
-        'TouchButton':new(TouchButtonInput, (fun(Target_N65981) -> (get({Target_N65981, '$class'})):getInstance(Target_N65981, 0) end)((fun(Target_N65988) -> (get({Target_N65988, '$class'})):get(Target_N65988, get({TouchButtonResource, 'RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())), (fun(Target_N66039) -> (get({Target_N66039, '$class'})):getInstance(Target_N66039, 0) end)((fun(Target_N66046) -> (get({Target_N66046, '$class'})):get(Target_N66046, get({TouchButtonResource, 'HINT'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())), RawRectangle, CellPosition, XBorder, YBorder).
+        'TouchButton':new(TouchButtonInput, (fun(Target_N65981) -> (get({Target_N65981, '$class'})):getInstance(Target_N65981, 0) end)((fun(Target_N65988) -> (get({Target_N65988, '$class'})):get(Target_N65988, get({TouchButtonResource, 'RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())), (fun(Target_N66039) -> (get({Target_N66039, '$class'})):getInstance(Target_N66039, 0) end)((fun(Target_N66046) -> (get({Target_N66046, '$class'})):get(Target_N66046, get({TouchButtonResource, 'HINT'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())), RawRectangle, CellPosition, XBorder, YBorder);
+createButton(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6) ->
+    'Paintable':createButton(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6).
 
 new(TouchButtonInput, AnimationInterface, HintAnimationInterface, RawRectangle, CellPosition, XBorder, YBorder) when is_integer(XBorder), is_integer(YBorder) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TouchButtonInput, AnimationInterface, HintAnimationInterface, RawRectangle, CellPosition, XBorder, YBorder),

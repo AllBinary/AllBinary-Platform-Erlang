@@ -16,18 +16,21 @@
 % import org.allbinary.graphics.paint.Paintable
 
 -module('MainGameDemoStatePaintable').
+-allbinary_package('org.allbinary.game.paint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Paintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, ownershipPaintableInterface}, undefined),
-    put({This, menuPaintableInterface}, undefined),
+    allbinary_java:init_field(This, ownershipPaintableInterface, undefined),
+    allbinary_java:init_field(This, menuPaintableInterface, undefined),
     ok.
 
 
 new(OwnershipPaintableInterface, MenuPaintableInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OwnershipPaintableInterface, MenuPaintableInterface),

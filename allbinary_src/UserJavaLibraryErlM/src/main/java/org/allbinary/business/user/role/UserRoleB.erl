@@ -19,8 +19,9 @@
 % import org.allbinary.logic.string.StringValidationUtil
 
 -module('UserRoleB').
+-allbinary_package('org.allbinary.business.user.role').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['UserRole']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('UserRole', Function, Arguments).
@@ -34,6 +35,7 @@ init_fields(This) ->
 
 
 new(ABasicUserRole, AUserFactoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ABasicUserRole, AUserFactoryInterface),
@@ -41,7 +43,7 @@ new(ABasicUserRole, AUserFactoryInterface) ->
 
 '$init'(This, ABasicUserRole, AUserFactoryInterface) ->
         'UserRole':'$init'(This, ABasicUserRole, AUserFactoryInterface),
-        (get({get({'UserRoleB', roleVector}), '$class'})):add(get({'UserRoleB', roleVector}), This).
+        (fun(Target_N65819) -> (get({Target_N65819, '$class'})):add(Target_N65819, This) end)(get(allbinary_java:static_key('UserRoleB', roleVector))).
 
 % throws Exception
 getRole(Role) when (is_list(Role) orelse Role =:= undefined) ->
@@ -61,10 +63,12 @@ getRole(Role) when (is_list(Role) orelse Role =:= undefined) ->
             end, lists:seq(0, Size - 1));
             false -> ok
         end,
-        erlang:error({'Exception', lists:concat(["Unable to get role - Unknown Role = ", Role])})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        erlang:error({'Exception', allbinary_java:string_concat(["Unable to get role - Unknown Role = ", Role])})
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getRole(Argument1) ->
+    'UserRole':getRole(Argument1).
 
 getAll() ->
         'UserRoleFactory':getInstance(),
-        get({'UserRoleB', roleVector}).
+        get(allbinary_java:static_key('UserRoleB', roleVector)).
 

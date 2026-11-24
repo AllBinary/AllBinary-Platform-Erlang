@@ -37,9 +37,10 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('InputAutomationNewBundleRunnable').
+-allbinary_package('org.allbinary.input.automation.module.osgi').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements RunnableInterface
+-allbinary_implements(['RunnableInterface']).
 
 static_init() ->
     put({?MODULE, 'FILE'}, "file:"),
@@ -51,13 +52,14 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, inputAutomationBundleActivator}, undefined),
-    put({This, running}, false),
-    put({This, fileBasicArrayList}, undefined),
+    allbinary_java:init_field(This, inputAutomationBundleActivator, undefined),
+    allbinary_java:init_field(This, running, false),
+    allbinary_java:init_field(This, fileBasicArrayList, undefined),
     ok.
 
 
 new(InputAutomationBundleActivator) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, InputAutomationBundleActivator),
@@ -88,7 +90,7 @@ updateModules(This) ->
             put({local, bundle}, (get({This, '$class'})):install(This, (get({List, '$class'})):get(List, Index))),
             case (get({local, bundle}) =/= undefined) of
                 true ->
-                (get({get({local, bundle}), '$class'})):start(get({local, bundle}), get({'InputAutomationNewBundleRunnable', 'MODULES_START_LEVEL'}));
+                (get({get({local, bundle}), '$class'})):start(get({local, bundle}), get(allbinary_java:static_key('InputAutomationNewBundleRunnable', 'MODULES_START_LEVEL')));
                 false -> ok
             end
         end, lists:seq(0, Size - 1)).
@@ -98,7 +100,7 @@ getAllJarSymbolicNameHashMap(This) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "getAllJarSymbolicNameHashMap"),
         HashMap = (fun(Target_N67323) -> (get({Target_N67323, '$class'})):createHashMap(Target_N67323) end)('StdUtil':getInstance()),
         JarFileBasicArrayList = (get({This, '$class'})):getJarModuleFileBasicArrayList(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Jar Module Files: ", JarFileBasicArrayList]), This, "getAllJarSymbolicNameHashMap"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Jar Module Files: ", JarFileBasicArrayList]), This, "getAllJarSymbolicNameHashMap"),
         Size = (get({JarFileBasicArrayList, '$class'})):size(JarFileBasicArrayList),
         put({local, file}, undefined),
         lists:foreach(fun(Index) ->
@@ -112,10 +114,10 @@ getAllJarSymbolicNameHashMap(This) ->
                     true ->
                     ok;
                     false ->
-                    SymbolicName = (fun(Target_N67823) -> (get({Target_N67823, '$class'})):getValue(Target_N67823, get({'Constants', 'BUNDLE_SYMBOLICNAME'})) end)((get({Manifest, '$class'})):getMainAttributes(Manifest)),
+                    SymbolicName = (fun(Target_N67823) -> (get({Target_N67823, '$class'})):getValue(Target_N67823, get(allbinary_java:static_key('Constants', 'BUNDLE_SYMBOLICNAME'))) end)((get({Manifest, '$class'})):getMainAttributes(Manifest)),
                     case (SymbolicName =/= undefined) of
                         true ->
-                        (get({HashMap, '$class'})):put(HashMap, SymbolicName, 'URL':new((get({'InputAutomationNewBundleRunnable', 'FILE'}) + (get({get({local, file}), '$class'})):getAbsolutePath(get({local, file})))));
+                        (get({HashMap, '$class'})):put(HashMap, SymbolicName, 'URL':new(allbinary_java:string_concat([get(allbinary_java:static_key('InputAutomationNewBundleRunnable', 'FILE')), (get({get({local, file}), '$class'})):getAbsolutePath(get({local, file}))])));
                         false -> ok
                     end
                 end;
@@ -126,17 +128,17 @@ getAllJarSymbolicNameHashMap(This) ->
 
 getJarModuleFileBasicArrayList(This) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "getJarModuleFileBasicArrayList"),
-        put({local, baseJarPath}, 'System':getProperty(get({'InputAutomationNewBundleRunnable', 'JAR_DIR_PROP'}))),
-        case lists:prefix(get({'InputAutomationNewBundleRunnable', 'FILE'}), get({local, baseJarPath})) of
+        put({local, baseJarPath}, 'System':getProperty(get(allbinary_java:static_key('InputAutomationNewBundleRunnable', 'JAR_DIR_PROP')))),
+        case lists:prefix(get(allbinary_java:static_key('InputAutomationNewBundleRunnable', 'FILE')), get({local, baseJarPath})) of
             true ->
-            put({local, baseJarPath}, string:slice(get({local, baseJarPath}), (get({get({'InputAutomationNewBundleRunnable', 'FILE'}), '$class'})):length(get({'InputAutomationNewBundleRunnable', 'FILE'}))));
+            put({local, baseJarPath}, string:slice(get({local, baseJarPath}), (fun(Target_N68294) -> (get({Target_N68294, '$class'})):length(Target_N68294) end)(get(allbinary_java:static_key('InputAutomationNewBundleRunnable', 'FILE')))));
             false -> ok
         end,
         JarFileFilter = 'BasicFileFilterUtil':getInstance(".jar"),
-        Path = lists:concat([get({local, baseJarPath}), get({'InputAutomationNewBundleRunnable', 'INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH'})]),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Path: ", Path]), This, "getJarModuleFileBasicArrayList"),
-        File = 'File':new(Path),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["File: ", (get({File, '$class'})):getAbsolutePath(File)]), " isDirectory: "]), (get({File, '$class'})):isDirectory(File)]), This, "getJarModuleFileBasicArrayList"),
+        Path = allbinary_java:string_concat([get({local, baseJarPath}), get(allbinary_java:static_key('InputAutomationNewBundleRunnable', 'INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH'))]),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Path: ", Path]), This, "getJarModuleFileBasicArrayList"),
+        File = 'JavaFile':new(Path),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["File: ", (get({File, '$class'})):getAbsolutePath(File)]), " isDirectory: "]), (get({File, '$class'})):isDirectory(File)]), This, "getJarModuleFileBasicArrayList"),
         (fun(Target_N68622) -> (get({Target_N68622, '$class'})):search(Target_N68622, JarFileFilter, 'FileWrapperUtil':wrapFile(File)) end)('SubDirectory':getInstance()).
 
 % throws Exception
@@ -147,7 +149,7 @@ getInstalledJarSymbolicNameBasicArrayList(This) ->
         BundleArray = (get({BundleContext, '$class'})):getBundles(BundleContext),
         case (BundleArray =/= undefined) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["bundleArray: ", array:size(BundleArray)]), This, "getInputAutomationModuleServices"),
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["bundleArray: ", array:size(BundleArray)]), This, "getInputAutomationModuleServices"),
             lists:foreach(fun(Index) ->
                 Bundle = array:get(Index, BundleArray),
                 (get({Vector, '$class'})):add(Vector, (get({Bundle, '$class'})):getSymbolicName(Bundle))
@@ -159,7 +161,7 @@ getInstalledJarSymbolicNameBasicArrayList(This) ->
 % throws Exception
 isInstalled(This, SymbolicName) when (is_list(SymbolicName) orelse SymbolicName =:= undefined) ->
         try
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({'CommonLabels':getInstance(), 'START'}), SymbolicName]), This, "isInstalled"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({'CommonLabels':getInstance(), 'START'}), SymbolicName]), This, "isInstalled"),
         List = (get({This, '$class'})):getInstalledJarSymbolicNameBasicArrayList(This),
         Size = (get({List, '$class'})):size(List),
         put({local, nextSymbolicName}, undefined),
@@ -179,7 +181,7 @@ findNewModules(This) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "findNewModules"),
         Vector = 'BasicArrayListD':new(),
         HashMap = (get({This, '$class'})):getAllJarSymbolicNameHashMap(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["All: ", HashMap]), This, "findNewModules"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["All: ", HashMap]), This, "findNewModules"),
         Set = (get({HashMap, '$class'})):keySet(HashMap),
         SymbolicNameArray = (get({Set, '$class'})):toArray(Set),
         Size = array:size(SymbolicNameArray),

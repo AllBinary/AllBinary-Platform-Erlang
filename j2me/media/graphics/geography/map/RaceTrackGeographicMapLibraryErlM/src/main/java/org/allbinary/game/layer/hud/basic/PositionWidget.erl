@@ -19,18 +19,21 @@
 % import org.allbinary.graphics.color.BasicColor
 
 -module('PositionWidget').
+-allbinary_package('org.allbinary.game.layer.hud.basic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicHud']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicHud', Function, Arguments).
 
 init_fields(This) ->
-    put({This, position}, 0),
+    allbinary_java:init_field(This, position, 0),
     put({This, positionString}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 
 new(Position, Location, Direction, BasicColor) when is_integer(Position), is_integer(Location), is_integer(Direction) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Position, Location, Direction, BasicColor),
@@ -47,7 +50,9 @@ get(This) ->
 
 set(This, Position) when is_integer(Position) ->
         put({This, position}, Position),
-        put({This, positionString}, 'PositionWidget':toString((get({This, '$class'})):get(This))).
+        put({This, positionString}, 'PositionWidget':toString((get({This, '$class'})):get(This)));
+set(This, Argument1) ->
+    'BasicHud':set(This, Argument1).
 
 paint(This, Graphics) ->
         'BasicHud':paintString(This, Graphics, get({This, positionString})).
@@ -71,5 +76,7 @@ toString(Position) when is_integer(Position) ->
         end
         end
         end,
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (get({StringBuffer, '$class'})):toString(StringBuffer);
+toString(Argument1) ->
+    'BasicHud':toString(Argument1).
 

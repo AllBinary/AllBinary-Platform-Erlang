@@ -19,16 +19,18 @@
 % import org.allbinary.logic.util.event.EventStrings
 
 -module('GameAdStateBase').
+-allbinary_package('org.allbinary.business.advertisement').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, adConfigurationP}, undefined),
+    allbinary_java:init_field(This, adConfigurationP, undefined),
     put({This, advertisementsP}, 'Advertisements':new()),
-    put({This, okayToShowAdsP}, false),
+    allbinary_java:init_field(This, okayToShowAdsP, false),
     ok.
 
 
 new(AdConfiguration) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AdConfiguration),

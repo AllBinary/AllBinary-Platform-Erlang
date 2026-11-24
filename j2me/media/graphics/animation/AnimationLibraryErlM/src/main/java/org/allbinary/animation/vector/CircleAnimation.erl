@@ -19,20 +19,24 @@
 % import org.allbinary.math.AngleFactory
 
 -module('CircleAnimation').
+-allbinary_package('org.allbinary.animation.vector').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ColorCompositeInterface
+-allbinary_super(['Animation']).
+-allbinary_implements(['ColorCompositeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Animation', Function, Arguments).
 
 init_fields(This) ->
     put({This, 'TOTAL_ANGLE'}, trunc(get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}))),
-    put({This, width}, 0),
-    put({This, height}, 0),
+    allbinary_java:init_field(This, width, 0),
+    allbinary_java:init_field(This, height, 0),
     ok.
 
 
 new(Width, Height, BasicColor) when is_integer(Width), is_integer(Height) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Width, Height, BasicColor),
@@ -50,7 +54,9 @@ nextFrame(This) ->
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP3(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This), (get({This, '$class'})):getColor(This)),
-        (get({Graphics, '$class'})):drawArc(Graphics, X, Y, get({This, width}), get({This, height}), 0, get({This, 'TOTAL_ANGLE'})).
+        (get({Graphics, '$class'})):drawArc(Graphics, X, Y, get({This, width}), get({This, height}), 0, get({This, 'TOTAL_ANGLE'}));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'Animation':paintXY(This, Argument1, Argument2, Argument3).
 
 getBasicColorP(This) ->
         'Animation':getBasicColorP(This).

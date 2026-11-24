@@ -22,8 +22,8 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('InitInfo').
+-allbinary_package('org.allbinary.business.init').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'InitInfo':new()),
@@ -41,9 +41,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'InitInfo', instance}).
+        get(allbinary_java:static_key('InitInfo', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -57,21 +58,21 @@ new() ->
 set(This) ->
         try
             InitInfoEntity = 'InitInfoEntity':new(),
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) of
+            case (fun(Target_N66284) -> (get({Target_N66284, '$class'})):contains(Target_N66284, get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':put("created entity", "InitInfo", "set()");
                 false -> ok
             end,
             case (not (get({InitInfoEntity, '$class'})):is(InitInfoEntity)) of
                 true ->
-                case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) of
+                case (fun(Target_N66534) -> (get({Target_N66534, '$class'})):contains(Target_N66534, get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     'PreLogUtil':put("adding", "InitInfo", "set()");
                     false -> ok
                 end,
                 (get({InitInfoEntity, '$class'})):add(InitInfoEntity);
                 false ->
-                case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) of
+                case (fun(Target_N66410) -> (get({Target_N66410, '$class'})):contains(Target_N66410, get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     'PreLogUtil':put("update", "InitInfo", "set()");
                     false -> ok
@@ -80,7 +81,7 @@ set(This) ->
             end,
             put({This, hasRead}, false)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
+            case (fun(Target_N66690) -> (get({Target_N66690, '$class'})):contains(Target_N66690, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE("error", "InitInfo", "set()", E);
                 false -> ok
@@ -93,7 +94,7 @@ set(This, HashMap) ->
             put({This, mainPath}, 'AbPath':new((get({HashMap, '$class'})):get(HashMap, get({This, 'MAINPATH'})), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
             put({This, testHtmlPath}, 'AbPath':new((get({HashMap, '$class'})):get(HashMap, get({This, 'TESTHTMLPATH'})), get({'StringUtil':getInstance(), 'EMPTY_STRING'})))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
+            case (fun(Target_N67145) -> (get({Target_N67145, '$class'})):contains(Target_N67145, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE("error", "InitInfo", "set()", E);
                 false -> ok
@@ -102,24 +103,27 @@ set(This, HashMap) ->
 
 get(This) ->
         try
+        try
             put({This, testing}, undefined),
             put({This, mainPath}, undefined),
             put({This, testHtmlPath}, undefined),
             InitInfoEntity = 'InitInfoEntity':new(),
             (get({InitInfoEntity, '$class'})):get(InitInfoEntity)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
+            case (fun(Target_N67469) -> (get({Target_N67469, '$class'})):contains(Target_N67469, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE("error", "InitInfo", "set()", E);
                 false -> ok
             end,
-            ok
-        end.
+            throw({'$return', ok})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setHasRead(This, Value) when is_boolean(Value) ->
         put({This, hasRead}, Value).
 
 updateIfNeeded(This) ->
+        try
         try
             case (not get({This, hasRead})) of
                 true ->
@@ -128,26 +132,29 @@ updateIfNeeded(This) ->
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
+            case (fun(Target_N67787) -> (get({Target_N67787, '$class'})):contains(Target_N67787, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE("error", "InitInfo", "updateIfNeeded()", E);
                 false -> ok
             end,
-            ok
-        end.
+            throw({'$return', ok})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isTesting(This) ->
         try
+        try
             (get({This, '$class'})):updateIfNeeded(This),
-            (fun(Target_N67969) -> (get({Target_N67969, '$class'})):getFromString(Target_N67969, get({This, testing})) end)('BooleanUtil':getInstance())
+            throw({'$return', (fun(Target_N67969) -> (get({Target_N67969, '$class'})):getFromString(Target_N67969, get({This, testing})) end)('BooleanUtil':getInstance())})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
+            case (fun(Target_N68023) -> (get({Target_N68023, '$class'})):contains(Target_N68023, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE("error", "InitInfo", "updateIfNeeded()", E);
                 false -> ok
             end,
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getTesting(This) ->
         (get({This, '$class'})):updateIfNeeded(This),

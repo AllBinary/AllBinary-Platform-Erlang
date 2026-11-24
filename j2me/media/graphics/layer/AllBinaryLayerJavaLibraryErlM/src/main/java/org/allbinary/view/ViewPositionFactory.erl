@@ -14,13 +14,16 @@
 % package org.allbinary.view
 
 -module('ViewPositionFactory').
+-allbinary_package('org.allbinary.view').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ViewPositionFactoryInterface
+-allbinary_implements(['ViewPositionFactoryInterface']).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

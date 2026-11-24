@@ -5,8 +5,9 @@
 % import org.allbinary.util.BasicArrayListS
 
 -module('BasicGeographicMapExtractedPathCacheFactory').
+-allbinary_package('org.allbinary.media.graphics.geography.pathfinding').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BaseBasicArrayListCache']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseBasicArrayListCache', Function, Arguments).
@@ -16,15 +17,16 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, maxConcurrentPaths}, 0),
-    put({This, maxPaths}, 0),
+    allbinary_java:init_field(This, maxConcurrentPaths, 0),
+    allbinary_java:init_field(This, maxPaths, 0),
     ok.
 
 
 getInstance() ->
-        get({'BasicGeographicMapExtractedPathCacheFactory', instance}).
+        get(allbinary_java:static_key('BasicGeographicMapExtractedPathCacheFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -44,7 +46,9 @@ init(This, MaxConcurrentPaths, MaxPaths) when is_integer(MaxConcurrentPaths), is
             put({This, maxConcurrentPaths}, MaxConcurrentPaths);
             false -> ok
         end,
-        put({This, maxPaths}, MaxPaths).
+        put({This, maxPaths}, MaxPaths);
+init(This, Argument1, Argument2) ->
+    'BaseBasicArrayListCache':init(This, Argument1, Argument2).
 
 getPath(This) ->
         try

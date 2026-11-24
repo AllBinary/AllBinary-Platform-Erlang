@@ -46,7 +46,9 @@
 % import org.allbinary.string.CommonLabels
 
 -module('RTSPlayerGameInput').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['PlayerGameInput']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PlayerGameInput', Function, Arguments).
@@ -54,20 +56,21 @@
 init_fields(This) ->
     put({This, inputProcessorArray}, array:new(get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})),
     put({This, removeInputProcessorArray}, array:new(get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})),
-    put({This, inputList}, undefined),
+    allbinary_java:init_field(This, inputList, undefined),
     put({This, isSingleKeyProcessing}, ((fun(Target_N66829) -> (get({Target_N66829, '$class'})):isFeature(Target_N66829, get({'InputFeatureFactory':getInstance(), 'SINGLE_KEY_REPEAT_PRESS'})) end)('Features':getInstance()) orelse (fun(Target_N66880) -> (get({Target_N66880, '$class'})):isFeature(Target_N66880, get({'InputFeatureFactory':getInstance(), 'SINGLE_KEY_PRESS'})) end)('Features':getInstance()))),
-    put({This, gameCanvas}, undefined),
+    allbinary_java:init_field(This, gameCanvas, undefined),
     put({This, motionGestureInputList}, 'BasicArrayListD':new()),
-    put({This, scrollPlayerGameInput}, undefined),
-    put({This, selectedRTSLayerPlayerGameInput}, undefined),
-    put({This, towerInfoPaintable}, undefined),
-    put({This, rtsPlayerLayerInterface}, undefined),
-    put({This, layerPositionFinderInterface}, undefined),
+    allbinary_java:init_field(This, scrollPlayerGameInput, undefined),
+    allbinary_java:init_field(This, selectedRTSLayerPlayerGameInput, undefined),
+    allbinary_java:init_field(This, towerInfoPaintable, undefined),
+    allbinary_java:init_field(This, rtsPlayerLayerInterface, undefined),
+    allbinary_java:init_field(This, layerPositionFinderInterface, undefined),
     put({This, selectedRtsFormInput}, 'NullRTSFormInputFactory':getInstance()),
     ok.
 
 
 new(GameCanvas, InputList, PlayerInputId, TowerInfoPaintable, RtsPlayerLayerInterface, LayerPositionFinderInterface, SelectRTSLayerVisitorFactoryInterface) when is_integer(PlayerInputId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameCanvas, InputList, PlayerInputId, TowerInfoPaintable, RtsPlayerLayerInterface, LayerPositionFinderInterface, SelectRTSLayerVisitorFactoryInterface),
@@ -82,7 +85,7 @@ new(GameCanvas, InputList, PlayerInputId, TowerInfoPaintable, RtsPlayerLayerInte
         put({This, towerInfoPaintable}, TowerInfoPaintable),
         put({This, rtsPlayerLayerInterface}, RtsPlayerLayerInterface),
         put({This, selectedRTSLayerPlayerGameInput}, 'SelectedRTSLayersPlayerGameInput':new((get({This, '$class'})):getRTSLayerInfoPaintable(This), (get({This, '$class'})):getRtsPlayerLayerInterface(This), get({This, inputList}), PlayerInputId, SelectRTSLayerVisitorFactoryInterface)),
-        case (get({This, rtsPlayerLayerInterface}) =/= get({'NullRTSLayer', 'NULL_RTS_LAYER'})) of
+        case (get({This, rtsPlayerLayerInterface}) =/= get(allbinary_java:static_key('NullRTSLayer', 'NULL_RTS_LAYER'))) of
             true ->
             (get({This, '$class'})):setSelectedRtsFormInput(This, (get({get({This, rtsPlayerLayerInterface}), '$class'})):getRTSFormInput(get({This, rtsPlayerLayerInterface})));
             false -> ok
@@ -111,24 +114,24 @@ onDisplayChangeEvent(This, DisplayChangeEvent) ->
 
 % throws Exception
 left(This) ->
-        (fun(Target_N68383) -> (get({Target_N68383, '$class'})):processInputKey(Target_N68383, get({'Canvas', 'LEFT'})) end)((get({get({This, rtsPlayerLayerInterface}), '$class'})):getCurrentScrollSelectionForm(get({This, rtsPlayerLayerInterface}))).
+        (fun(Target_N68383) -> (get({Target_N68383, '$class'})):processInputKey(Target_N68383, get(allbinary_java:static_key('Canvas', 'LEFT'))) end)((get({get({This, rtsPlayerLayerInterface}), '$class'})):getCurrentScrollSelectionForm(get({This, rtsPlayerLayerInterface}))).
 
 % throws Exception
 right(This) ->
-        (fun(Target_N68469) -> (get({Target_N68469, '$class'})):processInputKey(Target_N68469, get({'Canvas', 'RIGHT'})) end)((get({get({This, rtsPlayerLayerInterface}), '$class'})):getCurrentScrollSelectionForm(get({This, rtsPlayerLayerInterface}))).
+        (fun(Target_N68469) -> (get({Target_N68469, '$class'})):processInputKey(Target_N68469, get(allbinary_java:static_key('Canvas', 'RIGHT'))) end)((get({get({This, rtsPlayerLayerInterface}), '$class'})):getCurrentScrollSelectionForm(get({This, rtsPlayerLayerInterface}))).
 
 initInputProcessors(This) ->
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'LEFT'}), 'RTSPlayerLeftGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'KEY_NUM0'}), array:get(get({'Canvas', 'LEFT'}), get({This, inputProcessorArray})), get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'RIGHT'}), 'RTSPlayerRightGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'KEY_POUND'}), array:get(get({'Canvas', 'RIGHT'}), get({This, inputProcessorArray})), get({This, inputProcessorArray}))),
-        put({This, removeInputProcessorArray}, array:set(get({'Canvas', 'KEY_NUM1'}), 'RTSPlayerFireGameInputProcessor':new(This), get({This, removeInputProcessorArray}))),
-        put({This, removeInputProcessorArray}, array:set(get({'Canvas', 'KEY_NUM3'}), array:get(get({'Canvas', 'KEY_NUM1'}), get({This, removeInputProcessorArray})), get({This, removeInputProcessorArray}))),
-        put({This, removeInputProcessorArray}, array:set(get({'Canvas', 'KEY_NUM3'}), array:get(get({'Canvas', 'KEY_NUM1'}), get({This, removeInputProcessorArray})), get({This, removeInputProcessorArray}))),
-        put({This, removeInputProcessorArray}, array:set(get({'Canvas', 'LEFT'}), array:get(get({'Canvas', 'KEY_NUM1'}), get({This, removeInputProcessorArray})), get({This, removeInputProcessorArray}))),
-        put({This, removeInputProcessorArray}, array:set(get({'Canvas', 'RIGHT'}), array:get(get({'Canvas', 'KEY_NUM1'}), get({This, removeInputProcessorArray})), get({This, removeInputProcessorArray}))),
-        put({This, removeInputProcessorArray}, array:set(get({'Canvas', 'KEY_NUM0'}), array:get(get({'Canvas', 'KEY_NUM1'}), get({This, removeInputProcessorArray})), get({This, removeInputProcessorArray}))),
-        put({This, removeInputProcessorArray}, array:set(get({'Canvas', 'KEY_POUND'}), array:get(get({'Canvas', 'KEY_NUM1'}), get({This, removeInputProcessorArray})), get({This, removeInputProcessorArray}))),
+        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'LEFT')), 'RTSPlayerLeftGameInputProcessor':new(This), get({This, inputProcessorArray}))),
+        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_NUM0')), array:get(get(allbinary_java:static_key('Canvas', 'LEFT')), get({This, inputProcessorArray})), get({This, inputProcessorArray}))),
+        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'RIGHT')), 'RTSPlayerRightGameInputProcessor':new(This), get({This, inputProcessorArray}))),
+        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_POUND')), array:get(get(allbinary_java:static_key('Canvas', 'RIGHT')), get({This, inputProcessorArray})), get({This, inputProcessorArray}))),
+        put({This, removeInputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_NUM1')), 'RTSPlayerFireGameInputProcessor':new(This), get({This, removeInputProcessorArray}))),
+        put({This, removeInputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_NUM3')), array:get(get(allbinary_java:static_key('Canvas', 'KEY_NUM1')), get({This, removeInputProcessorArray})), get({This, removeInputProcessorArray}))),
+        put({This, removeInputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_NUM3')), array:get(get(allbinary_java:static_key('Canvas', 'KEY_NUM1')), get({This, removeInputProcessorArray})), get({This, removeInputProcessorArray}))),
+        put({This, removeInputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'LEFT')), array:get(get(allbinary_java:static_key('Canvas', 'KEY_NUM1')), get({This, removeInputProcessorArray})), get({This, removeInputProcessorArray}))),
+        put({This, removeInputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'RIGHT')), array:get(get(allbinary_java:static_key('Canvas', 'KEY_NUM1')), get({This, removeInputProcessorArray})), get({This, removeInputProcessorArray}))),
+        put({This, removeInputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_NUM0')), array:get(get(allbinary_java:static_key('Canvas', 'KEY_NUM1')), get({This, removeInputProcessorArray})), get({This, removeInputProcessorArray}))),
+        put({This, removeInputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_POUND')), array:get(get(allbinary_java:static_key('Canvas', 'KEY_NUM1')), get({This, removeInputProcessorArray})), get({This, removeInputProcessorArray}))),
         'GameInputProcessorUtil':init(get({This, inputProcessorArray})),
         'GameInputProcessorUtil':init(get({This, removeInputProcessorArray})).
 
@@ -169,11 +172,11 @@ select(This, MotionGestureEvent) ->
         X = ((get({Point, '$class'})):getX(Point) + (get({AllBinaryTiledLayer, '$class'})):getXP(AllBinaryTiledLayer)),
         Y = ((get({Point, '$class'})):getY(Point) + (get({AllBinaryTiledLayer, '$class'})):getYP(AllBinaryTiledLayer)),
         put({local, geographicMapCellPosition}, (get({GeographicMapInterface, '$class'})):getCellPositionAtXYNoThrow(GeographicMapInterface, X, Y)),
-        case (get({local, geographicMapCellPosition}) =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
+        case (get({local, geographicMapCellPosition}) =/= get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) of
             true ->
             (fun(Target_N70825) -> (get({Target_N70825, '$class'})):add(Target_N70825, 'SelectSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance()),
             put({local, layer}, (get({get({This, layerPositionFinderInterface}), '$class'})):getLayerInterface(get({This, layerPositionFinderInterface}), get({local, geographicMapCellPosition}))),
-            case (get({local, layer}) =:= get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'})) of
+            case (get({local, layer}) =:= get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))) of
                 true ->
                 put({local, layer}, 'CollidableDestroyableDamageableLayer':getNullInstance());
                 false ->
@@ -208,7 +211,7 @@ paint(This, Graphics) ->
                 (get({Graphics, '$class'})):drawRect(Graphics, ((get({RtsLayer, '$class'})):getXP(RtsLayer) - (get({AllBinaryTiledLayer, '$class'})):getXP(AllBinaryTiledLayer)), ((get({RtsLayer, '$class'})):getYP(RtsLayer) - (get({AllBinaryTiledLayer, '$class'})):getYP(AllBinaryTiledLayer)), get({local, width}), get({local, height}))
             end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1));
             false ->
-            case (GeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
+            case (GeographicMapCellPosition =/= get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) of
             true ->
             Point = (get({GeographicMapCellPosition, '$class'})):getPoint(GeographicMapCellPosition),
             put({local, width}, (get({AllBinaryTiledLayer, '$class'})):getCellWidth(AllBinaryTiledLayer)),

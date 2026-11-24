@@ -17,13 +17,16 @@
 % import org.allbinary.layer.AllBinaryLayerManager
 
 -module('SpecialGameInput').
+-allbinary_package('org.allbinary.game.layer.special').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements SpecialGameInputInterface
+-allbinary_implements(['SpecialGameInputInterface']).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

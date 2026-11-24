@@ -14,19 +14,23 @@
 % package org.allbinary.logic.communication.smtp.info
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('EmailInfo').
+-allbinary_package('org.allbinary.logic.communication.smtp.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicEmailInfo}, undefined),
-    put({This, htmlAttachment}, undefined),
-    put({This, contentBase}, undefined),
+    allbinary_java:init_field(This, basicEmailInfo, undefined),
+    allbinary_java:init_field(This, htmlAttachment, undefined),
+    allbinary_java:init_field(This, contentBase, undefined),
     ok.
 
 
 new(BasicEmailInfo) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasicEmailInfo),
@@ -34,7 +38,7 @@ new(BasicEmailInfo) ->
 
 '$init'(This, BasicEmailInfo) ->
     init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
+        case (fun(Target_N65894) -> (get({Target_N65894, '$class'})):contains(Target_N65894, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             CommonStrings = 'CommonStrings':getInstance(),
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, get({CommonStrings, 'CONSTRUCTOR'}));
@@ -43,6 +47,7 @@ new(BasicEmailInfo) ->
         (get({This, '$class'})):init(This, BasicEmailInfo, undefined, undefined).
 
 new(BasicEmailInfo, HtmlAttachment, ContentBase) when (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasicEmailInfo, HtmlAttachment, ContentBase),
@@ -50,7 +55,7 @@ new(BasicEmailInfo, HtmlAttachment, ContentBase) when (is_list(HtmlAttachment) o
 
 '$init'(This, BasicEmailInfo, HtmlAttachment, ContentBase) when (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined) ->
     init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
+        case (fun(Target_N66152) -> (get({Target_N66152, '$class'})):contains(Target_N66152, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             CommonStrings = 'CommonStrings':getInstance(),
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, get({CommonStrings, 'CONSTRUCTOR'}));
@@ -73,5 +78,5 @@ getContentBase(This) ->
         get({This, contentBase}).
 
 toString(This) ->
-        lists:concat(["Email Info: \n ", (fun(Target_N66884) -> (get({Target_N66884, '$class'})):toString(Target_N66884) end)((get({This, '$class'})):getBasicEmailInfo(This))]).
+        allbinary_java:string_concat(["Email Info: \n ", (fun(Target_N66750) -> (get({Target_N66750, '$class'})):toString(Target_N66750) end)((get({This, '$class'})):getBasicEmailInfo(This))]).
 

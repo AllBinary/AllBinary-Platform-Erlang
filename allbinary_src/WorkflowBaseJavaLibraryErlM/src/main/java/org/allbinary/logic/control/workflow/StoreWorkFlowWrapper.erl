@@ -15,9 +15,13 @@
 % import java.lang.reflect.Method
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('StoreWorkFlowWrapper').
+-allbinary_package('org.allbinary.logic.control.workflow').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['WorkFlowWrapper']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('WorkFlowWrapper', Function, Arguments).
@@ -28,6 +32,7 @@ init_fields(This) ->
 
 
 new(AnyType) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType),
@@ -40,18 +45,20 @@ new(AnyType) ->
 % throws Exception
 getStoreName(This) ->
         try
+        try
             HelperClass = get({(get({This, '$class'})):getWorkFlowObject(This), '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, "getStoreName", undefined),
+            Method = 'Class':getMethod(HelperClass, "getStoreName", undefined),
             Result = (get({Method, '$class'})):invoke(Method, (get({This, '$class'})):getWorkFlowObject(This), undefined),
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Reflection Exception",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N66127) -> (get({Target_N66127, '$class'})):contains(Target_N66127, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "getStoreName()", E);
                 false -> ok
             end,
             erlang:error({'Exception', Error})
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

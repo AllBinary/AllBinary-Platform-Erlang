@@ -33,10 +33,15 @@
 % import org.allbinary.logic.communication.sql.AbSqlBean
 % import org.allbinary.logic.control.crypt.SuperCrypt
 % import org.allbinary.logic.string.StringMaker
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('PaymentGatewayEntity').
+-allbinary_package('org.allbinary.data.tables.user.commerce.money.payment.gateway').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements PaymentGatewayEntityInterface
+-allbinary_super(['AbSqlBean']).
+-allbinary_implements(['PaymentGatewayEntityInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbSqlBean', Function, Arguments).
@@ -48,6 +53,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -57,7 +63,7 @@ new() ->
         'AbSqlBean':'$init'(This, 'UserDbInitInfo':new()),
         init_fields(This),
         (get({This, '$class'})):setTableName(This, get({This, tableName})),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+        case (fun(Target_N66628) -> (get({Target_N66628, '$class'})):contains(Target_N66628, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'CONSTRUCTOR'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
             false -> ok
@@ -65,26 +71,26 @@ new() ->
 
 add(This, PaymentGatewayInterface) ->
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66791) -> (get({Target_N66791, '$class'})):contains(Target_N66791, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "add");
                 false -> ok
             end,
             Vector = 'BasicArrayListD':new(),
-            (get({Vector, '$class'})):add(Vector, (fun(Target_N67095) -> (get({Target_N67095, '$class'})):getNext(Target_N67095) end)('PaymentGatewayIdGenerator':new())),
-            (get({Vector, '$class'})):addAllList(Vector, (fun(Target_N67138) -> (get({Target_N67138, '$class'})):toVector(Target_N67138) end)('PaymentGatewayEncryptedMapping':new(PaymentGatewayInterface))),
-            Calendar = 'Calendar':getInstance(),
-            Time = allbinary_java:to_string((fun(Target_N67243) -> (get({Target_N67243, '$class'})):toString(Target_N67243) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+            (get({Vector, '$class'})):add(Vector, (fun(Target_N66961) -> (get({Target_N66961, '$class'})):getNext(Target_N66961) end)('PaymentGatewayIdGenerator':new())),
+            (get({Vector, '$class'})):addAllList(Vector, (fun(Target_N67004) -> (get({Target_N67004, '$class'})):toVector(Target_N67004) end)('PaymentGatewayEncryptedMapping':new(PaymentGatewayInterface))),
+            Calendar = 'JavaCalendar':getInstance(),
+            Time = allbinary_java:to_string((fun(Target_N67109) -> (get({Target_N67109, '$class'})):toString(Target_N67109) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
             (get({Vector, '$class'})):add(Vector, Time),
             (get({Vector, '$class'})):add(Vector, Time),
             'AbSqlBean':insert(This, Vector),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N67257) -> (get({Target_N67257, '$class'})):contains(Target_N67257, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, "add");
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N67383) -> (get({Target_N67383, '$class'})):contains(Target_N67383, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "add", E);
                 false -> ok
@@ -93,26 +99,26 @@ add(This, PaymentGatewayInterface) ->
 
 update(This, PaymentGatewayInterface) ->
         try
-            Calendar = 'Calendar':getInstance(),
-            Time = allbinary_java:to_string((fun(Target_N68002) -> (get({Target_N68002, '$class'})):toString(Target_N68002) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+            Calendar = 'JavaCalendar':getInstance(),
+            Time = allbinary_java:to_string((fun(Target_N67644) -> (get({Target_N67644, '$class'})):toString(Target_N67644) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
             (get({PaymentGatewayInterface, '$class'})):setLastModified(PaymentGatewayInterface, Time),
-            WhereKeyValuePairs = (fun(Target_N68101) -> (get({Target_N68101, '$class'})):createHashMap(Target_N68101) end)('StdUtil':getInstance()),
-            (get({WhereKeyValuePairs, '$class'})):put(WhereKeyValuePairs, (fun(Target_N68161) -> (get({Target_N68161, '$class'})):toString(Target_N68161) end)(get({'StoreFrontData':getInstance(), 'NAME'})), (get({PaymentGatewayInterface, '$class'})):getStoreName(PaymentGatewayInterface)),
-            (get({WhereKeyValuePairs, '$class'})):put(WhereKeyValuePairs, (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'})), (get({PaymentGatewayInterface, '$class'})):getName(PaymentGatewayInterface)),
+            WhereKeyValuePairs = (fun(Target_N67743) -> (get({Target_N67743, '$class'})):createHashMap(Target_N67743) end)('StdUtil':getInstance()),
+            (get({WhereKeyValuePairs, '$class'})):put(WhereKeyValuePairs, (fun(Target_N67803) -> (get({Target_N67803, '$class'})):toString(Target_N67803) end)(get({'StoreFrontData':getInstance(), 'NAME'})), (get({PaymentGatewayInterface, '$class'})):getStoreName(PaymentGatewayInterface)),
+            (get({WhereKeyValuePairs, '$class'})):put(WhereKeyValuePairs, (fun(Target_N67874) -> (get({Target_N67874, '$class'})):toString(Target_N67874) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))), (get({PaymentGatewayInterface, '$class'})):getName(PaymentGatewayInterface)),
             case ((get({WhereKeyValuePairs, '$class'})):get(WhereKeyValuePairs, get({'EntryData':getInstance(), 'TIMECREATED'})) =/= undefined) of
                 true ->
                 erlang:error({'Exception', "Don't update TimeCreated for update"});
                 false -> ok
             end,
-            UpdateHashMap = (fun(Target_N68371) -> (get({Target_N68371, '$class'})):toHashMap(Target_N68371) end)('PaymentGatewayEncryptedMapping':new(PaymentGatewayInterface)),
+            UpdateHashMap = (fun(Target_N68013) -> (get({Target_N68013, '$class'})):toHashMap(Target_N68013) end)('PaymentGatewayEncryptedMapping':new(PaymentGatewayInterface)),
             'AbSqlBean':updateWhere(This, WhereKeyValuePairs, UpdateHashMap),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N68097) -> (get({Target_N68097, '$class'})):contains(Target_N68097, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, "update");
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N68223) -> (get({Target_N68223, '$class'})):contains(Target_N68223, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "update", E);
                 false -> ok
@@ -122,71 +128,73 @@ update(This, PaymentGatewayInterface) ->
 getPaymentGatewayInterface(This, StoreName, PaymentType) when (is_list(StoreName) orelse StoreName =:= undefined) ->
         try
         try
-            put({local, paymentGatewayHashMap}, (fun(Target_N69010) -> (get({Target_N69010, '$class'})):createHashMap(Target_N69010) end)('StdUtil':getInstance())),
-            WhereKeyAndValue = (fun(Target_N69061) -> (get({Target_N69061, '$class'})):createHashMap(Target_N69061) end)('StdUtil':getInstance()),
-            (get({WhereKeyAndValue, '$class'})):put(WhereKeyAndValue, (fun(Target_N69121) -> (get({Target_N69121, '$class'})):toString(Target_N69121) end)(get({'StoreFrontData':getInstance(), 'NAME'})), StoreName),
-            (get({WhereKeyAndValue, '$class'})):put(WhereKeyAndValue, (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'})), (get({PaymentType, '$class'})):getName(PaymentType)),
+            put({local, paymentGatewayHashMap}, (fun(Target_N68428) -> (get({Target_N68428, '$class'})):createHashMap(Target_N68428) end)('StdUtil':getInstance())),
+            WhereKeyAndValue = (fun(Target_N68479) -> (get({Target_N68479, '$class'})):createHashMap(Target_N68479) end)('StdUtil':getInstance()),
+            (get({WhereKeyAndValue, '$class'})):put(WhereKeyAndValue, (fun(Target_N68539) -> (get({Target_N68539, '$class'})):toString(Target_N68539) end)(get({'StoreFrontData':getInstance(), 'NAME'})), StoreName),
+            (get({WhereKeyAndValue, '$class'})):put(WhereKeyAndValue, (fun(Target_N68602) -> (get({Target_N68602, '$class'})):toString(Target_N68602) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))), (get({PaymentType, '$class'})):getName(PaymentType)),
             put({local, paymentGatewayHashMap}, 'AbSqlBean':getRow(This, WhereKeyAndValue)),
             case (get({local, paymentGatewayHashMap}) =/= undefined) of
                 true ->
-                UserName = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (get({get({'UserData', 'USERNAME'}), '$class'})):toString(get({'UserData', 'USERNAME'}))),
-                Password = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (get({get({'UserData', 'PASSWORD'}), '$class'})):toString(get({'UserData', 'PASSWORD'}))),
-                Special1 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL1'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL1'}))),
-                Special2 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL2'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL2'}))),
-                Special3 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL3'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL3'}))),
-                Special4 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL4'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL4'}))),
-                Special5 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL5'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL5'}))),
-                Special6 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL6'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL6'}))),
-                Special7 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL7'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL7'}))),
-                Special8 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL8'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL8'}))),
-                Special9 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL9'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL9'}))),
-                SuperCrypt = 'SuperCrypt':new(get({'PaymentGatewayData', 'CRYPTNUM'})),
-                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (get({get({'UserData', 'USERNAME'}), '$class'})):toString(get({'UserData', 'USERNAME'})), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, UserName)),
-                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (get({get({'UserData', 'PASSWORD'}), '$class'})):toString(get({'UserData', 'PASSWORD'})), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Password)),
-                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL1'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL1'})), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special1)),
-                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL2'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL2'})), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special2)),
-                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL3'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL3'})), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special3)),
-                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL4'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL4'})), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special4)),
-                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL5'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL5'})), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special5)),
-                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL6'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL6'})), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special6)),
-                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL7'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL7'})), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special7)),
-                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL8'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL8'})), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special8)),
-                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (get({get({'PaymentGatewayData', 'SPECIAL9'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL9'})), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special9)),
-                PaymentGatewayInterface = (fun(Target_N71117) -> (get({Target_N71117, '$class'})):getInstance(Target_N71117, get({local, paymentGatewayHashMap})) end)('PaymentGatewayInterfaceFactory':new()),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+                UserName = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (fun(Target_N68781) -> (get({Target_N68781, '$class'})):toString(Target_N68781) end)(get(allbinary_java:static_key('UserData', 'USERNAME')))),
+                Password = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (fun(Target_N68863) -> (get({Target_N68863, '$class'})):toString(Target_N68863) end)(get(allbinary_java:static_key('UserData', 'PASSWORD')))),
+                Special1 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (fun(Target_N68945) -> (get({Target_N68945, '$class'})):toString(Target_N68945) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL1')))),
+                Special2 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (fun(Target_N69027) -> (get({Target_N69027, '$class'})):toString(Target_N69027) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL2')))),
+                Special3 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (fun(Target_N69109) -> (get({Target_N69109, '$class'})):toString(Target_N69109) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL3')))),
+                Special4 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (fun(Target_N69191) -> (get({Target_N69191, '$class'})):toString(Target_N69191) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL4')))),
+                Special5 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (fun(Target_N69273) -> (get({Target_N69273, '$class'})):toString(Target_N69273) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL5')))),
+                Special6 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (fun(Target_N69355) -> (get({Target_N69355, '$class'})):toString(Target_N69355) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL6')))),
+                Special7 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (fun(Target_N69437) -> (get({Target_N69437, '$class'})):toString(Target_N69437) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL7')))),
+                Special8 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (fun(Target_N69519) -> (get({Target_N69519, '$class'})):toString(Target_N69519) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL8')))),
+                Special9 = (get({get({local, paymentGatewayHashMap}), '$class'})):get(get({local, paymentGatewayHashMap}), (fun(Target_N69601) -> (get({Target_N69601, '$class'})):toString(Target_N69601) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL9')))),
+                SuperCrypt = 'SuperCrypt':new(get(allbinary_java:static_key('PaymentGatewayData', 'CRYPTNUM'))),
+                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (fun(Target_N69730) -> (get({Target_N69730, '$class'})):toString(Target_N69730) end)(get(allbinary_java:static_key('UserData', 'USERNAME'))), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, UserName)),
+                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (fun(Target_N69804) -> (get({Target_N69804, '$class'})):toString(Target_N69804) end)(get(allbinary_java:static_key('UserData', 'PASSWORD'))), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Password)),
+                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (fun(Target_N69878) -> (get({Target_N69878, '$class'})):toString(Target_N69878) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL1'))), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special1)),
+                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (fun(Target_N69952) -> (get({Target_N69952, '$class'})):toString(Target_N69952) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL2'))), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special2)),
+                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (fun(Target_N70026) -> (get({Target_N70026, '$class'})):toString(Target_N70026) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL3'))), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special3)),
+                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (fun(Target_N70100) -> (get({Target_N70100, '$class'})):toString(Target_N70100) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL4'))), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special4)),
+                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (fun(Target_N70174) -> (get({Target_N70174, '$class'})):toString(Target_N70174) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL5'))), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special5)),
+                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (fun(Target_N70248) -> (get({Target_N70248, '$class'})):toString(Target_N70248) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL6'))), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special6)),
+                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (fun(Target_N70322) -> (get({Target_N70322, '$class'})):toString(Target_N70322) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL7'))), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special7)),
+                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (fun(Target_N70396) -> (get({Target_N70396, '$class'})):toString(Target_N70396) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL8'))), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special8)),
+                (get({get({local, paymentGatewayHashMap}), '$class'})):put(get({local, paymentGatewayHashMap}), (fun(Target_N70470) -> (get({Target_N70470, '$class'})):toString(Target_N70470) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL9'))), (get({SuperCrypt, '$class'})):decrypt(SuperCrypt, Special9)),
+                PaymentGatewayInterface = (fun(Target_N70535) -> (get({Target_N70535, '$class'})):getInstance(Target_N70535, get({local, paymentGatewayHashMap})) end)('PaymentGatewayInterfaceFactory':new()),
+                case (fun(Target_N70585) -> (get({Target_N70585, '$class'})):contains(Target_N70585, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, "getPaymentGatewayInterface()");
                     false -> ok
                 end,
                 throw({'$return', PaymentGatewayInterface});
                 false ->
-                throw({'$return', (fun(Target_N69293) -> (get({Target_N69293, '$class'})):getInstance(Target_N69293, PaymentType) end)('PaymentGatewayInterfaceFactory':new())})
+                throw({'$return', (fun(Target_N68711) -> (get({Target_N68711, '$class'})):getInstance(Target_N68711, PaymentType) end)('PaymentGatewayInterfaceFactory':new())})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N70726) -> (get({Target_N70726, '$class'})):contains(Target_N70726, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["Command Failed for paymentType: ", (get({PaymentType, '$class'})):getName(PaymentType)]), This, "getPaymentGatewayInterface", E);
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat(["Command Failed for paymentType: ", (get({PaymentType, '$class'})):getName(PaymentType)]), This, "getPaymentGatewayInterface", E);
                 false -> ok
             end,
-            undefined
+            throw({'$return', undefined})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getPaymentGatewayInterface(This, Argument1, Argument2) ->
+    'AbSqlBean':getPaymentGatewayInterface(This, Argument1, Argument2).
 
 findPaymentTypeVectorByStore(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
         try
         try
             put({local, paymentGatewayNameVector}, 'BasicArrayListD':new()),
-            put({local, paymentGatewayNameVector}, 'AbSqlBean':getColumnWhere(This, (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'})), (fun(Target_N71851) -> (get({Target_N71851, '$class'})):toString(Target_N71851) end)(get({'StoreFrontData':getInstance(), 'NAME'})), StoreName)),
+            put({local, paymentGatewayNameVector}, 'AbSqlBean':getColumnWhere(This, (fun(Target_N71021) -> (get({Target_N71021, '$class'})):toString(Target_N71021) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))), (fun(Target_N71045) -> (get({Target_N71045, '$class'})):toString(Target_N71045) end)(get({'StoreFrontData':getInstance(), 'NAME'})), StoreName)),
             case (get({local, paymentGatewayNameVector}) =/= undefined) of
                 true ->
                 PaymentGatewayVector = 'BasicArrayListD':new(),
                 Size = (get({get({local, paymentGatewayNameVector}), '$class'})):size(get({local, paymentGatewayNameVector})),
                 lists:foreach(fun(I) ->
                     PaymentTypeString = (get({get({local, paymentGatewayNameVector}), '$class'})):get(get({local, paymentGatewayNameVector}), I),
-                    PaymentType = (fun(Target_N72109) -> (get({Target_N72109, '$class'})):get(Target_N72109, PaymentTypeString) end)('BasicPaymentTypeUtil':getInstance()),
+                    PaymentType = (fun(Target_N71303) -> (get({Target_N71303, '$class'})):get(Target_N71303, PaymentTypeString) end)('BasicPaymentTypeUtil':getInstance()),
                     (get({PaymentGatewayVector, '$class'})):add(PaymentGatewayVector, PaymentType)
                 end, lists:seq(0, Size - 1)),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+                case (fun(Target_N71454) -> (get({Target_N71454, '$class'})):contains(Target_N71454, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, "findPaymentTypeVectorByStore()");
                     false -> ok
@@ -196,111 +204,115 @@ findPaymentTypeVectorByStore(This, StoreName) when (is_list(StoreName) orelse St
                 throw({'$return', 'BasicArrayListD':new()})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N71595) -> (get({Target_N71595, '$class'})):contains(Target_N71595, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "findPaymentTypeVectorByStore", E);
                 false -> ok
             end,
-            undefined
+            throw({'$return', undefined})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+findPaymentTypeVectorByStore(This, Argument1) ->
+    'AbSqlBean':findPaymentTypeVectorByStore(This, Argument1).
 
 remove(This, StoreName, PaymentType) when (is_list(StoreName) orelse StoreName =:= undefined) ->
         try
-            WhereHashMap = (fun(Target_N72842) -> (get({Target_N72842, '$class'})):createHashMap(Target_N72842) end)('StdUtil':getInstance()),
-            (get({WhereHashMap, '$class'})):put(WhereHashMap, (fun(Target_N72902) -> (get({Target_N72902, '$class'})):toString(Target_N72902) end)(get({'StoreFrontData':getInstance(), 'NAME'})), StoreName),
-            (get({WhereHashMap, '$class'})):put(WhereHashMap, (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'})), (get({PaymentType, '$class'})):getName(PaymentType)),
+            WhereHashMap = (fun(Target_N71812) -> (get({Target_N71812, '$class'})):createHashMap(Target_N71812) end)('StdUtil':getInstance()),
+            (get({WhereHashMap, '$class'})):put(WhereHashMap, (fun(Target_N71872) -> (get({Target_N71872, '$class'})):toString(Target_N71872) end)(get({'StoreFrontData':getInstance(), 'NAME'})), StoreName),
+            (get({WhereHashMap, '$class'})):put(WhereHashMap, (fun(Target_N71935) -> (get({Target_N71935, '$class'})):toString(Target_N71935) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))), (get({PaymentType, '$class'})):getName(PaymentType)),
             'AbSqlBean':deleteWhere(This, WhereHashMap),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N72007) -> (get({Target_N72007, '$class'})):contains(Target_N72007, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, "remove");
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N72133) -> (get({Target_N72133, '$class'})):contains(Target_N72133, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "remove", E);
                 false -> ok
             end
-        end.
+        end;
+remove(This, Argument1, Argument2) ->
+    'AbSqlBean':remove(This, Argument1, Argument2).
 
 createTableStatement(This) ->
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({This, tableName})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'START'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'ID'}), '$class'})):toString(get({'PaymentGatewayData', 'ID'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N72513) -> (get({Target_N72513, '$class'})):toString(Target_N72513) end)(get(allbinary_java:static_key('PaymentGatewayData', 'ID')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'EntryData':getInstance(), 'ENABLE'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'StoreFrontData':getInstance(), 'NAME'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N72780) -> (get({Target_N72780, '$class'})):toString(Target_N72780) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'PaymentData', 'METHOD'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('PaymentData', 'METHOD'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'MODE'}), '$class'})):toString(get({'PaymentGatewayData', 'MODE'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N72950) -> (get({Target_N72950, '$class'})):toString(Target_N72950) end)(get(allbinary_java:static_key('PaymentGatewayData', 'MODE')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'TESTPROTOCOL'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTPROTOCOL'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N73039) -> (get({Target_N73039, '$class'})):toString(Target_N73039) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTPROTOCOL')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'TESTSERVER'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTSERVER'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N73132) -> (get({Target_N73132, '$class'})):toString(Target_N73132) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTSERVER')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'TESTPORT'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTPORT'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N73221) -> (get({Target_N73221, '$class'})):toString(Target_N73221) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTPORT')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'TESTPATH'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTPATH'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N73310) -> (get({Target_N73310, '$class'})):toString(Target_N73310) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTPATH')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'SERVERPROTOCOL'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVERPROTOCOL'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N73399) -> (get({Target_N73399, '$class'})):toString(Target_N73399) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPROTOCOL')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'SERVER'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVER'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N73488) -> (get({Target_N73488, '$class'})):toString(Target_N73488) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVER')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'SERVERPORT'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVERPORT'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N73577) -> (get({Target_N73577, '$class'})):toString(Target_N73577) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPORT')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'SERVERPATH'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVERPATH'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N73666) -> (get({Target_N73666, '$class'})):toString(Target_N73666) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPATH')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'UserData', 'USERNAME'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('UserData', 'USERNAME'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'UserData', 'PASSWORD'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('UserData', 'PASSWORD'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'TIMEOUT'}), '$class'})):toString(get({'PaymentGatewayData', 'TIMEOUT'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N73917) -> (get({Target_N73917, '$class'})):toString(Target_N73917) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TIMEOUT')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'PROXYPROTOCOL'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPROTOCOL'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N74006) -> (get({Target_N74006, '$class'})):toString(Target_N74006) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPROTOCOL')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'PROXYSERVER'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYSERVER'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N74095) -> (get({Target_N74095, '$class'})):toString(Target_N74095) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYSERVER')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'PROXYPORT'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPORT'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N74184) -> (get({Target_N74184, '$class'})):toString(Target_N74184) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPORT')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'PROXYPATH'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPATH'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N74273) -> (get({Target_N74273, '$class'})):toString(Target_N74273) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPATH')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'PROXYUSERNAME'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYUSERNAME'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N74362) -> (get({Target_N74362, '$class'})):toString(Target_N74362) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYUSERNAME')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'PROXYPASSWORD'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPASSWORD'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N74451) -> (get({Target_N74451, '$class'})):toString(Target_N74451) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPASSWORD')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'PROXYTIMEOUT'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYTIMEOUT'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N74540) -> (get({Target_N74540, '$class'})):toString(Target_N74540) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYTIMEOUT')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'SPECIAL1'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL1'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N74629) -> (get({Target_N74629, '$class'})):toString(Target_N74629) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL1')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'SPECIAL2'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL2'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N74718) -> (get({Target_N74718, '$class'})):toString(Target_N74718) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL2')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'SPECIAL3'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL3'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N74807) -> (get({Target_N74807, '$class'})):toString(Target_N74807) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL3')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'SPECIAL4'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL4'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N74896) -> (get({Target_N74896, '$class'})):toString(Target_N74896) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL4')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'SPECIAL5'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL5'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N74985) -> (get({Target_N74985, '$class'})):toString(Target_N74985) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL5')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'SPECIAL6'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL6'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N75074) -> (get({Target_N75074, '$class'})):toString(Target_N75074) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL6')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'SPECIAL7'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL7'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N75163) -> (get({Target_N75163, '$class'})):toString(Target_N75163) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL7')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'SPECIAL8'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL8'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N75252) -> (get({Target_N75252, '$class'})):toString(Target_N75252) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL8')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'SPECIAL9'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL9'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N75341) -> (get({Target_N75341, '$class'})):toString(Target_N75341) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL9')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'EntryData':getInstance(), 'LASTMODIFIED'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'EntryData':getInstance(), 'TIMECREATED'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'PRIMARY_KEY'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentGatewayData', 'ID'}), '$class'})):toString(get({'PaymentGatewayData', 'ID'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N75650) -> (get({Target_N75650, '$class'})):toString(Target_N75650) end)(get(allbinary_java:static_key('PaymentGatewayData', 'ID')))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'END'})),
         (get({StringBuffer, '$class'})):toString(StringBuffer).
 

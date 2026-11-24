@@ -27,8 +27,11 @@
 % import org.allbinary.logic.visual.media.MediaTypeData
 % import org.allbinary.logic.visual.media.MediaUtil
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('InventoryUploadMediaUtil').
+-allbinary_package('views.admin.inventory').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -43,12 +46,13 @@ init_fields(This) ->
     put({This, 'SMALL'}, "Small"),
     put({This, 'MEDIUM'}, "Medium"),
     put({This, 'LARGE'}, "Large"),
-    put({This, storeFrontInterface}, undefined),
-    put({This, itemInterface}, undefined),
+    allbinary_java:init_field(This, storeFrontInterface, undefined),
+    allbinary_java:init_field(This, itemInterface, undefined),
     ok.
 
 
 new(StoreFrontInterface, ItemInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFrontInterface, ItemInterface),
@@ -61,19 +65,19 @@ new(StoreFrontInterface, ItemInterface) ->
 
 % throws Exception
 saveFiles(This, ByteArray, FileName, MediaData) when (is_tuple(ByteArray) orelse ByteArray =:= undefined), (is_list(FileName) orelse FileName =:= undefined) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
+        case (fun(Target_N66790) -> (get({Target_N66790, '$class'})):contains(Target_N66790, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Start FileName: ", FileName]), This, "saveFiles()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Start FileName: ", FileName]), This, "saveFiles()");
             false -> ok
         end,
-        case (fun(Target_N66924) -> (get({Target_N66924, '$class'})):isEmpty(Target_N66924, FileName) end)('StringValidationUtil':getInstance()) of
+        case (fun(Target_N66902) -> (get({Target_N66902, '$class'})):isEmpty(Target_N66902, FileName) end)('StringValidationUtil':getInstance()) of
             true ->
             erlang:error({'Exception', "Image File Name Was Null"});
             false -> ok
         end,
         FileUtil = 'FileUtil':getInstance(),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'InventoryUploadMediaUtil', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'InventoryUploadMediaUtil', 'URLGLOBALS'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, storeFrontInterface}), '$class'})):getCurrentHostNamePath(get({This, storeFrontInterface}))),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, itemInterface}), '$class'})):getCategory(get({This, itemInterface}))),
         FullPath = (get({StringBuffer, '$class'})):toString(StringBuffer),
@@ -89,16 +93,16 @@ saveFiles(This, ByteArray, FileName, MediaData) when (is_tuple(ByteArray) orelse
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({MediaData, '$class'})):getName(MediaData)),
         OriginalImageFile = 'AbFile':createAbFile((get({StringBuffer, '$class'})):toString(StringBuffer)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
+        case (fun(Target_N67585) -> (get({Target_N67585, '$class'})):contains(Target_N67585, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Saving Original Image: ", OriginalImageFile]), This, "saveFiles()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Saving Original Image: ", OriginalImageFile]), This, "saveFiles()");
             false -> ok
         end,
         (get({OriginalImageFile, '$class'})):createNewFile(OriginalImageFile),
         (get({FileUtil, '$class'})):write(FileUtil, 'ByteArrayInputStream':new(ByteArray), OriginalImageFile),
         UploadMedia = 'UploadMediaSingleton':getInstance(),
         IsMediaSupported = ((get({UploadMedia, '$class'})):isWriterSupported(UploadMedia, (get({MediaData, '$class'})):getName(MediaData)) orelse (get({UploadMedia, '$class'})):isReaderSupported(UploadMedia, (get({MediaData, '$class'})):getName(MediaData))),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
+        case (fun(Target_N67916) -> (get({Target_N67916, '$class'})):contains(Target_N67916, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
             (get({StringBuffer, '$class'})):append(StringBuffer, "Is Image Type: "),
@@ -113,7 +117,7 @@ saveFiles(This, ByteArray, FileName, MediaData) when (is_tuple(ByteArray) orelse
         case IsMediaSupported of
             true ->
             IsMediaResizable = (get({UploadMedia, '$class'})):isWriterMedia(UploadMedia, (get({MediaData, '$class'})):getName(MediaData), get({'MediaTypeData':getInstance(), 'RESIZABLE_MEDIA'})),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
+            case (fun(Target_N68361) -> (get({Target_N68361, '$class'})):contains(Target_N68361, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
                 (get({StringBuffer, '$class'})):append(StringBuffer, "Is "),
@@ -127,9 +131,9 @@ saveFiles(This, ByteArray, FileName, MediaData) when (is_tuple(ByteArray) orelse
             end,
             case IsMediaResizable of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
+                case (fun(Target_N69996) -> (get({Target_N69996, '$class'})):contains(Target_N69996, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Saving Small Image: ", (get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface}))]), This, "saveFiles()");
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Saving Small Image: ", (get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface}))]), This, "saveFiles()");
                     false -> ok
                 end,
                 (get({get({This, mediaUtil}), '$class'})):saveImageFile(get({This, mediaUtil}), OriginalImageFile, (get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface})), FullPath, MediaData, get({This, 'SMALLWIDTH'}), get({This, 'SMALLHEIGHT'})),
@@ -137,7 +141,7 @@ saveFiles(This, ByteArray, FileName, MediaData) when (is_tuple(ByteArray) orelse
                 (get({get({This, mediaUtil}), '$class'})):saveImageFile(get({This, mediaUtil}), OriginalImageFile, (get({get({This, itemInterface}), '$class'})):getLargeImage(get({This, itemInterface})), FullPath, MediaData, get({This, 'LARGEWIDTH'}), get({This, 'LARGEHEIGHT'}));
                 false ->
                 IsConvertable = (get({MediaData, '$class'})):isConvertableTo(MediaData, DefaultMediaData),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
+                case (fun(Target_N68794) -> (get({Target_N68794, '$class'})):contains(Target_N68794, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
                     (get({StringBuffer, '$class'})):append(StringBuffer, "Converting: "),
@@ -151,9 +155,9 @@ saveFiles(This, ByteArray, FileName, MediaData) when (is_tuple(ByteArray) orelse
                 end,
                 case IsConvertable of
                     true ->
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
+                    case (fun(Target_N69590) -> (get({Target_N69590, '$class'})):contains(Target_N69590, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                         true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Saving Small Image: ", (get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface}))]), This, "saveFiles()");
+                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Saving Small Image: ", (get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface}))]), This, "saveFiles()");
                         false -> ok
                     end,
                     (get({get({This, mediaUtil}), '$class'})):saveImageFile(get({This, mediaUtil}), OriginalImageFile, (get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface})), FullPath, DefaultMediaData, get({This, 'SMALLWIDTH'}), get({This, 'SMALLHEIGHT'})),
@@ -173,7 +177,7 @@ saveFiles(This, ByteArray, FileName, MediaData) when (is_tuple(ByteArray) orelse
             end;
             false -> ok
         end,
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
+        case (fun(Target_N70402) -> (get({Target_N70402, '$class'})):contains(Target_N70402, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             CommonStrings = 'CommonStrings':getInstance(),
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'END'}), This, "saveFiles()");
@@ -185,7 +189,7 @@ setFileNames(This, FileName) when (is_list(FileName) orelse FileName =:= undefin
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, itemInterface}), '$class'})):getId(get({This, itemInterface}))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71625) -> (get({Target_N71625, '$class'})):getName(Target_N71625) end)('MediaData':getDefault())),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70819) -> (get({Target_N70819, '$class'})):getName(Target_N70819) end)('MediaData':getDefault())),
         END = (get({StringBuffer, '$class'})):toString(StringBuffer),
         (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
         (get({StringBuffer, '$class'})):append(StringBuffer, FileName),

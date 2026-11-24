@@ -21,17 +21,20 @@
 % import org.allbinary.math.AngleIncrementInfo
 
 -module('LurchRotationAI').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['LurchAI']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('LurchAI', Function, Arguments).
 
 init_fields(This) ->
-    put({This, rotationAnimationInterface}, undefined),
+    allbinary_java:init_field(This, rotationAnimationInterface, undefined),
     ok.
 
 
 new(OwnerLayerInterface, GameInput) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayerInterface, GameInput),

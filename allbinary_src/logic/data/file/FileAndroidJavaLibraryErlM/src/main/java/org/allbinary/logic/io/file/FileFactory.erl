@@ -17,19 +17,20 @@
 % import org.allbinary.data.resource.ResourceUtil
 
 -module('FileFactory').
+-allbinary_package('org.allbinary.logic.io.file').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'FileFactory':new((fun(Target_N65698) -> (get({Target_N65698, '$class'})):getContext(Target_N65698) end)('ResourceUtil':getInstance()))),
     ok.
 
 init_fields(This) ->
-    put({This, context}, undefined),
+    allbinary_java:init_field(This, context, undefined),
     ok.
 
 
 new(Context) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Context),
@@ -40,16 +41,18 @@ new(Context) ->
         put({This, context}, Context).
 
 getInstance() ->
-        get({'FileFactory', 'SINGLETON'}).
+        get(allbinary_java:static_key('FileFactory', 'SINGLETON')).
 
 % throws Exception
 isFile(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
+        try
             (get({get({This, context}), '$class'})):openFileInput(get({This, context}), Path),
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getContext(This) ->
         get({This, context}).

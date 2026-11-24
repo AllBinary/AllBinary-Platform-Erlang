@@ -18,6 +18,7 @@
 % import org.w3c.dom.NodeList
 
 -module('DomSearchHelper').
+-allbinary_package('org.allbinary.data.tree.dom').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -25,6 +26,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -56,7 +58,7 @@ getNode(NodeName, NodeList) when (is_list(NodeName) orelse NodeName =:= undefine
             true ->
             throw({'$return', Node});
             false ->
-            erlang:error({'Exception', lists:concat([NodeName, " Node Not Found in search"])})
+            erlang:error({'Exception', allbinary_java:string_concat([NodeName, " Node Not Found in search"])})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -71,7 +73,7 @@ getAllNodes(NodeName, NodeList) when (is_list(NodeName) orelse NodeName =:= unde
         Vector = 'DomSearchHelper':getAllNodesNoThrow(NodeName, NodeList),
         case (Vector =:= undefined) of
             true ->
-            erlang:error({'Exception', lists:concat([NodeName, " Node Not Found in search"])});
+            erlang:error({'Exception', allbinary_java:string_concat([NodeName, " Node Not Found in search"])});
             false ->
             throw({'$return', Vector})
         end

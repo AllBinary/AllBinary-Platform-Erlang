@@ -15,13 +15,16 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('LayerManagerEventListener').
+-allbinary_package('org.allbinary.layer.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements LayerManagerEventListenerInterface
+-allbinary_implements(['LayerManagerEventListenerInterface']).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

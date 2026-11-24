@@ -4,6 +4,7 @@
 % import org.allbinary.logic.io.path.AbPath
 
 -module('CryptFileReader').
+-allbinary_package('org.allbinary.logic.control.crypt.file').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -11,6 +12,7 @@ init_fields(This) ->
 
 
 new(DecryptedExtension, EncryptedExtension) when (is_list(DecryptedExtension) orelse DecryptedExtension =:= undefined), (is_list(EncryptedExtension) orelse EncryptedExtension =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, DecryptedExtension, EncryptedExtension),

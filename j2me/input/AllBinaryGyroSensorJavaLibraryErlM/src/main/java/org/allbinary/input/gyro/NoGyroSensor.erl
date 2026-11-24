@@ -16,8 +16,11 @@
 % import org.allbinary.logic.math.Orientation
 
 -module('NoGyroSensor').
+-allbinary_package('org.allbinary.input.gyro').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AllBinarySensorListener
+-allbinary_super(['AllBinaryOrientationSensor']).
+-allbinary_implements(['AllBinarySensorListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryOrientationSensor', Function, Arguments).
@@ -27,6 +30,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,7 +43,7 @@ new() ->
 
 % throws Exception
 getOrientation(This) ->
-        get({'Orientation', 'NONE'}).
+        get(allbinary_java:static_key('Orientation', 'NONE')).
 
 onSensorChange(This) ->
         ok.

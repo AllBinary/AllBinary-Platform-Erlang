@@ -17,16 +17,18 @@
 % import org.allbinary.string.CommonSeps
 
 -module('SoftwareInformation').
+-allbinary_package('org.allbinary.logic.system').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, shortName}, undefined),
-    put({This, version}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, shortName, undefined),
+    allbinary_java:init_field(This, version, undefined),
     ok.
 
 
 new(Name, Version, ShortName) when (is_list(Name) orelse Name =:= undefined), (is_list(Version) orelse Version =:= undefined), (is_list(ShortName) orelse ShortName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Version, ShortName),

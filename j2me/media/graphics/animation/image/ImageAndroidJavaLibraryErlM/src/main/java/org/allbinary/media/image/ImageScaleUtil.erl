@@ -26,8 +26,8 @@
 % import org.microemu.android.device.AndroidImageInterface
 
 -module('ImageScaleUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImageScaleUtil':new()),
@@ -36,7 +36,7 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     put({This, imageBasicArrayList}, 'BasicArrayListD':new()),
     put({This, scaledImageBasicArrayList}, 'BasicArrayListD':new()),
     put({This, scaleXBasicArrayList}, 'BasicArrayListD':new()),
@@ -45,9 +45,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'ImageScaleUtil', instance}).
+        get(allbinary_java:static_key('ImageScaleUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -105,7 +106,7 @@ createImage(This, ImageCache, OriginalImage, ScaleX, ScaleY, Cached) when is_num
 % throws Exception
 getScaledImage(This, ImageCache, OriginalImage, ScaleX, ScaleY, Width, Height, Cached) when is_number(ScaleX), is_number(ScaleY), is_integer(Width), is_integer(Height), is_boolean(Cached) ->
         try
-        put({local, image}, get({'NullImage', 'NULL_IMAGE'})),
+        put({local, image}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
         case Cached of
             true ->
             put({local, image}, (get({ImageCache, '$class'})):get(ImageCache, atom_to_list(get({This, '$class'})), Width, Height));

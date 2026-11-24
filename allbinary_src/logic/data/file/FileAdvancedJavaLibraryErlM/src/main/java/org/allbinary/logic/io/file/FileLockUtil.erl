@@ -22,8 +22,8 @@
 % import org.allbinary.logic.io.StreamUtil
 
 -module('FileLockUtil').
+-allbinary_package('org.allbinary.logic.io.file').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'FileLockUtil':new()),
@@ -35,9 +35,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'FileLockUtil', instance}).
+        get(allbinary_java:static_key('FileLockUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -57,18 +58,18 @@ getAll(This, Vector, IsReturnOnFailure) when is_boolean(IsReturnOnFailure) ->
             FileLock = (get({This, '$class'})):getLock(This, File),
             case (FileLock =/= undefined) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["File Lock Obtained: ", (get({File, '$class'})):getAbsolutePath(File)]), This, "getAll"),
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["File Lock Obtained: ", (get({File, '$class'})):getAbsolutePath(File)]), This, "getAll"),
                 (get({FileLockVector, '$class'})):add(FileLockVector, FileLock);
                 false ->
                 case IsReturnOnFailure of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Total Locks Obtained: ", (get({FileLockVector, '$class'})):size(FileLockVector)]), This, "getAll"),
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Total Locks Obtained: ", (get({FileLockVector, '$class'})):size(FileLockVector)]), This, "getAll"),
                 throw({'$return', FileLockVector});
                 false -> ok
             end
             end
         end, lists:seq(0, Size - 1)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Total Locks Obtained: ", (get({FileLockVector, '$class'})):size(FileLockVector)]), This, "getAll"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Total Locks Obtained: ", (get({FileLockVector, '$class'})):size(FileLockVector)]), This, "getAll"),
         FileLockVector
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -91,17 +92,62 @@ getAllOrNone(This, Vector) ->
 % throws Exception
 getLock(This, File) ->
         try
-            (get({This, '$class'})):getLock(This, 'AbFileOutputStream':createFromAbFileAppend(File, true))
+        try
+            throw({'$return', (get({This, '$class'})):getLock(This, 'AbFileOutputStream':createFromAbFileAppend(File, true))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Exception returns null", This, "getLock", E),
-            undefined
+            throw({'$return', undefined})
         after
             ok
         end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end
 % unreachable Java overload getLock(AbFileOutputStream fileOutputStream) has the same guards as an earlier clause
 
 % unreachable Java overload getLock(FileChannel fileChannel) has the same guards as an earlier clause
 .
+
+% throws Exception
+getLock__LAbFile_2(This, File) ->
+        try
+        try
+            throw({'$return', (get({This, '$class'})):getLock(This, 'AbFileOutputStream':createFromAbFileAppend(File, true))})
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Exception returns null", This, "getLock", E),
+            throw({'$return', undefined})
+        after
+            ok
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+
+% throws Exception
+getLock__LAbFileOutputStream_2(This, FileOutputStream) ->
+        try
+        try
+            FileLock = (get({This, '$class'})):getLock(This, (get({FileOutputStream, '$class'})):getChannel(FileOutputStream)),
+            throw({'$return', FileLock})
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Exception returns null", This, "getLock", E),
+            throw({'$return', undefined})
+        after
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Finally - Closing FileOutputStream", This, "getLock"),
+            (fun(Target_N67154) -> (get({Target_N67154, '$class'})):close(Target_N67154, FileOutputStream) end)('StreamUtil':getInstance())
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+
+% throws Exception
+getLock__LFileChannel_2(This, FileChannel) ->
+        try
+        try
+            FileLock = (get({FileChannel, '$class'})):tryLock(FileChannel),
+            throw({'$return', FileLock})
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Exception returns null", This, "getLock", E),
+            throw({'$return', undefined})
+        after
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Finally - Closing FileChannel", This, "getLock"),
+            (get({FileChannel, '$class'})):close(FileChannel)
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 
 

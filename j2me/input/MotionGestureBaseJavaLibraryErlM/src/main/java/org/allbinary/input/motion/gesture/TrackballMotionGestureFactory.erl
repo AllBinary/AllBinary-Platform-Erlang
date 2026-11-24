@@ -16,30 +16,31 @@
 % import org.allbinary.logic.NullUtil
 
 -module('TrackballMotionGestureFactory').
+-allbinary_package('org.allbinary.input.motion.gesture').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, 'LEFT'}, undefined),
-    put({This, 'RIGHT'}, undefined),
-    put({This, 'UP'}, undefined),
-    put({This, 'DOWN'}, undefined),
+    allbinary_java:init_field(This, 'LEFT', undefined),
+    allbinary_java:init_field(This, 'RIGHT', undefined),
+    allbinary_java:init_field(This, 'UP', undefined),
+    allbinary_java:init_field(This, 'DOWN', undefined),
     ok.
 
 
 getInstance() ->
-        case (get({'TrackballMotionGestureFactory', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('TrackballMotionGestureFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'TrackballMotionGestureFactory', instance}, 'TrackballMotionGestureFactory':new());
+            put(allbinary_java:static_key('TrackballMotionGestureFactory', instance), 'TrackballMotionGestureFactory':new());
             false -> ok
         end,
-        get({'TrackballMotionGestureFactory', instance}).
+        get(allbinary_java:static_key('TrackballMotionGestureFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

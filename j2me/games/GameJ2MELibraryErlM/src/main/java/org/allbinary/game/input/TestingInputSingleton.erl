@@ -25,9 +25,11 @@
 % import org.allbinary.view.ViewPosition
 
 -module('TestingInputSingleton').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements GameInputInterface
+-allbinary_super(['AllBinaryGameLayer']).
+-allbinary_implements(['GameInputInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryGameLayer', Function, Arguments).
@@ -38,21 +40,22 @@ static_init() ->
 
 init_fields(This) ->
     put({This, inputProcessorArray}, array:new(get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})),
-    put({This, paintable}, 'NullPaintable':getInstance()),
+    put({This, testInputPaintable}, 'NullPaintable':getInstance()),
     ok.
 
 
 getInstance() ->
-        get({'TestingInputSingleton', instance}).
+        get(allbinary_java:static_key('TestingInputSingleton', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'AllBinaryGameLayer':'$init'(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'RectangleFactory', 'SINGLETON'}), 'ViewPosition':getInstanceD()),
+        'AllBinaryGameLayer':'$init'(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), 'ViewPosition':getInstanceD()),
         init_fields(This),
         'GameInputProcessorUtil':init(get({This, inputProcessorArray})).
 
@@ -61,23 +64,23 @@ initInputProcessors(This) ->
 
 initInputProcessorsForTestInput(This, ATestInputInterface) ->
         TestInputInterface = ATestInputInterface,
-        put({This, paintable}, TestInputInterface),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'UP'}), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
+        put({This, testInputPaintable}, TestInputInterface),
+        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'UP')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
 %             ok % processEvent
 , get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'DOWN'}), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
+        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'DOWN')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
 %             ok % processEvent
 , get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'LEFT'}), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
+        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'LEFT')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
 %             ok % processEvent
 , get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'RIGHT'}), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
+        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'RIGHT')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
 %             ok % processEvent
 , get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'KEY_NUM7'}), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
+        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_NUM7')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
 %             ok % processEvent
 , get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'KEY_NUM9'}), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
+        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_NUM9')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
 %             ok % processEvent
 , get({This, inputProcessorArray}))),
         'GameInputProcessorUtil':init(get({This, inputProcessorArray})).
@@ -90,7 +93,7 @@ processInputList(This, AllbinaryLayerManager, List) ->
         lists:foreach(fun(Index) ->
             put({local, gameKeyEvent}, (array:get(Index, get({List, objectArray})))),
             put({local, key}, (get({get({local, gameKeyEvent}), '$class'})):getKey(get({local, gameKeyEvent}))),
-            (fun(Target_N67544) -> (get({Target_N67544, '$class'})):processEvent(Target_N67544, AllbinaryLayerManager, get({'GameKeyEvent', 'NONE'})) end)(array:get(get({local, key}), get({This, inputProcessorArray})))
+            (fun(Target_N67544) -> (get({Target_N67544, '$class'})):processEvent(Target_N67544, AllbinaryLayerManager, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))) end)(array:get(get({local, key}), get({This, inputProcessorArray})))
         end, lists:seq(0, Size - 1)).
 
 % throws Exception
@@ -99,7 +102,7 @@ processInput(This, AllbinaryLayerManager) ->
         (fun(Target_N67800) -> (get({Target_N67800, '$class'})):clear(Target_N67800) end)((get({This, '$class'})):getGameKeyEventList(This)).
 
 paint(This, Graphics) ->
-        (get({get({This, paintable}), '$class'})):paint(get({This, paintable}), Graphics).
+        (get({get({This, testInputPaintable}), '$class'})):paint(get({This, testInputPaintable}), Graphics).
 
 implmentsGameInputInterface(This) ->
         true.

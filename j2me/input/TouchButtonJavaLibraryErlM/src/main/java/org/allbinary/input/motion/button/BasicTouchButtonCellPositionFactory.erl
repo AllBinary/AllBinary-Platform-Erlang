@@ -18,36 +18,38 @@
 % import org.allbinary.string.CommonStrings
 
 -module('BasicTouchButtonCellPositionFactory').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'TOP_RIGHT'}, undefined),
-    put({This, 'TOP_LEFT'}, undefined),
-    put({This, 'SECOND_FROM_TOP_LEFT'}, undefined),
-    put({This, 'SECOND_FROM_TOP_RIGHT'}, undefined),
-    put({This, 'TOP_SECOND_FROM_LEFT'}, undefined),
-    put({This, 'TOP_SECOND_FROM_RIGHT'}, undefined),
-    put({This, 'BOTTOM_RIGHT'}, undefined),
-    put({This, 'BOTTOM_SECOND_FROM_RIGHT'}, undefined),
-    put({This, 'SECOND_FROM_BOTTOM_RIGHT'}, undefined),
-    put({This, 'THIRD_FROM_BOTTOM_RIGHT'}, undefined),
-    put({This, 'FOURTH_FROM_BOTTOM_RIGHT'}, undefined),
-    put({This, 'SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT'}, undefined),
-    put({This, 'SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT'}, undefined),
-    put({This, 'SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT'}, undefined),
-    put({This, 'BOTTOM_THIRD_FROM_RIGHT'}, undefined),
-    put({This, 'BOTTOM_FOURTH_FROM_RIGHT'}, undefined),
-    put({This, 'BOTTOM_SECOND_FROM_LEFT'}, undefined),
-    put({This, 'SECOND_FROM_BOTTOM_LEFT'}, undefined),
-    put({This, 'THIRD_FROM_BOTTOM_LEFT'}, undefined),
-    put({This, 'BOTTOM_LEFT'}, undefined),
-    put({This, 'SECOND_FROM_BOTTOM_SECOND_FROM_LEFT'}, undefined),
+    allbinary_java:init_field(This, 'TOP_RIGHT', undefined),
+    allbinary_java:init_field(This, 'TOP_LEFT', undefined),
+    allbinary_java:init_field(This, 'SECOND_FROM_TOP_LEFT', undefined),
+    allbinary_java:init_field(This, 'SECOND_FROM_TOP_RIGHT', undefined),
+    allbinary_java:init_field(This, 'TOP_SECOND_FROM_LEFT', undefined),
+    allbinary_java:init_field(This, 'TOP_SECOND_FROM_RIGHT', undefined),
+    allbinary_java:init_field(This, 'BOTTOM_RIGHT', undefined),
+    allbinary_java:init_field(This, 'BOTTOM_SECOND_FROM_RIGHT', undefined),
+    allbinary_java:init_field(This, 'SECOND_FROM_BOTTOM_RIGHT', undefined),
+    allbinary_java:init_field(This, 'THIRD_FROM_BOTTOM_RIGHT', undefined),
+    allbinary_java:init_field(This, 'FOURTH_FROM_BOTTOM_RIGHT', undefined),
+    allbinary_java:init_field(This, 'SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT', undefined),
+    allbinary_java:init_field(This, 'SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT', undefined),
+    allbinary_java:init_field(This, 'SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT', undefined),
+    allbinary_java:init_field(This, 'BOTTOM_THIRD_FROM_RIGHT', undefined),
+    allbinary_java:init_field(This, 'BOTTOM_FOURTH_FROM_RIGHT', undefined),
+    allbinary_java:init_field(This, 'BOTTOM_SECOND_FROM_LEFT', undefined),
+    allbinary_java:init_field(This, 'SECOND_FROM_BOTTOM_LEFT', undefined),
+    allbinary_java:init_field(This, 'THIRD_FROM_BOTTOM_LEFT', undefined),
+    allbinary_java:init_field(This, 'BOTTOM_LEFT', undefined),
+    allbinary_java:init_field(This, 'SECOND_FROM_BOTTOM_SECOND_FROM_LEFT', undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

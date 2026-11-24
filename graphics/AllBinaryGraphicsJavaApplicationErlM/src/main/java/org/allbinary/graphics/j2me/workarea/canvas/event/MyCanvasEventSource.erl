@@ -15,16 +15,18 @@
 % import javax.swing.tree.MutableTreeNode
 
 -module('MyCanvasEventSource').
+-allbinary_package('org.allbinary.graphics.j2me.workarea.canvas.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, command}, undefined),
-    put({This, treeNode}, undefined),
+    allbinary_java:init_field(This, command, undefined),
+    allbinary_java:init_field(This, treeNode, undefined),
     put({This, angle}, 0.0),
     ok.
 
 
 new(Command, TreeNode) when (is_list(Command) orelse Command =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Command, TreeNode),
@@ -36,6 +38,7 @@ new(Command, TreeNode) when (is_list(Command) orelse Command =:= undefined) ->
         put({This, treeNode}, TreeNode).
 
 new(Command, Angle, TreeNode) when (is_list(Command) orelse Command =:= undefined), is_number(Angle) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Command, Angle, TreeNode),

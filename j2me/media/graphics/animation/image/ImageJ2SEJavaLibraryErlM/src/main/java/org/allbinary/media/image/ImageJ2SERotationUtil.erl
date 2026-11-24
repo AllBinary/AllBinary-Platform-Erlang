@@ -17,8 +17,8 @@
 % import java.awt.image.BufferedImage
 
 -module('ImageJ2SERotationUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImageJ2SERotationUtil':new()),
@@ -27,14 +27,15 @@ static_init() ->
 init_fields(This) ->
     put({This, imageUtil}, 'ImageUtil':getInstance()),
     put({This, imageJ2SEUtil}, 'ImageJ2SEUtil':getInstance()),
-    put({This, 'TWO_PIE'}, (2 * get({'Math', 'PI'}))),
+    put({This, 'TWO_PIE'}, (2 * get(allbinary_java:static_key('Math', 'PI')))),
     ok.
 
 
 getInstance() ->
-        get({'ImageJ2SERotationUtil', instance}).
+        get(allbinary_java:static_key('ImageJ2SERotationUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

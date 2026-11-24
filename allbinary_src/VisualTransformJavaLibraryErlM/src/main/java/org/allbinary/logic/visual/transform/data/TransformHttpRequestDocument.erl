@@ -24,11 +24,14 @@
 % import org.allbinary.string.CommonStrings
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('TransformHttpRequestDocument').
+-allbinary_package('org.allbinary.logic.visual.transform.data').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements TransformDocumentInterface
+-allbinary_implements(['TransformDocumentInterface']).
 
 static_init() ->
     put({?MODULE, language}, "en"),
@@ -38,12 +41,13 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, baseNode}, undefined),
-    put({This, document}, undefined),
+    allbinary_java:init_field(This, baseNode, undefined),
+    allbinary_java:init_field(This, document, undefined),
     ok.
 
 
 new(PageContext, WeblisketSession) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PageContext, WeblisketSession),
@@ -52,22 +56,22 @@ new(PageContext, WeblisketSession) ->
 '$init'(This, PageContext, WeblisketSession) ->
     init_fields(This),
         try
-            ContentType = (fun(Target_N66264) -> (get({Target_N66264, '$class'})):get(Target_N66264, (get({PageContext, '$class'})):getRequest(PageContext)) end)('AcceptableResponseGenerator':getInstance()),
+            ContentType = (fun(Target_N66354) -> (get({Target_N66354, '$class'})):get(Target_N66354, (get({PageContext, '$class'})):getRequest(PageContext)) end)('AcceptableResponseGenerator':getInstance()),
             put({This, document}, 'DomDocumentHelper':create()),
             ContentTypeNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), ContentType),
-            LanguageTypeNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), get({'TransformHttpRequestDocument', language})),
-            LocalTypeNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), get({'TransformHttpRequestDocument', local})),
+            LanguageTypeNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), get(allbinary_java:static_key('TransformHttpRequestDocument', language))),
+            LocalTypeNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), get(allbinary_java:static_key('TransformHttpRequestDocument', local))),
             put({This, baseNode}, LocalTypeNode),
             (get({LanguageTypeNode, '$class'})):appendChild(LanguageTypeNode, LocalTypeNode),
             (get({ContentTypeNode, '$class'})):appendChild(ContentTypeNode, LanguageTypeNode),
             (get({get({This, document}), '$class'})):appendChild(get({This, document}), ContentTypeNode),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N66759) -> (get({Target_N66759, '$class'})):contains(Target_N66759, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({This, '$class'})):log(This), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N66892) -> (get({Target_N66892, '$class'})):contains(Target_N66892, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
                 false -> ok
@@ -76,6 +80,7 @@ new(PageContext, WeblisketSession) ->
         end.
 
 new(SearchRequest) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, SearchRequest),
@@ -87,14 +92,14 @@ new(SearchRequest) ->
             ContentType = (get({SearchRequest, '$class'})):getContentType(SearchRequest),
             put({This, document}, 'DomDocumentHelper':create()),
             ContentTypeNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), ContentType),
-            LanguageTypeNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), get({'TransformHttpRequestDocument', language})),
-            LocalTypeNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), get({'TransformHttpRequestDocument', local})),
+            LanguageTypeNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), get(allbinary_java:static_key('TransformHttpRequestDocument', language))),
+            LocalTypeNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), get(allbinary_java:static_key('TransformHttpRequestDocument', local))),
             put({This, baseNode}, LocalTypeNode),
             (get({LanguageTypeNode, '$class'})):appendChild(LanguageTypeNode, LocalTypeNode),
             (get({ContentTypeNode, '$class'})):appendChild(ContentTypeNode, LanguageTypeNode),
             (get({get({This, document}), '$class'})):appendChild(get({This, document}), ContentTypeNode)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N67527) -> (get({Target_N67527, '$class'})):contains(Target_N67527, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
                 false -> ok

@@ -22,7 +22,9 @@
 % import org.allbinary.view.ViewPositionBase
 
 -module('SimpleWeaponLayer').
+-allbinary_package('org.allbinary.game.layer.weapon').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['WeaponLayer']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('WeaponLayer', Function, Arguments).
@@ -36,6 +38,7 @@ createDestroyed() ->
         (fun(Target_N65835) -> (get({Target_N65835, '$class'})):getInstanceAnimation(Target_N65835, (fun(Target_N65895) -> (get({Target_N65895, '$class'})):getInstance(Target_N65895, 0) end)('NullIndexedAnimationFactory':getFactoryInstance())) end)((fun(Target_N65842) -> (get({Target_N65842, '$class'})):getProcedural(Target_N65842, get({'ExplosionResources':getInstance(), 'THIRD_EXPLOSION_RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())).
 
 new(Name, RemoteInfo, MultiPlayerType, Movement, AnimationInterface, DestroyedAnimationInterface, Rectangle, ViewPosition) when (is_list(Name) orelse Name =:= undefined), is_integer(MultiPlayerType) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, RemoteInfo, MultiPlayerType, Movement, AnimationInterface, DestroyedAnimationInterface, Rectangle, ViewPosition),

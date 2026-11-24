@@ -3,12 +3,14 @@
 % import org.allbinary.layer.AllBinaryLayer
 
 -module('CollisionProcessor').
+-allbinary_package('org.allbinary.game.collision').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

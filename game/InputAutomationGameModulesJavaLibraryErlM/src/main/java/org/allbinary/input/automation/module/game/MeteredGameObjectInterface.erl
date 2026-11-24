@@ -14,6 +14,7 @@
 % package org.allbinary.input.automation.module.game
 
 -module('MeteredGameObjectInterface').
+-allbinary_package('org.allbinary.input.automation.module.game').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

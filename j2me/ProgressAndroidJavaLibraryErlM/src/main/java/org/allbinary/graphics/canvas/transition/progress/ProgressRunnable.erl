@@ -18,18 +18,21 @@
 % import org.allbinary.thread.ARunnable
 
 -module('ProgressRunnable').
+-allbinary_package('org.allbinary.graphics.canvas.transition.progress').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ARunnable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ARunnable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, midletActivity}, undefined),
-    put({This, progressCanvas}, undefined),
+    allbinary_java:init_field(This, midletActivity, undefined),
+    allbinary_java:init_field(This, progressCanvas, undefined),
     ok.
 
 
 new(MidletActivity, ProgressCanvas) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MidletActivity, ProgressCanvas),

@@ -18,8 +18,9 @@
 % import org.allbinary.logic.math.Orientation
 
 -module('AllBinaryOrientationSensor').
+-allbinary_package('org.allbinary.input.gyro').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['AllBinarySensor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinarySensor', Function, Arguments).
@@ -37,6 +38,7 @@ setListener(This, CompleteMotionGestureInputEventListenerInterface) ->
         put({This, listener}, CompleteMotionGestureInputEventListenerInterface).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

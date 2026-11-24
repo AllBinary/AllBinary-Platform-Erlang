@@ -35,8 +35,11 @@
 % import org.allbinary.util.CircularIndexUtil
 
 -module('PlayerGameNotificationHud').
+-allbinary_package('org.allbinary.game.ag.layer.hud.basic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['GameNotificationHud']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GameNotificationHud', Function, Arguments).
@@ -46,7 +49,7 @@ init_fields(This) ->
     put({This, 'EMPTY_STRING'}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
     put({This, timeDelayHelper}, 'TimeDelayHelper':new(0)),
-    put({This, circularIndexUtil}, undefined),
+    allbinary_java:init_field(This, circularIndexUtil, undefined),
     put({This, gameNotification}, 'GameNotification':new()),
     put({This, permanentGameNotification}, 'GameNotification':new()),
     put({This, setAndRemoveProcessor}, 'SetAndRemoveProcessor':new(This)),
@@ -55,12 +58,13 @@ init_fields(This) ->
     put({This, 'PERMANENT_GAME_NOTIFICATION'}, "Permanent Game Notification: "),
     put({This, lastString}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     put({This, string}, get({This, 'EMPTY_STRING'})),
-    put({This, point}, get({'CustomGPoint', 'NULL_CUSTOM_POINT'})),
-    put({This, width}, 0),
+    put({This, point}, get(allbinary_java:static_key('CustomGPoint', 'NULL_CUSTOM_POINT'))),
+    allbinary_java:init_field(This, width, 0),
     ok.
 
 
 new(Location, Direction, BufferZone, BasicColor) when is_integer(Location), is_integer(Direction), is_integer(BufferZone) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Location, Direction, BufferZone, BasicColor),
@@ -91,7 +95,9 @@ getPoint(This, X, Y) when is_integer(X), is_integer(Y) ->
         put({This, point}, 'CustomGPoint':getInstance3(0, 0)),
         (get({get({This, point}), '$class'})):setX(get({This, point}), X),
         (get({get({This, point}), '$class'})):setY(get({This, point}), Y),
-        get({This, point}).
+        get({This, point});
+getPoint(This, Argument1, Argument2) ->
+    'GameNotificationHud':getPoint(This, Argument1, Argument2).
 
 add(This, String, Seconds, BasicColor, Permanent) when (is_list(String) orelse String =:= undefined) ->
         case (get({Permanent, '$class'})):booleanValue(Permanent) of
@@ -99,20 +105,22 @@ add(This, String, Seconds, BasicColor, Permanent) when (is_list(String) orelse S
             case (get({This, lastString}) =/= String) of
                 true ->
                 put({This, lastString}, String),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68488) -> (get({Target_N68488, '$class'})):toString(Target_N68488) end)((fun(Target_N68495) -> (get({Target_N68495, '$class'})):append(Target_N68495, String) end)((fun(Target_N68502) -> (get({Target_N68502, '$class'})):append(Target_N68502, get({This, 'PERMANENT_GAME_NOTIFICATION'})) end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'ADD'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68066) -> (get({Target_N68066, '$class'})):toString(Target_N68066) end)((fun(Target_N68073) -> (get({Target_N68073, '$class'})):append(Target_N68073, String) end)((fun(Target_N68080) -> (get({Target_N68080, '$class'})):append(Target_N68080, get({This, 'PERMANENT_GAME_NOTIFICATION'})) end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'ADD'}));
                 false -> ok
             end,
             (get({get({This, permanentGameNotification}), '$class'})):add(get({This, permanentGameNotification}), String, Seconds, BasicColor),
             (get({get({This, circularIndexUtil}), '$class'})):setSize(get({This, circularIndexUtil}), (get({get({This, permanentGameNotification}), '$class'})):getSize(get({This, permanentGameNotification})));
             false ->
             (get({get({This, gameNotification}), '$class'})):add(get({This, gameNotification}), String, Seconds, BasicColor)
-        end.
+        end;
+add(This, Argument1, Argument2, Argument3, Argument4) ->
+    'GameNotificationHud':add(This, Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 processTick(This) ->
         case (get({get({This, timeDelayHelper}), '$class'})):isTime(get({This, timeDelayHelper}), get({get({This, gameTickTimeDelayHelper}), startTime})) of
             true ->
-            GameAdState = (fun(Target_N68881) -> (get({Target_N68881, '$class'})):getCurrentInstance(Target_N68881) end)('GameAdStateFactory':getInstance()),
+            GameAdState = (fun(Target_N68459) -> (get({Target_N68459, '$class'})):getCurrentInstance(Target_N68459) end)('GameAdStateFactory':getInstance()),
             case (get({GameAdState, '$class'})):isShowingAtLocation(GameAdState, (get({This, '$class'})):getLocation(This)) of
                 true ->
                 put({This, offsetY}, (-54));
@@ -177,6 +185,4 @@ clear(This) ->
 paint(This, Graphics) ->
         (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
         'GameNotificationHud':paintString(This, Graphics, get({This, string})).
-% Java nested class SetAndRemoveProcessor: move it to its own module 'SetAndRemoveProcessor'
-% Java nested class NextUnremoveableProcessor: move it to its own module 'NextUnremoveableProcessor'
 

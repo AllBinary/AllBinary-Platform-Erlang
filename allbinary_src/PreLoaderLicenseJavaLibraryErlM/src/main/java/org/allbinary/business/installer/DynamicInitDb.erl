@@ -18,7 +18,9 @@
 % import org.allbinary.logic.system.security.licensing.LicensingException
 
 -module('DynamicInitDb').
+-allbinary_package('org.allbinary.business.installer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['InitDb']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('InitDb', Function, Arguments).
@@ -28,6 +30,7 @@ init_fields(This) ->
 
 
 new(AbeClientInformation) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation),
@@ -39,6 +42,7 @@ new(AbeClientInformation) ->
         (get({This, '$class'})):setHelper(This, 'InitDbHelperFactory':getInstance(AbeClientInformation)).
 
 new(AbeClientInformation, DatabaseConnectionInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, DatabaseConnectionInfoInterface),

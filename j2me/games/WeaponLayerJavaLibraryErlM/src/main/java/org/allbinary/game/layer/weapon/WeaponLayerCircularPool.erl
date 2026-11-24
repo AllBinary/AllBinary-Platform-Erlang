@@ -18,7 +18,9 @@
 % import org.allbinary.layer.AllBinaryLayerCircularPool
 
 -module('WeaponLayerCircularPool').
+-allbinary_package('org.allbinary.game.layer.weapon').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryLayerCircularPool']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryLayerCircularPool', Function, Arguments).
@@ -28,6 +30,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,5 +46,7 @@ getInstanceWeaponLayer(This, SourceLayerInterface, X, Y, Z, Angle, OtherAngle, W
         WeaponLayer = 'AllBinaryLayerCircularPool':getNextInstance(This),
         (get({WeaponLayer, '$class'})):initXYZ(WeaponLayer, X, Y, Z),
         (get({WeaponLayer, '$class'})):init(WeaponLayer, SourceLayerInterface, Angle, OtherAngle, WeaponProperties, Scoreable),
-        WeaponLayer.
+        WeaponLayer;
+getInstanceWeaponLayer(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8) ->
+    'AllBinaryLayerCircularPool':getInstanceWeaponLayer(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8).
 

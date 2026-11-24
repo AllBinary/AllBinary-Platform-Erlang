@@ -23,15 +23,17 @@
 % import org.w3c.dom.Node
 
 -module('ItemView').
+-allbinary_package('org.allbinary.business.user.commerce.inventory.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, itemInterface}, undefined),
-    put({This, vector}, undefined),
+    allbinary_java:init_field(This, itemInterface, undefined),
+    allbinary_java:init_field(This, vector, undefined),
     ok.
 
 
 new(ItemInterface, Vector) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ItemInterface, Vector),
@@ -46,7 +48,7 @@ new(ItemInterface, Vector) ->
 toXmlNode(This, Document) ->
         HashMap = (get({get({This, itemInterface}), '$class'})):toHashMap(get({This, itemInterface})),
         KeySet = (get({HashMap, '$class'})):keySet(HashMap),
-        Node = (get({Document, '$class'})):createElement(Document, get({'ItemData', 'ITEM'})),
+        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('ItemData', 'ITEM'))),
         BasicItemView = 'BasicItemView':new(get({This, itemInterface}), get({This, vector})),
         (get({Node, '$class'})):appendChild(Node, (get({BasicItemView, '$class'})):toXmlNode(BasicItemView, Document)),
         StringUtil = 'StringUtil':getInstance(),
@@ -58,7 +60,7 @@ toXmlNode(This, Document) ->
             put({local, value}, (get({StringUtil, '$class'})):getNonNull(StringUtil, get({local, value}))),
             (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, get({local, value})))
         end, lists:seq(0, Size - 1)),
-        ShippingAddressNode = (get({Document, '$class'})):createElement(Document, get({'StreetAddressData', 'NAME'})),
+        ShippingAddressNode = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('StreetAddressData', 'NAME'))),
         (get({ShippingAddressNode, '$class'})):appendChild(ShippingAddressNode, (fun(Target_N66836) -> (get({Target_N66836, '$class'})):toXmlNode(Target_N66836, Document) end)((get({get({This, itemInterface}), '$class'})):getShippingAddress(get({This, itemInterface})))),
         Node.
 

@@ -18,17 +18,20 @@
 % import org.allbinary.media.ScaleProperties
 
 -module('VectorRotationAnimationInterfaceFactory').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AnimationInterfaceFactoryInterface
+-allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
     put({This, currentPoints}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY_ARRAY'})),
     put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'WHITE'})),
-    put({This, animationBehaviorFactory}, undefined),
+    allbinary_java:init_field(This, animationBehaviorFactory, undefined),
     ok.
 
 
 new(CurrentPoints, BasicColor, AnimationBehaviorFactory) when (is_tuple(CurrentPoints) orelse CurrentPoints =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CurrentPoints, BasicColor, AnimationBehaviorFactory),

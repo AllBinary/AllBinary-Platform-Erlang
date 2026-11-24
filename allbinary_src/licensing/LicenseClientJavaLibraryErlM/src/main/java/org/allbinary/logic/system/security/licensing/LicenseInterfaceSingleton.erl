@@ -14,8 +14,8 @@
 % package org.allbinary.logic.system.security.licensing
 
 -module('LicenseInterfaceSingleton').
+-allbinary_package('org.allbinary.logic.system.security.licensing').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, licenseInterface}, 'AbeNoLicense':getInstance()),
@@ -25,6 +25,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -35,12 +36,12 @@ new() ->
 
 
 getInstance() ->
-        get({'LicenseInterfaceSingleton', licenseInterface}).
+        get(allbinary_java:static_key('LicenseInterfaceSingleton', licenseInterface)).
 
 init(LicenseInterface) ->
         case (LicenseInterface =/= undefined) of
             true ->
-            put({'LicenseInterfaceSingleton', licenseInterface}, LicenseInterface);
+            put(allbinary_java:static_key('LicenseInterfaceSingleton', licenseInterface), LicenseInterface);
             false -> ok
         end.
 

@@ -19,8 +19,11 @@
 % import org.w3c.dom.Node
 
 -module('NewValidationView').
+-allbinary_package('views.generic.address.shipping').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ValidationComponentInterface
+-allbinary_super(['ShippingAddressView']).
+-allbinary_implements(['ValidationComponentInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ShippingAddressView', Function, Arguments).
@@ -30,6 +33,7 @@ init_fields(This) ->
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),

@@ -15,7 +15,9 @@
 % import org.allbinary.logic.visual.transform.TransformInterface
 
 -module('ValidationComponentInterface').
+-allbinary_package('org.allbinary.logic.control.validate').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TransformInterface', 'ValidationInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

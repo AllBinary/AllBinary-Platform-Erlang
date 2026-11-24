@@ -14,8 +14,9 @@
 % package org.allbinary.logic.system.security.licensing
 
 -module('LicensingException').
+-allbinary_package('org.allbinary.logic.system.security.licensing').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['Exception']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Exception', Function, Arguments).
@@ -29,6 +30,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,6 +42,7 @@ new() ->
         ok.
 
 new(Msg) when (is_list(Msg) orelse Msg =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Msg),

@@ -17,7 +17,9 @@
 % import org.w3c.dom.Node
 
 -module('AutoSearchValidationInventoryView').
+-allbinary_package('views.generic.inventory').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['InventorySearch']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('InventorySearch', Function, Arguments).
@@ -27,6 +29,7 @@ init_fields(This) ->
 
 
 new(SearchRequest) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, SearchRequest),

@@ -17,18 +17,21 @@
 % import org.allbinary.graphics.PointFactory
 
 -module('GeographicMapCellPosition').
+-allbinary_package('org.allbinary.media.graphics.geography.map').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CellPosition']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CellPosition', Function, Arguments).
 
 init_fields(This) ->
-    put({This, point}, undefined),
-    put({This, midPoint}, undefined),
+    allbinary_java:init_field(This, point, undefined),
+    allbinary_java:init_field(This, midPoint, undefined),
     ok.
 
 
 new(Column, Row, Columns, Rows, Width, Height) when is_integer(Column), is_integer(Row), is_integer(Columns), is_integer(Rows), is_integer(Width), is_integer(Height) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Column, Row, Columns, Rows, Width, Height),

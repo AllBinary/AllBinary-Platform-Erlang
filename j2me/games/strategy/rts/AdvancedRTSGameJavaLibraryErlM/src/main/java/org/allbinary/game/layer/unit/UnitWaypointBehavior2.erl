@@ -43,8 +43,9 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('UnitWaypointBehavior2').
+-allbinary_package('org.allbinary.game.layer.unit').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['UnitWaypointBehavior']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('UnitWaypointBehavior', Function, Arguments).
@@ -61,21 +62,22 @@ init_fields(This) ->
     put({This, basicColorFactory}, 'BasicColorFactory':getInstance()),
     put({This, layerDistanceUtil}, 'LayerDistanceUtil':getInstance()),
     put({This, pathFindingThreadPool}, 'PathFindingThreadPool':getInstance()),
-    put({This, progressTimeDelayHelper}, undefined),
-    put({This, wanderPathsList}, undefined),
-    put({This, waypointPathRunnable}, undefined),
+    allbinary_java:init_field(This, progressTimeDelayHelper, undefined),
+    allbinary_java:init_field(This, wanderPathsList, undefined),
+    allbinary_java:init_field(This, waypointPathRunnable, undefined),
     put({This, sensorRange}, 0),
     put({This, closeRange}, 0),
-    put({This, nextUnvisitedPathGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    put({This, afterNextUnvisitedPathGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    put({This, waitingOnTargetPath}, false),
-    put({This, waitingOnWaypointPath}, false),
+    put({This, nextUnvisitedPathGeographicMapCellPosition}, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+    put({This, afterNextUnvisitedPathGeographicMapCellPosition}, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+    allbinary_java:init_field(This, waitingOnTargetPath, false),
+    allbinary_java:init_field(This, waitingOnWaypointPath, false),
     put({This, targetWithoutCachedPathLayerInterface}, 'CollidableDestroyableDamageableLayer':getNullInstance()),
     put({This, buildingSteeringVisitor}, 'BuildingSteeringVisitor':new()),
     ok.
 
 
 new(OwnerAdvancedRTSGameLayer, FakeWaypoint) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerAdvancedRTSGameLayer, FakeWaypoint),
@@ -93,7 +95,9 @@ initRange(This, WeaponRange) when is_integer(WeaponRange) ->
         'UnitWaypointBehavior':initRange(This, WeaponRange),
         put({This, closeRange}, WeaponRange),
         put({This, sensorRange}, (WeaponRange * 4)),
-        (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):initRange(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), get({This, closeRange}), get({This, sensorRange})).
+        (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):initRange(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), get({This, closeRange}), get({This, sensorRange}));
+initRange(This, Argument1) ->
+    'UnitWaypointBehavior':initRange(This, Argument1).
 
 getNextUnvisitedPathGeographicMapCellPosition(This) ->
         get({This, nextUnvisitedPathGeographicMapCellPosition}).
@@ -113,7 +117,7 @@ processTick(This, AllBinaryLayerManager) ->
         try
         case (get({get({This, waypointPathRunnable}), '$class'})):isRunning(get({This, waypointPathRunnable})) of
             true ->
-            case (get({This, waypointPathsListP}) =/= get({'UnitWaypointBehavior2', runningWaypointPathList})) of
+            case (get({This, waypointPathsListP}) =/= get(allbinary_java:static_key('UnitWaypointBehavior2', runningWaypointPathList))) of
                 true ->
                 (get({get({This, waypointPathRunnable}), '$class'})):setRunning(get({This, waypointPathRunnable}), false),
                 case get({This, waitingOnTargetPath}) of
@@ -179,13 +183,15 @@ processPossibleTarget(This, LayerInterface, AnotherTargetDistance) when is_integ
             (get({This, '$class'})):setTarget(This, LayerInterface, AnotherTargetDistance);
             false -> ok
         end
-        end.
+        end;
+processPossibleTarget(This, Argument1, Argument2) ->
+    'UnitWaypointBehavior':processPossibleTarget(This, Argument1, Argument2).
 
 % throws Exception
 teleportIfNoProgress(This) ->
         case ((get({This, '$class'})):isTrackingWaypoint(This) orelse (fun(Target_N69145) -> (get({Target_N69145, '$class'})):isDestroyed(Target_N69145) end)((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getParentLayer(get({This, associatedAdvancedRTSGameLayer})))) of
             true ->
-            case ((get({get({This, progressTimeDelayHelper}), '$class'})):isTimeTNT(get({This, progressTimeDelayHelper})) andalso (get({This, nextUnvisitedPathGeographicMapCellPosition}) =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'}))) of
+            case ((get({get({This, progressTimeDelayHelper}), '$class'})):isTimeTNT(get({This, progressTimeDelayHelper})) andalso (get({This, nextUnvisitedPathGeographicMapCellPosition}) =/= get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))) of
                 true ->
                 (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):teleportTo(get({This, associatedAdvancedRTSGameLayer}), get({This, nextUnvisitedPathGeographicMapCellPosition}));
                 false -> ok
@@ -226,7 +232,9 @@ setTarget(This, LayerInterface, AnotherTargetDistance) when is_integer(AnotherTa
             end
             end;
             false -> ok
-        end.
+        end;
+setTarget(This, Argument1, Argument2) ->
+    'UnitWaypointBehavior':setTarget(This, Argument1, Argument2).
 
 % throws Exception
 setTargetPath(This) ->
@@ -254,8 +262,8 @@ setTargetPath(This) ->
 
 % throws Exception
 setGeographicMapCellHistoryPath(This, GeographicMapCellPositionBasicArrayList) ->
-        (get({This, '$class'})):setCurrentPathGeographicMapCellPosition(This, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-        put({This, nextUnvisitedPathGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
+        (get({This, '$class'})):setCurrentPathGeographicMapCellPosition(This, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+        put({This, nextUnvisitedPathGeographicMapCellPosition}, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
         'UnitWaypointBehavior':setGeographicMapCellHistoryPath(This, GeographicMapCellPositionBasicArrayList).
 
 % throws Exception
@@ -328,7 +336,7 @@ wander(This) ->
 visitIfAtMidPoint(This, GeographicMapCellPosition) ->
         try
         UnitLayer = get({This, associatedAdvancedRTSGameLayer}),
-        case ((GeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) andalso (get({This, nextUnvisitedPathGeographicMapCellPosition}) =:= GeographicMapCellPosition)) of
+        case ((GeographicMapCellPosition =/= get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) andalso (get({This, nextUnvisitedPathGeographicMapCellPosition}) =:= GeographicMapCellPosition)) of
             true ->
             Point = (get({GeographicMapCellPosition, '$class'})):getMidPoint(GeographicMapCellPosition),
             AfterNextPoint = (get({get({This, afterNextUnvisitedPathGeographicMapCellPosition}), '$class'})):getMidPoint(get({This, afterNextUnvisitedPathGeographicMapCellPosition})),
@@ -461,7 +469,7 @@ setWaypointPath(This, WaypointLayer) ->
         case ((get({get({This, waypointPathsListP}), '$class'})):size(get({This, waypointPathsListP})) =/= 0) of
             true ->
             (get({This, '$class'})):setCurrentTargetLayerInterface(This, WaypointLayer),
-            MAX = get({'Integer', 'MAX_VALUE'}),
+            MAX = 'Integer':'MAX_VALUE'(),
             (get({This, '$class'})):setCurrentTargetDistance(This, MAX),
             (get({This, '$class'})):setRandomGeographicMapCellHistory(This, get({This, waypointPathsListP}));
             false ->
@@ -472,7 +480,7 @@ setWaypointPath(This, WaypointLayer) ->
 
 % throws Exception
 runWaypointPathTask(This, WaypointLayer) ->
-        (get({This, '$class'})):setWaypointPathsList(This, get({'UnitWaypointBehavior2', runningWaypointPathList})),
+        (get({This, '$class'})):setWaypointPathsList(This, get(allbinary_java:static_key('UnitWaypointBehavior2', runningWaypointPathList))),
         case (get({get({This, waypointPathRunnable}), '$class'})):isRunning(get({This, waypointPathRunnable})) of
             true ->
             erlang:error({'Exception', "Should never be running here"});
@@ -493,14 +501,16 @@ removeWaypoint(This, WaypointLayer, Reason) when (is_list(Reason) orelse Reason 
             (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):removeWaypointClear(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer})),
             (get({This, '$class'})):clearTarget(This);
             false -> ok
-        end.
+        end;
+removeWaypoint(This, Argument1, Argument2) ->
+    'UnitWaypointBehavior':removeWaypoint(This, Argument1, Argument2).
 
 % throws Exception
 clearTarget(This) ->
         (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):clearTarget(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer})),
         (get({This, '$class'})):setCurrentTargetLayerInterface(This, 'CollidableDestroyableDamageableLayer':getNullInstance()),
         (get({This, '$class'})):setTrackingWaypoint(This, false),
-        MAX = get({'Integer', 'MAX_VALUE'}),
+        MAX = 'Integer':'MAX_VALUE'(),
         (get({This, '$class'})):setCurrentTargetDistance(This, MAX),
         (fun(Target_N76725) -> (get({Target_N76725, '$class'})):fireEvent(Target_N76725, (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getTrackingEvent(get({This, associatedAdvancedRTSGameLayer}))) end)('TrackingEventHandler':getInstance()).
 
@@ -524,20 +534,24 @@ isWaypointListEmptyOrOnlyTargets(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isCloseRange(This, LayerInterface, TargetDistance) when is_integer(TargetDistance) ->
-        (TargetDistance < (get({This, closeRange}) + (get({LayerInterface, '$class'})):getHalfHeight(LayerInterface))).
+        (TargetDistance < (get({This, closeRange}) + (get({LayerInterface, '$class'})):getHalfHeight(LayerInterface)));
+isCloseRange(This, Argument1, Argument2) ->
+    'UnitWaypointBehavior':isCloseRange(This, Argument1, Argument2).
 
 isInSensorRange(This, LayerInterface, TargetDistance) when is_integer(TargetDistance) ->
-        (TargetDistance < (get({This, sensorRange}) + (get({LayerInterface, '$class'})):getHalfHeight(LayerInterface))).
+        (TargetDistance < (get({This, sensorRange}) + (get({LayerInterface, '$class'})):getHalfHeight(LayerInterface)));
+isInSensorRange(This, Argument1, Argument2) ->
+    'UnitWaypointBehavior':isInSensorRange(This, Argument1, Argument2).
 
 getCurrentTargetingStateString(This) ->
         StringBuffer = 'StringMaker':new(),
         case (get({This, currentTargetLayerInterfaceP}) =/= 'CollidableDestroyableDamageableLayer':getNullInstance()) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'UnitWaypointBehavior2', 'TARGET_LAYER'})),
+            (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('UnitWaypointBehavior2', 'TARGET_LAYER'))),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
             (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, currentTargetLayerInterfaceP}), '$class'})):getName(get({This, currentTargetLayerInterfaceP}))),
             (get({StringBuffer, '$class'})):append(StringBuffer, " with "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'UnitWaypointBehavior2', 'TARGET_DISTANCE'})),
+            (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('UnitWaypointBehavior2', 'TARGET_DISTANCE'))),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
             (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((get({This, '$class'})):getCurrentTargetDistance(This)));
             false -> ok
@@ -548,7 +562,7 @@ getCurrentTargetingStateString(This) ->
 addWaypointFromUser(This, AdvancedRTSGameLayer) ->
         case (get({AdvancedRTSGameLayer, '$class'})):isDestroyed(AdvancedRTSGameLayer) of
             true ->
-            erlang:error({'Exception', lists:concat(["Trying to add a dead: ", AdvancedRTSGameLayer])});
+            erlang:error({'Exception', allbinary_java:string_concat(["Trying to add a dead: ", AdvancedRTSGameLayer])});
             false -> ok
         end,
         (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):addWaypointFromUser(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), AdvancedRTSGameLayer),

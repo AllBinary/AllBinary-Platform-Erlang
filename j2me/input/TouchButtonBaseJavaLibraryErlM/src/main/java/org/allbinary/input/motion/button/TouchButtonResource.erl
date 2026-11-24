@@ -6,15 +6,17 @@
 % package org.allbinary.input.motion.button
 
 -module('TouchButtonResource').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, 'RESOURCE'}, undefined),
-    put({This, 'HINT'}, undefined),
+    allbinary_java:init_field(This, 'RESOURCE', undefined),
+    allbinary_java:init_field(This, 'HINT', undefined),
     ok.
 
 
 new(Resource, Hint) when (is_list(Resource) orelse Resource =:= undefined), (is_list(Hint) orelse Hint =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Resource, Hint),

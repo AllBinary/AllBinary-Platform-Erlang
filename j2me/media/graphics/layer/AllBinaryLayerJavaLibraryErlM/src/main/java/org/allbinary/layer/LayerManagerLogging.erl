@@ -19,8 +19,9 @@
 % import org.allbinary.string.CommonSeps
 
 -module('LayerManagerLogging').
+-allbinary_package('org.allbinary.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['LayerManagerLoggingBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('LayerManagerLoggingBase', Function, Arguments).
@@ -44,6 +45,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -55,7 +57,7 @@ new() ->
 
 
 getInstance() ->
-        get({'LayerManagerLogging', instance}).
+        get(allbinary_java:static_key('LayerManagerLogging', instance)).
 
 % throws Exception
 append(This, LayerInterface) ->
@@ -64,7 +66,9 @@ append(This, LayerInterface) ->
 
 appendAt(This, LayerInterface, Index) when is_integer(Index) ->
         (get({get({This, stringBuilder}), '$class'})):delete(get({This, stringBuilder}), 0, (get({get({This, stringBuilder}), '$class'})):length(get({This, stringBuilder}))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66627) -> (get({Target_N66627, '$class'})):toString(Target_N66627) end)((fun(Target_N66634) -> (get({Target_N66634, '$class'})):appendint(Target_N66634, Index) end)((fun(Target_N66641) -> (get({Target_N66641, '$class'})):append(Target_N66641, get({This, '_AT_'})) end)((fun(Target_N66648) -> (get({Target_N66648, '$class'})):append(Target_N66648, (get({LayerInterface, '$class'})):getName(LayerInterface)) end)((fun(Target_N66655) -> (get({Target_N66655, '$class'})):append(Target_N66655, get({This, 'APPEND_'})) end)((get({get({This, stringBuilder}), '$class'})):appendint(get({This, stringBuilder}), trunc((fun(Target_N66682) -> (get({Target_N66682, '$class'})):hashCode(Target_N66682, This) end)('TsUtil':getInstance())))))))), This, get({This, 'APPEND'})).
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66627) -> (get({Target_N66627, '$class'})):toString(Target_N66627) end)((fun(Target_N66634) -> (get({Target_N66634, '$class'})):appendint(Target_N66634, Index) end)((fun(Target_N66641) -> (get({Target_N66641, '$class'})):append(Target_N66641, get({This, '_AT_'})) end)((fun(Target_N66648) -> (get({Target_N66648, '$class'})):append(Target_N66648, (get({LayerInterface, '$class'})):getName(LayerInterface)) end)((fun(Target_N66655) -> (get({Target_N66655, '$class'})):append(Target_N66655, get({This, 'APPEND_'})) end)((get({get({This, stringBuilder}), '$class'})):appendint(get({This, stringBuilder}), trunc((fun(Target_N66682) -> (get({Target_N66682, '$class'})):hashCode(Target_N66682, This) end)('TsUtil':getInstance())))))))), This, get({This, 'APPEND'}));
+appendAt(This, Argument1, Argument2) ->
+    'LayerManagerLoggingBase':appendAt(This, Argument1, Argument2).
 
 remove(This, LayerInterface) ->
         case (LayerInterface =:= undefined) of
@@ -84,7 +88,7 @@ removeResult(This, LayerManager, LayerInterface, Result) when is_boolean(Result)
             false ->
             case Result of
             true ->
-            case get({'LayerManagerLogging', removeFailed}) of
+            case get(allbinary_java:static_key('LayerManagerLogging', removeFailed)) of
                 true ->
                 (get({get({This, stringBuilder}), '$class'})):delete(get({This, stringBuilder}), 0, (get({get({This, stringBuilder}), '$class'})):length(get({This, stringBuilder}))),
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67762) -> (get({Target_N67762, '$class'})):toString(Target_N67762) end)((fun(Target_N67769) -> (get({Target_N67769, '$class'})):append(Target_N67769, (get({LayerInterface, '$class'})):getName(LayerInterface)) end)((fun(Target_N67776) -> (get({Target_N67776, '$class'})):append(Target_N67776, get({This, 'REMOVE_'})) end)((get({get({This, stringBuilder}), '$class'})):appendint(get({This, stringBuilder}), trunc((fun(Target_N67803) -> (get({Target_N67803, '$class'})):hashCode(Target_N67803, This) end)('TsUtil':getInstance())))))), This, get({This, 'REMOVE'}));
@@ -93,9 +97,11 @@ removeResult(This, LayerManager, LayerInterface, Result) when is_boolean(Result)
             false ->
             (get({get({This, stringBuilder}), '$class'})):delete(get({This, stringBuilder}), 0, (get({get({This, stringBuilder}), '$class'})):length(get({This, stringBuilder}))),
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67496) -> (get({Target_N67496, '$class'})):toString(Target_N67496) end)((fun(Target_N67503) -> (get({Target_N67503, '$class'})):append(Target_N67503, (get({LayerInterface, '$class'})):getName(LayerInterface)) end)((fun(Target_N67510) -> (get({Target_N67510, '$class'})):append(Target_N67510, get({This, 'DID_NOT_REMOVE'})) end)((get({get({This, stringBuilder}), '$class'})):appendint(get({This, stringBuilder}), trunc((fun(Target_N67537) -> (get({Target_N67537, '$class'})):hashCode(Target_N67537, This) end)('TsUtil':getInstance())))))), This, get({This, 'REMOVE'})),
-            put({'LayerManagerLogging', removeFailed}, true)
+            put(allbinary_java:static_key('LayerManagerLogging', removeFailed), true)
         end
-        end.
+        end;
+removeResult(This, Argument1, Argument2, Argument3) ->
+    'LayerManagerLoggingBase':removeResult(This, Argument1, Argument2, Argument3).
 
 log(This, LayerManager) ->
         (get({get({This, stringBuilder}), '$class'})):delete(get({This, stringBuilder}), 0, (get({get({This, stringBuilder}), '$class'})):length(get({This, stringBuilder}))),

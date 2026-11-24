@@ -18,15 +18,17 @@
 % import jsinterop.annotations.JsConstructor
 
 -module('BasicColorArrayIndexer').
+-allbinary_package('org.allbinary.graphics.color').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, basicColorArray}, undefined),
-    put({This, circularIndexUtil}, undefined),
+    allbinary_java:init_field(This, basicColorArray, undefined),
+    allbinary_java:init_field(This, circularIndexUtil, undefined),
     ok.
 
 
 new(BasicColorArray) when (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasicColorArray),

@@ -16,8 +16,9 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('NoPlayer').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BasicPlayer']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicPlayer', Function, Arguments).
@@ -31,6 +32,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,7 +50,9 @@ getContentType(This) ->
         get({'StringUtil':getInstance(), 'NULL_STRING'}).
 
 getControl(This, ControlType) when (is_list(ControlType) orelse ControlType =:= undefined) ->
-        'NullControl':new().
+        'NullControl':new();
+getControl(This, Argument1) ->
+    'BasicPlayer':getControl(This, Argument1).
 
 getControls(This) ->
         array:new(0, {default, undefined}).

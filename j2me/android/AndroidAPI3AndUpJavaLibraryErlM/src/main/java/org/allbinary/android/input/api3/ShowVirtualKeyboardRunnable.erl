@@ -22,16 +22,19 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ShowVirtualKeyboardRunnable').
+-allbinary_package('org.allbinary.android.input.api3').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements Runnable
+-allbinary_implements(['Runnable']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, activity}, undefined),
+    allbinary_java:init_field(This, activity, undefined),
     ok.
 
 
 new(Activity) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Activity),
@@ -43,7 +46,7 @@ new(Activity) ->
 
 run(This) ->
         try
-            InputMethodManager = (get({get({This, activity}), '$class'})):getSystemService(get({This, activity}), get({'Context', 'INPUT_METHOD_SERVICE'})),
+            InputMethodManager = (get({get({This, activity}), '$class'})):getSystemService(get({This, activity}), get(allbinary_java:static_key('Context', 'INPUT_METHOD_SERVICE'))),
             ViewCompositeInterface = get({This, activity}),
             case (ViewCompositeInterface =:= undefined) of
                 true ->
@@ -51,7 +54,7 @@ run(This) ->
                 false -> ok
             end,
             View = (get({ViewCompositeInterface, '$class'})):getView(ViewCompositeInterface),
-            (get({InputMethodManager, '$class'})):toggleSoftInputFromWindow(InputMethodManager, (get({View, '$class'})):getWindowToken(View), get({'InputMethodManager', 'SHOW_FORCED'}), 0)
+            (get({InputMethodManager, '$class'})):toggleSoftInputFromWindow(InputMethodManager, (get({View, '$class'})):getWindowToken(View), get(allbinary_java:static_key('InputMethodManager', 'SHOW_FORCED')), 0)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'RUN'}), E)

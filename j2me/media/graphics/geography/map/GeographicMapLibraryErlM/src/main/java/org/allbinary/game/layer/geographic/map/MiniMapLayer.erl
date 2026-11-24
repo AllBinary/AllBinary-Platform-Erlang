@@ -37,23 +37,27 @@
 % import org.allbinary.view.ViewPositionBase
 
 -module('MiniMapLayer').
+-allbinary_package('org.allbinary.game.layer.geographic.map').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements GeographicMapCellPositionEventListenerInterface
+-allbinary_super(['AllBinaryLayer']).
+-allbinary_implements(['GeographicMapCellPositionEventListenerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryLayer', Function, Arguments).
 
 init_fields(This) ->
-    put({This, allBinaryTiledLayer}, undefined),
-    put({This, geographicMapCellPositionFactory}, undefined),
-    put({This, list}, undefined),
-    put({This, basicColorList}, undefined),
-    put({This, positionList}, undefined),
-    put({This, animationInterface}, undefined),
+    allbinary_java:init_field(This, allBinaryTiledLayer, undefined),
+    allbinary_java:init_field(This, geographicMapCellPositionFactory, undefined),
+    allbinary_java:init_field(This, list, undefined),
+    allbinary_java:init_field(This, basicColorList, undefined),
+    allbinary_java:init_field(This, positionList, undefined),
+    allbinary_java:init_field(This, animationInterface, undefined),
     ok.
 
 
 new(GeographicMapInterface, ViewPosition) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GeographicMapInterface, ViewPosition),
@@ -96,7 +100,7 @@ onGeographicMapCellPositionEvent(This, GeographicMapCellPositionEvent) ->
         put({local, layerIndex}, (-1)),
         Size = (get({get({This, list}), '$class'})):size(get({This, list})),
         put({local, nextColorCompositeInterface}, undefined),
-        lists:foreach(fun(Index) ->
+        try lists:foreach(fun(Index) ->
             put({local, nextColorCompositeInterface}, (get({get({This, list}), '$class'})):get(get({This, list}), Index)),
             case (get({local, nextColorCompositeInterface}) =:= ColorCompositeInterface) of
                 true ->
@@ -104,7 +108,7 @@ onGeographicMapCellPositionEvent(This, GeographicMapCellPositionEvent) ->
                 throw('$break');
                 false -> ok
             end
-        end, lists:seq(0, Size - 1)),
+        end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end,
         GeographicMapCellPosition = (get({get({This, geographicMapCellPositionFactory}), '$class'})):getInstance(get({This, geographicMapCellPositionFactory}), (get({GeographicMapCellPositionEvent, '$class'})):getGeographicMapCellPosition(GeographicMapCellPositionEvent)),
         Point = (get({GeographicMapCellPosition, '$class'})):getPoint(GeographicMapCellPosition),
         case (get({local, layerIndex}) =:= (-1)) of

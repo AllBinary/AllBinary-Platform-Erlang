@@ -26,8 +26,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('MyFormUtil').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'MyFormUtil':new()),
@@ -36,10 +36,11 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, popupMenuRectangle}, get({'RectangleFactory', 'SINGLETON'})),
+    put({This, popupMenuRectangle}, get(allbinary_java:static_key('RectangleFactory', 'SINGLETON'))),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -50,7 +51,7 @@ new() ->
 
 
 getInstance() ->
-        get({'MyFormUtil', instance}).
+        get(allbinary_java:static_key('MyFormUtil', instance)).
 
 updateMeasurement(This, Graphics) ->
         Font = (get({Graphics, '$class'})):getFont(Graphics),

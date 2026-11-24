@@ -18,8 +18,9 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('WaypointRunnableSelectedLogHelper').
+-allbinary_package('org.allbinary.game.layer.waypoint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['WaypointRunnableLogHelper']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('WaypointRunnableLogHelper', Function, Arguments).
@@ -34,6 +35,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,7 +47,7 @@ new() ->
 
 
 getInstance() ->
-        get({'WaypointRunnableSelectedLogHelper', instanceC}).
+        get(allbinary_java:static_key('WaypointRunnableSelectedLogHelper', instanceC)).
 
 start(This, PathFindingLayerInterface) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N65962) -> (get({Target_N65962, '$class'})):toString(Target_N65962) end)((fun(Target_N65969) -> (get({Target_N65969, '$class'})):append(Target_N65969, get({get({This, commonStrings}), 'START_RUNNABLE'})) end)((fun(Target_N65976) -> (get({Target_N65976, '$class'})):append(Target_N65976, (get({PathFindingLayerInterface, '$class'})):getName(PathFindingLayerInterface)) end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'RUN'})).

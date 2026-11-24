@@ -14,13 +14,16 @@
 % package org.osgi.framework
 
 -module('BaseServiceReference').
+-allbinary_package('org.osgi.framework').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ServiceReference
+-allbinary_implements(['ServiceReference']).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

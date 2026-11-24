@@ -22,8 +22,9 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('DownGameKeyEventHandlerBase').
+-allbinary_package('org.allbinary.game.input.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BasicEventHandler']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicEventHandler', Function, Arguments).
@@ -39,6 +40,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -90,7 +92,7 @@ process(This, EventObject, EventListenerInterface) ->
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, 'BasicEventHandler':toString(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'DownGameKeyEventHandlerBase', 'TOTAL_LISTENERS'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('DownGameKeyEventHandlerBase', 'TOTAL_LISTENERS'))),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({get({This, list}), '$class'})):size(get({This, list}))),
         put({local, eventListenerInterface}, undefined),
         Size = (get({get({This, list}), '$class'})):size(get({This, list})),
@@ -98,7 +100,7 @@ toString(This) ->
         (fun Loop() -> case (get({local, index}) < Size) of true ->
             try
                 put({local, eventListenerInterface}, (get({get({This, list}), '$class'})):get(get({This, list}), get({local, index}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({'DownGameKeyEventHandlerBase', 'LISTENER_LABEL'})),
+                (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('DownGameKeyEventHandlerBase', 'LISTENER_LABEL'))),
                 (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({local, eventListenerInterface}), '$class'})):toString(get({local, eventListenerInterface})))
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'TOSTRING'}), E)

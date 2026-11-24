@@ -14,15 +14,17 @@
 % package org.allbinary.android.input.motion
 
 -module('GameInputMotionInfo').
+-allbinary_package('org.allbinary.android.input.motion').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, 'MAX_API'}, 0),
-    put({This, 'MAX_POINTERS'}, 0),
+    allbinary_java:init_field(This, 'MAX_API', 0),
+    allbinary_java:init_field(This, 'MAX_POINTERS', 0),
     ok.
 
 
 new(MaxApi, MaxPointers) when is_integer(MaxApi), is_integer(MaxPointers) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MaxApi, MaxPointers),

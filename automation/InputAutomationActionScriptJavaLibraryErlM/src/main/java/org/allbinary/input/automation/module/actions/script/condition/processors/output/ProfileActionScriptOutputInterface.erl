@@ -15,7 +15,9 @@
 % import org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface
 
 -module('ProfileActionScriptOutputInterface').
+-allbinary_package('org.allbinary.input.automation.module.actions.script.condition.processors.output').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ProfileActionScriptProcessorInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

@@ -17,8 +17,9 @@
 % import org.allbinary.logic.util.event.handler.BasicEventHandler
 
 -module('MovedMotionGesturesHandler').
+-allbinary_package('org.allbinary.input.motion.gesture.observer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BasicEventHandler']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicEventHandler', Function, Arguments).
@@ -32,9 +33,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'MovedMotionGesturesHandler', 'SINGLETON'}).
+        get(allbinary_java:static_key('MovedMotionGesturesHandler', 'SINGLETON')).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

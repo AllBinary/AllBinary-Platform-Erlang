@@ -14,8 +14,8 @@
 % package org.allbinary.input.gyro
 
 -module('GyroSensorFactory').
+-allbinary_package('org.allbinary.input.gyro').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, allBinaryGyroSensor}, undefined),
@@ -25,6 +25,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -36,8 +37,8 @@ new() ->
 
 % throws Exception
 init() ->
-        put({'GyroSensorFactory', allBinaryGyroSensor}, 'NoGyroSensor':new()).
+        put(allbinary_java:static_key('GyroSensorFactory', allBinaryGyroSensor), 'NoGyroSensor':new()).
 
 getInstance() ->
-        get({'GyroSensorFactory', allBinaryGyroSensor}).
+        get(allbinary_java:static_key('GyroSensorFactory', allBinaryGyroSensor)).
 

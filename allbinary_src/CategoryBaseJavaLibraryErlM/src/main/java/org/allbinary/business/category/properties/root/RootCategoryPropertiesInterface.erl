@@ -15,6 +15,7 @@
 % import org.allbinary.logic.io.path.AbPath
 
 -module('RootCategoryPropertiesInterface').
+-allbinary_package('org.allbinary.business.category.properties.root').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

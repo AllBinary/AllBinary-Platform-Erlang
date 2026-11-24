@@ -16,7 +16,9 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('GraphicsException').
+-allbinary_package('org.allbinary.graphics.j2me').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Exception']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Exception', Function, Arguments).
@@ -28,11 +30,13 @@ init_fields(This) ->
 
 
 new(Msg, ClassName, Method) when (is_list(Msg) orelse Msg =:= undefined), (is_list(ClassName) orelse ClassName =:= undefined), (is_list(Method) orelse Method =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Msg, ClassName, Method),
     This;
 new(Msg, Obj, Method) when (is_list(Msg) orelse Msg =:= undefined), (is_list(Method) orelse Method =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Msg, Obj, Method),

@@ -17,9 +17,13 @@
 % import javax.servlet.jsp.PageContext
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.system.security.licensing.LicensingException
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('AuthenticationRequestHelperFactory').
+-allbinary_package('admin.taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TagHelperFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TagHelperFactory', Function, Arguments).
@@ -30,6 +34,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,16 +48,48 @@ new() ->
 % throws LicensingException
 getInstance(This, HashMap, PageContext) ->
         try
-            'AuthenticationRequestHelper':new(HashMap, PageContext)
+        try
+            throw({'$return', 'AuthenticationRequestHelper':new(HashMap, PageContext)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORYERROR'})) of
+            case (fun(Target_N65953) -> (get({Target_N65953, '$class'})):contains(Target_N65953, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'GET_INSTANCE'}), E);
                 false -> ok
             end,
-            undefined
+            throw({'$return', undefined})
         end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end
 % unreachable Java overload getInstance(HashMap hashMap, HttpServletRequest httpServletRequest) has the same guards as an earlier clause
 .
+
+% throws LicensingException
+getInstance__LHashMap_2LPageContext_2(This, HashMap, PageContext) ->
+        try
+        try
+            throw({'$return', 'AuthenticationRequestHelper':new(HashMap, PageContext)})
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            case (fun(Target_N65953) -> (get({Target_N65953, '$class'})):contains(Target_N65953, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                true ->
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'GET_INSTANCE'}), E);
+                false -> ok
+            end,
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+
+% throws LicensingException
+getInstance__LHashMap_2LHttpServletRequest_2(This, HashMap, HttpServletRequest) ->
+        try
+        try
+            throw({'$return', 'AuthenticationRequestHelper':new(HashMap, HttpServletRequest)})
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            case (fun(Target_N66252) -> (get({Target_N66252, '$class'})):contains(Target_N66252, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                true ->
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'GET_INSTANCE'}), E);
+                false -> ok
+            end,
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 

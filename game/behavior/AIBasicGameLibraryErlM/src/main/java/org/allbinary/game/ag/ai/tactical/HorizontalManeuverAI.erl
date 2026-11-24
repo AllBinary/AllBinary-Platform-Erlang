@@ -20,18 +20,21 @@
 % import org.allbinary.layer.AllBinaryLayerManager
 
 -module('HorizontalManeuverAI').
+-allbinary_package('org.allbinary.game.ag.ai.tactical').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicAI']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicAI', Function, Arguments).
 
 init_fields(This) ->
     put({This, currentRelativeAngle}, 0),
-    put({This, currentSpeed}, 0),
+    allbinary_java:init_field(This, currentSpeed, 0),
     ok.
 
 
 new(OwnerLayerInterface, GameInput) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayerInterface, GameInput),
@@ -72,11 +75,11 @@ processAI(This, AllBinaryLayerManager) ->
         (get({OwnerLayerInterface, '$class'})):setPosition(OwnerLayerInterface, get({local, x}), (get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface), (get({OwnerLayerInterface, '$class'})):getZP(OwnerLayerInterface)),
         case (get({This, currentRelativeAngle}) =:= 0) of
             true ->
-            'BasicAI':processKeyAI(This, get({'Canvas', 'KEY_NUM0'}));
+            'BasicAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'KEY_NUM0')));
             false ->
             case (get({This, currentRelativeAngle}) =:= 180) of
             true ->
-            'BasicAI':processKeyAI(This, get({'Canvas', 'KEY_POUND'}));
+            'BasicAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'KEY_POUND')));
             false -> ok
         end
         end.

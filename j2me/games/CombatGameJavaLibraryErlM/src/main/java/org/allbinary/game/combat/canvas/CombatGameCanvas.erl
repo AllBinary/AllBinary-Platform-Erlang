@@ -29,8 +29,9 @@
 % import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 
 -module('CombatGameCanvas').
+-allbinary_package('org.allbinary.game.combat.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['AllBinaryGameCanvas']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryGameCanvas', Function, Arguments).
@@ -44,6 +45,7 @@ init_fields(This) ->
 
 
 new(CmdListener, GameLayerManager, HighScoresFactoryInterface, GameInitializationInterfaceFactoryInterface, Buffered) when is_boolean(Buffered) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CmdListener, GameLayerManager, HighScoresFactoryInterface, GameInitializationInterfaceFactoryInterface, Buffered),
@@ -68,29 +70,31 @@ initConfigurablePortion(This, Portion) when is_integer(Portion) ->
         GameFeatureFactory = 'GameFeatureFactory':getInstance(),
         case ((get({Features, '$class'})):isFeature(Features, get({GameFeatureFactory, 'DROPPED_ITEMS'})) andalso (get({Features, '$class'})):isFeature(Features, get({GameFeatureFactory, 'DROPPED_ITEMS_FROM_DEATH'}))) of
             true ->
-            put({'CombatGameCanvas', basicLayerProcessor}, array:new(2, {default, undefined})),
-            put({'CombatGameCanvas', basicLayerProcessor}, array:set(0, 'DestroyedLayerProcessor':getInstance(), get({'CombatGameCanvas', basicLayerProcessor}))),
-            put({'CombatGameCanvas', basicLayerProcessor}, array:set(1, 'DropLayerProcessor':getInstance(), get({'CombatGameCanvas', basicLayerProcessor})));
+            put(allbinary_java:static_key('CombatGameCanvas', basicLayerProcessor), array:new(2, {default, undefined})),
+            put(allbinary_java:static_key('CombatGameCanvas', basicLayerProcessor), array:set(0, 'DestroyedLayerProcessor':getInstance(), get(allbinary_java:static_key('CombatGameCanvas', basicLayerProcessor)))),
+            put(allbinary_java:static_key('CombatGameCanvas', basicLayerProcessor), array:set(1, 'DropLayerProcessor':getInstance(), get(allbinary_java:static_key('CombatGameCanvas', basicLayerProcessor))));
             false ->
-            put({'CombatGameCanvas', basicLayerProcessor}, array:new(1, {default, undefined})),
-            put({'CombatGameCanvas', basicLayerProcessor}, array:set(0, 'DestroyedLayerProcessor':getInstance(), get({'CombatGameCanvas', basicLayerProcessor})))
-        end.
+            put(allbinary_java:static_key('CombatGameCanvas', basicLayerProcessor), array:new(1, {default, undefined})),
+            put(allbinary_java:static_key('CombatGameCanvas', basicLayerProcessor), array:set(0, 'DestroyedLayerProcessor':getInstance(), get(allbinary_java:static_key('CombatGameCanvas', basicLayerProcessor))))
+        end;
+initConfigurablePortion(This, Argument1) ->
+    'AllBinaryGameCanvas':initConfigurablePortion(This, Argument1).
 
 % throws Exception
 processPlayingGame(This) ->
         'AllBinaryGameCanvas':processPlayingGame(This),
-        put({local, index}, array:size(get({'CombatGameCanvas', basicLayerProcessor}))),
+        put({local, index}, array:size(get(allbinary_java:static_key('CombatGameCanvas', basicLayerProcessor)))),
         (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            (fun(Target_N67165) -> (get({Target_N67165, '$class'})):process(Target_N67165, get({This, gameLayerManager})) end)(array:get(get({local, index}), get({'CombatGameCanvas', basicLayerProcessor}))),
+            (fun(Target_N67165) -> (get({Target_N67165, '$class'})):process(Target_N67165, get({This, gameLayerManager})) end)(array:get(get({local, index}), get(allbinary_java:static_key('CombatGameCanvas', basicLayerProcessor)))),
             Loop();
         false -> ok end end)().
 
 % throws Exception
 cleanupGame(This) ->
         'AllBinaryGameCanvas':cleanupGame(This),
-        put({local, index}, array:size(get({'CombatGameCanvas', basicLayerProcessor}))),
+        put({local, index}, array:size(get(allbinary_java:static_key('CombatGameCanvas', basicLayerProcessor)))),
         (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            (fun(Target_N67360) -> (get({Target_N67360, '$class'})):clear(Target_N67360) end)((fun(Target_N67367) -> (get({Target_N67367, '$class'})):getList(Target_N67367) end)(array:get(get({local, index}), get({'CombatGameCanvas', basicLayerProcessor})))),
+            (fun(Target_N67360) -> (get({Target_N67360, '$class'})):clear(Target_N67360) end)((fun(Target_N67367) -> (get({Target_N67367, '$class'})):getList(Target_N67367) end)(array:get(get({local, index}), get(allbinary_java:static_key('CombatGameCanvas', basicLayerProcessor))))),
             Loop();
         false -> ok end end)(),
         (fun(Target_N67479) -> (get({Target_N67479, '$class'})):clear(Target_N67479) end)('GroupLayerManagerListener':getInstance()),

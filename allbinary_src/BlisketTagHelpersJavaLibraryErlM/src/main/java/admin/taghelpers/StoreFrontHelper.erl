@@ -23,19 +23,22 @@
 % import org.allbinary.string.CommonSeps
 
 -module('StoreFrontHelper').
+-allbinary_package('admin.taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TagHelper']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TagHelper', Function, Arguments).
 
 init_fields(This) ->
-    put({This, storeFrontInterface}, undefined),
-    put({This, currentLocation}, undefined),
-    put({This, currentHomeLocation}, undefined),
+    allbinary_java:init_field(This, storeFrontInterface, undefined),
+    allbinary_java:init_field(This, currentLocation, undefined),
+    allbinary_java:init_field(This, currentHomeLocation, undefined),
     ok.
 
 
 new(HashMap, PageContext) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),

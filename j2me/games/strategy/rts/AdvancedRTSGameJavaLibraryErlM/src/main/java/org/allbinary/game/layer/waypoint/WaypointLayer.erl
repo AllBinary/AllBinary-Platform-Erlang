@@ -16,7 +16,7 @@
 % import org.allbinary.animation.AnimationInterfaceFactoryInterface
 % import org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface
 % import org.allbinary.game.health.Health
-% import org.allbinary.game.identification.Group
+% import org.allbinary.game.identification.JGroup
 % import org.allbinary.game.input.form.NullRTSFormInputFactory
 % import org.allbinary.game.layer.AdvancedRTSGameLayer
 % import org.allbinary.game.layer.AdvancedRTSProperties
@@ -29,7 +29,9 @@
 % import org.allbinary.media.audio.AttackSound
 
 -module('WaypointLayer').
+-allbinary_package('org.allbinary.game.layer.waypoint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AdvancedRTSGameLayer']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AdvancedRTSGameLayer', Function, Arguments).
@@ -39,6 +41,7 @@ init_fields(This) ->
 
 
 new(RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y),
@@ -47,7 +50,7 @@ new(RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceF
 '$init'(This, RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
         'AdvancedRTSGameLayer':'$init'(This, RemoteInfo, ParentLayer, 'AdvancedRTSProperties':createProperties(), GroupInterface, RootName, Name, 'Health':new(1000), 'NullRTSFormInputFactory':getInstance(), AnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, 'TileLayerPositionIntoViewPosition':new()),
         (get({This, '$class'})):setCollidableInferface(This, 'CollidableWaypointBehavior':new(true)),
-        (fun(Target_N66273) -> (get({Target_N66273, '$class'})):setWaypoint(Target_N66273, 'Waypoint':new(This, 'AttackSound':getInstance())) end)((get({This, '$class'})):getWaypointBehavior(This)),
+        (fun(Target_N66274) -> (get({Target_N66274, '$class'})):setWaypoint(Target_N66274, 'Waypoint':new(This, 'AttackSound':getInstance())) end)((get({This, '$class'})):getWaypointBehavior(This)),
         (get({This, '$class'})):setAnimationInterface(This, get({This, indexedButShouldBeRotationAnimationInterface})).
 
 construct(This, RtsPlayerLayerInterface) ->
@@ -69,20 +72,26 @@ processTick(This, AllBinaryLayerManager) ->
         end.
 
 damage(This, Damage, DamageType) when is_integer(Damage), is_integer(DamageType) ->
-        ok.
+        ok;
+damage(This, Argument1, Argument2) ->
+    'AdvancedRTSGameLayer':damage(This, Argument1, Argument2).
 
 % throws Exception
 getDamage(This, DamageType) when is_integer(DamageType) ->
-        0.
+        0;
+getDamage(This, Argument1) ->
+    'AdvancedRTSGameLayer':getDamage(This, Argument1).
 
 % throws Exception
 setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
         'AdvancedRTSGameLayer':setDestroyed(This, Destroyed),
         case (get({This, '$class'})):isDestroyed(This) of
             true ->
-            (fun(Target_N67212) -> (get({Target_N67212, '$class'})):removeLayer(Target_N67212, This) end)('WaypointCellPositionHistory':getInstance());
+            (fun(Target_N67214) -> (get({Target_N67214, '$class'})):removeLayer(Target_N67214, This) end)('WaypointCellPositionHistory':getInstance());
             false -> ok
-        end.
+        end;
+setDestroyed(This, Argument1) ->
+    'AdvancedRTSGameLayer':setDestroyed(This, Argument1).
 
 getType(This) ->
         'WaypointLayer':getStaticType().

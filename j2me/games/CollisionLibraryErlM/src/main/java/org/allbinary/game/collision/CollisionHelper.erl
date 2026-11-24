@@ -16,14 +16,16 @@
 % import org.allbinary.layer.AllBinaryLayer
 
 -module('CollisionHelper').
+-allbinary_package('org.allbinary.game.collision').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, sourceLayerInterface}, undefined),
+    allbinary_java:init_field(This, sourceLayerInterface, undefined),
     ok.
 
 
 new(SourceLayerInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, SourceLayerInterface),

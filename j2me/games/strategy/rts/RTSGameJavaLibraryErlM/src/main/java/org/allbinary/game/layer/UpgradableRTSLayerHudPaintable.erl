@@ -21,8 +21,9 @@
 % import org.allbinary.input.motion.button.CommonButtons
 
 -module('UpgradableRTSLayerHudPaintable').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['SelectionHudPaintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('SelectionHudPaintable', Function, Arguments).
@@ -34,23 +35,24 @@ static_init() ->
 init_fields(This) ->
     put({This, 'PERCENT'}, "%"),
     put({This, rtsLayer}, 'CollidableDestroyableDamageableLayer':getNullInstance()),
-    put({This, costY}, 0),
-    put({This, costY1}, 0),
-    put({This, percentCompleteX2}, 0),
-    put({This, rtsLayerCompositePaintableLateInit}, undefined),
-    put({This, charHeight}, 0),
-    put({This, charWidth}, 0),
-    put({This, percentComplete}, 0),
-    put({This, percentCompleteX}, 0),
+    allbinary_java:init_field(This, costY, 0),
+    allbinary_java:init_field(This, costY1, 0),
+    allbinary_java:init_field(This, percentCompleteX2, 0),
+    allbinary_java:init_field(This, rtsLayerCompositePaintableLateInit, undefined),
+    allbinary_java:init_field(This, charHeight, 0),
+    allbinary_java:init_field(This, charWidth, 0),
+    allbinary_java:init_field(This, percentComplete, 0),
+    allbinary_java:init_field(This, percentCompleteX, 0),
     put({This, percentCompleteArray}, (fun(Target_N67141) -> (get({Target_N67141, '$class'})):getZeroCharArray(Target_N67141) end)('CharArrayFactory':getInstance())),
-    put({This, currentTotalDigits}, 0),
+    allbinary_java:init_field(This, currentTotalDigits, 0),
     ok.
 
 
 getInstance() ->
-        get({'UpgradableRTSLayerHudPaintable', instance}).
+        get(allbinary_java:static_key('UpgradableRTSLayerHudPaintable', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -22,14 +22,15 @@
 % import org.allbinary.thread.RunnableInterface
 
 -module('GenericModuleFactory').
+-allbinary_package('org.allbinary.input.automation.module.generic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['AbstractInputAutomationFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbstractInputAutomationFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, lists:concat(["Generic", get({'InputAutomationModuleData', 'MODULE_NAME_END'})])),
+    put({?MODULE, 'NAME'}, allbinary_java:string_concat(["Generic", get(allbinary_java:static_key('InputAutomationModuleData', 'MODULE_NAME_END'))])),
     ok.
 
 init_fields(This) ->
@@ -37,13 +38,14 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'AbstractInputAutomationFactory':'$init'(This, get({'GenericModuleFactory', 'NAME'}), 'GenericModuleConfigurationJPanel':new()).
+        'AbstractInputAutomationFactory':'$init'(This, get(allbinary_java:static_key('GenericModuleFactory', 'NAME')), 'GenericModuleConfigurationJPanel':new()).
 
 % throws Exception
 getInstance(This) ->

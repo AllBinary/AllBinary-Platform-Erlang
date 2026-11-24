@@ -17,14 +17,17 @@
 % import org.allbinary.business.user.UserInterface
 
 -module('WholesaleUserFactory').
+-allbinary_package('org.allbinary.business.user.modules.customer.wholesale').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UserFactoryInterface
+-allbinary_implements(['UserFactoryInterface']).
 
 init_fields(This) ->
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

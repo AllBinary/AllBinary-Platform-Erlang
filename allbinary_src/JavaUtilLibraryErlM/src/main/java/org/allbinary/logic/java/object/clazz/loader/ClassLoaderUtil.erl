@@ -14,6 +14,7 @@
 % package org.allbinary.logic.java.anyType.clazz.loader
 
 -module('ClassLoaderUtil').
+-allbinary_package('org.allbinary.logic.java.anyType.clazz.loader').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -21,6 +22,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -36,7 +38,7 @@ getName(AnyType) ->
         ClassLoader = (get({get({AnyType, '$class'}), '$class'})):getClassLoader(get({AnyType, '$class'})),
         case (ClassLoader =/= undefined) of
             true ->
-            throw({'$return', lists:concat(["ClassLoader: ", atom_to_list(get({ClassLoader, '$class'}))])});
+            throw({'$return', allbinary_java:string_concat(["ClassLoader: ", atom_to_list(get({ClassLoader, '$class'}))])});
             false -> ok
         end,
         erlang:error({'Exception', "Unable to get ClassLoader"})

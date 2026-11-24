@@ -16,13 +16,16 @@
 % import org.allbinary.graphics.color.BasicColor
 
 -module('Paintable').
+-allbinary_package('org.allbinary.graphics.paint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements PaintableInterface
+-allbinary_implements(['PaintableInterface']).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

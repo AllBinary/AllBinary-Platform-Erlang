@@ -20,8 +20,9 @@
 % import org.allbinary.util.ABHashtable
 
 -module('GeographicMapCellPositionFactory').
+-allbinary_package('org.allbinary.media.graphics.geography.map').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['GeographicMapCellPositionBaseFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GeographicMapCellPositionBaseFactory', Function, Arguments).
@@ -35,6 +36,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -50,12 +52,12 @@ getInstance(This, GeographicMapInterface) ->
         try
         CommonStrings = 'CommonStrings':getInstance(),
         AllBinaryTiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        put({local, geographicMapCellPositionFactoryCanBeNull}, (get({get({'GeographicMapCellPositionFactory', hashtable}), '$class'})):get(get({'GeographicMapCellPositionFactory', hashtable}), (get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer))),
+        put({local, geographicMapCellPositionFactoryCanBeNull}, (fun(Target_N66024) -> (get({Target_N66024, '$class'})):get(Target_N66024, (get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer)) end)(get(allbinary_java:static_key('GeographicMapCellPositionFactory', hashtable)))),
         case (get({local, geographicMapCellPositionFactoryCanBeNull}) =:= undefined) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66276) -> (get({Target_N66276, '$class'})):toString(Target_N66276) end)((fun(Target_N66283) -> (get({Target_N66283, '$class'})):appendint(Target_N66283, trunc((fun(Target_N66319) -> (get({Target_N66319, '$class'})):intValue(Target_N66319) end)((get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer)))) end)((fun(Target_N66290) -> (get({Target_N66290, '$class'})):append(Target_N66290, "Creating GeographicMapCellPositionFactory for TileLayer: ") end)('StringMaker':new()))), This, get({CommonStrings, 'GET_INSTANCE'})),
             put({local, geographicMapCellPositionFactoryCanBeNull}, 'BasicGeographicMapCellPositionFactory':new(GeographicMapInterface)),
-            (get({get({'GeographicMapCellPositionFactory', hashtable}), '$class'})):put(get({'GeographicMapCellPositionFactory', hashtable}), (get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer), get({local, geographicMapCellPositionFactoryCanBeNull})),
+            (fun(Target_N66411) -> (get({Target_N66411, '$class'})):put(Target_N66411, (get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer), get({local, geographicMapCellPositionFactoryCanBeNull})) end)(get(allbinary_java:static_key('GeographicMapCellPositionFactory', hashtable))),
             throw({'$return', get({local, geographicMapCellPositionFactoryCanBeNull})});
             false ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66130) -> (get({Target_N66130, '$class'})):toString(Target_N66130) end)((fun(Target_N66137) -> (get({Target_N66137, '$class'})):appendint(Target_N66137, trunc((fun(Target_N66173) -> (get({Target_N66173, '$class'})):intValue(Target_N66173) end)((get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer)))) end)((fun(Target_N66144) -> (get({Target_N66144, '$class'})):append(Target_N66144, "Reusing GeographicMapCellPositionFactory for TileLayer: ") end)('StringMaker':new()))), This, get({CommonStrings, 'GET_INSTANCE'})),
@@ -64,5 +66,5 @@ getInstance(This, GeographicMapInterface) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getHashtable() ->
-        get({'GeographicMapCellPositionFactory', hashtable}).
+        get(allbinary_java:static_key('GeographicMapCellPositionFactory', hashtable)).
 

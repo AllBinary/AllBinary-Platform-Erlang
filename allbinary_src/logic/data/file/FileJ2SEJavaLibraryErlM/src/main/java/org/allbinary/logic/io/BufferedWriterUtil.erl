@@ -23,8 +23,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('BufferedWriterUtil').
+-allbinary_package('org.allbinary.logic.io').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'BufferedWriterUtil':new()),
@@ -38,6 +38,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,14 +49,14 @@ new() ->
 
 
 getInstance() ->
-        get({'BufferedWriterUtil', instance}).
+        get(allbinary_java:static_key('BufferedWriterUtil', instance)).
 
 % throws Exception
 overwrite(This, Path, Data) when (is_list(Path) orelse Path =:= undefined), (is_list(Data) orelse Data =:= undefined) ->
         AbFile = 'AbFile':createAbFile(Path),
         case (get({AbFile, '$class'})):exists(AbFile) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'REMOVING_OLD'}), Path]), This, get({get({This, commonStrings}), 'CREATE'})),
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'REMOVING_OLD'}), Path]), This, get({get({This, commonStrings}), 'CREATE'})),
             (get({AbFile, '$class'})):delete(AbFile);
             false ->
             Name = (fun(Target_N66250) -> (get({Target_N66250, '$class'})):removeNameFromPath(Target_N66250, Path) end)('AbPathData':getInstance()),
@@ -76,7 +77,7 @@ overwrite(This, Path, Data) when (is_list(Path) orelse Path =:= undefined), (is_
 overwrite(This, AbFile, Data) when (is_list(Data) orelse Data =:= undefined) ->
         case (get({AbFile, '$class'})):exists(AbFile) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'REMOVING_OLD'}), (get({AbFile, '$class'})):getPath(AbFile)]), This, get({get({This, commonStrings}), 'CREATE'})),
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'REMOVING_OLD'}), (get({AbFile, '$class'})):getPath(AbFile)]), This, get({get({This, commonStrings}), 'CREATE'})),
             (get({AbFile, '$class'})):delete(AbFile);
             false ->
             Name = (fun(Target_N67045) -> (get({Target_N67045, '$class'})):removeNameFromPath(Target_N67045, (get({AbFile, '$class'})):getAbsolutePath(AbFile)) end)('AbPathData':getInstance()),

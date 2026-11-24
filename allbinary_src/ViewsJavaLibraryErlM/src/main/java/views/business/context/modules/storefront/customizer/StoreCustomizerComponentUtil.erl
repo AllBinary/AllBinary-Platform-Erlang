@@ -20,10 +20,12 @@
 % import org.allbinary.logic.visual.transform.generator.TransformGeneratorUtil
 % import org.allbinary.logic.visual.transform.info.TransformInfo
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('StoreCustomizerComponentUtil').
+-allbinary_package('views.business.context.modules.storefront.customizer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'StoreCustomizerComponentUtil':new()),
@@ -35,9 +37,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'StoreCustomizerComponentUtil', instance}).
+        get(allbinary_java:static_key('StoreCustomizerComponentUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -49,9 +52,9 @@ new() ->
 
 % throws Exception
 generate(This, AbeClientInformation, TransformInfoInterface) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N66141) -> (get({Target_N66141, '$class'})):contains(Target_N66141, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Generating Modified Views For: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "generateModifiedViews()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Generating Modified Views For: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "generateModifiedViews()");
             false -> ok
         end,
         CustomizerUtil = 'CustomizerUtil':getInstance(),
@@ -60,9 +63,9 @@ generate(This, AbeClientInformation, TransformInfoInterface) ->
         lists:foreach(fun(Index) ->
             NextTransformInfoInterface = (get({AllCustomizedViews, '$class'})):get(AllCustomizedViews, Index),
             AllViewsToBeModified = (get({CustomizerUtil, '$class'})):getTransformInfoObjectConfigComponentNodesToCustomize(CustomizerUtil, TransformInfoInterface, NextTransformInfoInterface),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+            case (fun(Target_N66547) -> (get({Target_N66547, '$class'})):contains(Target_N66547, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["View or component that was modified by a Customizer: ", (get({NextTransformInfoInterface, '$class'})):getName(NextTransformInfoInterface)]), This, "generateModifiedViews()");
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View or component that was modified by a Customizer: ", (get({NextTransformInfoInterface, '$class'})):getName(NextTransformInfoInterface)]), This, "generateModifiedViews()");
                 false -> ok
             end,
             (get({This, '$class'})):generate(This, AbeClientInformation, TransformInfoInterface, AllViewsToBeModified)
@@ -76,11 +79,11 @@ generate(This, AbeClientInformation, TransformInfoInterface, AllViewsToBeModifie
         lists:foreach(fun(Index) ->
             NextTransformInfoInterface = (get({AllViewsToBeModifiedVector, '$class'})):get(AllViewsToBeModifiedVector, Index),
             SpecifiedTransformInfoInterface = (get({CustomizerUtil, '$class'})):getTransformInfoInterfaceToCustomize(CustomizerUtil, TransformInfoInterface, NextTransformInfoInterface),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+            case (fun(Target_N67124) -> (get({Target_N67124, '$class'})):contains(Target_N67124, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Retrieved: ", (get({SpecifiedTransformInfoInterface, '$class'})):getName(SpecifiedTransformInfoInterface)]), This, "generateModifiedViews()");
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Retrieved: ", (get({SpecifiedTransformInfoInterface, '$class'})):getName(SpecifiedTransformInfoInterface)]), This, "generateModifiedViews()");
                 false -> ok
             end,
-            (fun(Target_N67490) -> (get({Target_N67490, '$class'})):generate(Target_N67490, AbeClientInformation, NextTransformInfoInterface, SpecifiedTransformInfoInterface) end)('TransformGeneratorUtil':getInstance())
+            (fun(Target_N67244) -> (get({Target_N67244, '$class'})):generate(Target_N67244, AbeClientInformation, NextTransformInfoInterface, SpecifiedTransformInfoInterface) end)('TransformGeneratorUtil':getInstance())
         end, lists:seq(0, Size - 1)).
 

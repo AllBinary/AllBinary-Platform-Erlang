@@ -18,7 +18,9 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('KeylessBasicArrayListCache').
+-allbinary_package('org.allbinary.logic.util.cache').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['IndexedBasicArrayListCache']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('IndexedBasicArrayListCache', Function, Arguments).
@@ -30,6 +32,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,17 +45,19 @@ new() ->
 
 get(This) ->
         try
+        try
             case (get({This, index}) >= (get({get({This, list}), '$class'})):size(get({This, list}))) of
                 true ->
                 (get({This, '$class'})):addDefault(This);
                 false -> ok
             end,
             List = (get({This, '$class'})):getAt(This, allbinary_java:first(get({This, index}), put({This, index}, get({This, index}) + 1))),
-            List
+            throw({'$return', List})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'GET'}), E),
-            (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))
-        end.
+            throw({'$return', (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 clear(This) ->
         'IndexedBasicArrayListCache':clear(This),

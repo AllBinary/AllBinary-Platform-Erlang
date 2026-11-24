@@ -19,9 +19,14 @@
 % import org.allbinary.logic.system.security.licensing.LicensingException
 % import taghelpers.InventoryHelperFactory
 % import tags.StoreValidationTransformTag
+% import org.allbinary.globals.GLOBALS2
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('InventoryTag').
+-allbinary_package('tags.generic.inventory').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['StoreValidationTransformTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('StoreValidationTransformTag', Function, Arguments).
@@ -32,6 +37,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -44,11 +50,11 @@ new() ->
 % throws LicensingException
 search(This) ->
         try
-            AnyType = (fun(Target_N65891) -> (get({Target_N65891, '$class'})):getInstance(Target_N65891, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('InventoryHelperFactory':new()),
+            AnyType = (fun(Target_N66006) -> (get({Target_N66006, '$class'})):getInstance(Target_N66006, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('InventoryHelperFactory':new()),
             AddressHelperClass = get({AnyType, '$class'}),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "search", undefined),
+            Method = 'Class':getMethod(AddressHelperClass, "search", undefined),
             Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            (fun(Target_N66120) -> (get({Target_N66120, '$class'})):print(Target_N66120, Result) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})))
+            (fun(Target_N66235) -> (get({Target_N66235, '$class'})):print(Target_N66235, Result) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end.
@@ -56,11 +62,11 @@ search(This) ->
 % throws LicensingException
 viewSummary(This) ->
         try
-            AnyType = (fun(Target_N66916) -> (get({Target_N66916, '$class'})):getInstance(Target_N66916, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('InventoryHelperFactory':new()),
+            AnyType = (fun(Target_N66807) -> (get({Target_N66807, '$class'})):getInstance(Target_N66807, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('InventoryHelperFactory':new()),
             HelperClass = get({AnyType, '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, "viewSummary", undefined),
+            Method = 'Class':getMethod(HelperClass, "viewSummary", undefined),
             Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            (fun(Target_N67145) -> (get({Target_N67145, '$class'})):print(Target_N67145, Result) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})))
+            (fun(Target_N67036) -> (get({Target_N67036, '$class'})):print(Target_N67036, Result) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end.
@@ -71,27 +77,27 @@ doStartTag(This) ->
         try
             case ((get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                case ((fun(Target_N67964) -> (get({Target_N67964, '$class'})):compareTo(Target_N67964, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'SEARCH'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                case ((fun(Target_N67631) -> (get({Target_N67631, '$class'})):compareTo(Target_N67631, get(allbinary_java:static_key('GLOBALS2', 'SEARCH'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     (get({This, '$class'})):setName(This, "Basic Search Inventory View"),
                     (get({This, '$class'})):setObjectFile(This, "views.generic.inventory.AutoSearchValidationInventoryView"),
                     (get({This, '$class'})):search(This),
-                    throw({'$return', get({'InventoryTag', 'EVAL_BODY_INCLUDE'})});
+                    throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'EVAL_BODY_INCLUDE'))});
                     false ->
-                    case ((fun(Target_N68038) -> (get({Target_N68038, '$class'})):compareTo(Target_N68038, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'VIEWSUMMARY'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N67681) -> (get({Target_N67681, '$class'})):compareTo(Target_N67681, get(allbinary_java:static_key('GLOBALS2', 'VIEWSUMMARY'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     (get({This, '$class'})):setName(This, "Basic Inventory View"),
                     (get({This, '$class'})):setObjectFile(This, "views.generic.inventory.AutoValidationInventoryView"),
                     (get({This, '$class'})):viewSummary(This),
-                    throw({'$return', get({'InventoryTag', 'EVAL_BODY_INCLUDE'})});
+                    throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'EVAL_BODY_INCLUDE'))});
                     false ->
-                    case ((fun(Target_N68112) -> (get({Target_N68112, '$class'})):compareTo(Target_N68112, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'VIEW'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N67731) -> (get({Target_N67731, '$class'})):compareTo(Target_N67731, get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     (get({This, '$class'})):setName(This, "Basic Inventory View"),
                     (get({This, '$class'})):setObjectFile(This, "views.generic.inventory.AutoValidationInventoryView"),
                     throw({'$return', 'StoreValidationTransformTag':doStartTag(This)});
                     false ->
-                    erlang:error({'Exception', lists:concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
                 end
                 end
                 end;
@@ -100,7 +106,7 @@ doStartTag(This) ->
             erlang:error({'Exception', "Command Null"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'InventoryTag', 'SKIP_BODY'})
+            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

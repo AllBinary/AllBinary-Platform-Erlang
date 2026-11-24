@@ -21,8 +21,10 @@
 % import org.allbinary.logic.string.StringMaker
 % import org.allbinary.logic.string.StringUtil
 % import org.allbinary.logic.communication.log.config.type.LogConfigTypes
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
 
 -module('Replace').
+-allbinary_package('org.allbinary.logic.string.regex.replace').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -31,16 +33,18 @@ init_fields(This) ->
     put({This, 'REPLACERS_'}, "Replacers: "),
     put({This, 'ALL'}, "all"),
     put({This, 'FOUND_KEY'}, "found key total: "),
-    put({This, hashMap}, undefined),
+    allbinary_java:init_field(This, hashMap, undefined),
     ok.
 
 
 new(Key, Value) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Key, Value),
     This;
 new(Keys, Values) when (is_tuple(Keys) orelse Keys =:= undefined), (is_tuple(Values) orelse Values =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Keys, Values),
@@ -48,15 +52,16 @@ new(Keys, Values) when (is_tuple(Keys) orelse Keys =:= undefined), (is_tuple(Val
 
 '$init'(This, Key, Value) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
     init_fields(This),
-        put({This, hashMap}, (fun(Target_N66126) -> (get({Target_N66126, '$class'})):createHashMap(Target_N66126) end)('StdUtil':getInstance())),
+        put({This, hashMap}, (fun(Target_N66171) -> (get({Target_N66171, '$class'})):createHashMap(Target_N66171) end)('StdUtil':getInstance())),
         (get({get({This, hashMap}), '$class'})):put(get({This, hashMap}), array:from_list([Key]), array:from_list([Value]));
 '$init'(This, Keys, Values) when (is_tuple(Keys) orelse Keys =:= undefined), (is_tuple(Values) orelse Values =:= undefined) ->
     init_fields(This),
-        put({This, hashMap}, (fun(Target_N66335) -> (get({Target_N66335, '$class'})):createHashMap(Target_N66335) end)('StdUtil':getInstance())),
+        put({This, hashMap}, (fun(Target_N66380) -> (get({Target_N66380, '$class'})):createHashMap(Target_N66380) end)('StdUtil':getInstance())),
         (get({get({This, hashMap}), '$class'})):put(get({This, hashMap}), Keys, Values).
 
 
 new(HashMap) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),
@@ -67,7 +72,7 @@ new(HashMap) ->
         put({This, hashMap}, HashMap).
 
 all(This, Replace) when (is_list(Replace) orelse Replace =:= undefined) ->
-        (get({This, '$class'})):upTo(This, Replace, get({'Integer', 'MIN_VALUE'})).
+        (get({This, '$class'})):upTo(This, Replace, 'Integer':'MIN_VALUE'()).
 
 upTo(This, Replace, Total) when (is_list(Replace) orelse Replace =:= undefined), is_integer(Total) ->
         put({local, replace}, Replace),
@@ -86,14 +91,14 @@ upTo(This, Replace, Total) when (is_list(Replace) orelse Replace =:= undefined),
             put({local, 'end'}, 0),
             put({local, nextSecondKey}, undefined),
             put({local, begin2}, 0),
-            (fun Loop() -> case (get({local, index}) < string:length(get({local, replace}))) of true ->
+            try (fun Loop() -> case (get({local, index}) < string:length(get({local, replace}))) of true ->
                 Begin = (get({get({local, replace}), '$class'})):indexOf(get({local, replace}), array:get(0, get({local, keys})), get({local, index})),
                 case (Begin =/= (-1)) of
                     true ->
                     put({local, foundTotal}, get({local, foundTotal}) + 1),
                     case ((get({local, foundTotal}) rem 100) =:= 0) of
                         true ->
-                        io:format("~ts~n", [allbinary_java:to_string(lists:concat([get({This, 'FOUND_KEY'}), get({local, foundTotal})]))]);
+                        io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat([get({This, 'FOUND_KEY'}), get({local, foundTotal})]))]);
                         false -> ok
                     end,
                     put({local, nextKey}, array:get(0, get({local, keys}))),
@@ -122,7 +127,7 @@ upTo(This, Replace, Total) when (is_list(Replace) orelse Replace =:= undefined),
                         false -> ok
                     end,
                     put({local, totalNumberOfReplaces}, get({local, totalNumberOfReplaces}) + 1),
-                    case ((Total =/= get({'Integer', 'MIN_VALUE'})) andalso (get({local, totalNumberOfReplaces}) >= Total)) of
+                    case ((Total =/= 'Integer':'MIN_VALUE'()) andalso (get({local, totalNumberOfReplaces}) >= Total)) of
                         true ->
                         throw('$break');
                         false -> ok
@@ -131,13 +136,13 @@ upTo(This, Replace, Total) when (is_list(Replace) orelse Replace =:= undefined),
                     throw('$break')
                 end,
                 Loop();
-            false -> ok end end)()
+            false -> ok end end)() catch throw:'$break' -> ok end
         end, lists:seq(0, Size - 1)),
         case (get({local, totalNumberOfReplaces}) > 0) of
             true ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'REPLACE'})) of
+            case (fun(Target_N68513) -> (get({Target_N68513, '$class'})):contains(Target_N68513, get({'LogConfigTypeFactory':getInstance(), 'REPLACE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Total Number Of Replaces: ", get({local, totalNumberOfReplaces})]), This, get({This, 'ALL'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Total Number Of Replaces: ", get({local, totalNumberOfReplaces})]), This, get({This, 'ALL'}));
                 false -> ok
             end;
             false -> ok
@@ -156,7 +161,7 @@ line(This, Replace) when (is_list(Replace) orelse Replace =:= undefined) ->
             put({local, key}, array:get(Index2, KeyArray)),
             put({local, value}, (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), get({local, key}))),
             put({local, index}, 0),
-            (fun Loop() -> case (get({local, index}) < string:length(get({local, replace}))) of true ->
+            try (fun Loop() -> case (get({local, index}) < string:length(get({local, replace}))) of true ->
                 (get({NewStringBuffer, '$class'})):delete(NewStringBuffer, 0, (get({NewStringBuffer, '$class'})):length(NewStringBuffer)),
                 Begin = (get({get({local, replace}), '$class'})):indexOf(get({local, replace}), get({local, key}), get({local, index})),
                 case (Begin =/= (-1)) of
@@ -176,11 +181,11 @@ line(This, Replace) when (is_list(Replace) orelse Replace =:= undefined) ->
                     throw('$break')
                 end,
                 Loop();
-            false -> ok end end)()
+            false -> ok end end)() catch throw:'$break' -> ok end
         end, lists:seq(0, Size - 1)),
-        case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'REPLACE'})) of
+        case (fun(Target_N69735) -> (get({Target_N69735, '$class'})):contains(Target_N69735, get({'LogConfigTypeFactory':getInstance(), 'REPLACE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Total Number Of Replaces: ", get({local, totalNumberOfReplaces})]), This, get({This, 'ALL'}));
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Total Number Of Replaces: ", get({local, totalNumberOfReplaces})]), This, get({This, 'ALL'}));
             false -> ok
         end,
         get({local, replace}).
@@ -190,15 +195,15 @@ main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
             StringUtil = 'StringUtil':getInstance(),
             AppUrlGlobals = 'AppUrlGlobals':new(),
             (get({AppUrlGlobals, '$class'})):setWebappPath(AppUrlGlobals, "G:/mnt/bc/mydev/work/allbinary_src/ToolsJavaLibrary/tools"),
-            (get({get({'Replace', 'URLGLOBALS'}), '$class'})):init(get({'Replace', 'URLGLOBALS'}), AppUrlGlobals),
+            'URLGLOBALS':init(AppUrlGlobals),
             put({local, testString}, "\"super gun\" big tank \"goodgunriflegun"),
             Replace = 'Replace':new("gun", "abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz"),
-            io:format("~ts~n", [allbinary_java:to_string(lists:concat(["Old String: ", get({local, testString})]))]),
+            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat(["Old String: ", get({local, testString})]))]),
             put({local, testString}, (get({Replace, '$class'})):all(Replace, get({local, testString}))),
-            io:format("~ts~n", [allbinary_java:to_string(lists:concat(["New String: ", get({local, testString})]))]),
+            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat(["New String: ", get({local, testString})]))]),
             ReplaceCat = 'Replace':new("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz", get({StringUtil, 'EMPTY_STRING'})),
             put({local, testString}, (get({ReplaceCat, '$class'})):all(ReplaceCat, get({local, testString}))),
-            io:format("~ts~n", [allbinary_java:to_string(lists:concat(["New String: ", get({local, testString})]))])
+            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat(["New String: ", get({local, testString})]))])
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             ok
         end.

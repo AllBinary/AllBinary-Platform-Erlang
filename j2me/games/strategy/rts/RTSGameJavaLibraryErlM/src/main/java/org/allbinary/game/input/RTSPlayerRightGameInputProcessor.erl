@@ -16,7 +16,9 @@
 % import org.allbinary.layer.AllBinaryLayerManager
 
 -module('RTSPlayerRightGameInputProcessor').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['RTSPlayerGameInputProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RTSPlayerGameInputProcessor', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new(RtsPlayerGameInput) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RtsPlayerGameInput),

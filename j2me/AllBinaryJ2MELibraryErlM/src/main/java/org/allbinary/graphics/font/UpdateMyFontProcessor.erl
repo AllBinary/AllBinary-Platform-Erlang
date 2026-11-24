@@ -15,17 +15,20 @@
 % import javax.microedition.lcdui.Graphics
 
 -module('UpdateMyFontProcessor').
+-allbinary_package('org.allbinary.graphics.font').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['MyFontProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MyFontProcessor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, updateMeasurementProcessor}, undefined),
+    allbinary_java:init_field(This, updateMeasurementProcessor, undefined),
     ok.
 
 
 new(KeyValueDrawCharArray) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, KeyValueDrawCharArray),

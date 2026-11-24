@@ -15,20 +15,21 @@
 % import org.allbinary.logic.math.SmallIntegerSingletonFactory
 
 -module('NumberInSameGroupSequence').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO'}, undefined),
-    put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_ONE'}, undefined),
-    put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_TWO'}, undefined),
-    put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_THREE'}, undefined),
-    put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR'}, undefined),
-    put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE'}, undefined),
-    put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_SIX'}, undefined),
-    put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN'}, undefined),
-    put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT'}, undefined),
-    put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_NINE'}, undefined),
-    put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE'}, undefined),
+    allbinary_java:init_field(This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO', undefined),
+    allbinary_java:init_field(This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_ONE', undefined),
+    allbinary_java:init_field(This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_TWO', undefined),
+    allbinary_java:init_field(This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_THREE', undefined),
+    allbinary_java:init_field(This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR', undefined),
+    allbinary_java:init_field(This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE', undefined),
+    allbinary_java:init_field(This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_SIX', undefined),
+    allbinary_java:init_field(This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN', undefined),
+    allbinary_java:init_field(This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT', undefined),
+    allbinary_java:init_field(This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_NINE', undefined),
+    allbinary_java:init_field(This, 'NUMBER_ON_SAME_TEAM_SEQUENCE', undefined),
     ok.
 
 
@@ -36,6 +37,7 @@ getInstance() ->
         'NumberInSameGroupSequence':new().
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

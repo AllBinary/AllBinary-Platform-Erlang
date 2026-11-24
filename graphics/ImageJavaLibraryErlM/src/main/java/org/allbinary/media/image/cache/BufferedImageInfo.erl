@@ -16,16 +16,18 @@
 % import org.allbinary.string.CommonLabels
 
 -module('BufferedImageInfo').
+-allbinary_package('org.allbinary.media.image.cache').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, width}, 0),
-    put({This, height}, 0),
-    put({This, type}, 0),
+    allbinary_java:init_field(This, width, 0),
+    allbinary_java:init_field(This, height, 0),
+    allbinary_java:init_field(This, type, 0),
     ok.
 
 
 new(Width, Height, Type) when is_integer(Width), is_integer(Height), is_integer(Type) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Width, Height, Type),

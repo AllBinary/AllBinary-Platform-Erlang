@@ -16,8 +16,8 @@
 % import jsinterop.annotations.JsType
 
 -module('HashtableUtil').
+-allbinary_package('org.allbinary.util').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'HashtableUtil':new()),
@@ -28,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,7 +39,7 @@ new() ->
 
 
 getInstance() ->
-        get({'HashtableUtil', instance}).
+        get(allbinary_java:static_key('HashtableUtil', instance)).
 
 putAll(This, FromHashtable, Hashtable) ->
         Enumeration = (get({FromHashtable, '$class'})):keys(FromHashtable),

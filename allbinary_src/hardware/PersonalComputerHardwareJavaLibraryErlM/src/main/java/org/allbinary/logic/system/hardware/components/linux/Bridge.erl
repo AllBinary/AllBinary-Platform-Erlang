@@ -16,16 +16,19 @@
 % import org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface
 
 -module('Bridge').
+-allbinary_package('org.allbinary.logic.system.hardware.components.linux').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements HardwareComponentInterface
 % implements BridgeInterface
+-allbinary_implements(['HardwareComponentInterface', 'BridgeInterface']).
 
 init_fields(This) ->
-    put({This, data}, undefined),
+    allbinary_java:init_field(This, data, undefined),
     ok.
 
 
 new(Data) when (is_list(Data) orelse Data =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Data),

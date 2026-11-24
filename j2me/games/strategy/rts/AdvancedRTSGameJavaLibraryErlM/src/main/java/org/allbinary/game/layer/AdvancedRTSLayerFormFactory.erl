@@ -20,18 +20,21 @@
 % import org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface
 
 -module('AdvancedRTSLayerFormFactory').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['RTSLayerFormFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RTSLayerFormFactory', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, scrollSelectionForm}, undefined),
+    allbinary_java:init_field(This, scrollSelectionForm, undefined),
     ok.
 
 
 new(Label, ItemArrayFactoryInterface) when (is_list(Label) orelse Label =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label, ItemArrayFactoryInterface),

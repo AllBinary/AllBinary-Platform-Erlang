@@ -21,8 +21,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('AllBinarySensorManager').
+-allbinary_package('org.allbinary.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -38,14 +38,15 @@ init_fields(This) ->
 
 
 getInstance() ->
-        case (get({'AllBinarySensorManager', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('AllBinarySensorManager', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'AllBinarySensorManager', instance}, 'AllBinarySensorManager':new());
+            put(allbinary_java:static_key('AllBinarySensorManager', instance), 'AllBinarySensorManager':new());
             false -> ok
         end,
-        get({'AllBinarySensorManager', instance}).
+        get(allbinary_java:static_key('AllBinarySensorManager', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

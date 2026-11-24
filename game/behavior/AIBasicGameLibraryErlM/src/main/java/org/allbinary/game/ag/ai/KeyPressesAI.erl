@@ -20,18 +20,21 @@
 % import org.allbinary.util.ABHashtable
 
 -module('KeyPressesAI').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicAI']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicAI', Function, Arguments).
 
 init_fields(This) ->
     put({This, on}, true),
-    put({This, keys}, undefined),
+    allbinary_java:init_field(This, keys, undefined),
     ok.
 
 
 new(Hashtable, OwnerLayerInterface, GameInput) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Hashtable, OwnerLayerInterface, GameInput),
@@ -75,7 +78,9 @@ enable(This) ->
         (get({This, '$class'})):setOn(This, true).
 
 setOn(This, On) when is_boolean(On) ->
-        put({This, on}, On).
+        put({This, on}, On);
+setOn(This, Argument1) ->
+    'BasicAI':setOn(This, Argument1).
 
 isOn(This) ->
         get({This, on}).

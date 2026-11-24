@@ -33,26 +33,28 @@
 % import org.w3c.dom.NodeList
 
 -module('GenericProfileActions').
+-allbinary_package('org.allbinary.input.automation.module.generic.configuration.profile.actions').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements DomNodeInterface
 % implements DomDocumentMappingInterface
+-allbinary_implements(['DomNodeInterface', 'DomDocumentMappingInterface']).
 
 static_init() ->
-    put({?MODULE, 'DEFAULT_PROFILE_ACTIONS_PATH'}, lists:concat([get({'GenericProfiles', 'DEFAULT_PROFILES_PATH'}), "actions/"])),
+    put({?MODULE, 'DEFAULT_PROFILE_ACTIONS_PATH'}, allbinary_java:string_concat([get(allbinary_java:static_key('GenericProfiles', 'DEFAULT_PROFILES_PATH')), "actions/"])),
     ok.
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonFileStrings}, 'CommonDataFileStrings':getInstance()),
-    put({This, name}, undefined),
-    put({This, genericProfileActionsJPanel}, undefined),
-    put({This, actionsDefaultListModelHelper}, undefined),
-    put({This, hashMap}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, genericProfileActionsJPanel, undefined),
+    allbinary_java:init_field(This, actionsDefaultListModelHelper, undefined),
+    allbinary_java:init_field(This, hashMap, undefined),
     ok.
 
 
 new(GenericProfileActionsJPanel, Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GenericProfileActionsJPanel, Name),
@@ -65,6 +67,7 @@ new(GenericProfileActionsJPanel, Name) when (is_list(Name) orelse Name =:= undef
         (get({This, '$class'})):load(This).
 
 new(GenericProfileActionsJPanel, AbPath, Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GenericProfileActionsJPanel, AbPath, Name),
@@ -87,13 +90,13 @@ init(This, GenericProfileActionsJPanel) ->
 
 % throws Exception
 save(This) ->
-        IdFile = 'FileOutputStream':new(lists:concat([lists:concat([get({'GenericProfileActions', 'DEFAULT_PROFILE_ACTIONS_PATH'}), (get({This, '$class'})):getName(This)]), get({get({This, commonFileStrings}), '_XML'})])),
+        IdFile = 'FileOutputStream':new(allbinary_java:string_concat([allbinary_java:string_concat([get(allbinary_java:static_key('GenericProfileActions', 'DEFAULT_PROFILE_ACTIONS_PATH')), (get({This, '$class'})):getName(This)]), get({get({This, commonFileStrings}), '_XML'})])),
         IdOutData = 'DataOutputStream':new(IdFile),
         (get({IdOutData, '$class'})):writeBytes(IdOutData, 'XmlDocumentHelper':toString((get({This, '$class'})):toXmlDoc(This))).
 
 getFile(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        FileName = lists:concat([lists:concat([get({'GenericProfileActions', 'DEFAULT_PROFILE_ACTIONS_PATH'}), Name]), get({get({This, commonFileStrings}), '_XML'})]),
-        'File':new(FileName).
+        FileName = allbinary_java:string_concat([allbinary_java:string_concat([get(allbinary_java:static_key('GenericProfileActions', 'DEFAULT_PROFILE_ACTIONS_PATH')), Name]), get({get({This, commonFileStrings}), '_XML'})]),
+        'JavaFile':new(FileName).
 
 % throws Exception
 load(This) ->
@@ -103,7 +106,7 @@ load(This) ->
             IdFile = 'FileInputStream':new(File),
             (get({This, '$class'})):fileInit(This, IdFile);
             false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["No Profile: ", (get({File, '$class'})):getAbsolutePath(File)]), This, "Contructor")
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["No Profile: ", (get({File, '$class'})):getAbsolutePath(File)]), This, "Contructor")
         end.
 
 % throws Exception
@@ -111,10 +114,10 @@ fileInit(This, FileInputStream) ->
         Bytes = array:new(100000, {default, 0}),
         Length = (get({FileInputStream, '$class'})):read(FileInputStream, Bytes),
         Data = allbinary_java:to_string(Bytes),
-        EndIndex = (get({Data, '$class'})):lastIndexOf(Data, $>),
+        EndIndex = allbinary_java:last_index_of(Data, $>),
         Document = 'DomDocumentHelper':create(string:slice(Data, 0, ((EndIndex + 1)) - (0))),
-        NameNodeList = (get({Document, '$class'})):getElementsByTagName(Document, get({'GenericProfileActionsData', 'NAME'})),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Number Of Profiles Specified: ", (get({NameNodeList, '$class'})):getLength(NameNodeList)]), This, "Contructor"),
+        NameNodeList = (get({Document, '$class'})):getElementsByTagName(Document, get(allbinary_java:static_key('GenericProfileActionsData', 'NAME'))),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Number Of Profiles Specified: ", (get({NameNodeList, '$class'})):getLength(NameNodeList)]), This, "Contructor"),
         lists:foreach(fun(Index) ->
             Node = (get({NameNodeList, '$class'})):item(NameNodeList, Index),
             NodeList = (get({Node, '$class'})):getChildNodes(Node),
@@ -122,10 +125,10 @@ fileInit(This, FileInputStream) ->
                 true ->
                 (get({This, '$class'})):initActions(This, NodeList);
                 false ->
-                erlang:error({'Exception', lists:concat([get({'GenericProfileActionData', 'NAME'}), " Name Node Node Children"])})
+                erlang:error({'Exception', allbinary_java:string_concat([get(allbinary_java:static_key('GenericProfileActionData', 'NAME')), " Name Node Node Children"])})
             end
         end, lists:seq(0, (get({NameNodeList, '$class'})):getLength(NameNodeList) - 1)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat(["Loaded: ", (fun(Target_N68441) -> (get({Target_N68441, '$class'})):size(Target_N68441) end)((get({This, '$class'})):getHashMap(This))]), " Configuration Profile Action(s)"]), This, "Contructor"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat(["Loaded: ", (fun(Target_N68441) -> (get({Target_N68441, '$class'})):size(Target_N68441) end)((get({This, '$class'})):getHashMap(This))]), " Configuration Profile Action(s)"]), This, "Contructor"),
         (fun(Target_N68479) -> (get({Target_N68479, '$class'})):initDefaultModelList(Target_N68479) end)((get({This, '$class'})):getDefaultListModelHelper(This)).
 
 % throws Exception
@@ -138,7 +141,7 @@ initActions(This, NodeList) ->
                 (fun(Target_N68764) -> (get({Target_N68764, '$class'})):put(Target_N68764, (get({GenericConfigurationProfileAction, '$class'})):getName(GenericConfigurationProfileAction), GenericConfigurationProfileAction) end)((get({This, '$class'})):getHashMap(This)),
                 (fun(Target_N68814) -> (get({Target_N68814, '$class'})):add(Target_N68814, (get({GenericConfigurationProfileAction, '$class'})):getName(GenericConfigurationProfileAction)) end)((get({This, '$class'})):getDefaultListModelHelper(This));
                 false ->
-                erlang:error({'Exception', lists:concat([get({'GenericProfileActionData', 'NAME'}), " Node Null"])})
+                erlang:error({'Exception', allbinary_java:string_concat([get(allbinary_java:static_key('GenericProfileActionData', 'NAME')), " Node Null"])})
             end
         end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)).
 
@@ -165,12 +168,12 @@ remove(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
 
 toHashMap(This) ->
         HashMap = (fun(Target_N69540) -> (get({Target_N69540, '$class'})):createHashMap(Target_N69540) end)('StdUtil':getInstance()),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'GenericProfileActionsData', 'NAME'})),
+        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('GenericProfileActionsData', 'NAME'))),
         Set = (fun(Target_N69753) -> (get({Target_N69753, '$class'})):keySet(Target_N69753) end)((get({This, '$class'})):getHashMap(This)),
         ActionNameArray = (get({Set, '$class'})):toArray(Set),
         Size = array:size(ActionNameArray),

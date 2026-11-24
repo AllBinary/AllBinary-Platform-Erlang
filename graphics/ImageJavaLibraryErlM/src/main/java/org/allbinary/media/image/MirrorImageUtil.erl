@@ -12,15 +12,15 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
-% import java.awt
+% import java.awt.Graphics2D
 % import java.awt.geom.AffineTransform
 % import java.awt.image.AffineTransformOp
 % import java.awt.image.BufferedImage
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('MirrorImageUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'MirrorImageUtil':new()),
@@ -33,9 +33,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'MirrorImageUtil', instance}).
+        get(allbinary_java:static_key('MirrorImageUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -54,7 +55,7 @@ getImage(This, BufferedImage, Verticle, Horizontal) when is_boolean(Verticle), i
             true ->
             put({local, tx}, 'AffineTransform':getScaleInstance(1, (-1))),
             (get({get({local, tx}), '$class'})):translate(get({local, tx}), 0, (-(get({get({local, bufferedImage}), '$class'})):getHeight(get({local, bufferedImage}), undefined))),
-            put({local, op}, 'AffineTransformOp':new(get({local, tx}), get({'AffineTransformOp', 'TYPE_NEAREST_NEIGHBOR'}))),
+            put({local, op}, 'AffineTransformOp':new(get({local, tx}), get(allbinary_java:static_key('AffineTransformOp', 'TYPE_NEAREST_NEIGHBOR')))),
             put({local, bufferedImage}, (get({get({local, op}), '$class'})):filter(get({local, op}), get({local, bufferedImage}), undefined));
             false -> ok
         end,
@@ -62,7 +63,7 @@ getImage(This, BufferedImage, Verticle, Horizontal) when is_boolean(Verticle), i
             true ->
             put({local, tx}, 'AffineTransform':getScaleInstance((-1), 1)),
             (get({get({local, tx}), '$class'})):translate(get({local, tx}), (-(get({get({local, bufferedImage}), '$class'})):getWidth(get({local, bufferedImage}), undefined)), 0),
-            put({local, op}, 'AffineTransformOp':new(get({local, tx}), get({'AffineTransformOp', 'TYPE_NEAREST_NEIGHBOR'}))),
+            put({local, op}, 'AffineTransformOp':new(get({local, tx}), get(allbinary_java:static_key('AffineTransformOp', 'TYPE_NEAREST_NEIGHBOR')))),
             put({local, bufferedImage}, (get({get({local, op}), '$class'})):filter(get({local, op}), get({local, bufferedImage}), undefined));
             false -> ok
         end,
@@ -87,7 +88,7 @@ getImages(This, BufferedImage, Verticle, Horizontal) when is_boolean(Verticle), 
             put({local, numberOfFrames}, (get({local, numberOfFrames}) * 2));
             false -> ok
         end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["numberOfFramesPerOrientation: ", NumberOfFramesPerOrientation]), " numberOfFrames: "]), get({local, numberOfFrames})]), This, "getImages"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["numberOfFramesPerOrientation: ", NumberOfFramesPerOrientation]), " numberOfFrames: "]), get({local, numberOfFrames})]), This, "getImages"),
         BufferedImageArray = array:new(get({local, numberOfFrames}), {default, undefined}),
         Y = 0,
         lists:foreach(fun(Index) ->

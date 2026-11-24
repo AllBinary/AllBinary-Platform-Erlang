@@ -17,8 +17,8 @@
 % import org.allbinary.string.CommonSeps
 
 -module('DirectionFactory').
+-allbinary_package('org.allbinary.direction').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'DirectionFactory':new()),
@@ -30,10 +30,10 @@ init_fields(This) ->
     put({This, 'RIGHT'}, 'Direction':new(get({'CommonPhoneStrings':getInstance(), 'RIGHT'}), "EAST", 1, 0)),
     put({This, 'DOWN'}, 'Direction':new(get({'CommonPhoneStrings':getInstance(), 'DOWN'}), "SOUTH", 2, 0)),
     put({This, 'UP'}, 'Direction':new(get({'CommonPhoneStrings':getInstance(), 'UP'}), "NORTH", 3, 0)),
-    put({This, 'UP_LEFT'}, undefined),
-    put({This, 'UP_RIGHT'}, undefined),
-    put({This, 'DOWN_LEFT'}, undefined),
-    put({This, 'DOWN_RIGHT'}, undefined),
+    allbinary_java:init_field(This, 'UP_LEFT', undefined),
+    allbinary_java:init_field(This, 'UP_RIGHT', undefined),
+    allbinary_java:init_field(This, 'DOWN_LEFT', undefined),
+    allbinary_java:init_field(This, 'DOWN_RIGHT', undefined),
     put({This, 'NOT_BORDERED_WITH'}, 'Direction':new("NOT_BORDERED_WITH", "NOT_BORDERED_WITH", 8, 0)),
     put({This, 'NO_DIRECTION'}, 'Direction':new("NO_DIRECTION", "NO_DIRECTION", 9, 0)),
     put({This, 'TOP'}, 'Direction':new("TOP", "TOP", 10, 0)),
@@ -43,9 +43,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'DirectionFactory', instance}).
+        get(allbinary_java:static_key('DirectionFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

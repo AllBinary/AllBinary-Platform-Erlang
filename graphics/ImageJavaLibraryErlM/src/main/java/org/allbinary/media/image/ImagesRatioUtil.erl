@@ -12,14 +12,15 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
-% import java.awt
+% import java.awt.Point
+% import java.awt.Graphics2D
 % import java.awt.image.BufferedImage
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonLabels
 
 -module('ImagesRatioUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImagesRatioUtil':new()),
@@ -32,9 +33,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'ImagesRatioUtil', instance}).
+        get(allbinary_java:static_key('ImagesRatioUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -52,9 +54,9 @@ isEqual(This, BufferedImageArray, TotalImages) when (is_tuple(BufferedImageArray
             put({local, 'end'}, array:size(BufferedImageArray));
             false -> ok
         end,
-        Ratio = ((float((fun(Target_N66042) -> (get({Target_N66042, '$class'})):getWidth(Target_N66042) end)(array:get(0, BufferedImageArray))) / (fun(Target_N66071) -> (get({Target_N66071, '$class'})):getHeight(Target_N66071) end)(array:get(0, BufferedImageArray)))),
+        Ratio = ((float((fun(Target_N66058) -> (get({Target_N66058, '$class'})):getWidth(Target_N66058) end)(array:get(0, BufferedImageArray))) / (fun(Target_N66087) -> (get({Target_N66087, '$class'})):getHeight(Target_N66087) end)(array:get(0, BufferedImageArray)))),
         lists:foreach(fun(Index) ->
-            case (Ratio /= ((float((fun(Target_N66142) -> (get({Target_N66142, '$class'})):getWidth(Target_N66142) end)(array:get(Index, BufferedImageArray))) / (fun(Target_N66175) -> (get({Target_N66175, '$class'})):getHeight(Target_N66175) end)(array:get(Index, BufferedImageArray))))) of
+            case (Ratio /= ((float((fun(Target_N66158) -> (get({Target_N66158, '$class'})):getWidth(Target_N66158) end)(array:get(Index, BufferedImageArray))) / (fun(Target_N66191) -> (get({Target_N66191, '$class'})):getHeight(Target_N66191) end)(array:get(Index, BufferedImageArray))))) of
                 true ->
                 throw({'$return', false});
                 false -> ok
@@ -72,7 +74,7 @@ getAverage(This, BufferedImageArray, TotalImages) when (is_tuple(BufferedImageAr
             false -> ok
         end,
         lists:foreach(fun(Index) ->
-            put({local, ratio}, (get({local, ratio}) + ((float((fun(Target_N66531) -> (get({Target_N66531, '$class'})):getWidth(Target_N66531) end)(array:get(Index, BufferedImageArray))) / (fun(Target_N66564) -> (get({Target_N66564, '$class'})):getHeight(Target_N66564) end)(array:get(Index, BufferedImageArray))))))
+            put({local, ratio}, (get({local, ratio}) + ((float((fun(Target_N66547) -> (get({Target_N66547, '$class'})):getWidth(Target_N66547) end)(array:get(Index, BufferedImageArray))) / (fun(Target_N66580) -> (get({Target_N66580, '$class'})):getHeight(Target_N66580) end)(array:get(Index, BufferedImageArray))))))
         end, lists:seq(0, get({local, 'end'}) - 1)),
         ((get({local, ratio}) / float(get({local, 'end'})))).
 
@@ -91,7 +93,7 @@ fudge(This, BufferedImage, Ratio) when is_number(Ratio) ->
             put({Point, y}, (((get({local, newHeight}) - (get({BufferedImage, '$class'})):getHeight(BufferedImage))) / 2))
         end,
         CommonLabels = 'CommonLabels':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([(get({CommonLabels, 'WIDTH_LABEL'}) + (get({BufferedImage, '$class'})):getWidth(BufferedImage)), " newWidth: "]), get({local, newWidth})]), get({CommonLabels, 'HEIGHT_LABEL'})]), (get({BufferedImage, '$class'})):getHeight(BufferedImage)]), " newHeight: "]), get({local, newHeight})]), " needed ratio: "]), ((float(get({local, newWidth})) / float(get({local, newHeight}))))]), This, "fudge"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([(get({CommonLabels, 'WIDTH_LABEL'}) + (get({BufferedImage, '$class'})):getWidth(BufferedImage)), " newWidth: "]), get({local, newWidth})]), get({CommonLabels, 'HEIGHT_LABEL'})]), (get({BufferedImage, '$class'})):getHeight(BufferedImage)]), " newHeight: "]), get({local, newHeight})]), " needed ratio: "]), ((float(get({local, newWidth})) / float(get({local, newHeight}))))]), This, "fudge"),
         NewBufferedImage = (get({get({This, imageUtil}), '$class'})):create(get({This, imageUtil}), get({local, newWidth}), get({local, newHeight})),
         G = (get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage),
         case (get({Point, x}) > 0) of

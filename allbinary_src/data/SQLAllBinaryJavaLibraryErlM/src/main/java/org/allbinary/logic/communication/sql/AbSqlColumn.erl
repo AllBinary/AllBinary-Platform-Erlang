@@ -18,9 +18,13 @@
 % import org.allbinary.business.init.db.DbConnectionInfo
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.string.StringMaker
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('AbSqlColumn').
+-allbinary_package('org.allbinary.logic.communication.sql').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AbSqlTable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbSqlTable', Function, Arguments).
@@ -36,6 +40,7 @@ init_fields(This) ->
 
 
 new(DatabaseConnectionInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, DatabaseConnectionInfoInterface),
@@ -46,6 +51,7 @@ new(DatabaseConnectionInfoInterface) ->
         init_fields(This).
 
 getLargestIntegerInColumnWhere(This, ColumnName, Key, Value) when (is_list(ColumnName) orelse ColumnName =:= undefined), (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
+        try
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SELECT'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, ColumnName),
@@ -70,7 +76,7 @@ getLargestIntegerInColumnWhere(This, ColumnName, Key, Value) when (is_list(Colum
                 Loop();
             false -> ok end end)(),
             LargestAsString = (get({get({local, largest}), '$class'})):toString(get({local, largest})),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66888) -> (get({Target_N66888, '$class'})):contains(Target_N66888, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
                 (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SQL_STATEMENT_LABEL'})),
@@ -80,17 +86,21 @@ getLargestIntegerInColumnWhere(This, ColumnName, Key, Value) when (is_list(Colum
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({This, 'METHOD_GET_LARGETS_INTEGER_IN_COLUMN'}));
                 false -> ok
             end,
-            LargestAsString
+            throw({'$return', LargestAsString})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
+            case (fun(Target_N67211) -> (get({Target_N67211, '$class'})):contains(Target_N67211, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([get({This, 'FAILED_SQL_STATEMENT'}), SqlStatement]), This, get({This, 'METHOD_GET_LARGETS_INTEGER_IN_COLUMN'}), E);
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat([get({This, 'FAILED_SQL_STATEMENT'}), SqlStatement]), This, get({This, 'METHOD_GET_LARGETS_INTEGER_IN_COLUMN'}), E);
                 false -> ok
             end,
-            get({This, 'INVALID_RESULT'})
-        end.
+            throw({'$return', get({This, 'INVALID_RESULT'})})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getLargestIntegerInColumnWhere(This, Argument1, Argument2, Argument3) ->
+    'AbSqlTable':getLargestIntegerInColumnWhere(This, Argument1, Argument2, Argument3).
 
 getColumn(This, ColumnName) when (is_list(ColumnName) orelse ColumnName =:= undefined) ->
+        try
         Column = 'BasicArrayListD':new(),
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SELECT'})),
@@ -101,11 +111,11 @@ getColumn(This, ColumnName) when (is_list(ColumnName) orelse ColumnName =:= unde
         try
             Rset = (get({This, '$class'})):executeSQLStatement(This, SqlStatement),
             (fun Loop() -> case (get({Rset, '$class'})):next(Rset) of true ->
-                Field = (fun(Target_N67986) -> (get({Target_N67986, '$class'})):toString(Target_N67986) end)((get({Rset, '$class'})):getObject(Rset, ColumnName)),
+                Field = (fun(Target_N67852) -> (get({Target_N67852, '$class'})):toString(Target_N67852) end)((get({Rset, '$class'})):getObject(Rset, ColumnName)),
                 (get({Column, '$class'})):add(Column, Field),
                 Loop();
             false -> ok end end)(),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N67956) -> (get({Target_N67956, '$class'})):contains(Target_N67956, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
                 (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SQL_STATEMENT_LABEL'})),
@@ -115,17 +125,21 @@ getColumn(This, ColumnName) when (is_list(ColumnName) orelse ColumnName =:= unde
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({This, 'METHOD_GET_COLUMN'}));
                 false -> ok
             end,
-            Column
+            throw({'$return', Column})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
+            case (fun(Target_N68295) -> (get({Target_N68295, '$class'})):contains(Target_N68295, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([get({This, 'FAILED_SQL_STATEMENT'}), SqlStatement]), This, get({This, 'METHOD_GET_COLUMN'}), E);
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat([get({This, 'FAILED_SQL_STATEMENT'}), SqlStatement]), This, get({This, 'METHOD_GET_COLUMN'}), E);
                 false -> ok
             end,
-            Column
-        end.
+            throw({'$return', Column})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getColumn(This, Argument1) ->
+    'AbSqlTable':getColumn(This, Argument1).
 
 getColumnWhere(This, ColumnName, Key, Value) when (is_list(ColumnName) orelse ColumnName =:= undefined), (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
+        try
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SELECT'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, ColumnName),
@@ -143,11 +157,11 @@ getColumnWhere(This, ColumnName, Key, Value) when (is_list(ColumnName) orelse Co
         try
             put({local, rset}, (get({This, '$class'})):executeSQLStatement(This, SqlStatement)),
             (fun Loop() -> case (get({get({local, rset}), '$class'})):next(get({local, rset})) of true ->
-                put({local, field}, (fun(Target_N69465) -> (get({Target_N69465, '$class'})):toString(Target_N69465) end)((get({get({local, rset}), '$class'})):getObject(get({local, rset}), ColumnName))),
+                put({local, field}, (fun(Target_N69107) -> (get({Target_N69107, '$class'})):toString(Target_N69107) end)((get({get({local, rset}), '$class'})):getObject(get({local, rset}), ColumnName))),
                 (get({Column, '$class'})):add(Column, get({local, field})),
                 Loop();
             false -> ok end end)(),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N69197) -> (get({Target_N69197, '$class'})):contains(Target_N69197, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
                 (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SQL_STATEMENT_LABEL'})),
@@ -157,13 +171,16 @@ getColumnWhere(This, ColumnName, Key, Value) when (is_list(ColumnName) orelse Co
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({This, 'METHOD_GET_COLUMN_WHERE'}));
                 false -> ok
             end,
-            Column
+            throw({'$return', Column})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
+            case (fun(Target_N69536) -> (get({Target_N69536, '$class'})):contains(Target_N69536, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([get({This, 'FAILED_SQL_STATEMENT'}), SqlStatement]), This, get({This, 'METHOD_GET_COLUMN_WHERE'}), E);
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat([get({This, 'FAILED_SQL_STATEMENT'}), SqlStatement]), This, get({This, 'METHOD_GET_COLUMN_WHERE'}), E);
                 false -> ok
             end,
-            Column
-        end.
+            throw({'$return', Column})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getColumnWhere(This, Argument1, Argument2, Argument3) ->
+    'AbSqlTable':getColumnWhere(This, Argument1, Argument2, Argument3).
 

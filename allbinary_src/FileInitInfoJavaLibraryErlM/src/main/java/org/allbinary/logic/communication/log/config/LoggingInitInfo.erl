@@ -27,12 +27,12 @@
 % import org.w3c.dom.NodeList
 
 -module('LoggingInitInfo').
+-allbinary_package('org.allbinary.logic.communication.log.config').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'INITFILENAME'}, "logConfig.xml"),
-    put({?MODULE, 'PACKAGE'}, get({(get({get({'LoggingInitInfo', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'LoggingInitInfo', 'PATH_GLOBALS'})), 'INIT_PATH'})),
+    put({?MODULE, 'PACKAGE'}, get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'})),
     put({?MODULE, logConfigInfoList}, undefined),
     put({?MODULE, hasRead}, false),
     ok.
@@ -42,6 +42,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -53,8 +54,8 @@ new() ->
 
 % throws Exception
 getDoc() ->
-        Path = ((get({get({'LoggingInitInfo', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'LoggingInitInfo', 'URLGLOBALS'})) + get({'LoggingInitInfo', 'PACKAGE'})),
-        FILEABPATH = 'AbPath':new(Path, get({'LoggingInitInfo', 'INITFILENAME'})),
+        Path = allbinary_java:string_concat(['URLGLOBALS':getWebappPath(), get(allbinary_java:static_key('LoggingInitInfo', 'PACKAGE'))]),
+        FILEABPATH = 'AbPath':new(Path, get(allbinary_java:static_key('LoggingInitInfo', 'INITFILENAME'))),
         File = 'AbFile':createAbFileFromAbPath(FILEABPATH),
         Document = 'DomDocumentHelper':create('AbFileLocalInputStream':new(File)),
         Document.
@@ -62,7 +63,7 @@ getDoc() ->
 % throws Exception
 write() ->
         try
-            put({'LoggingInitInfo', hasRead}, false)
+            put(allbinary_java:static_key('LoggingInitInfo', hasRead), false)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end.
@@ -74,27 +75,27 @@ read() ->
             LogConfigsNodeList = (get({Document, '$class'})):getElementsByTagName(Document, get({'LogConfigsData':getInstance(), 'NAME'})),
             LogConfigsNode = (get({LogConfigsNodeList, '$class'})):item(LogConfigsNodeList, 0),
             LogConfigNodeVector = 'DomSearchHelper':getAllNodes(get({'LogConfigData':getInstance(), 'NAME'}), (get({LogConfigsNode, '$class'})):getChildNodes(LogConfigsNode)),
-            put({'LoggingInitInfo', logConfigInfoList}, 'BasicArrayListD':new()),
+            put(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList), 'BasicArrayListD':new()),
             Size = (get({LogConfigNodeVector, '$class'})):size(LogConfigNodeVector),
             lists:foreach(fun(I) ->
                 Node = (get({LogConfigNodeVector, '$class'})):get(LogConfigNodeVector, I),
                 LogConfigInfo = 'LogConfig':new(Node),
-                (get({get({'LoggingInitInfo', logConfigInfoList}), '$class'})):add(get({'LoggingInitInfo', logConfigInfoList}), LogConfigInfo)
+                (fun(Target_N67163) -> (get({Target_N67163, '$class'})):add(Target_N67163, LogConfigInfo) end)(get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList)))
             end, lists:seq(0, Size - 1))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end.
 
 setHasRead(Value) when is_boolean(Value) ->
-        put({'LoggingInitInfo', hasRead}, Value).
+        put(allbinary_java:static_key('LoggingInitInfo', hasRead), Value).
 
 % throws Exception
 updateIfNeeded() ->
-        case (not get({'LoggingInitInfo', hasRead})) of
+        case (not get(allbinary_java:static_key('LoggingInitInfo', hasRead))) of
             true ->
             'LoggingInitInfo':read(),
-            put({'LoggingInitInfo', hasRead}, true),
-            case (get({'LoggingInitInfo', logConfigInfoList}) =:= undefined) of
+            put(allbinary_java:static_key('LoggingInitInfo', hasRead), true),
+            case (get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList)) =:= undefined) of
                 true ->
                 erlang:error({'Exception', "Read Failed"});
                 false -> ok
@@ -104,26 +105,28 @@ updateIfNeeded() ->
 
 isValid(This) ->
         try
-            true
+        try
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 set(LogConfigInfoVector) ->
-        put({'LoggingInitInfo', logConfigInfoList}, LogConfigInfoVector).
+        put(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList), LogConfigInfoVector).
 
 % throws Exception
 get() ->
         'LoggingInitInfo':updateIfNeeded(),
-        get({'LoggingInitInfo', logConfigInfoList}).
+        get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList)).
 
 % throws Exception
 getTypeNameList() ->
         'LoggingInitInfo':updateIfNeeded(),
         AllLogTypeVector = 'BasicArrayListD':new(),
-        Size = (get({get({'LoggingInitInfo', logConfigInfoList}), '$class'})):size(get({'LoggingInitInfo', logConfigInfoList})),
+        Size = (fun(Target_N67952) -> (get({Target_N67952, '$class'})):size(Target_N67952) end)(get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList))),
         lists:foreach(fun(Index) ->
-            LogConfigInfo = array:get(Index, get({get({'LoggingInitInfo', logConfigInfoList}), objectArray})),
+            LogConfigInfo = array:get(Index, get({get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList)), objectArray})),
             LogTypeVector = (get({LogConfigInfo, '$class'})):getTypeVector(LogConfigInfo),
             case (get({LogConfigInfo, '$class'})):isEnabled(LogConfigInfo) of
                 true ->
@@ -137,9 +140,9 @@ getTypeNameList() ->
 getTypeList() ->
         'LoggingInitInfo':updateIfNeeded(),
         AllLogTypeVector = 'BasicArrayListD':new(),
-        Size = (get({get({'LoggingInitInfo', logConfigInfoList}), '$class'})):size(get({'LoggingInitInfo', logConfigInfoList})),
+        Size = (fun(Target_N68386) -> (get({Target_N68386, '$class'})):size(Target_N68386) end)(get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList))),
         lists:foreach(fun(Index) ->
-            LogConfigInfo = array:get(Index, get({get({'LoggingInitInfo', logConfigInfoList}), objectArray})),
+            LogConfigInfo = array:get(Index, get({get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList)), objectArray})),
             LogTypeVector = (get({LogConfigInfo, '$class'})):getTypeVector(LogConfigInfo),
             case (get({LogConfigInfo, '$class'})):isEnabled(LogConfigInfo) of
                 true ->
@@ -151,13 +154,15 @@ getTypeList() ->
 
 % throws Exception
 getNumberOfLogConfigs(This) ->
-        (get({get({'LoggingInitInfo', logConfigInfoList}), '$class'})):size(get({'LoggingInitInfo', logConfigInfoList})).
+        (fun(Target_N68746) -> (get({Target_N68746, '$class'})):size(Target_N68746) end)(get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList))).
 
 toString(This) ->
         try
+        try
             Document = 'LoggingInitInfo':getDoc(),
-            'XmlDocumentHelper':toString(Document)
+            throw({'$return', 'XmlDocumentHelper':toString(Document)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            "Error"
-        end.
+            throw({'$return', "Error"})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

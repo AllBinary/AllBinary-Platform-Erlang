@@ -26,14 +26,17 @@
 % import org.allbinary.string.CommonStrings
 
 -module('CapturedImageInputOutput').
+-allbinary_package('org.allbinary.input.media.image.capture').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ImageIOInterface
+-allbinary_implements(['ImageIOInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -47,18 +50,18 @@ new() ->
 save(This, Frame) ->
         CommonStrings = 'CommonStrings':getInstance(),
         CapturedBufferedImageCacheable = ((fun(Target_N66116) -> (get({Target_N66116, '$class'})):get(Target_N66116, Frame) end)(('CapturedBufferedImagesCacheSingleton':getInstance()))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (lists:concat(["Saving: ", (get({CapturedBufferedImageCacheable, '$class'})):toString(CapturedBufferedImageCacheable)])), This, get({CommonStrings, 'SAVE'})),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (allbinary_java:string_concat(["Saving: ", (get({CapturedBufferedImageCacheable, '$class'})):toString(CapturedBufferedImageCacheable)])), This, get({CommonStrings, 'SAVE'})),
         (get({This, '$class'})):save(This, (get({CapturedBufferedImageCacheable, '$class'})):getBufferedImage(CapturedBufferedImageCacheable), Frame).
 
 save(This, BufferedImage, Frame) ->
         CommonStrings = 'CommonStrings':getInstance(),
         ImageUtil = 'ImageUtil':getInstance(),
         FilePathStringBuffer = 'StringMaker':new(),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, get({'ImageOutputData', 'SAVE_PATH'})),
+        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, get(allbinary_java:static_key('ImageOutputData', 'SAVE_PATH'))),
         (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, 'LongUtil':fillIn((get({Frame, '$class'})):toString(Frame))),
         (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, (fun(Target_N66628) -> (get({Target_N66628, '$class'})):getExtension(Target_N66628) end)(get({'MediaDataFactory':getInstance(), 'JPG'}))),
         FilePath = (get({FilePathStringBuffer, '$class'})):toString(FilePathStringBuffer),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (lists:concat([lists:concat(["Image File Path: ", FilePath]), (get({ImageUtil, '$class'})):toString(ImageUtil, BufferedImage)])), This, get({CommonStrings, 'SAVE'})),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (allbinary_java:string_concat([allbinary_java:string_concat(["Image File Path: ", FilePath]), (get({ImageUtil, '$class'})):toString(ImageUtil, BufferedImage)])), This, get({CommonStrings, 'SAVE'})),
         ImagePersistanceUtil = 'ImagePersistanceUtil':getInstance(),
         (get({ImagePersistanceUtil, '$class'})):saveWithImageIO(ImagePersistanceUtil, FilePath, BufferedImage).
 

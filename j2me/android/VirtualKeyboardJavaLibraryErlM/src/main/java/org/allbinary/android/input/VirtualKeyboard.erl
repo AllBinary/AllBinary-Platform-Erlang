@@ -18,8 +18,8 @@
 % import org.allbinary.logic.util.event.EventStrings
 
 -module('VirtualKeyboard').
+-allbinary_package('org.allbinary.android.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NULL_VIRTUAL_KEYBOARD'}, 'VirtualKeyboard':new()),
@@ -29,6 +29,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

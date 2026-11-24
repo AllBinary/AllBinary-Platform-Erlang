@@ -34,9 +34,12 @@
 % import org.allbinary.view.event.ViewPositionEventListenerInterface
 
 -module('AllBinaryGameLayer').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ViewPositionEventListenerInterface
 % implements OpenGLSurfaceChangedInterface
+-allbinary_super(['AllBinaryLayer']).
+-allbinary_implements(['ViewPositionEventListenerInterface', 'OpenGLSurfaceChangedInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryLayer', Function, Arguments).
@@ -45,16 +48,23 @@ init_fields(This) ->
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
     put({This, 'RED'}, get({'BasicColorFactory':getInstance(), 'RED'})),
-    put({This, paintable}, case get({'SWTUtil', isSWT}) of true -> 'Paintable':new() % Java anonymous class body: implement it as a module
-%         put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance())
-%         put({This, 'BLACK'}, get({'BasicColorFactory':getInstance(), 'BLACK'}))
-%         ok % paint
-; false -> 'NullPaintable':getInstance() end),
+    put({This, paintable}, createPaintable()),
     put({This, gameKeyEventList}, 'BasicArrayListD':new()),
     ok.
 
 
+createPaintable() ->
+        try
+        case get(allbinary_java:static_key('SWTUtil', isSWT)) of
+            true ->
+            throw({'$return', 'SWTBlackPaintable':new()});
+            false -> ok
+        end,
+        'NullPaintable':getInstance()
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+
 new(Name, LayerInfo, ViewPosition) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, LayerInfo, ViewPosition),
@@ -110,9 +120,13 @@ paintDebug(This, Graphics) ->
 
 setWidth(This, Width) when is_integer(Width) ->
         'AllBinaryLayer':setLayerWidth(This, Width),
-        (get({This, '$class'})):setHalfWidth(This, (Width bsr 1)).
+        (get({This, '$class'})):setHalfWidth(This, (Width bsr 1));
+setWidth(This, Argument1) ->
+    'AllBinaryLayer':setWidth(This, Argument1).
 
 setHeight(This, Height) when is_integer(Height) ->
         'AllBinaryLayer':setLayerHeight(This, Height),
-        (get({This, '$class'})):setHalfHeight(This, (Height bsr 1)).
+        (get({This, '$class'})):setHalfHeight(This, (Height bsr 1));
+setHeight(This, Argument1) ->
+    'AllBinaryLayer':setHeight(This, Argument1).
 

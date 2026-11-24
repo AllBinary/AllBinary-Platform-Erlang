@@ -29,8 +29,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('SimpleFileUtil').
+-allbinary_package('org.allbinary.logic.io.file').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'SimpleFileUtil':new()),
@@ -46,6 +46,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -56,16 +57,16 @@ new() ->
 
 
 getInstance() ->
-        get({'SimpleFileUtil', instance}).
+        get(allbinary_java:static_key('SimpleFileUtil', instance)).
 
 nullOutputStream() ->
-        get({'NullOutputStream', 'NULL_OUTPUT_STREAM'}).
+        get(allbinary_java:static_key('NullOutputStream', 'NULL_OUTPUT_STREAM')).
 
 nullWriter() ->
-        get({'NullWriter', 'NULL_WRITER'}).
+        get(allbinary_java:static_key('NullWriter', 'NULL_WRITER')).
 
 nullReader() ->
-        get({'NullReader', 'NULL_READER'}).
+        get(allbinary_java:static_key('NullReader', 'NULL_READER')).
 
 loadFileAsList(This, InputStream, Max, ByteArray1) when is_integer(Max), (is_tuple(ByteArray1) orelse ByteArray1 =:= undefined) ->
         (get({This, '$class'})):loadFileAsListReturnLine(This, InputStream, Max, ByteArray1, 0).

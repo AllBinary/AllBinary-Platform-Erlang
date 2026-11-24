@@ -14,7 +14,9 @@
 % package org.allbinary.media.audio
 
 -module('CompositeSound').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Sound']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Sound', Function, Arguments).
@@ -24,6 +26,7 @@ init_fields(This) ->
 
 
 new(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Resource),

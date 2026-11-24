@@ -17,8 +17,8 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('CanvasExpandUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'CanvasExpandUtil':new()),
@@ -30,6 +30,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,7 +41,7 @@ new() ->
 
 
 getInstance() ->
-        get({'CanvasExpandUtil', instance}).
+        get(allbinary_java:static_key('CanvasExpandUtil', instance)).
 
 % throws Exception
 process(This, ImageProcessorInput, IncreaseX, IncreaseY, Visitor) when is_integer(IncreaseX), is_integer(IncreaseY) ->

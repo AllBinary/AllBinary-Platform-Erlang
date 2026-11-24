@@ -17,8 +17,8 @@
 % import org.allbinary.logic.util.event.AllBinaryEventCircularPool
 
 -module('DestroyEventCircularStaticPool').
+-allbinary_package('org.allbinary.game.combat.destroy.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'DestroyEventCircularStaticPool':new()),
@@ -30,9 +30,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'DestroyEventCircularStaticPool', instance}).
+        get(allbinary_java:static_key('DestroyEventCircularStaticPool', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

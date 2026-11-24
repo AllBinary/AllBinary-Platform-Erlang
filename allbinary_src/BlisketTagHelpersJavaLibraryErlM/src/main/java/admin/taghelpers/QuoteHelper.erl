@@ -40,9 +40,13 @@
 % import org.allbinary.logic.string.StringMaker
 % import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 % import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('QuoteHelper').
+-allbinary_package('admin.taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicTable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicTable', Function, Arguments).
@@ -50,13 +54,14 @@
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
-    put({This, weblisketSession}, undefined),
-    put({This, storeFrontInterface}, undefined),
-    put({This, portion}, undefined),
+    allbinary_java:init_field(This, weblisketSession, undefined),
+    allbinary_java:init_field(This, storeFrontInterface, undefined),
+    allbinary_java:init_field(This, portion, undefined),
     ok.
 
 
 new(HashMap, PageContext) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
@@ -77,7 +82,7 @@ new(HashMap, PageContext) ->
 
 % throws Exception
 emailUser(This, QuoteRequest) ->
-        User = (fun(Target_N67198) -> (get({Target_N67198, '$class'})):getUser(Target_N67198, (get({QuoteRequest, '$class'})):getUserName(QuoteRequest)) end)('UserEntityFactory':getInstance()),
+        User = (fun(Target_N67288) -> (get({Target_N67288, '$class'})):getUser(Target_N67288, (get({QuoteRequest, '$class'})):getUserName(QuoteRequest)) end)('UserEntityFactory':getInstance()),
         UserEmailSubject = "Quote Request Receipt",
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, "This is just a verification email. "),
@@ -86,8 +91,8 @@ emailUser(This, QuoteRequest) ->
         UserEmailTextBody = (get({StringBuffer, '$class'})):toString(StringBuffer),
         BasicEmailInfo = 'StoreEmailInfo':new(get({This, storeFrontInterface}), UserEmailSubject, UserEmailTextBody),
         EmailInfo = 'EmailInfo':new(BasicEmailInfo),
-        UserEmailEventHandler = (fun(Target_N67593) -> (get({Target_N67593, '$class'})):getInstance(Target_N67593, get({This, abeClientInformation}), get({'UserEmailEventNameData', 'QUOTEREQUEST'}), User) end)('UserEmailEventHandlerSingletons':getInstance()),
-        (get({UserEmailEventHandler, '$class'})):receiveEmailInfo(UserEmailEventHandler, get({'UserEmailEventNameData', 'QUOTEREQUEST'}), EmailInfo).
+        UserEmailEventHandler = (fun(Target_N67683) -> (get({Target_N67683, '$class'})):getInstance(Target_N67683, get({This, abeClientInformation}), get(allbinary_java:static_key('UserEmailEventNameData', 'QUOTEREQUEST')), User) end)('UserEmailEventHandlerSingletons':getInstance()),
+        (get({UserEmailEventHandler, '$class'})):receiveEmailInfo(UserEmailEventHandler, get(allbinary_java:static_key('UserEmailEventNameData', 'QUOTEREQUEST')), EmailInfo).
 
 % throws Exception
 emailAdmins(This, QuoteRequest) ->
@@ -108,22 +113,22 @@ emailAdmins(This, QuoteRequest) ->
         AdminEmailTextBody = (get({StringBuffer, '$class'})):toString(StringBuffer),
         BasicEmailInfo = 'StoreEmailInfo':new(get({This, storeFrontInterface}), AdminEmailSubject, AdminEmailTextBody),
         EmailInfo = 'EmailInfo':new(BasicEmailInfo),
-        StoreAdminUserEmailEventHandler = (fun(Target_N68429) -> (get({Target_N68429, '$class'})):getInstance(Target_N68429, get({This, abeClientInformation}), get({'UserEmailEventNameData', 'QUOTEREQUEST'})) end)('AdminUserEmailEventHandlerSingletons':getInstance()),
-        AdminUserEmailEventHandler = (fun(Target_N68514) -> (get({Target_N68514, '$class'})):getInstance(Target_N68514, get({'UserEmailEventNameData', 'QUOTEREQUEST'}), get({This, abeClientInformation}), get({This, storeFrontInterface})) end)('StoreAdminUserEmailEventHandlerSingletons':getInstance()),
-        (get({StoreAdminUserEmailEventHandler, '$class'})):receiveEmailInfo(StoreAdminUserEmailEventHandler, get({'UserEmailEventNameData', 'QUOTEREQUEST'}), EmailInfo),
-        (get({AdminUserEmailEventHandler, '$class'})):receiveEmailInfo(AdminUserEmailEventHandler, get({'UserEmailEventNameData', 'QUOTEREQUEST'}), EmailInfo).
+        StoreAdminUserEmailEventHandler = (fun(Target_N68519) -> (get({Target_N68519, '$class'})):getInstance(Target_N68519, get({This, abeClientInformation}), get(allbinary_java:static_key('UserEmailEventNameData', 'QUOTEREQUEST'))) end)('AdminUserEmailEventHandlerSingletons':getInstance()),
+        AdminUserEmailEventHandler = (fun(Target_N68604) -> (get({Target_N68604, '$class'})):getInstance(Target_N68604, get(allbinary_java:static_key('UserEmailEventNameData', 'QUOTEREQUEST')), get({This, abeClientInformation}), get({This, storeFrontInterface})) end)('StoreAdminUserEmailEventHandlerSingletons':getInstance()),
+        (get({StoreAdminUserEmailEventHandler, '$class'})):receiveEmailInfo(StoreAdminUserEmailEventHandler, get(allbinary_java:static_key('UserEmailEventNameData', 'QUOTEREQUEST')), EmailInfo),
+        (get({AdminUserEmailEventHandler, '$class'})):receiveEmailInfo(AdminUserEmailEventHandler, get(allbinary_java:static_key('UserEmailEventNameData', 'QUOTEREQUEST')), EmailInfo).
 
 % throws Exception
 email(This) ->
         try
         try
-            QuoteRequestEntity = (fun(Target_N68771) -> (get({Target_N68771, '$class'})):getQuoteRequestEntityInstance(Target_N68771) end)('QuoteRequestEntityFactory':getInstance()),
+            QuoteRequestEntity = (fun(Target_N68861) -> (get({Target_N68861, '$class'})):getQuoteRequestEntityInstance(Target_N68861) end)('QuoteRequestEntityFactory':getInstance()),
             UserName = (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession})),
             Vector = (get({QuoteRequestEntity, '$class'})):getIds(QuoteRequestEntity, UserName),
             put({local, id}, 0),
             Size = (get({Vector, '$class'})):size(Vector),
             lists:foreach(fun(Index) ->
-                NextId = (fun(Target_N69021) -> (get({Target_N69021, '$class'})):intValue(Target_N69021) end)(((get({Vector, '$class'})):get(Vector, Index))),
+                NextId = (fun(Target_N69111) -> (get({Target_N69111, '$class'})):intValue(Target_N69111) end)(((get({Vector, '$class'})):get(Vector, Index))),
                 case (get({local, id}) < NextId) of
                     true ->
                     put({local, id}, NextId);
@@ -140,90 +145,98 @@ email(This) ->
                 erlang:error({'Exception', "No Quote Request"})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGINGERROR'})) of
+            case (fun(Target_N69491) -> (get({Target_N69491, '$class'})):contains(Target_N69491, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "email", E);
                 false -> ok
             end,
-            "Thank You For Your Business.<p>"
+            throw({'$return', "Thank You For Your Business.<p>"})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 drop(This) ->
         try
-            Success = (fun(Target_N69722) -> (get({Target_N69722, '$class'})):dropTable(Target_N69722) end)((fun(Target_N69729) -> (get({Target_N69729, '$class'})):getQuoteRequestEntityInstance(Target_N69729) end)('QuoteRequestEntityFactory':getInstance())),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+        try
+            Success = (fun(Target_N69700) -> (get({Target_N69700, '$class'})):dropTable(Target_N69700) end)((fun(Target_N69707) -> (get({Target_N69707, '$class'})):getQuoteRequestEntityInstance(Target_N69707) end)('QuoteRequestEntityFactory':getInstance())),
+            case (fun(Target_N69751) -> (get({Target_N69751, '$class'})):contains(Target_N69751, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, get({get({This, commonStrings}), 'DROP'}));
                 false -> ok
             end,
-            Success
+            throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to drop QuoteRequest table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N69924) -> (get({Target_N69924, '$class'})):contains(Target_N69924, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'DROP'}), E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 create(This) ->
         try
-            Success = (fun(Target_N70387) -> (get({Target_N70387, '$class'})):createTable(Target_N70387) end)((fun(Target_N70394) -> (get({Target_N70394, '$class'})):getQuoteRequestEntityInstance(Target_N70394) end)('QuoteRequestEntityFactory':getInstance())),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+        try
+            Success = (fun(Target_N70141) -> (get({Target_N70141, '$class'})):createTable(Target_N70141) end)((fun(Target_N70148) -> (get({Target_N70148, '$class'})):getQuoteRequestEntityInstance(Target_N70148) end)('QuoteRequestEntityFactory':getInstance())),
+            case (fun(Target_N70192) -> (get({Target_N70192, '$class'})):contains(Target_N70192, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "create()");
                 false -> ok
             end,
-            Success
+            throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to create new QuoteRequest table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N70350) -> (get({Target_N70350, '$class'})):contains(Target_N70350, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "create()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 restore(This) ->
         try
+        try
             Success = "Restore Successful",
-            Result = (fun(Target_N71067) -> (get({Target_N71067, '$class'})):restoreTable(Target_N71067, (fun(Target_N71092) -> (get({Target_N71092, '$class'})):getQuoteRequestEntityInstance(Target_N71092) end)('QuoteRequestEntityFactory':getInstance()), get({This, portion})) end)('AbSqlTableUtil':getInstance()),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+            Result = (fun(Target_N70597) -> (get({Target_N70597, '$class'})):restoreTable(Target_N70597, (fun(Target_N70622) -> (get({Target_N70622, '$class'})):getQuoteRequestEntityInstance(Target_N70622) end)('QuoteRequestEntityFactory':getInstance()), get({This, portion})) end)('AbSqlTableUtil':getInstance()),
+            case (fun(Target_N70675) -> (get({Target_N70675, '$class'})):contains(Target_N70675, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "restore()");
                 false -> ok
             end,
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to restore backup",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N70833) -> (get({Target_N70833, '$class'})):contains(Target_N70833, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "restore()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 backup(This) ->
         try
+        try
             Success = "Restore Successful",
-            Result = (fun(Target_N71774) -> (get({Target_N71774, '$class'})):backupTable(Target_N71774, (fun(Target_N71799) -> (get({Target_N71799, '$class'})):getQuoteRequestEntityInstance(Target_N71799) end)('QuoteRequestEntityFactory':getInstance())) end)('AbSqlTableUtil':getInstance()),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+            Result = (fun(Target_N71080) -> (get({Target_N71080, '$class'})):backupTable(Target_N71080, (fun(Target_N71105) -> (get({Target_N71105, '$class'})):getQuoteRequestEntityInstance(Target_N71105) end)('QuoteRequestEntityFactory':getInstance())) end)('AbSqlTableUtil':getInstance()),
+            case (fun(Target_N71150) -> (get({Target_N71150, '$class'})):contains(Target_N71150, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "backup()");
                 false -> ok
             end,
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to make backup",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N71308) -> (get({Target_N71308, '$class'})):contains(Target_N71308, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "backup()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

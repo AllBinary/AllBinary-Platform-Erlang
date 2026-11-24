@@ -25,15 +25,18 @@
 % import org.w3c.dom.NodeList
 
 -module('UserConfigurationView').
+-allbinary_package('org.allbinary.business.user.modules.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, userConfigurationInterface}, undefined),
+    allbinary_java:init_field(This, userConfigurationInterface, undefined),
     ok.
 
 
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
@@ -43,7 +46,7 @@ new(Node) ->
     init_fields(This),
         put({This, userConfigurationInterface}, 'UserConfiguration':new()),
         ChildNodeList = (get({Node, '$class'})):getChildNodes(Node),
-        EmailConfigurationNode = 'DomSearchHelper':getNode(get({'UserEmailConfigurationData', 'NAME'}), ChildNodeList),
+        EmailConfigurationNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('UserEmailConfigurationData', 'NAME')), ChildNodeList),
         UserEmailConfigurationView = 'UserEmailConfigurationView':new(EmailConfigurationNode),
         UserEmailConfigurationInterface = (get({UserEmailConfigurationView, '$class'})):getEmailConfigurationInterface(UserEmailConfigurationView),
         (get({get({This, userConfigurationInterface}), '$class'})):setUserEmailConfigurationInterface(get({This, userConfigurationInterface}), UserEmailConfigurationInterface),
@@ -62,7 +65,7 @@ getUserConfigurationInterface(This) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'UserConfigurationData', 'NAME'})),
+        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('UserConfigurationData', 'NAME'))),
         UserEmailConfigurationView = 'UserEmailConfigurationView':new((get({get({This, userConfigurationInterface}), '$class'})):getUserEmailConfigurationInterface(get({This, userConfigurationInterface}))),
         (get({Node, '$class'})):appendChild(Node, (get({UserEmailConfigurationView, '$class'})):toXmlNode(UserEmailConfigurationView, Document)),
         TimeCreatedView = 'TimeCreatedView':new((get({get({This, userConfigurationInterface}), '$class'})):getTimeCreated(get({This, userConfigurationInterface}))),

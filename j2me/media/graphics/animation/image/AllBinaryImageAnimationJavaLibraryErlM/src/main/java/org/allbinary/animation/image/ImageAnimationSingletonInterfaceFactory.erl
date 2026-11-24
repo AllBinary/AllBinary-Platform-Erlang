@@ -18,7 +18,9 @@
 % import org.allbinary.image.AnimationFrameToImageUtil
 
 -module('ImageAnimationSingletonInterfaceFactory').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['SingletonAnimationInterfaceFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('SingletonAnimationInterfaceFactory', Function, Arguments).
@@ -28,6 +30,7 @@ init_fields(This) ->
 
 
 new(AnimationInterface, Width, Height) when is_integer(Width), is_integer(Height) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterface, Width, Height),

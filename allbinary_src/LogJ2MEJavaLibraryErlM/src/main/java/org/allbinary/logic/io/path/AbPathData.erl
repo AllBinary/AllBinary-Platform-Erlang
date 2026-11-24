@@ -17,8 +17,8 @@
 % import org.allbinary.string.CommonSeps
 
 -module('AbPathData').
+-allbinary_package('org.allbinary.logic.io.path').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AbPathData':new()),
@@ -32,9 +32,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'AbPathData', instance}).
+        get(allbinary_java:static_key('AbPathData', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

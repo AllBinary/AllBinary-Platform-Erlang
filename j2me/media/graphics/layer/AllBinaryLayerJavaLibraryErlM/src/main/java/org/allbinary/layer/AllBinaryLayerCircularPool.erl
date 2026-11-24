@@ -16,7 +16,9 @@
 % import org.allbinary.util.CircularIndexUtil
 
 -module('AllBinaryLayerCircularPool').
+-allbinary_package('org.allbinary.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BaseCircularPool']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseCircularPool', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,5 +45,7 @@ initAllBinaryLayerCircularPool(This, AllbinaryLayerFactoryInterface, Total) when
         put({This, 'OBJECT_ARRAY'}, array:new(Total, {default, undefined})),
         lists:foreach(fun(LocalIndex) ->
             put({This, 'OBJECT_ARRAY'}, array:set(LocalIndex, (get({AllbinaryLayerFactoryInterface, '$class'})):getInstance(AllbinaryLayerFactoryInterface), get({This, 'OBJECT_ARRAY'})))
-        end, lists:seq(0, Total - 1)).
+        end, lists:seq(0, Total - 1));
+initAllBinaryLayerCircularPool(This, Argument1, Argument2) ->
+    'BaseCircularPool':initAllBinaryLayerCircularPool(This, Argument1, Argument2).
 

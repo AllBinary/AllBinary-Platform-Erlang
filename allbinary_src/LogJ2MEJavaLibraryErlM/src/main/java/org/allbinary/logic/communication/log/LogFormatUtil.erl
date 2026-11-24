@@ -21,8 +21,8 @@
 % import org.allbinary.time.TimeStampUtil
 
 -module('LogFormatUtil').
+-allbinary_package('org.allbinary.logic.communication.log').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'LogFormatUtil':new()),
@@ -46,9 +46,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'LogFormatUtil', instance}).
+        get(allbinary_java:static_key('LogFormatUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -74,19 +75,13 @@ getS(This, ClassName, FunctionName, SpecialMessage) when (is_list(ClassName) ore
         (get({StringBuffer, '$class'})):toString(StringBuffer).
 
 getF(This, ClassName, FunctionName) when (is_list(ClassName) orelse ClassName =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
-        put({local, functionName}, FunctionName),
-        case (get({local, functionName}) =:= undefined) of
-            true ->
-            put({local, functionName}, get({This, 'NONE'}));
-            false -> ok
-        end,
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'TIME'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, timeStampUtil}), '$class'})):getAsString(get({This, timeStampUtil}))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'CLASS_NAME'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, ClassName),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'FUNCTION_CALL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({local, functionName})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, FunctionName),
         StringBuffer.
 
 getO(This, Exception) ->
@@ -96,12 +91,7 @@ getO(This, Exception) ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'LOG_ERROR'})),
             ExceptionAsString = (get({Exception, '$class'})):toString(Exception),
-            case (ExceptionAsString =/= undefined) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, ExceptionAsString);
-                false ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'EMPTY'}))
-            end,
+            (get({StringBuffer, '$class'})):append(StringBuffer, ExceptionAsString),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'STACK_TRACE'})),
             case (Exception =/= get({get({This, nullUtil}), 'NULL_OBJECT'})) of
                 true ->

@@ -20,8 +20,11 @@
 % import org.w3c.dom.Node
 
 -module('BasicProfileActionScriptProcessor').
+-allbinary_package('org.allbinary.input.automation.actions.script.condition.processors').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ProfileActionScriptProcessorInterface
+-allbinary_super(['ProfileActionScriptItem']).
+-allbinary_implements(['ProfileActionScriptProcessorInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ProfileActionScriptItem', Function, Arguments).
@@ -31,6 +34,7 @@ init_fields(This) ->
 
 
 new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Node),
@@ -40,6 +44,7 @@ new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
         'ProfileActionScriptItem':'$init'(This, Label, Node).
 
 new(Label) when (is_list(Label) orelse Label =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label),
@@ -50,7 +55,7 @@ new(Label) when (is_list(Label) orelse Label =:= undefined) ->
 
 actionPerformed(This, ActionEvent) ->
         'ProfileActionScriptItem':actionPerformed(This, ActionEvent),
-        case ((fun(Target_N66029) -> (get({Target_N66029, '$class'})):compareTo(Target_N66029, get({'BasicProfileActionScriptProcessor', 'DELETE'})) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
+        case ((fun(Target_N66029) -> (get({Target_N66029, '$class'})):compareTo(Target_N66029, get(allbinary_java:static_key('ProfileActionScriptItem', 'DELETE'))) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
             true ->
             case allbinary_java:instance_of((get({This, '$class'})):getParent(This), 'ProfileActionScriptConditionInterface') of
                 true ->
@@ -64,6 +69,6 @@ actionPerformed(This, ActionEvent) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'GenericProfileActionScriptProcessorData', 'NAME'})),
+        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('GenericProfileActionScriptProcessorData', 'NAME'))),
         Node.
 

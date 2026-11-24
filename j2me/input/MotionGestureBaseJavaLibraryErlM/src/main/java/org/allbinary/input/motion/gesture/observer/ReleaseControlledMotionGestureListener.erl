@@ -24,8 +24,10 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('ReleaseControlledMotionGestureListener').
+-allbinary_package('org.allbinary.input.motion.gesture.observer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements MotionGestureEventListener
+-allbinary_implements(['MotionGestureEventListener']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
@@ -33,11 +35,12 @@ init_fields(This) ->
     put({This, currentMotionGesture}, get({'TouchMotionGestureFactory':getInstance(), 'NO_MOTION'})),
     put({This, isMouseGestureOccurring}, false),
     put({This, motionGestureCollection}, 'BasicArrayListD':new()),
-    put({This, signed}, undefined),
+    allbinary_java:init_field(This, signed, undefined),
     ok.
 
 
 new(Signed) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Signed),
@@ -85,9 +88,10 @@ onScrolledMotionGestureEvent(This, MotionGestureEvent) ->
 
 released(This, Ev) ->
         try
+        try
             case (get({This, isMouseGestureOccurring}) =:= false) of
                 true ->
-                ok;
+                throw({'$return', ok});
                 false -> ok
             end,
             put({This, isMouseGestureOccurring}, false),
@@ -95,12 +99,14 @@ released(This, Ev) ->
             (get({get({This, motionGestureCollection}), '$class'})):clear(get({This, motionGestureCollection}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (fun(Target_N67440) -> (get({Target_N67440, '$class'})):toString(Target_N67440) end)((fun(Target_N67447) -> (get({Target_N67447, '$class'})):append(Target_N67447, (fun(Target_N67498) -> (get({Target_N67498, '$class'})):toString(Target_N67498, (get({Ev, '$class'})):getMotionGesture(Ev)) end)('StringUtil':getInstance())) end)((fun(Target_N67454) -> (get({Target_N67454, '$class'})):append(Target_N67454, get({get({This, commonStrings}), 'EXCEPTION_LABEL'})) end)('StringMaker':new()))), This, "release", E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 onMotionGestureEvent(This, Ev) ->
+        try
         case (get({This, isMouseGestureOccurring}) =:= false) of
             true ->
-            ok;
+            throw({'$return', ok});
             false -> ok
         end,
         MotionGestureInput = (get({Ev, '$class'})):getMotionGesture(Ev),
@@ -119,5 +125,6 @@ onMotionGestureEvent(This, Ev) ->
                 false -> ok
             end
         end
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

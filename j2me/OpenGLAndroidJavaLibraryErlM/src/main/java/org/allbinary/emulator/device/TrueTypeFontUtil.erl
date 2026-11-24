@@ -33,8 +33,9 @@
 % import org.microemu.android.device.AndroidImmutableImage
 
 -module('TrueTypeFontUtil').
+-allbinary_package('org.allbinary.emulator.device').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['TrueTypeFontUtilBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TrueTypeFontUtilBase', Function, Arguments).
@@ -47,14 +48,15 @@ init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, preResourceImageUtil}, 'PreResourceImageUtil':getInstance()),
     put({This, realFontSize}, 18),
-    put({This, fontImage}, get({'OpenGLESImage', 'NULL_OPENGL_IMAGE'})),
+    put({This, fontImage}, get(allbinary_java:static_key('OpenGLESImage', 'NULL_OPENGL_IMAGE'))),
     ok.
 
 
 getInstance() ->
-        get({'TrueTypeFontUtil', instance}).
+        get(allbinary_java:static_key('TrueTypeFontUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -72,7 +74,7 @@ saveFontAtlasAsFile(This) ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Path, This, get({get({local, commonStrings}), 'CONSTRUCTOR'})),
             Fos = 'FileOutputStream':new(Path),
             Bitmap = (fun(Target_N66750) -> (get({Target_N66750, '$class'})):getBitmap(Target_N66750) end)(((get({get({get({This, fontImage}), openGLBitmap}), '$class'})):getImage(get({get({This, fontImage}), openGLBitmap})))),
-            (get({Bitmap, '$class'})):compress(Bitmap, get({get({'Bitmap', 'CompressFormat'}), 'PNG'}), 100, Fos)
+            (get({Bitmap, '$class'})):compress(Bitmap, get({get(allbinary_java:static_key('Bitmap', 'CompressFormat')), 'PNG'}), 100, Fos)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             put({local, commonStrings}, 'CommonStrings':getInstance()),
             'PreLogUtil':putOE(get({get({local, commonStrings}), 'EXCEPTION'}), This, get({get({local, commonStrings}), 'EXCEPTION'}), E)
@@ -80,7 +82,7 @@ saveFontAtlasAsFile(This) ->
 
 getFontBitmapGL(This, Gl, Filename, CellSize, BasicColor) when (is_list(Filename) orelse Filename =:= undefined), is_integer(CellSize) ->
         try
-        case (get({This, fontImage}) =:= get({'OpenGLESImage', 'NULL_OPENGL_IMAGE'})) of
+        case (get({This, fontImage}) =:= get(allbinary_java:static_key('OpenGLESImage', 'NULL_OPENGL_IMAGE'))) of
             true ->
             CellsPerRow2 = (get({This, 'CELLS_PER_ROW'}) * 2),
             CellsPerRow3 = (get({This, 'CELLS_PER_ROW'}) * 3),
@@ -88,9 +90,9 @@ getFontBitmapGL(This, Gl, Filename, CellSize, BasicColor) when (is_list(Filename
             CellsPerRow5 = (get({This, 'CELLS_PER_ROW'}) * 5),
             CellsPerRow6 = (get({This, 'CELLS_PER_ROW'}) * 6),
             CellsPerRow7 = (get({This, 'CELLS_PER_ROW'}) * 7),
-            Typeface = get({'Typeface', 'DEFAULT'}),
+            Typeface = get(allbinary_java:static_key('Typeface', 'DEFAULT')),
             TextureSize = (get({This, '$class'})):getAsTextureSize(This, (get({This, 'CELLS_PER_ROW'}) * CellSize)),
-            Bitmap = 'Bitmap':createBitmap(TextureSize, TextureSize, get({get({'Bitmap', 'Config'}), 'ARGB_8888'})),
+            Bitmap = 'Bitmap':createBitmap(TextureSize, TextureSize, get({get(allbinary_java:static_key('Bitmap', 'Config')), 'ARGB_8888'})),
             Canvas = 'Canvas':new(Bitmap),
             Paint = 'Paint':new(),
             (get({Paint, '$class'})):setTypeface(Paint, Typeface),
@@ -160,10 +162,12 @@ getFontBitmapGL(This, Gl, Filename, CellSize, BasicColor) when (is_list(Filename
             false ->
             throw({'$return', get({This, fontImage})})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getFontBitmapGL(This, Argument1, Argument2, Argument3, Argument4) ->
+    'TrueTypeFontUtilBase':getFontBitmapGL(This, Argument1, Argument2, Argument3, Argument4).
 
 getFontWidths(This, Filename, FontSize) when (is_list(Filename) orelse Filename =:= undefined), is_integer(FontSize) ->
-        Typeface = get({'Typeface', 'DEFAULT'}),
+        Typeface = get(allbinary_java:static_key('Typeface', 'DEFAULT')),
         Paint = 'Paint':new(),
         (get({Paint, '$class'})):setTypeface(Paint, Typeface),
         (get({Paint, '$class'})):setTextSize(Paint, float(FontSize)),
@@ -250,5 +254,7 @@ getFontWidths(This, Filename, FontSize) when (is_list(Filename) orelse Filename 
             end
         end, lists:seq(0, get({This, size}) - 1)),
         put({This, '_characterWidth'}, array:set(0, (((FontSize bsr 1)) - 2), get({This, '_characterWidth'}))),
-        get({This, '_characterWidth'}).
+        get({This, '_characterWidth'});
+getFontWidths(This, Argument1, Argument2) ->
+    'TrueTypeFontUtilBase':getFontWidths(This, Argument1, Argument2).
 

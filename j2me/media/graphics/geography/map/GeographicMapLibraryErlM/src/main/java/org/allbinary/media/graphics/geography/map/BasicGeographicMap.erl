@@ -19,9 +19,11 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('BasicGeographicMap').
+-allbinary_package('org.allbinary.media.graphics.geography.map').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements GeographicMapInterface
+-allbinary_super(['SimpleGeographicMap']).
+-allbinary_implements(['GeographicMapInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('SimpleGeographicMap', Function, Arguments).
@@ -32,13 +34,14 @@ static_init() ->
 
 init_fields(This) ->
     put({This, mathUtil}, 'MathUtil':getInstance()),
-    put({This, geographicMapCellPositionFactory}, undefined),
-    put({This, geographicMapCellPositionFactoryInterface}, undefined),
-    put({This, geographicMapCellTypeFactory}, undefined),
+    allbinary_java:init_field(This, geographicMapCellPositionFactory, undefined),
+    allbinary_java:init_field(This, geographicMapCellPositionFactoryInterface, undefined),
+    allbinary_java:init_field(This, geographicMapCellTypeFactory, undefined),
     ok.
 
 
 new(Id, Name, CellTypeIdToGeographicMapCellType, TiledLayer, ForegroundBasicColor, BackgroundBasicColor, GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory) when (is_list(Name) orelse Name =:= undefined), (is_tuple(CellTypeIdToGeographicMapCellType) orelse CellTypeIdToGeographicMapCellType =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Id, Name, CellTypeIdToGeographicMapCellType, TiledLayer, ForegroundBasicColor, BackgroundBasicColor, GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory),
@@ -67,7 +70,9 @@ getCellPosition(This, Direction, OldGeographicMapCellPosition) when is_integer(D
             begin
                 erlang:error({'Exception', "Only Four Directions"}) end end end end end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getCellPosition(This, Argument1, Argument2) ->
+    'SimpleGeographicMap':getCellPosition(This, Argument1, Argument2).
 
 % throws Exception
 getCellPositionNoThrow(This, Direction, OldGeographicMapCellPosition) when is_integer(Direction) ->
@@ -79,33 +84,35 @@ getCellPositionNoThrow(This, Direction, OldGeographicMapCellPosition) when is_in
                     true ->
                     throw({'$return', (get({get({This, geographicMapCellPositionFactory}), '$class'})):getAt(get({This, geographicMapCellPositionFactory}), ((get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition) - 1), (get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition))});
                     false ->
-                    throw({'$return', get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})})
+                    throw({'$return', get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))})
                 end; false ->
             case lists:member(Switch_N66859, [1]) of true ->
                 case (((get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition) + 1) < (fun(Target_N67073) -> (get({Target_N67073, '$class'})):getColumns(Target_N67073) end)((get({This, '$class'})):getAllBinaryTiledLayer(This))) of
                     true ->
                     throw({'$return', (get({get({This, geographicMapCellPositionFactory}), '$class'})):getAt(get({This, geographicMapCellPositionFactory}), ((get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition) + 1), (get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition))});
                     false ->
-                    throw({'$return', get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})})
+                    throw({'$return', get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))})
                 end; false ->
             case lists:member(Switch_N66859, [2]) of true ->
                 case (((get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition) - 1) >= 0) of
                     true ->
                     throw({'$return', (get({get({This, geographicMapCellPositionFactory}), '$class'})):getAt(get({This, geographicMapCellPositionFactory}), (get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition), ((get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition) - 1))});
                     false ->
-                    throw({'$return', get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})})
+                    throw({'$return', get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))})
                 end; false ->
             case lists:member(Switch_N66859, [3]) of true ->
                 case (((get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition) + 1) < (fun(Target_N67398) -> (get({Target_N67398, '$class'})):getRows(Target_N67398) end)((get({This, '$class'})):getAllBinaryTiledLayer(This))) of
                     true ->
                     throw({'$return', (get({get({This, geographicMapCellPositionFactory}), '$class'})):getAt(get({This, geographicMapCellPositionFactory}), (get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition), ((get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition) + 1))});
                     false ->
-                    throw({'$return', get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})})
+                    throw({'$return', get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))})
                 end; false ->
             begin
-                throw({'$return', get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})}) end end end end end
+                throw({'$return', get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))}) end end end end end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getCellPositionNoThrow(This, Argument1, Argument2) ->
+    'SimpleGeographicMap':getCellPositionNoThrow(This, Argument1, Argument2).
 
 % throws Exception
 isOfFourDirections(This, OldGeographicMapCellPosition, NewGeographicMapCellPosition) ->
@@ -125,7 +132,9 @@ getCellPositionAtXY(This, X, Y) when is_integer(X), is_integer(Y) ->
         AllBinaryTiledLayer = (get({This, '$class'})):getAllBinaryTiledLayer(This),
         I_column = (get({get({This, mathUtil}), '$class'})):abs(get({This, mathUtil}), (X / (get({AllBinaryTiledLayer, '$class'})):getCellHeight(AllBinaryTiledLayer))),
         I_row = (get({get({This, mathUtil}), '$class'})):abs(get({This, mathUtil}), (Y / (get({AllBinaryTiledLayer, '$class'})):getCellWidth(AllBinaryTiledLayer))),
-        (get({get({This, geographicMapCellPositionFactory}), '$class'})):getAt(get({This, geographicMapCellPositionFactory}), I_column, I_row).
+        (get({get({This, geographicMapCellPositionFactory}), '$class'})):getAt(get({This, geographicMapCellPositionFactory}), I_column, I_row);
+getCellPositionAtXY(This, Argument1, Argument2) ->
+    'SimpleGeographicMap':getCellPositionAtXY(This, Argument1, Argument2).
 
 getCellPositionAtXYNoThrow(This, X, Y) when is_integer(X), is_integer(Y) ->
         try
@@ -137,12 +146,14 @@ getCellPositionAtXYNoThrow(This, X, Y) when is_integer(X), is_integer(Y) ->
             try
                 throw({'$return', (get({get({This, geographicMapCellPositionFactory}), '$class'})):getAt(get({This, geographicMapCellPositionFactory}), I_column, I_row)})
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                throw({'$return', get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})})
+                throw({'$return', get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))})
             end;
             false ->
-            throw({'$return', get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})})
+            throw({'$return', get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getCellPositionAtXYNoThrow(This, Argument1, Argument2) ->
+    'SimpleGeographicMap':getCellPositionAtXYNoThrow(This, Argument1, Argument2).
 
 % throws Exception
 isOnMap(This, GeographicMapCellPosition) ->
@@ -175,7 +186,9 @@ getCellPositionAtNoThrow(This, X, Y, X2, Y2, GeographicMapCellPositionList) when
                 end
             end, lists:seq(I_rowMin, I_rowMax - 1))
         end, lists:seq(I_columnMin, I_columnMax - 1)),
-        GeographicMapCellPositionList.
+        GeographicMapCellPositionList;
+getCellPositionAtNoThrow(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'SimpleGeographicMap':getCellPositionAtNoThrow(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 % throws Exception
 getCellPositionsAt(This, Layer, CurrentCellPositionArray, CellPositionArray) when (is_tuple(CurrentCellPositionArray) orelse CurrentCellPositionArray =:= undefined), (is_tuple(CellPositionArray) orelse CellPositionArray =:= undefined) ->
@@ -196,12 +209,16 @@ getCellPositionsAt(This, Layer, CurrentCellPositionArray, CellPositionArray) whe
                 end
             end, lists:seq(0, Size2 - 1))
         end, lists:seq(0, Size - 1)),
-        get({local, hasChanged}).
+        get({local, hasChanged});
+getCellPositionsAt(This, Argument1, Argument2, Argument3) ->
+    'SimpleGeographicMap':getCellPositionsAt(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 getCellTypeAtXY(This, X, Y) when is_integer(X), is_integer(Y) ->
         CellPosition = (get({This, '$class'})):getCellPositionAtXY(This, X, Y),
-        (get({This, '$class'})):getCellTypeAt(This, CellPosition).
+        (get({This, '$class'})):getCellTypeAt(This, CellPosition);
+getCellTypeAtXY(This, Argument1, Argument2) ->
+    'SimpleGeographicMap':getCellTypeAtXY(This, Argument1, Argument2).
 
 getGeographicMapCellPositionFactory(This) ->
         get({This, geographicMapCellPositionFactory}).
@@ -225,7 +242,9 @@ getAllBinaryTiledLayer(This) ->
         'SimpleGeographicMap':getAllBinaryTiledLayer(This).
 
 getCellTypeFromMapCellTypeInt(This, CellTypeId) when is_integer(CellTypeId) ->
-        'SimpleGeographicMap':getCellTypeFromMapCellTypeInt(This, CellTypeId).
+        'SimpleGeographicMap':getCellTypeFromMapCellTypeInt(This, CellTypeId);
+getCellTypeFromMapCellTypeInt(This, Argument1) ->
+    'SimpleGeographicMap':getCellTypeFromMapCellTypeInt(This, Argument1).
 
 % throws Exception
 getCellTypeAt(This, CellPosition) ->

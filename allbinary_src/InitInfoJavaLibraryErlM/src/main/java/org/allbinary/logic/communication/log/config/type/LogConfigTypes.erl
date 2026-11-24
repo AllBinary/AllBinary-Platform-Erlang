@@ -21,8 +21,8 @@
 % import org.w3c.dom.Node
 
 -module('LogConfigTypes').
+-allbinary_package('org.allbinary.logic.communication.log.config.type').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'JSP_ERROR_NO_FUNCTION'}, "in JSP Not In Function"),
@@ -36,6 +36,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -51,10 +52,10 @@ init() ->
             'LogConfigTypeFactory':getInstance(),
             LoggingInitInfo = 'LoggingInitInfo':new(),
             LogConfigTypeVector = (get({LoggingInitInfo, '$class'})):getTypeList(LoggingInitInfo),
-            'PreLogUtil':put(lists:concat(["Number Of Log Configs: ", (get({LoggingInitInfo, '$class'})):getNumberOfLogConfigs(LoggingInitInfo)]), "LogConfigTypes", "init()"),
-            'PreLogUtil':put(lists:concat(["Number Of Log Config Type Names: ", (get({LogConfigTypeVector, '$class'})):size(LogConfigTypeVector)]), "LogConfigTypes", "init()"),
-            (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):addAllList(get({'LogConfigTypes', 'LOGGING'}), LogConfigTypeVector),
-            (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):add(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'NETBEANS_MODULE'}))
+            'PreLogUtil':put(allbinary_java:string_concat(["Number Of Log Configs: ", (get({LoggingInitInfo, '$class'})):getNumberOfLogConfigs(LoggingInitInfo)]), "LogConfigTypes", "init()"),
+            'PreLogUtil':put(allbinary_java:string_concat(["Number Of Log Config Type Names: ", (get({LogConfigTypeVector, '$class'})):size(LogConfigTypeVector)]), "LogConfigTypes", "init()"),
+            (fun(Target_N66254) -> (get({Target_N66254, '$class'})):addAllList(Target_N66254, LogConfigTypeVector) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))),
+            (fun(Target_N66293) -> (get({Target_N66293, '$class'})):add(Target_N66293, get({'LogConfigTypeFactory':getInstance(), 'NETBEANS_MODULE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING')))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'PreLogUtil':putSE("Unable to initialize LogConfigTypes", "LogConfigTypes", "init()", E)
         end.
@@ -70,7 +71,7 @@ getInstance(Node) ->
             Description = 'DomNodeHelper':getTextNodeValue(DescriptionValueNode);
             false -> ok
         end,
-        AvailableLogConfigTypes = get({'LogConfigType', availableLogConfigTypes}),
+        AvailableLogConfigTypes = get(allbinary_java:static_key('LogConfigType', availableLogConfigTypes)),
         Size = (get({AvailableLogConfigTypes, '$class'})):size(AvailableLogConfigTypes),
         put({local, logConfigType}, undefined),
         lists:foreach(fun(Index) ->
@@ -81,6 +82,6 @@ getInstance(Node) ->
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        erlang:error({'Exception', lists:concat(["No Such LogConfigType: ", Name])})
+        erlang:error({'Exception', allbinary_java:string_concat(["No Such LogConfigType: ", Name])})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

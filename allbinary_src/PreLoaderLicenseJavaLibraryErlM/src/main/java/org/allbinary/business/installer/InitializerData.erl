@@ -15,8 +15,8 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('InitializerData').
+-allbinary_package('org.allbinary.business.installer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'InitializerData':new()),
@@ -67,6 +67,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -77,7 +78,7 @@ new() ->
 
 
 getInstance() ->
-        get({'InitializerData', instance}).
+        get(allbinary_java:static_key('InitializerData', instance)).
 
 getJdbcDriverSolutionInfo(This) ->
         StringBuffer = 'StringMaker':new(),

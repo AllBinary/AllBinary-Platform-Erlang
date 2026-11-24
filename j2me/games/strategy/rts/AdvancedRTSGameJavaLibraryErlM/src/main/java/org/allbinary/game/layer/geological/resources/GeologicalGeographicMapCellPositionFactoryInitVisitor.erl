@@ -17,13 +17,16 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInitVisitorInterface
 
 -module('GeologicalGeographicMapCellPositionFactoryInitVisitor').
+-allbinary_package('org.allbinary.game.layer.geological.resources').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements GeographicMapCellPositionFactoryInitVisitorInterface
+-allbinary_implements(['GeographicMapCellPositionFactoryInitVisitorInterface']).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

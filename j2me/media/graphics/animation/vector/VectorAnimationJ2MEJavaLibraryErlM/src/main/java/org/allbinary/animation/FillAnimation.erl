@@ -4,19 +4,22 @@
 % import org.allbinary.graphics.color.BasicColor
 
 -module('FillAnimation').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['IndexedAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('IndexedAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, pixelBuffer}, undefined),
-    put({This, width}, 0),
-    put({This, height}, 0),
+    allbinary_java:init_field(This, pixelBuffer, undefined),
+    allbinary_java:init_field(This, width, 0),
+    allbinary_java:init_field(This, height, 0),
     ok.
 
 
 new(PixelBuffer, Width, Height, AnimationBehavior) when (is_tuple(PixelBuffer) orelse PixelBuffer =:= undefined), is_integer(Width), is_integer(Height) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PixelBuffer, Width, Height, AnimationBehavior),
@@ -69,13 +72,19 @@ setAlpha(This, Alpha) when is_integer(Alpha) ->
             true ->
             (get({This, '$class'})):updateModifiers(This);
             false -> ok
-        end.
+        end;
+setAlpha(This, Argument1) ->
+    'IndexedAnimation':setAlpha(This, Argument1).
 
 setScale(This, ScaleX, ScaleY) when is_number(ScaleX), is_number(ScaleY) ->
-        ok.
+        ok;
+setScale(This, Argument1, Argument2) ->
+    'IndexedAnimation':setScale(This, Argument1, Argument2).
 
 setMaxScale(This, MaxScaleX, MaxScaleY) when is_number(MaxScaleX), is_number(MaxScaleY) ->
-        ok.
+        ok;
+setMaxScale(This, Argument1, Argument2) ->
+    'IndexedAnimation':setMaxScale(This, Argument1, Argument2).
 
 updateModifiers(This) ->
         ok.

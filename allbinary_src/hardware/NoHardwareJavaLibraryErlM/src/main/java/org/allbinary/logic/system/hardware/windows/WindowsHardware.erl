@@ -30,14 +30,17 @@
 % import org.allbinary.util.ABHashtable
 
 -module('WindowsHardware').
+-allbinary_package('org.allbinary.logic.system.hardware.windows').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements HardwareInterface
+-allbinary_implements(['HardwareInterface']).
 
 init_fields(This) ->
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

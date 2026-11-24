@@ -17,7 +17,9 @@
 % import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigNoManipulationFactory
 
 -module('TransformInfoHttpStoreNoManipulation').
+-allbinary_package('org.allbinary.logic.visual.transform.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TransformInfoHttpStore']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TransformInfoHttpStore', Function, Arguments).
@@ -27,6 +29,7 @@ init_fields(This) ->
 
 
 new(PropertiesHashMap, PageContext) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext),
@@ -38,9 +41,13 @@ new(PropertiesHashMap, PageContext) ->
 % throws Exception
 setObjectConfigFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         (get({This, '$class'})):setObjectConfigFileName(This, Value),
-        (get({This, '$class'})):setObjectConfigInterface(This, (fun(Target_N65845) -> (get({Target_N65845, '$class'})):getInstance(Target_N65845, This, (get({This, '$class'})):getObjectConfigFilePath(This)) end)('TransformInfoObjectConfigNoManipulationFactory':getInstance())).
+        (get({This, '$class'})):setObjectConfigInterface(This, (fun(Target_N65845) -> (get({Target_N65845, '$class'})):getInstance(Target_N65845, This, (get({This, '$class'})):getObjectConfigFilePath(This)) end)('TransformInfoObjectConfigNoManipulationFactory':getInstance()));
+setObjectConfigFile(This, Argument1) ->
+    'TransformInfoHttpStore':setObjectConfigFile(This, Argument1).
 
 % throws Exception
 setObjectConfig(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        erlang:error({'Exception', "Should not set from config"}).
+        erlang:error({'Exception', "Should not set from config"});
+setObjectConfig(This, Argument1) ->
+    'TransformInfoHttpStore':setObjectConfig(This, Argument1).
 

@@ -21,7 +21,9 @@
 % import org.allbinary.math.AngleInfo
 
 -module('AllBinarySpriteRotationAnimation').
+-allbinary_package('org.allbinary.animation.image.sprite').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['HackRotationSpriteIndexedAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HackRotationSpriteIndexedAnimation', Function, Arguments).
@@ -31,6 +33,7 @@ init_fields(This) ->
 
 
 new(Sprite, Image, AnimationBehavior) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Sprite, Image, AnimationBehavior),
@@ -57,11 +60,15 @@ setFrameToAngle(This, Angle) ->
 
 setFrame(This, Index) when is_integer(Index) ->
         (get({get({This, sprite}), '$class'})):setFrame(get({This, sprite}), Index),
-        (get({get({This, angleInfo}), '$class'})):adjustAngle(get({This, angleInfo}), (get({This, '$class'})):getFrame(This)).
+        (get({get({This, angleInfo}), '$class'})):adjustAngle(get({This, angleInfo}), (get({This, '$class'})):getFrame(This));
+setFrame(This, Argument1) ->
+    'HackRotationSpriteIndexedAnimation':setFrame(This, Argument1).
 
 adjustFrameToAngle(This, Angle) ->
         (get({This, '$class'})):adjustFrame(This, (get({Angle, '$class'})):getValue(Angle)).
 
 adjustFrame(This, Angle) when is_integer(Angle) ->
-        (get({This, '$class'})):setFrame(This, (get({get({This, frameUtil}), '$class'})):getFrameForAngle(get({This, frameUtil}), Angle, trunc((fun(Target_N66749) -> (get({Target_N66749, '$class'})):getAngleIncrement(Target_N66749) end)((get({get({This, angleInfo}), '$class'})):getAngleIncrementInfo(get({This, angleInfo})))))).
+        (get({This, '$class'})):setFrame(This, (get({get({This, frameUtil}), '$class'})):getFrameForAngle(get({This, frameUtil}), Angle, trunc((fun(Target_N66749) -> (get({Target_N66749, '$class'})):getAngleIncrement(Target_N66749) end)((get({get({This, angleInfo}), '$class'})):getAngleIncrementInfo(get({This, angleInfo}))))));
+adjustFrame(This, Argument1) ->
+    'HackRotationSpriteIndexedAnimation':adjustFrame(This, Argument1).
 

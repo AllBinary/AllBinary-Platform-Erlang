@@ -15,17 +15,20 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('ImageComparisonResultsEvent').
+-allbinary_package('org.allbinary.media.image.comparison').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryEventObject']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, imageComparisonResult}, undefined),
+    allbinary_java:init_field(This, imageComparisonResult, undefined),
     ok.
 
 
 new(AnyType, ImageComparisonInfo) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType, ImageComparisonInfo),

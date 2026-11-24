@@ -23,7 +23,9 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('MultipassWaypointPathRunnable').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['WaypointPathRunnableBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('WaypointPathRunnableBase', Function, Arguments).
@@ -46,6 +48,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -63,7 +66,9 @@ setRunning(This, IsRunning) when is_boolean(IsRunning) ->
             (get({This, '$class'})):reset(This),
             put({This, done}, false);
             false -> ok
-        end.
+        end;
+setRunning(This, Argument1) ->
+    'WaypointPathRunnableBase':setRunning(This, Argument1).
 
 run(This) ->
         LogUtil = 'LogUtil':getInstance(),

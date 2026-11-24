@@ -23,8 +23,11 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('GameScrollMenuPaintable').
+-allbinary_package('org.allbinary.game.paint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ColorChangeListener
+-allbinary_super(['BasicGameDemoPaintable']).
+-allbinary_implements(['ColorChangeListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicGameDemoPaintable', Function, Arguments).
@@ -34,6 +37,7 @@ init_fields(This) ->
 
 
 new(MainDemoStatePaintable, OwnershipPaintable, HelpPaintableInterface, BasicColor) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MainDemoStatePaintable, OwnershipPaintable, HelpPaintableInterface, BasicColor),
@@ -45,7 +49,9 @@ new(MainDemoStatePaintable, OwnershipPaintable, HelpPaintableInterface, BasicCol
         (fun(Target_N65959) -> (get({Target_N65959, '$class'})):addListenerInterface(Target_N65959, This) end)('ColorChangeEventHandler':getInstance()).
 
 setState(This, State) when is_integer(State) ->
-        (get({This, '$class'})):setCurrentStatePaintable(This, (get({This, '$class'})):getMainDemoStatePaintable(This)).
+        (get({This, '$class'})):setCurrentStatePaintable(This, (get({This, '$class'})):getMainDemoStatePaintable(This));
+setState(This, Argument1) ->
+    'BasicGameDemoPaintable':setState(This, Argument1).
 
 onEvent(This, EventObject) ->
         ok.

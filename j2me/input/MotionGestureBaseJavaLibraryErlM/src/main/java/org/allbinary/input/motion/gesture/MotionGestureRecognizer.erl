@@ -28,6 +28,7 @@
 % import org.allbinary.string.CommonStrings
 
 -module('MotionGestureRecognizer').
+-allbinary_package('org.allbinary.input.motion.gesture').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -37,14 +38,15 @@ init_fields(This) ->
     put({This, previous}, get({This, origin})),
     put({This, intermediate}, get({This, origin})),
     put({This, line}, 'Line':new(get({This, origin}), get({This, origin}))),
-    put({This, motionGesturesHandler}, undefined),
-    put({This, movedMotionGesturesHandler}, undefined),
-    put({This, scrolledMotionGesturesHandler}, undefined),
-    put({This, motionEventCircularPool}, undefined),
+    allbinary_java:init_field(This, motionGesturesHandler, undefined),
+    allbinary_java:init_field(This, movedMotionGesturesHandler, undefined),
+    allbinary_java:init_field(This, scrolledMotionGesturesHandler, undefined),
+    allbinary_java:init_field(This, motionEventCircularPool, undefined),
     ok.
 
 
 new(Id) when is_integer(Id) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Id),

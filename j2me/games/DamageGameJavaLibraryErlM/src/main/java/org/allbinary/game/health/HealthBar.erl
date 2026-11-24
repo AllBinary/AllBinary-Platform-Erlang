@@ -17,20 +17,24 @@
 % import org.allbinary.layer.AllBinaryLayer
 
 -module('HealthBar').
+-allbinary_package('org.allbinary.game.health').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements HealthListenerInterface
+-allbinary_super(['Paintable']).
+-allbinary_implements(['HealthListenerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, animationInterface}, undefined),
-    put({This, healthInterface}, undefined),
-    put({This, allbinaryLayer}, undefined),
+    allbinary_java:init_field(This, animationInterface, undefined),
+    allbinary_java:init_field(This, healthInterface, undefined),
+    allbinary_java:init_field(This, allbinaryLayer, undefined),
     ok.
 
 
 new(LayerInterface, HealthInterface, AnimationInterface, Direction) when is_integer(Direction) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, LayerInterface, HealthInterface, AnimationInterface, Direction),

@@ -21,20 +21,23 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('BasePathFinderGraphVisitor').
+-allbinary_package('org.allbinary.game.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['PathFinderGraphVisitorBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PathFinderGraphVisitorBase', Function, Arguments).
 
 init_fields(This) ->
-    put({This, geographicMapInterface}, undefined),
-    put({This, edgeMinimum}, 0),
-    put({This, minPathWeight}, 0),
-    put({This, maxPathWeight}, 0),
+    allbinary_java:init_field(This, geographicMapInterface, undefined),
+    allbinary_java:init_field(This, edgeMinimum, 0),
+    allbinary_java:init_field(This, minPathWeight, 0),
+    allbinary_java:init_field(This, maxPathWeight, 0),
     ok.
 
 
 new(GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight),
@@ -74,17 +77,17 @@ getInvalidReason(This, GraphPath) ->
         StringBuffer = 'StringMaker':new(),
         case ((fun(Target_N66852) -> (get({Target_N66852, '$class'})):size(Target_N66852) end)((get({GraphPath, '$class'})):getEdgeList(GraphPath)) < get({This, edgeMinimum})) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat(["Ignoring Small: ", (fun(Target_N66921) -> (get({Target_N66921, '$class'})):size(Target_N66921) end)((get({GraphPath, '$class'})):getEdgeList(GraphPath))]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat(["Ignoring Small: ", (fun(Target_N66921) -> (get({Target_N66921, '$class'})):size(Target_N66921) end)((get({GraphPath, '$class'})):getEdgeList(GraphPath))]));
             false -> ok
         end,
         case ((get({GraphPath, '$class'})):getWeight(GraphPath) =< get({This, minPathWeight})) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([" Low Weighted Path: ", (get({GraphPath, '$class'})):getWeight(GraphPath)]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([" Low Weighted Path: ", (get({GraphPath, '$class'})):getWeight(GraphPath)]));
             false -> ok
         end,
         case ((get({GraphPath, '$class'})):getWeight(GraphPath) >= get({This, maxPathWeight})) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([" To High Weighted Path: ", (get({GraphPath, '$class'})):getWeight(GraphPath)]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([" To High Weighted Path: ", (get({GraphPath, '$class'})):getWeight(GraphPath)]));
             false -> ok
         end,
         (get({StringBuffer, '$class'})):toString(StringBuffer).

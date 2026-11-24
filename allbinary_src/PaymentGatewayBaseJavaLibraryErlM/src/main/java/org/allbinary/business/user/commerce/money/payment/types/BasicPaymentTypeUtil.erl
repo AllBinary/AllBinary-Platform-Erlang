@@ -17,8 +17,8 @@
 % import org.allbinary.logic.StdUtil
 
 -module('BasicPaymentTypeUtil').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.types').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'BasicPaymentTypeUtil':new()),
@@ -32,9 +32,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'BasicPaymentTypeUtil', instance}).
+        get(allbinary_java:static_key('BasicPaymentTypeUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -59,7 +60,7 @@ get(This, PaymentTypeString) when (is_list(PaymentTypeString) orelse PaymentType
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        erlang:error({'Exception', lists:concat(["Unknown PaymentType: ", PaymentTypeString])})
+        erlang:error({'Exception', allbinary_java:string_concat(["Unknown PaymentType: ", PaymentTypeString])})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isContain(This, PaymentType) ->

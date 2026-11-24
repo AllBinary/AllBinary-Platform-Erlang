@@ -16,7 +16,9 @@
 % import org.allbinary.layer.event.LayerManagerEventHandler
 
 -module('AllBinaryLayerManager').
+-allbinary_package('org.allbinary.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['LayerManager']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('LayerManager', Function, Arguments).
@@ -30,6 +32,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,7 +46,9 @@ getLayerProcessorArray(This) ->
         get({This, basicLayerProcessorArray}).
 
 setLayerProcessorArray(This, LayerProcessorArray) when (is_tuple(LayerProcessorArray) orelse LayerProcessorArray =:= undefined) ->
-        put({This, basicLayerProcessorArray}, LayerProcessorArray).
+        put({This, basicLayerProcessorArray}, LayerProcessorArray);
+setLayerProcessorArray(This, Argument1) ->
+    'LayerManager':setLayerProcessorArray(This, Argument1).
 
 log(This) ->
         Size = array:size(get({This, basicLayerProcessorArray})),
@@ -67,7 +72,9 @@ appendAt(This, LayerInterface, Index) when is_integer(Index) ->
             (get({This, '$class'})):appendProcessors(This, LayerInterface),
             'LayerManager':appendAt(This, LayerInterface, Index);
             false -> ok
-        end.
+        end;
+appendAt(This, Argument1, Argument2) ->
+    'LayerManager':appendAt(This, Argument1, Argument2).
 
 % throws Exception
 appendProcessors(This, LayerInterface) ->

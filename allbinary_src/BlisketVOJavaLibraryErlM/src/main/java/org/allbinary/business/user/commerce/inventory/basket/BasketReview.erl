@@ -23,6 +23,7 @@
 % import org.w3c.dom.Node
 
 -module('BasketReview').
+-allbinary_package('org.allbinary.business.user.commerce.inventory.basket').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -31,6 +32,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -113,7 +115,7 @@ getNumberOf(This, Id) when (is_list(Id) orelse Id =:= undefined) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'BasketData', 'BASKET'})),
+        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('BasketData', 'BASKET'))),
         ItemArray = (get({get({This, items}), '$class'})):toArray(get({This, items})),
         Size = array:size(ItemArray),
         lists:foreach(fun(Index) ->

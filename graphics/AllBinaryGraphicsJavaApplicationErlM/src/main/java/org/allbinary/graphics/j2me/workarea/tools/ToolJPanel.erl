@@ -12,36 +12,46 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.j2me.workarea.tools
+% import java.awt.Font
+% import java.awt.GridLayout
+% import java.awt.event.MouseAdapter
+% import java.awt.event.MouseEvent
+% import javax.swing.JButton
+% import javax.swing.JList
+% import javax.swing.JPanel
 
 -module('ToolJPanel').
+-allbinary_package('org.allbinary.graphics.j2me.workarea.tools').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['JPanel']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('JPanel', Function, Arguments).
 
 init_fields(This) ->
-    put({This, arcJButton}, undefined),
-    put({This, charJButton}, undefined),
-    put({This, colorJList}, undefined),
-    put({This, colorJPanel}, undefined),
-    put({This, dottedArcJButton}, undefined),
-    put({This, dottedFillArcJButton}, undefined),
-    put({This, dottedFillRectJButton}, undefined),
-    put({This, dottedFillRountRectJButton}, undefined),
-    put({This, dottedLineJButton}, undefined),
-    put({This, dottedRectButton}, undefined),
-    put({This, fillArcJButton}, undefined),
-    put({This, fillRectJButton}, undefined),
-    put({This, fillRoundRectJButton}, undefined),
-    put({This, imageJButton}, undefined),
-    put({This, lineJButton}, undefined),
-    put({This, rectJButton}, undefined),
-    put({This, roundRectJButton}, undefined),
-    put({This, stringJButton}, undefined),
+    allbinary_java:init_field(This, arcJButton, undefined),
+    allbinary_java:init_field(This, charJButton, undefined),
+    allbinary_java:init_field(This, colorJList, undefined),
+    allbinary_java:init_field(This, colorJPanel, undefined),
+    allbinary_java:init_field(This, dottedArcJButton, undefined),
+    allbinary_java:init_field(This, dottedFillArcJButton, undefined),
+    allbinary_java:init_field(This, dottedFillRectJButton, undefined),
+    allbinary_java:init_field(This, dottedFillRountRectJButton, undefined),
+    allbinary_java:init_field(This, dottedLineJButton, undefined),
+    allbinary_java:init_field(This, dottedRectButton, undefined),
+    allbinary_java:init_field(This, fillArcJButton, undefined),
+    allbinary_java:init_field(This, fillRectJButton, undefined),
+    allbinary_java:init_field(This, fillRoundRectJButton, undefined),
+    allbinary_java:init_field(This, imageJButton, undefined),
+    allbinary_java:init_field(This, lineJButton, undefined),
+    allbinary_java:init_field(This, rectJButton, undefined),
+    allbinary_java:init_field(This, roundRectJButton, undefined),
+    allbinary_java:init_field(This, stringJButton, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -173,50 +183,50 @@ initComponents(This) ->
         (get({This, '$class'})):add(This, get({This, colorJPanel})).
 
 dottedFillRountRectJButtonMousePressed(This, Evt) ->
-        (fun(Target_N71259) -> (get({Target_N71259, '$class'})):setSelectedTool(Target_N71259, (get({get({This, dottedFillRountRectJButton}), '$class'})):getText(get({This, dottedFillRountRectJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70052) -> (get({Target_N70052, '$class'})):setSelectedTool(Target_N70052, (get({get({This, dottedFillRountRectJButton}), '$class'})):getText(get({This, dottedFillRountRectJButton}))) end)('ToolFactory':getInstance()).
 
 dottedFillArcJButtonMousePressed(This, Evt) ->
-        (fun(Target_N71400) -> (get({Target_N71400, '$class'})):setSelectedTool(Target_N71400, (get({get({This, dottedFillArcJButton}), '$class'})):getText(get({This, dottedFillArcJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70169) -> (get({Target_N70169, '$class'})):setSelectedTool(Target_N70169, (get({get({This, dottedFillArcJButton}), '$class'})):getText(get({This, dottedFillArcJButton}))) end)('ToolFactory':getInstance()).
 
 dottedFillRectJButtonMousePressed(This, Evt) ->
-        (fun(Target_N71541) -> (get({Target_N71541, '$class'})):setSelectedTool(Target_N71541, (get({get({This, dottedFillRectJButton}), '$class'})):getText(get({This, dottedFillRectJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70286) -> (get({Target_N70286, '$class'})):setSelectedTool(Target_N70286, (get({get({This, dottedFillRectJButton}), '$class'})):getText(get({This, dottedFillRectJButton}))) end)('ToolFactory':getInstance()).
 
 dottedArcJButtonMousePressed(This, Evt) ->
-        (fun(Target_N71682) -> (get({Target_N71682, '$class'})):setSelectedTool(Target_N71682, (get({get({This, dottedArcJButton}), '$class'})):getText(get({This, dottedArcJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70403) -> (get({Target_N70403, '$class'})):setSelectedTool(Target_N70403, (get({get({This, dottedArcJButton}), '$class'})):getText(get({This, dottedArcJButton}))) end)('ToolFactory':getInstance()).
 
 dottedRectButtonMousePressed(This, Evt) ->
-        (fun(Target_N71823) -> (get({Target_N71823, '$class'})):setSelectedTool(Target_N71823, (get({get({This, dottedRectButton}), '$class'})):getText(get({This, dottedRectButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70520) -> (get({Target_N70520, '$class'})):setSelectedTool(Target_N70520, (get({get({This, dottedRectButton}), '$class'})):getText(get({This, dottedRectButton}))) end)('ToolFactory':getInstance()).
 
 dottedLineJButtonMousePressed(This, Evt) ->
-        (fun(Target_N71964) -> (get({Target_N71964, '$class'})):setSelectedTool(Target_N71964, (get({get({This, dottedLineJButton}), '$class'})):getText(get({This, dottedLineJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70637) -> (get({Target_N70637, '$class'})):setSelectedTool(Target_N70637, (get({get({This, dottedLineJButton}), '$class'})):getText(get({This, dottedLineJButton}))) end)('ToolFactory':getInstance()).
 
 fillRoundRectJButtonMousePressed(This, Evt) ->
-        (fun(Target_N72105) -> (get({Target_N72105, '$class'})):setSelectedTool(Target_N72105, (get({get({This, fillRoundRectJButton}), '$class'})):getText(get({This, fillRoundRectJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70754) -> (get({Target_N70754, '$class'})):setSelectedTool(Target_N70754, (get({get({This, fillRoundRectJButton}), '$class'})):getText(get({This, fillRoundRectJButton}))) end)('ToolFactory':getInstance()).
 
 fillRectJButtonMousePressed(This, Evt) ->
-        (fun(Target_N72246) -> (get({Target_N72246, '$class'})):setSelectedTool(Target_N72246, (get({get({This, fillRectJButton}), '$class'})):getText(get({This, fillRectJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70871) -> (get({Target_N70871, '$class'})):setSelectedTool(Target_N70871, (get({get({This, fillRectJButton}), '$class'})):getText(get({This, fillRectJButton}))) end)('ToolFactory':getInstance()).
 
 fillArcJButtonMousePressed(This, Evt) ->
-        (fun(Target_N72387) -> (get({Target_N72387, '$class'})):setSelectedTool(Target_N72387, (get({get({This, fillArcJButton}), '$class'})):getText(get({This, fillArcJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70988) -> (get({Target_N70988, '$class'})):setSelectedTool(Target_N70988, (get({get({This, fillArcJButton}), '$class'})):getText(get({This, fillArcJButton}))) end)('ToolFactory':getInstance()).
 
 imageJButtonMousePressed(This, Evt) ->
-        (fun(Target_N72528) -> (get({Target_N72528, '$class'})):setSelectedTool(Target_N72528, (get({get({This, imageJButton}), '$class'})):getText(get({This, imageJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N71105) -> (get({Target_N71105, '$class'})):setSelectedTool(Target_N71105, (get({get({This, imageJButton}), '$class'})):getText(get({This, imageJButton}))) end)('ToolFactory':getInstance()).
 
 roundRectJButtonMousePressed(This, Evt) ->
-        (fun(Target_N72669) -> (get({Target_N72669, '$class'})):setSelectedTool(Target_N72669, (get({get({This, roundRectJButton}), '$class'})):getText(get({This, roundRectJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N71222) -> (get({Target_N71222, '$class'})):setSelectedTool(Target_N71222, (get({get({This, roundRectJButton}), '$class'})):getText(get({This, roundRectJButton}))) end)('ToolFactory':getInstance()).
 
 charJButtonMousePressed(This, Evt) ->
-        (fun(Target_N72810) -> (get({Target_N72810, '$class'})):setSelectedTool(Target_N72810, (get({get({This, charJButton}), '$class'})):getText(get({This, charJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N71339) -> (get({Target_N71339, '$class'})):setSelectedTool(Target_N71339, (get({get({This, charJButton}), '$class'})):getText(get({This, charJButton}))) end)('ToolFactory':getInstance()).
 
 stringJButtonMousePressed(This, Evt) ->
-        (fun(Target_N72951) -> (get({Target_N72951, '$class'})):setSelectedTool(Target_N72951, (get({get({This, stringJButton}), '$class'})):getText(get({This, stringJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N71456) -> (get({Target_N71456, '$class'})):setSelectedTool(Target_N71456, (get({get({This, stringJButton}), '$class'})):getText(get({This, stringJButton}))) end)('ToolFactory':getInstance()).
 
 arcJButtonMousePressed(This, Evt) ->
-        (fun(Target_N73092) -> (get({Target_N73092, '$class'})):setSelectedTool(Target_N73092, (get({get({This, arcJButton}), '$class'})):getText(get({This, arcJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N71573) -> (get({Target_N71573, '$class'})):setSelectedTool(Target_N71573, (get({get({This, arcJButton}), '$class'})):getText(get({This, arcJButton}))) end)('ToolFactory':getInstance()).
 
 rectJButtonMouseClicked(This, Evt) ->
-        (fun(Target_N73233) -> (get({Target_N73233, '$class'})):setSelectedTool(Target_N73233, (get({get({This, rectJButton}), '$class'})):getText(get({This, rectJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N71690) -> (get({Target_N71690, '$class'})):setSelectedTool(Target_N71690, (get({get({This, rectJButton}), '$class'})):getText(get({This, rectJButton}))) end)('ToolFactory':getInstance()).
 
 lineJButtonMouseClicked(This, Evt) ->
-        (fun(Target_N73374) -> (get({Target_N73374, '$class'})):setSelectedTool(Target_N73374, (get({get({This, lineJButton}), '$class'})):getText(get({This, lineJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N71807) -> (get({Target_N71807, '$class'})):setSelectedTool(Target_N71807, (get({get({This, lineJButton}), '$class'})):getText(get({This, lineJButton}))) end)('ToolFactory':getInstance()).
 

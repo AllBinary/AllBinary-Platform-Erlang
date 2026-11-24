@@ -20,20 +20,23 @@
 % import org.allbinary.string.CommonStrings
 
 -module('TouchButtonsMappingPaintable').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Paintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, foregroundColor}, 0),
+    allbinary_java:init_field(This, foregroundColor, 0),
     put({This, paintableTable}, array:new(0, {default, array:new(0, {default, undefined})})),
     put({This, touchButtonLocationHelper}, 'TouchButtonLocationHelper':new()),
     ok.
 
 
 new(BasicColor) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasicColor),

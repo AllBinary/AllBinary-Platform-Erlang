@@ -19,8 +19,8 @@
 % import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory
 
 -module('LayerPartialCellPositionsUtil').
+-allbinary_package('org.allbinary.game.layer.geographic.map').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'LayerPartialCellPositionsUtil':new()),
@@ -30,6 +30,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -46,22 +47,22 @@ getAll(This, GeographicMapInterface, LayerInterface, ReusableList) ->
         TopRightGeographicMapCellPosition = (get({GeographicMapInterface, '$class'})):getCellPositionAtXYNoThrow(GeographicMapInterface, ((get({LayerInterface, '$class'})):getXP(LayerInterface) + (get({LayerInterface, '$class'})):getWidth(LayerInterface)), (get({LayerInterface, '$class'})):getYP(LayerInterface)),
         BottomLeftGeographicMapCellPosition = (get({GeographicMapInterface, '$class'})):getCellPositionAtXYNoThrow(GeographicMapInterface, (get({LayerInterface, '$class'})):getXP(LayerInterface), ((get({LayerInterface, '$class'})):getYP(LayerInterface) + (get({LayerInterface, '$class'})):getHeight(LayerInterface))),
         BottomRightGeographicMapCellPosition = (get({GeographicMapInterface, '$class'})):getCellPositionAtXYNoThrow(GeographicMapInterface, ((get({LayerInterface, '$class'})):getXP(LayerInterface) + (get({LayerInterface, '$class'})):getWidth(LayerInterface)), ((get({LayerInterface, '$class'})):getYP(LayerInterface) + (get({LayerInterface, '$class'})):getHeight(LayerInterface))),
-        case (TopLeftGeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
+        case (TopLeftGeographicMapCellPosition =/= get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) of
             true ->
             (get({ReusableList, '$class'})):add(ReusableList, TopLeftGeographicMapCellPosition);
             false -> ok
         end,
-        case ((TopRightGeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) andalso (TopLeftGeographicMapCellPosition =/= TopRightGeographicMapCellPosition)) of
+        case ((TopRightGeographicMapCellPosition =/= get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) andalso (TopLeftGeographicMapCellPosition =/= TopRightGeographicMapCellPosition)) of
             true ->
             (get({ReusableList, '$class'})):add(ReusableList, TopRightGeographicMapCellPosition);
             false -> ok
         end,
-        case ((BottomLeftGeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) andalso (not (get({ReusableList, '$class'})):contains(ReusableList, BottomLeftGeographicMapCellPosition))) of
+        case ((BottomLeftGeographicMapCellPosition =/= get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) andalso (not (get({ReusableList, '$class'})):contains(ReusableList, BottomLeftGeographicMapCellPosition))) of
             true ->
             (get({ReusableList, '$class'})):add(ReusableList, BottomLeftGeographicMapCellPosition);
             false -> ok
         end,
-        case ((BottomRightGeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) andalso (not (get({ReusableList, '$class'})):contains(ReusableList, BottomRightGeographicMapCellPosition))) of
+        case ((BottomRightGeographicMapCellPosition =/= get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) andalso (not (get({ReusableList, '$class'})):contains(ReusableList, BottomRightGeographicMapCellPosition))) of
             true ->
             (get({ReusableList, '$class'})):add(ReusableList, BottomRightGeographicMapCellPosition);
             false -> ok
@@ -75,22 +76,22 @@ getAllDXY(This, GeographicMapInterface, LayerInterface, Dx, Dy, ReusableList) wh
         TopRightGeographicMapCellPosition = (get({GeographicMapInterface, '$class'})):getCellPositionAtXYNoThrow(GeographicMapInterface, (((get({LayerInterface, '$class'})):getXP(LayerInterface) + (get({LayerInterface, '$class'})):getWidth(LayerInterface)) + Dx), ((get({LayerInterface, '$class'})):getYP(LayerInterface) + Dy)),
         BottomLeftGeographicMapCellPosition = (get({GeographicMapInterface, '$class'})):getCellPositionAtXYNoThrow(GeographicMapInterface, ((get({LayerInterface, '$class'})):getXP(LayerInterface) + Dx), (((get({LayerInterface, '$class'})):getYP(LayerInterface) + (get({LayerInterface, '$class'})):getHeight(LayerInterface)) + Dy)),
         BottomRightGeographicMapCellPosition = (get({GeographicMapInterface, '$class'})):getCellPositionAtXYNoThrow(GeographicMapInterface, (((get({LayerInterface, '$class'})):getXP(LayerInterface) + (get({LayerInterface, '$class'})):getWidth(LayerInterface)) + Dx), (((get({LayerInterface, '$class'})):getYP(LayerInterface) + (get({LayerInterface, '$class'})):getHeight(LayerInterface)) + Dy)),
-        case (TopLeftGeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
+        case (TopLeftGeographicMapCellPosition =/= get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) of
             true ->
             (get({ReusableList, '$class'})):add(ReusableList, TopLeftGeographicMapCellPosition);
             false -> ok
         end,
-        case ((TopRightGeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) andalso (TopLeftGeographicMapCellPosition =/= TopRightGeographicMapCellPosition)) of
+        case ((TopRightGeographicMapCellPosition =/= get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) andalso (TopLeftGeographicMapCellPosition =/= TopRightGeographicMapCellPosition)) of
             true ->
             (get({ReusableList, '$class'})):add(ReusableList, TopRightGeographicMapCellPosition);
             false -> ok
         end,
-        case ((BottomLeftGeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) andalso (not (get({ReusableList, '$class'})):contains(ReusableList, BottomLeftGeographicMapCellPosition))) of
+        case ((BottomLeftGeographicMapCellPosition =/= get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) andalso (not (get({ReusableList, '$class'})):contains(ReusableList, BottomLeftGeographicMapCellPosition))) of
             true ->
             (get({ReusableList, '$class'})):add(ReusableList, BottomLeftGeographicMapCellPosition);
             false -> ok
         end,
-        case ((BottomRightGeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) andalso (not (get({ReusableList, '$class'})):contains(ReusableList, BottomRightGeographicMapCellPosition))) of
+        case ((BottomRightGeographicMapCellPosition =/= get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) andalso (not (get({ReusableList, '$class'})):contains(ReusableList, BottomRightGeographicMapCellPosition))) of
             true ->
             (get({ReusableList, '$class'})):add(ReusableList, BottomRightGeographicMapCellPosition);
             false -> ok
@@ -98,5 +99,5 @@ getAllDXY(This, GeographicMapInterface, LayerInterface, Dx, Dy, ReusableList) wh
         ReusableList.
 
 getInstance() ->
-        get({'LayerPartialCellPositionsUtil', instance}).
+        get(allbinary_java:static_key('LayerPartialCellPositionsUtil', instance)).
 

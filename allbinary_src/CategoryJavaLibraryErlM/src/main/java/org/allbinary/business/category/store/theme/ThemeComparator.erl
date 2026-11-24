@@ -15,14 +15,17 @@
 % import java.util.Comparator
 
 -module('ThemeComparator').
+-allbinary_package('org.allbinary.business.category.store.theme').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements Comparator
+-allbinary_implements(['Comparator']).
 
 init_fields(This) ->
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

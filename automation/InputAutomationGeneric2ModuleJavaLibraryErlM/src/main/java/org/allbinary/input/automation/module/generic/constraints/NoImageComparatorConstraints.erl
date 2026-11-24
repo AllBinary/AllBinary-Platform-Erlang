@@ -12,13 +12,15 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.input.automation.module.generic.constraints
-% import java.awt
+% import java.awt.Color
 % import java.awt.image.BufferedImage
 % import org.allbinary.graphics.GPoint
 % import org.allbinary.input.automation.module.ImageComparatorConstraints
 
 -module('NoImageComparatorConstraints').
+-allbinary_package('org.allbinary.input.automation.module.generic.constraints').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ImageComparatorConstraints']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ImageComparatorConstraints', Function, Arguments).
@@ -28,6 +30,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -35,10 +38,12 @@ new() ->
 
 '$init'(This) ->
         'ImageComparatorConstraints':'$init'(This, 1),
-        (get({This, '$class'})):setMaxNonMatchingPixelDeltas(This, get({'Integer', 'MAX_VALUE'})).
+        (get({This, '$class'})):setMaxNonMatchingPixelDeltas(This, 'Integer':'MAX_VALUE'()).
 
 isColorAllowed(This, Frame, Point, Color) when is_integer(Frame) ->
-        true.
+        true;
+isColorAllowed(This, Argument1, Argument2, Argument3) ->
+    'ImageComparatorConstraints':isColorAllowed(This, Argument1, Argument2, Argument3).
 
 isImageValid(This, BufferedImage) ->
         true.

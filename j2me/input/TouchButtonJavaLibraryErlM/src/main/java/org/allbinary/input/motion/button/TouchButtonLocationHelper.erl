@@ -16,19 +16,21 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('TouchButtonLocationHelper').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, totalColumns}, 0),
-    put({This, totalRows}, 0),
-    put({This, columnsRemainder}, 0),
-    put({This, rowsRemainder}, 0),
-    put({This, columnsRemainderHalf}, 0),
-    put({This, rowsRemainderHalf}, 0),
+    allbinary_java:init_field(This, totalColumns, 0),
+    allbinary_java:init_field(This, totalRows, 0),
+    allbinary_java:init_field(This, columnsRemainder, 0),
+    allbinary_java:init_field(This, rowsRemainder, 0),
+    allbinary_java:init_field(This, columnsRemainderHalf, 0),
+    allbinary_java:init_field(This, rowsRemainderHalf, 0),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

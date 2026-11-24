@@ -20,10 +20,12 @@
 % import org.allbinary.logic.string.StringValidationUtil
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('PaymentProcessorInterfaceFactory').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.gateway.processor').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PaymentProcessorInterfaceFactory':new()),
@@ -35,9 +37,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'PaymentProcessorInterfaceFactory', instance}).
+        get(allbinary_java:static_key('PaymentProcessorInterfaceFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -51,18 +54,18 @@ new() ->
 getInstance(This, TransformInfoInterface) ->
         try
         try
-            PaymentTransactionInterface = (fun(Target_N66147) -> (get({Target_N66147, '$class'})):getInstance(Target_N66147, TransformInfoInterface) end)('PaymentTransactionInterfaceRequestFactory':getInstance()),
-            GatewayName = (fun(Target_N66209) -> (get({Target_N66209, '$class'})):getPaymentMethod(Target_N66209) end)((get({PaymentTransactionInterface, '$class'})):getOrderHistory(PaymentTransactionInterface)),
-            case (not (fun(Target_N66260) -> (get({Target_N66260, '$class'})):isEmpty(Target_N66260, GatewayName) end)('StringValidationUtil':getInstance())) of
+            PaymentTransactionInterface = (fun(Target_N66237) -> (get({Target_N66237, '$class'})):getInstance(Target_N66237, TransformInfoInterface) end)('PaymentTransactionInterfaceRequestFactory':getInstance()),
+            GatewayName = (fun(Target_N66299) -> (get({Target_N66299, '$class'})):getPaymentMethod(Target_N66299) end)((get({PaymentTransactionInterface, '$class'})):getOrderHistory(PaymentTransactionInterface)),
+            case (not (fun(Target_N66350) -> (get({Target_N66350, '$class'})):isEmpty(Target_N66350, GatewayName) end)('StringValidationUtil':getInstance())) of
                 true ->
-                PaymentType = (fun(Target_N66312) -> (get({Target_N66312, '$class'})):get(Target_N66312, GatewayName) end)('PaymentTypeUtil':getInstance()),
+                PaymentType = (fun(Target_N66402) -> (get({Target_N66402, '$class'})):get(Target_N66402, GatewayName) end)('PaymentTypeUtil':getInstance()),
                 PaymentProcessorInterfaceFactoryInterface = (get({PaymentType, '$class'})):getPaymentProcessorInterfaceFactoryInterface(PaymentType),
                 throw({'$return', (get({PaymentProcessorInterfaceFactoryInterface, '$class'})):getInstance(PaymentProcessorInterfaceFactoryInterface, TransformInfoInterface, PaymentTransactionInterface)});
                 false -> ok
             end,
             erlang:error({'Exception', "Error Getting PaymentProcessorInterface"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENTERROR'})) of
+            case (fun(Target_N66592) -> (get({Target_N66592, '$class'})):contains(Target_N66592, get({'LogConfigTypeFactory':getInstance(), 'PAYMENTERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E);

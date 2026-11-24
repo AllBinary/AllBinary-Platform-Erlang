@@ -34,30 +34,34 @@
 % import org.w3c.dom.Node
 
 -module('OrderHistory').
+-allbinary_package('org.allbinary.business.user.commerce.inventory.order').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements OrderHistoryInterface
+-allbinary_super(['Order']).
+-allbinary_implements(['OrderHistoryInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Order', Function, Arguments).
 
 init_fields(This) ->
-    put({This, userName}, undefined),
-    put({This, shippingAddress}, undefined),
-    put({This, billingAddress}, undefined),
-    put({This, payment}, undefined),
-    put({This, shipDate}, undefined),
-    put({This, orderDate}, undefined),
-    put({This, transDate}, undefined),
-    put({This, cancelDate}, undefined),
-    put({This, status}, undefined),
-    put({This, subTotal}, undefined),
-    put({This, shippingCost}, undefined),
-    put({This, taxes}, undefined),
-    put({This, total}, undefined),
+    allbinary_java:init_field(This, userName, undefined),
+    allbinary_java:init_field(This, shippingAddress, undefined),
+    allbinary_java:init_field(This, billingAddress, undefined),
+    allbinary_java:init_field(This, payment, undefined),
+    allbinary_java:init_field(This, shipDate, undefined),
+    allbinary_java:init_field(This, orderDate, undefined),
+    allbinary_java:init_field(This, transDate, undefined),
+    allbinary_java:init_field(This, cancelDate, undefined),
+    allbinary_java:init_field(This, status, undefined),
+    allbinary_java:init_field(This, subTotal, undefined),
+    allbinary_java:init_field(This, shippingCost, undefined),
+    allbinary_java:init_field(This, taxes, undefined),
+    allbinary_java:init_field(This, total, undefined),
     ok.
 
 
 new(BasketInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasketInterface),
@@ -68,6 +72,7 @@ new(BasketInterface) ->
         init_fields(This).
 
 new(BasketInterface, OrderHistory) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasketInterface, OrderHistory),
@@ -98,7 +103,9 @@ new(BasketInterface, OrderHistory) ->
 
 
 setUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, userName}, Value).
+        put({This, userName}, Value);
+setUserName(This, Argument1) ->
+    'Order':setUserName(This, Argument1).
 
 setDefaultShippingAddress(This, ShippingAddress) ->
         put({This, shippingAddress}, ShippingAddress).
@@ -110,19 +117,29 @@ setPaymentInfo(This, Payment) ->
         put({This, payment}, Payment).
 
 setShipDate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, shipDate}, Value).
+        put({This, shipDate}, Value);
+setShipDate(This, Argument1) ->
+    'Order':setShipDate(This, Argument1).
 
 setOrderDate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, orderDate}, Value).
+        put({This, orderDate}, Value);
+setOrderDate(This, Argument1) ->
+    'Order':setOrderDate(This, Argument1).
 
 setTransDate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, transDate}, Value).
+        put({This, transDate}, Value);
+setTransDate(This, Argument1) ->
+    'Order':setTransDate(This, Argument1).
 
 setCancelDate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, cancelDate}, Value).
+        put({This, cancelDate}, Value);
+setCancelDate(This, Argument1) ->
+    'Order':setCancelDate(This, Argument1).
 
 setStatus(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, status}, Value).
+        put({This, status}, Value);
+setStatus(This, Argument1) ->
+    'Order':setStatus(This, Argument1).
 
 setSubTotal(This, Value) ->
         put({This, subTotal}, Value).
@@ -177,20 +194,20 @@ getTotal(This) ->
 
 toHashMap(This) ->
         HashMap = (fun(Target_N71092) -> (get({Target_N71092, '$class'})):createHashMap(Target_N71092) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'UserData', 'USERNAME'}), get({This, userName})),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'ORDERDATE'}), get({This, orderDate})),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'SHIPPEDDATE'}), get({This, shipDate})),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'TRANSDATE'}), get({This, transDate})),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'CANCELDATE'}), get({This, cancelDate})),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'ORDERDATEFORMATTED'}), (fun(Target_N71418) -> (get({Target_N71418, '$class'})):toString(Target_N71418) end)('Date':new((get({get({This, orderDate}), '$class'})):longValue(get({This, orderDate}))))),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'SHIPPEDDATEFORMATTED'}), (fun(Target_N71518) -> (get({Target_N71518, '$class'})):toString(Target_N71518) end)('Date':new((get({get({This, shipDate}), '$class'})):longValue(get({This, shipDate}))))),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'TRANSDATEFORMATTED'}), (fun(Target_N71614) -> (get({Target_N71614, '$class'})):toString(Target_N71614) end)('Date':new((get({get({This, transDate}), '$class'})):longValue(get({This, transDate}))))),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'CANCELDATEFORMATTED'}), (fun(Target_N71710) -> (get({Target_N71710, '$class'})):toString(Target_N71710) end)('Date':new((get({get({This, cancelDate}), '$class'})):longValue(get({This, cancelDate}))))),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'STATUS'}), get({This, status})),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'SUBTOTAL'}), (get({get({This, subTotal}), '$class'})):toString(get({This, subTotal}))),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'TOTAL'}), (get({get({This, total}), '$class'})):toString(get({This, total}))),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'SHIPPINGCOST'}), (get({get({This, shippingCost}), '$class'})):toString(get({This, shippingCost}))),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'TAX'}), (get({get({This, taxes}), '$class'})):toString(get({This, taxes}))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('UserData', 'USERNAME')), get({This, userName})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'ORDERDATE')), get({This, orderDate})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'SHIPPEDDATE')), get({This, shipDate})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'TRANSDATE')), get({This, transDate})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'CANCELDATE')), get({This, cancelDate})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'ORDERDATEFORMATTED')), (fun(Target_N71418) -> (get({Target_N71418, '$class'})):toString(Target_N71418) end)('Date':new((get({get({This, orderDate}), '$class'})):longValue(get({This, orderDate}))))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'SHIPPEDDATEFORMATTED')), (fun(Target_N71518) -> (get({Target_N71518, '$class'})):toString(Target_N71518) end)('Date':new((get({get({This, shipDate}), '$class'})):longValue(get({This, shipDate}))))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'TRANSDATEFORMATTED')), (fun(Target_N71614) -> (get({Target_N71614, '$class'})):toString(Target_N71614) end)('Date':new((get({get({This, transDate}), '$class'})):longValue(get({This, transDate}))))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'CANCELDATEFORMATTED')), (fun(Target_N71710) -> (get({Target_N71710, '$class'})):toString(Target_N71710) end)('Date':new((get({get({This, cancelDate}), '$class'})):longValue(get({This, cancelDate}))))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'STATUS')), get({This, status})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'SUBTOTAL')), (get({get({This, subTotal}), '$class'})):toString(get({This, subTotal}))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'TOTAL')), (get({get({This, total}), '$class'})):toString(get({This, total}))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'SHIPPINGCOST')), (get({get({This, shippingCost}), '$class'})):toString(get({This, shippingCost}))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'TAX')), (get({get({This, taxes}), '$class'})):toString(get({This, taxes}))),
         HashMap.
 
 % throws Exception
@@ -199,11 +216,11 @@ toXmlNode(This, Document) ->
         KeySet = (get({HashMap, '$class'})):keySet(HashMap),
         KeyArray = (get({KeySet, '$class'})):toArray(KeySet),
         Size = array:size(KeyArray),
-        Node = (get({Document, '$class'})):createElement(Document, get({'OrderHistoryData', 'ORDERHISTORY'})),
+        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('OrderHistoryData', 'ORDERHISTORY'))),
         (get({Node, '$class'})):appendChild(Node, 'Order':toXmlNode(This, Document)),
-        BillingAddressNode = (get({Document, '$class'})):createElement(Document, get({'BillingAddressData', 'BILLINGADDRESS'})),
+        BillingAddressNode = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('BillingAddressData', 'BILLINGADDRESS'))),
         (get({BillingAddressNode, '$class'})):appendChild(BillingAddressNode, (get({get({This, billingAddress}), '$class'})):toXmlNode(get({This, billingAddress}), Document)),
-        ShippingAddressNode = (get({Document, '$class'})):createElement(Document, get({'ShippingAddressData', 'SHIPPINGADDRESS'})),
+        ShippingAddressNode = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('ShippingAddressData', 'SHIPPINGADDRESS'))),
         (get({ShippingAddressNode, '$class'})):appendChild(ShippingAddressNode, (get({get({This, shippingAddress}), '$class'})):toXmlNode(get({This, shippingAddress}), Document)),
         (get({Node, '$class'})):appendChild(Node, BillingAddressNode),
         (get({Node, '$class'})):appendChild(Node, ShippingAddressNode),

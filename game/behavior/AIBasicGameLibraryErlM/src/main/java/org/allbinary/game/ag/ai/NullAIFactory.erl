@@ -19,9 +19,10 @@
 % import org.allbinary.util.ABHashtable
 
 -module('NullAIFactory').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements ArtificialIntelligenceInterfaceFactoryInterface
+-allbinary_implements(['ArtificialIntelligenceInterfaceFactoryInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_AI'}, 'NullAI':new()),
@@ -31,6 +32,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,8 +43,8 @@ new() ->
 
 
 getInstance(This, Hashtable, OwnerLayerInterface, GameInput) ->
-        get({'NullAIFactory', 'NULL_AI'}).
+        get(allbinary_java:static_key('NullAIFactory', 'NULL_AI')).
 
 getInstance() ->
-        get({'NullAIFactory', 'NULL_AI'}).
+        get(allbinary_java:static_key('NullAIFactory', 'NULL_AI')).
 

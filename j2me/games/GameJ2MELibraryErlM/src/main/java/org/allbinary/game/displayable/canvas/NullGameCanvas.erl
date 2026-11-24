@@ -23,8 +23,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('NullGameCanvas').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['AllBinaryGameCanvas']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryGameCanvas', Function, Arguments).
@@ -42,35 +43,38 @@ init_fields(This) ->
 
 createNull() ->
         try
-            'NullGameCanvas':new('AllBinaryGameLayerManager':getNullInstance())
+        try
+            throw({'$return', 'NullGameCanvas':new('AllBinaryGameLayerManager':getNullInstance())})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (fun(Target_N65915) -> (get({Target_N65915, '$class'})):put(Target_N65915, get({'CommonStrings':getInstance(), 'EXCEPTION'}), "NullGameCanvas", get({'CommonStrings':getInstance(), 'GET_INSTANCE'}), E) end)('LogUtil':getInstance()),
             erlang:error({'RuntimeException'})
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getInstance() ->
-        case (get({'NullGameCanvas', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('NullGameCanvas', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'NullGameCanvas', instance}, 'NullGameCanvas':createNull());
+            put(allbinary_java:static_key('NullGameCanvas', instance), 'NullGameCanvas':createNull());
             false -> ok
         end,
-        get({'NullGameCanvas', instance}).
+        get(allbinary_java:static_key('NullGameCanvas', instance)).
 
 % throws Exception
 createCanvas(GameLayerManager) ->
         NullGameCanvas = 'NullGameCanvas':new(GameLayerManager),
         (get({NullGameCanvas, '$class'})):setInitialized(NullGameCanvas, true),
-        (get({NullGameCanvas, '$class'})):setTitle(NullGameCanvas, get({'NullGameCanvas', 'NO_GAME'})),
+        (get({NullGameCanvas, '$class'})):setTitle(NullGameCanvas, get(allbinary_java:static_key('NullGameCanvas', 'NO_GAME'))),
         NullGameCanvas.
 
 new(GameLayerManager) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameLayerManager),
     This.
 
 '$init'(This, GameLayerManager) ->
-        'AllBinaryGameCanvas':'$init'(This, get({'NullCommandListener', 'NULL_COMMAND_LISTENER'}), GameLayerManager, 'NoHighScoresFactory':getInstance(), get({'BasicBuildGameInitializerFactory', 'NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY'}), false),
+        'AllBinaryGameCanvas':'$init'(This, get(allbinary_java:static_key('NullCommandListener', 'NULL_COMMAND_LISTENER')), GameLayerManager, 'NoHighScoresFactory':getInstance(), get(allbinary_java:static_key('BasicBuildGameInitializerFactory', 'NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY')), false),
         init_fields(This),
         'AllBinaryGameCanvas':setWait(This, 1200).
 
@@ -78,7 +82,9 @@ isGameOver(This) ->
         false.
 
 setRunning(This, Running) when is_boolean(Running) ->
-        put({This, runningNull}, Running).
+        put({This, runningNull}, Running);
+setRunning(This, Argument1) ->
+    'AllBinaryGameCanvas':setRunning(This, Argument1).
 
 isRunning(This) ->
         get({This, runningNull}).
@@ -95,7 +101,9 @@ initCommands(This, CmdListener) ->
 
 % throws Exception
 buildGameInit(This, IsProgress) when is_boolean(IsProgress) ->
-        ok.
+        ok;
+buildGameInit(This, Argument1) ->
+    'AllBinaryGameCanvas':buildGameInit(This, Argument1).
 
 draw(This, Graphics) ->
         ok.
@@ -109,5 +117,5 @@ run(This) ->
         end.
 
 getType(This) ->
-        get({'NullGameCanvas', 'TYPE'}).
+        get(allbinary_java:static_key('NullGameCanvas', 'TYPE')).
 

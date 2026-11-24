@@ -29,8 +29,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ScrollSelectionForm').
+-allbinary_package('org.allbinary.graphics.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['PaintableForm']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PaintableForm', Function, Arguments).
@@ -45,13 +46,13 @@ static_init() ->
 
 init_fields(This) ->
     put({This, rectangleCollisionUtil}, 'RectangleCollisionUtil':getInstance()),
-    put({This, border}, 0),
-    put({This, halfBorder}, 0),
-    put({This, buttonBasicColor}, undefined),
+    allbinary_java:init_field(This, border, 0),
+    allbinary_java:init_field(This, halfBorder, 0),
+    allbinary_java:init_field(This, buttonBasicColor, undefined),
     put({This, scrollSelectionFormFormTypeItemIndexPaintable}, 'ItemIndexPaintable':getInstance()),
     put({This, formTypeItemIndexDx}, 'ItemIndexDx':getInstance()),
     put({This, paintable}, 'ItemPaintableFactory':getInstance()),
-    put({This, adjustedExtraBorder}, 0),
+    allbinary_java:init_field(This, adjustedExtraBorder, 0),
     ok.
 
 
@@ -71,27 +72,30 @@ createForm(Title, Items, FormPaintableFactory, Border, BackgroundBasicColor, For
             put({local, commonStrings}, 'CommonStrings':getInstance()),
             put({local, logUtil}, 'LogUtil':getInstance()),
             (get({get({local, logUtil}), '$class'})):put(get({local, logUtil}), get({get({local, commonStrings}), 'EXCEPTION'}), get({local, logUtil}), get({get({local, commonStrings}), 'EXCEPTION'}), E),
-            'PaintableForm':getNullPaintableForm()
+            throw({'$return', 'PaintableForm':getNullPaintableForm()})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+createForm(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6) ->
+    'PaintableForm':createForm(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6).
 
 getNullScrollSelectionForm() ->
-        case (get({'ScrollSelectionForm', 'NULL_SCROLL_SELECTION_FORM'}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_FORM')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'ScrollSelectionForm', 'NULL_SCROLL_SELECTION_FORM'}, 'ScrollSelectionForm':createForm(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), array:new(0, {default, undefined}), 'ItemPaintableFactory':getInstance(), 0, get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'})));
+            put(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_FORM'), 'ScrollSelectionForm':createForm(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), array:new(0, {default, undefined}), 'ItemPaintableFactory':getInstance(), 0, get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'})));
             false -> ok
         end,
-        get({'ScrollSelectionForm', 'NULL_SCROLL_SELECTION_FORM'}).
+        get(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_FORM')).
 
 getNullScrollSelectionFormHorizontal() ->
-        case (get({'ScrollSelectionForm', 'NULL_SCROLL_SELECTION_HORIZONTAL_FORM'}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_HORIZONTAL_FORM')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'ScrollSelectionForm', 'NULL_SCROLL_SELECTION_HORIZONTAL_FORM'}, 'ScrollSelectionForm':createForm(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), array:new(0, {default, undefined}), 'ItemPaintableFactory':getInstance(), 0, get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'})));
+            put(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_HORIZONTAL_FORM'), 'ScrollSelectionForm':createForm(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), array:new(0, {default, undefined}), 'ItemPaintableFactory':getInstance(), 0, get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'})));
             false -> ok
         end,
-        get({'ScrollSelectionForm', 'NULL_SCROLL_SELECTION_HORIZONTAL_FORM'}).
+        get(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_HORIZONTAL_FORM')).
 
 new(Title, Items, FormPaintableFactory, Border, AdjustedExtraBorder, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined), (is_tuple(Items) orelse Items =:= undefined), is_integer(Border), is_integer(AdjustedExtraBorder) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Title, Items, FormPaintableFactory, Border, AdjustedExtraBorder, BackgroundBasicColor, ForegroundBasicColor),
@@ -137,23 +141,35 @@ init(This, Rectangle, FormType) ->
 
 paintItemHorizontal(This, Graphics, Index, Item, X, Y) when is_integer(Index), is_integer(X), is_integer(Y) ->
         Width = (get({Item, '$class'})):getMinimumWidth(Item),
-        ((X + Width) + get({This, border})).
+        ((X + Width) + get({This, border}));
+paintItemHorizontal(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'PaintableForm':paintItemHorizontal(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 paintItemVertical(This, Graphics, Index, Item, X, Y) when is_integer(Index), is_integer(X), is_integer(Y) ->
         Height = (get({Item, '$class'})):getMinimumHeight(Item),
-        ((Y + Height) + get({This, border})).
+        ((Y + Height) + get({This, border}));
+paintItemVertical(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'PaintableForm':paintItemVertical(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 paintItemTempHorizontal(This, Graphics, Index, Item, X, Y) when is_integer(Index), is_integer(X), is_integer(Y) ->
-        0.
+        0;
+paintItemTempHorizontal(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'PaintableForm':paintItemTempHorizontal(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 getSelectedIndexForPointHorizontalDx(This, Index, Item, Dx, Dy) when is_integer(Index), is_integer(Dx), is_integer(Dy) ->
-        (Dx - get({This, halfBorder})).
+        (Dx - get({This, halfBorder}));
+getSelectedIndexForPointHorizontalDx(This, Argument1, Argument2, Argument3, Argument4) ->
+    'PaintableForm':getSelectedIndexForPointHorizontalDx(This, Argument1, Argument2, Argument3, Argument4).
 
 getSelectedIndexForPointVerticalDx(This, Index, Item, Dx, Dy) when is_integer(Index), is_integer(Dx), is_integer(Dy) ->
-        (Dx + (get({This, '$class'})):getDiffX(This, Item)).
+        (Dx + (get({This, '$class'})):getDiffX(This, Item));
+getSelectedIndexForPointVerticalDx(This, Argument1, Argument2, Argument3, Argument4) ->
+    'PaintableForm':getSelectedIndexForPointVerticalDx(This, Argument1, Argument2, Argument3, Argument4).
 
 getSelectedIndexForPointTempHorizontalDx(This, Index, Item, Dx, Dy) when is_integer(Index), is_integer(Dx), is_integer(Dy) ->
-        (Dx + (get({This, '$class'})):getDiffX(This, Item)).
+        (Dx + (get({This, '$class'})):getDiffX(This, Item));
+getSelectedIndexForPointTempHorizontalDx(This, Argument1, Argument2, Argument3, Argument4) ->
+    'PaintableForm':getSelectedIndexForPointTempHorizontalDx(This, Argument1, Argument2, Argument3, Argument4).
 
 append(This, Item) ->
         'PaintableForm':append(This, Item).
@@ -204,12 +220,12 @@ getSelectedIndexForPoint(This, Point) ->
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'TOTAL_LABEL'})),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, Size),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({'ScrollSelectionForm', 'GET_SELECTED_INDEX'})),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get(allbinary_java:static_key('ScrollSelectionForm', 'GET_SELECTED_INDEX'))),
         put({local, item}, undefined),
         put({local, width}, 0),
         put({local, height}, 0),
         put({local, diffX}, 0),
-        lists:foreach(fun(Index) ->
+        try lists:foreach(fun(Index) ->
             put({local, item}, (get({This, '$class'})):get(This, Index)),
             put({local, width}, (get({get({local, item}), '$class'})):getMinimumWidth(get({local, item}))),
             put({local, height}, (get({get({local, item}), '$class'})):getMinimumHeight(get({local, item}))),
@@ -222,7 +238,7 @@ getSelectedIndexForPoint(This, Point) ->
                 (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
                 (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'INDEX_LABEL'})),
                 (get({StringBuffer, '$class'})):appendint(StringBuffer, Index),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({'ScrollSelectionForm', 'GET_SELECTED_INDEX'})),
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get(allbinary_java:static_key('ScrollSelectionForm', 'GET_SELECTED_INDEX'))),
                 throw({'$return', Index});
                 false -> ok
             end,
@@ -252,7 +268,7 @@ getSelectedIndexForPoint(This, Point) ->
             end
             end
             end
-        end, lists:seq(Start, Size - 1)),
+        end, lists:seq(Start, Size - 1)) catch throw:'$break' -> ok end,
         (-1)
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -268,11 +284,11 @@ processInputKey(This, GameKeyCode) when is_integer(GameKeyCode) ->
         put({local, index}, (get({This, '$class'})):getSelectedIndex(This)),
         case ((get({This, formType}) =:= get({FormTypeFactory, 'HORIZONTAL_FORM'})) orelse (get({This, formType}) =:= get({FormTypeFactory, 'TEMP_HORIZONTAL_FORM'}))) of
             true ->
-            case (GameKeyCode =:= get({'Canvas', 'RIGHT'})) of
+            case (GameKeyCode =:= get(allbinary_java:static_key('Canvas', 'RIGHT'))) of
                 true ->
                 put({local, index}, get({local, index}) + 1);
                 false ->
-                case (GameKeyCode =:= get({'Canvas', 'LEFT'})) of
+                case (GameKeyCode =:= get(allbinary_java:static_key('Canvas', 'LEFT'))) of
                 true ->
                 put({local, index}, get({local, index}) - 1);
                 false -> ok
@@ -281,11 +297,11 @@ processInputKey(This, GameKeyCode) when is_integer(GameKeyCode) ->
             false ->
             case (get({This, formType}) =:= get({FormTypeFactory, 'VERTICAL_CENTER_FORM'})) of
             true ->
-            case (GameKeyCode =:= get({'Canvas', 'DOWN'})) of
+            case (GameKeyCode =:= get(allbinary_java:static_key('Canvas', 'DOWN'))) of
                 true ->
                 put({local, index}, get({local, index}) + 1);
                 false ->
-                case (GameKeyCode =:= get({'Canvas', 'UP'})) of
+                case (GameKeyCode =:= get(allbinary_java:static_key('Canvas', 'UP'))) of
                 true ->
                 put({local, index}, get({local, index}) - 1);
                 false -> ok
@@ -313,13 +329,15 @@ processInputKey(This, GameKeyCode) when is_integer(GameKeyCode) ->
         end
         end,
         (-1)
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+processInputKey(This, Argument1) ->
+    'PaintableForm':processInputKey(This, Argument1).
 
 isInForm(This, Point) ->
         try
         case (get({get({This, rectangleCollisionUtil}), '$class'})):isInside(get({This, rectangleCollisionUtil}), get({This, x}), (get({This, y}) - get({This, halfBorder})), ((get({get({This, rectangle}), '$class'})):getMaxX(get({This, rectangle})) + get({This, border})), ((get({get({This, rectangle}), '$class'})):getMaxY(get({This, rectangle})) + get({This, border})), (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point)) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N75384) -> (get({Target_N75384, '$class'})):toString(Target_N75384) end)((fun(Target_N75391) -> (get({Target_N75391, '$class'})):append(Target_N75391, get({'ScrollSelectionForm', 'INSIDE_FORM'})) end)((fun(Target_N75398) -> (get({Target_N75398, '$class'})):append(Target_N75398, (fun(Target_N75419) -> (get({Target_N75419, '$class'})):toString(Target_N75419, Point) end)('StringUtil':getInstance())) end)('StringMaker':new()))), This, get({'ScrollSelectionForm', 'IS_IN_FORM'})),
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N73410) -> (get({Target_N73410, '$class'})):toString(Target_N73410) end)((fun(Target_N73417) -> (get({Target_N73417, '$class'})):append(Target_N73417, get(allbinary_java:static_key('ScrollSelectionForm', 'INSIDE_FORM'))) end)((fun(Target_N73424) -> (get({Target_N73424, '$class'})):append(Target_N73424, (fun(Target_N73445) -> (get({Target_N73445, '$class'})):toString(Target_N73445, Point) end)('StringUtil':getInstance())) end)('StringMaker':new()))), This, get(allbinary_java:static_key('ScrollSelectionForm', 'IS_IN_FORM'))),
             throw({'$return', true});
             false -> ok
         end,
@@ -331,16 +349,20 @@ paintItem(This, Graphics, Index, Item, X, Y) when is_integer(Index), is_integer(
         (get({Item, '$class'})):paintXY(Item, Graphics, X, Y),
         Width = (get({Item, '$class'})):getMinimumWidth(Item),
         Height = (get({Item, '$class'})):getMinimumHeight(Item),
-        (get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N75734) -> (get({Target_N75734, '$class'})):intValue(Target_N75734) end)((get({This, '$class'})):getButtonBasicColor(This))),
+        (get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N73760) -> (get({Target_N73760, '$class'})):intValue(Target_N73760) end)((get({This, '$class'})):getButtonBasicColor(This))),
         AdjustedBorder = 3,
         (get({Graphics, '$class'})):drawRect(Graphics, ((X - get({This, halfBorder})) - AdjustedBorder), ((Y - get({This, halfBorder})) - AdjustedBorder), ((Width + get({This, border})) + get({This, adjustedExtraBorder})), ((Height + get({This, border})) + get({This, adjustedExtraBorder}))),
-        (get({get({This, scrollSelectionFormFormTypeItemIndexPaintable}), '$class'})):paint(get({This, scrollSelectionFormFormTypeItemIndexPaintable}), Graphics, Index, Item, X, Y).
+        (get({get({This, scrollSelectionFormFormTypeItemIndexPaintable}), '$class'})):paint(get({This, scrollSelectionFormFormTypeItemIndexPaintable}), Graphics, Index, Item, X, Y);
+paintItem(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'PaintableForm':paintItem(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 % throws Exception
 paintUnselectedItem(This, Graphics, Index, Item, X, Y) when is_integer(Index), is_integer(X), is_integer(Y) ->
-        (get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N76209) -> (get({Target_N76209, '$class'})):intValue(Target_N76209) end)((get({This, '$class'})):getButtonBasicColor(This))),
+        (get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N74235) -> (get({Target_N74235, '$class'})):intValue(Target_N74235) end)((get({This, '$class'})):getButtonBasicColor(This))),
         (get({Item, '$class'})):paintUnselected(Item, Graphics, X, Y),
-        (get({get({This, scrollSelectionFormFormTypeItemIndexPaintable}), '$class'})):paint(get({This, scrollSelectionFormFormTypeItemIndexPaintable}), Graphics, Index, Item, X, Y).
+        (get({get({This, scrollSelectionFormFormTypeItemIndexPaintable}), '$class'})):paint(get({This, scrollSelectionFormFormTypeItemIndexPaintable}), Graphics, Index, Item, X, Y);
+paintUnselectedItem(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'PaintableForm':paintUnselectedItem(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 getDiffX(This, Item) ->
         0.
@@ -356,10 +378,4 @@ setButtonBasicColor(This, ButtonBasicColor) ->
 
 getButtonBasicColor(This) ->
         get({This, buttonBasicColor}).
-% Java nested class ScrollSelectionFormHorizontalPaintable: move it to its own module 'ScrollSelectionFormHorizontalPaintable'
-% Java nested class ScrollSelectionFormVerticalPaintable: move it to its own module 'ScrollSelectionFormVerticalPaintable'
-% Java nested class ScrollSelectionFormTempHorizontalPaintable: move it to its own module 'ScrollSelectionFormTempHorizontalPaintable'
-% Java nested class ScrollSelectionFormHorizontalDx: move it to its own module 'ScrollSelectionFormHorizontalDx'
-% Java nested class ScrollSelectionFormVericalDx: move it to its own module 'ScrollSelectionFormVericalDx'
-% Java nested class ScrollSelectionFormTempHorizontalDx: move it to its own module 'ScrollSelectionFormTempHorizontalDx'
 

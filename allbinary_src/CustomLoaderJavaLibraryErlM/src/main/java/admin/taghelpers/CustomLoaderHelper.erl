@@ -18,8 +18,11 @@
 % import org.allbinary.globals.URLGLOBALS
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('CustomLoaderHelper').
+-allbinary_package('admin.taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -29,6 +32,7 @@ init_fields(This) ->
 
 
 new(HashMap, PageContext) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
@@ -39,6 +43,7 @@ new(HashMap, PageContext) ->
         ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -51,19 +56,21 @@ new() ->
 % throws Exception
 getWebappPath(This) ->
         try
-            (get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):getWebappPath(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}))
+        try
+            throw({'$return', 'URLGLOBALS':getWebappPath()})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 setWebappPath(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
             UrlGlobals = 'AppUrlGlobals':new(),
             (get({UrlGlobals, '$class'})):setWebappPath(UrlGlobals, Path),
-            (get({get({'CustomLoaderHelper', 'URLGLOBALS'}), '$class'})):init(get({'CustomLoaderHelper', 'URLGLOBALS'}), UrlGlobals)
+            'URLGLOBALS':init(UrlGlobals)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
+            case (fun(Target_N66237) -> (get({Target_N66237, '$class'})):contains(Target_N66237, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setWebappPath()", E);
                 false -> ok

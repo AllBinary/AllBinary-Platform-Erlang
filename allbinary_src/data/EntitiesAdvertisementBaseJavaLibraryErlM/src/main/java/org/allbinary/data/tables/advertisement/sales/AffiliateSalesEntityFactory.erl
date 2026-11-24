@@ -14,10 +14,12 @@
 % package org.allbinary.data.tables.advertisement.sales
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('AffiliateSalesEntityFactory').
+-allbinary_package('org.allbinary.data.tables.advertisement.sales').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'CLASSNAME'}, "org.allbinary.data.tables.AffiliatesSalesEntity"),
@@ -28,6 +30,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,16 +41,18 @@ new() ->
         ok.
 
 getInstance() ->
+        try
         LogUtil = 'LogUtil':getInstance(),
         try
-            'AffiliateSalesEntity':new()
+            throw({'$return', 'AffiliateSalesEntity':new()})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'ENTITYFACTORYERROR'})) of
+            case (fun(Target_N65916) -> (get({Target_N65916, '$class'})):contains(Target_N65916, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
                 (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), "AffiliateEntityFactory", get({CommonStrings, 'GET_INSTANCE'}), E);
                 false -> ok
             end,
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

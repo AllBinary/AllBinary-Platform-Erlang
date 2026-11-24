@@ -18,9 +18,11 @@
 % import org.allbinary.string.CommonLabels
 
 -module('PathFindingNodeCost').
+-allbinary_package('org.allbinary.media.graphics.geography.pathfinding').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements Comparable
+-allbinary_super(['PathFindingNode']).
+-allbinary_implements(['Comparable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PathFindingNode', Function, Arguments).
@@ -31,11 +33,12 @@ static_init() ->
 
 init_fields(This) ->
     put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, pathFindingNodeCostInfoP}, undefined),
+    allbinary_java:init_field(This, pathFindingNodeCostInfoP, undefined),
     ok.
 
 
 new(Parent, GeographicMapCellPosition, PathFindingNodeCostInfo) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Parent, GeographicMapCellPosition, PathFindingNodeCostInfo),

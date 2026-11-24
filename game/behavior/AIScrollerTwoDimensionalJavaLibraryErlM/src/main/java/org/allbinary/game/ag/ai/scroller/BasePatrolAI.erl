@@ -23,8 +23,9 @@
 % import org.allbinary.util.ABHashtable
 
 -module('BasePatrolAI').
+-allbinary_package('org.allbinary.game.ag.ai.scroller').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BasicAI']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicAI', Function, Arguments).
@@ -37,15 +38,16 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, maxDistance}, undefined),
-    put({This, currentDistance}, 0),
-    put({This, xTotalDistance}, 0),
-    put({This, lastKeyDirection}, get({'Canvas', 'RIGHT'})),
-    put({This, keyDirection}, get({'Canvas', 'RIGHT'})),
+    allbinary_java:init_field(This, maxDistance, undefined),
+    allbinary_java:init_field(This, currentDistance, 0),
+    allbinary_java:init_field(This, xTotalDistance, 0),
+    put({This, lastKeyDirection}, get(allbinary_java:static_key('Canvas', 'RIGHT'))),
+    put({This, keyDirection}, get(allbinary_java:static_key('Canvas', 'RIGHT'))),
     ok.
 
 
 new(Hashtable, OwnerLayerInterface, GameInput) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Hashtable, OwnerLayerInterface, GameInput),
@@ -54,7 +56,7 @@ new(Hashtable, OwnerLayerInterface, GameInput) ->
 '$init'(This, Hashtable, OwnerLayerInterface, GameInput) ->
         'BasicAI':'$init'(This, OwnerLayerInterface, GameInput),
         init_fields(This),
-        put({This, maxDistance}, (get({Hashtable, '$class'})):get(Hashtable, get({'BasePatrolAI', 'MAX_DISTANCE'}))),
+        put({This, maxDistance}, (get({Hashtable, '$class'})):get(Hashtable, get(allbinary_java:static_key('BasePatrolAI', 'MAX_DISTANCE')))),
         put({This, currentDistance}, (get({get({This, maxDistance}), '$class'})):intValue(get({This, maxDistance}))).
 
 update(This) ->
@@ -76,15 +78,15 @@ changeDirectionIfReachedPacingAreaMax(This) ->
         end.
 
 nextDirection(This) ->
-        case (get({This, lastKeyDirection}) =:= get({'Canvas', 'LEFT'})) of
+        case (get({This, lastKeyDirection}) =:= get(allbinary_java:static_key('Canvas', 'LEFT'))) of
             true ->
-            put({This, keyDirection}, get({'Canvas', 'RIGHT'})),
+            put({This, keyDirection}, get(allbinary_java:static_key('Canvas', 'RIGHT'))),
             put({This, lastKeyDirection}, get({This, keyDirection})),
             put({This, xTotalDistance}, 0);
             false ->
-            case (get({This, lastKeyDirection}) =:= get({'Canvas', 'RIGHT'})) of
+            case (get({This, lastKeyDirection}) =:= get(allbinary_java:static_key('Canvas', 'RIGHT'))) of
             true ->
-            put({This, keyDirection}, get({'Canvas', 'LEFT'})),
+            put({This, keyDirection}, get(allbinary_java:static_key('Canvas', 'LEFT'))),
             put({This, lastKeyDirection}, get({This, keyDirection})),
             put({This, xTotalDistance}, 0);
             false -> ok

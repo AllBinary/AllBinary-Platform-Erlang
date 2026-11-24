@@ -32,7 +32,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('DbInitInfo').
+-allbinary_package('org.allbinary.business.init.db').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['DbConnectionInfo']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('DbConnectionInfo', Function, Arguments).
@@ -42,13 +44,14 @@ init_fields(This) ->
     put({This, directory}, 'Directory':getInstance()),
     put({This, httpData}, 'HttpData':getInstance()),
     put({This, 'GET_URL'}, "getUrl"),
-    put({This, 'PACKAGE'}, get({(get({get({'DbInitInfo', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'DbInitInfo', 'FREEBLISKET_PATH_GLOBALS'})), 'DBINITPATH'})),
-    put({This, initFileName}, undefined),
+    put({This, 'PACKAGE'}, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'DBINITPATH'})),
+    allbinary_java:init_field(This, initFileName, undefined),
     put({This, hasRead}, false),
     ok.
 
 
 new(InitFileName, Read) when (is_list(InitFileName) orelse InitFileName =:= undefined), is_boolean(Read) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, InitFileName, Read),
@@ -67,18 +70,18 @@ new(InitFileName, Read) when (is_list(InitFileName) orelse InitFileName =:= unde
 
 getUrl(This) ->
         Url = 'DbConnectionInfo':getUrl(This),
-        case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) of
+        case (fun(Target_N66725) -> (get({Target_N66725, '$class'})):contains(Target_N66725, get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            'PreLogUtil':put(lists:concat([get({get({This, httpData}), 'URL_LABEL'}), Url]), This, get({This, 'GET_URL'}));
+            'PreLogUtil':put(allbinary_java:string_concat([get({get({This, httpData}), 'URL_LABEL'}), Url]), This, get({This, 'GET_URL'}));
             false -> ok
         end,
         Url.
 
 % throws Exception
 write(This) ->
-        PATH = 'AbPath':new(lists:concat([(get({get({'DbInitInfo', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'DbInitInfo', 'URLGLOBALS'})), get({This, 'PACKAGE'})]), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        PATH = 'AbPath':new(allbinary_java:string_concat(['URLGLOBALS':getWebappPath(), get({This, 'PACKAGE'})]), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         (get({get({This, directory}), '$class'})):create(get({This, directory}), PATH),
-        FILEABPATH = 'AbPath':new(lists:concat([(get({get({'DbInitInfo', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'DbInitInfo', 'URLGLOBALS'})), get({This, 'PACKAGE'})]), get({This, initFileName})),
+        FILEABPATH = 'AbPath':new(allbinary_java:string_concat(['URLGLOBALS':getWebappPath(), get({This, 'PACKAGE'})]), get({This, initFileName})),
         try
             NewFile = 'AbFile':createAbFileFromAbPath(FILEABPATH),
             (get({NewFile, '$class'})):createNewFile(NewFile),
@@ -103,21 +106,21 @@ write(This) ->
                 (fun(Target_N67300) -> (get({Target_N67300, '$class'})):close(Target_N67300, DataOutputStream) end)('StreamUtil':getInstance())
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
+            case (fun(Target_N68323) -> (get({Target_N68323, '$class'})):contains(Target_N68323, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                'PreLogUtil':putOE(lists:concat(["Failed Write: ", (get({FILEABPATH, '$class'})):toString(FILEABPATH)]), This, "write", E);
+                'PreLogUtil':putOE(allbinary_java:string_concat(["Failed Write: ", (get({FILEABPATH, '$class'})):toString(FILEABPATH)]), This, "write", E);
                 false -> ok
             end
         end.
 
 % throws Exception
 load(This) ->
-        FILEABPATH = 'AbPath':new(lists:concat([(get({get({'DbInitInfo', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'DbInitInfo', 'URLGLOBALS'})), get({This, 'PACKAGE'})]), get({This, initFileName})),
+        FILEABPATH = 'AbPath':new(allbinary_java:string_concat(['URLGLOBALS':getWebappPath(), get({This, 'PACKAGE'})]), get({This, initFileName})),
         try
             File = 'AbFile':createAbFileFromAbPath(FILEABPATH),
             case (get({File, '$class'})):isFile(File) of
                 true ->
-                IFile = 'AbFileInputStream':new(File),
+                IFile = 'AbFileInputStream':createFromAbFile(File),
                 IData = 'AbDataInputStream':new(IFile),
                 try
                     DecryptedJdbcDriver = allbinary_java:to_string('DatabaseEncoder':decode((get({IData, '$class'})):readUTF(IData))),
@@ -127,35 +130,37 @@ load(This) ->
                     DecryptedSchema = allbinary_java:to_string('DatabaseEncoder':decode((get({IData, '$class'})):readUTF(IData))),
                     DecryptedServer = allbinary_java:to_string('DatabaseEncoder':decode((get({IData, '$class'})):readUTF(IData))),
                     DecryptedPort = allbinary_java:to_string('DatabaseEncoder':decode((get({IData, '$class'})):readUTF(IData))),
-                    (get({This, '$class'})):setJdbcDriver(This, (fun(Target_N69622) -> (get({Target_N69622, '$class'})):decrypt(Target_N69622, DecryptedJdbcDriver) end)('WeakCrypt':new(1))),
-                    (get({This, '$class'})):setName(This, (fun(Target_N69678) -> (get({Target_N69678, '$class'})):decrypt(Target_N69678, DecryptedName) end)('WeakCrypt':new(2))),
-                    (get({This, '$class'})):setUserName(This, (fun(Target_N69734) -> (get({Target_N69734, '$class'})):decrypt(Target_N69734, DecryptedUserName) end)('WeakCrypt':new(3))),
-                    (get({This, '$class'})):setPassword(This, (fun(Target_N69790) -> (get({Target_N69790, '$class'})):decrypt(Target_N69790, DecryptedPassword) end)('WeakCrypt':new(4))),
-                    (get({This, '$class'})):setSchema(This, (fun(Target_N69846) -> (get({Target_N69846, '$class'})):decrypt(Target_N69846, DecryptedSchema) end)('WeakCrypt':new(5))),
-                    (get({This, '$class'})):setServer(This, (fun(Target_N69902) -> (get({Target_N69902, '$class'})):decrypt(Target_N69902, DecryptedServer) end)('WeakCrypt':new(6))),
-                    (get({This, '$class'})):setPort(This, (fun(Target_N69958) -> (get({Target_N69958, '$class'})):decrypt(Target_N69958, DecryptedPort) end)('WeakCrypt':new(7))),
+                    (get({This, '$class'})):setJdbcDriver(This, (fun(Target_N69626) -> (get({Target_N69626, '$class'})):decrypt(Target_N69626, DecryptedJdbcDriver) end)('WeakCrypt':new(1))),
+                    (get({This, '$class'})):setName(This, (fun(Target_N69682) -> (get({Target_N69682, '$class'})):decrypt(Target_N69682, DecryptedName) end)('WeakCrypt':new(2))),
+                    (get({This, '$class'})):setUserName(This, (fun(Target_N69738) -> (get({Target_N69738, '$class'})):decrypt(Target_N69738, DecryptedUserName) end)('WeakCrypt':new(3))),
+                    (get({This, '$class'})):setPassword(This, (fun(Target_N69794) -> (get({Target_N69794, '$class'})):decrypt(Target_N69794, DecryptedPassword) end)('WeakCrypt':new(4))),
+                    (get({This, '$class'})):setSchema(This, (fun(Target_N69850) -> (get({Target_N69850, '$class'})):decrypt(Target_N69850, DecryptedSchema) end)('WeakCrypt':new(5))),
+                    (get({This, '$class'})):setServer(This, (fun(Target_N69906) -> (get({Target_N69906, '$class'})):decrypt(Target_N69906, DecryptedServer) end)('WeakCrypt':new(6))),
+                    (get({This, '$class'})):setPort(This, (fun(Target_N69962) -> (get({Target_N69962, '$class'})):decrypt(Target_N69962, DecryptedPort) end)('WeakCrypt':new(7))),
                     StringUtil = 'StringUtil':getInstance()
                 after
-                    (fun(Target_N68976) -> (get({Target_N68976, '$class'})):close(Target_N68976, IData) end)('StreamUtil':getInstance())
+                    (fun(Target_N68980) -> (get({Target_N68980, '$class'})):close(Target_N68980, IData) end)('StreamUtil':getInstance())
                 end;
                 false ->
                 put({This, hasRead}, false),
-                case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) of
+                case (fun(Target_N68715) -> (get({Target_N68715, '$class'})):contains(Target_N68715, get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    'PreLogUtil':put(lists:concat(["Not a File - Failed Loading: ", (get({FILEABPATH, '$class'})):toString(FILEABPATH)]), This, get({get({This, commonStrings}), 'LOAD'}));
+                    'PreLogUtil':put(allbinary_java:string_concat(["Not a File - Failed Loading: ", (get({FILEABPATH, '$class'})):toString(FILEABPATH)]), This, get({get({This, commonStrings}), 'LOAD'}));
                     false -> ok
                 end
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
+            case (fun(Target_N70074) -> (get({Target_N70074, '$class'})):contains(Target_N70074, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                'PreLogUtil':putOE(lists:concat(["Failed Loading: ", (get({FILEABPATH, '$class'})):toString(FILEABPATH)]), This, get({get({This, commonStrings}), 'LOAD'}), E);
+                'PreLogUtil':putOE(allbinary_java:string_concat(["Failed Loading: ", (get({FILEABPATH, '$class'})):toString(FILEABPATH)]), This, get({get({This, commonStrings}), 'LOAD'}), E);
                 false -> ok
             end
         end.
 
 setHasRead(This, Value) when is_boolean(Value) ->
-        put({This, hasRead}, Value).
+        put({This, hasRead}, Value);
+setHasRead(This, Argument1) ->
+    'DbConnectionInfo':setHasRead(This, Argument1).
 
 updateIfNeeded(This) ->
         try
@@ -166,7 +171,7 @@ updateIfNeeded(This) ->
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
+            case (fun(Target_N70427) -> (get({Target_N70427, '$class'})):contains(Target_N70427, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE(get({get({This, commonStrings}), 'EXCEPTION'}), This, "updateIfNeeded", E);
                 false -> ok
@@ -175,18 +180,18 @@ updateIfNeeded(This) ->
 
 getName(This) ->
         (get({This, '$class'})):updateIfNeeded(This),
-        case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) of
+        case (fun(Target_N70608) -> (get({Target_N70608, '$class'})):contains(Target_N70608, get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            'PreLogUtil':put(lists:concat(["Name: ", 'DbConnectionInfo':getName(This)]), This, "getName");
+            'PreLogUtil':put(allbinary_java:string_concat(["Name: ", 'DbConnectionInfo':getName(This)]), This, "getName");
             false -> ok
         end,
         'DbConnectionInfo':getName(This).
 
 getUserName(This) ->
         (get({This, '$class'})):updateIfNeeded(This),
-        case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) of
+        case (fun(Target_N70780) -> (get({Target_N70780, '$class'})):contains(Target_N70780, get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            'PreLogUtil':put(lists:concat(["Name: ", 'DbConnectionInfo':getUserName(This)]), This, "getUserName");
+            'PreLogUtil':put(allbinary_java:string_concat(["Name: ", 'DbConnectionInfo':getUserName(This)]), This, "getUserName");
             false -> ok
         end,
         'DbConnectionInfo':getUserName(This).

@@ -17,17 +17,19 @@
 % import org.allbinary.media.image.comparison.ImageComparisonResult
 
 -module('MotionRectangles').
+-allbinary_package('org.allbinary.media.image.comparison.motion').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, rectangleVector}, undefined),
-    put({This, imageComparisonResult}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, rectangleVector, undefined),
+    allbinary_java:init_field(This, imageComparisonResult, undefined),
     put({This, 'MAX_PIXEL_DISTANCE_THRESHOLD'}, 2),
     ok.
 
 
 new(Name, ImageComparisonResult) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, ImageComparisonResult),

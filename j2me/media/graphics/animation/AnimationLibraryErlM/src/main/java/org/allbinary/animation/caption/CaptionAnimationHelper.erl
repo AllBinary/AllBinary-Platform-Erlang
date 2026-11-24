@@ -23,7 +23,9 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('CaptionAnimationHelper').
+-allbinary_package('org.allbinary.animation.caption').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CaptionAnimationHelperBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CaptionAnimationHelperBase', Function, Arguments).
@@ -31,12 +33,13 @@
 init_fields(This) ->
     put({This, timeHelper}, 'TimeDelayHelper':new(620)),
     put({This, textAnimation}, 'TextAnimation':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'AnimationBehavior':getInstance())),
-    put({This, captionAnimation}, undefined),
+    allbinary_java:init_field(This, captionAnimation, undefined),
     put({This, animation}, (fun(Target_N66025) -> (get({Target_N66025, '$class'})):getInstance(Target_N66025, 0) end)('NullAnimationFactory':getFactoryInstance())),
     ok.
 
 
 new(CaptionAnimation, CaptionDx, CaptionDy, Dx, Dy) when is_integer(CaptionDx), is_integer(CaptionDy), is_integer(Dx), is_integer(Dy) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CaptionAnimation, CaptionDx, CaptionDy, Dx, Dy),
@@ -68,8 +71,12 @@ update(This, Message, BasicColor) when (is_list(Message) orelse Message =:= unde
         (get({get({This, textAnimation}), '$class'})):setBasicColorP(get({This, textAnimation}), BasicColor),
         (get({get({This, textAnimation}), '$class'})):setText(get({This, textAnimation}), Message),
         put({This, animation}, get({This, captionAnimation})),
-        (get({get({This, timeHelper}), '$class'})):setStartTimeTNT(get({This, timeHelper})).
+        (get({get({This, timeHelper}), '$class'})):setStartTimeTNT(get({This, timeHelper}));
+update(This, Argument1, Argument2) ->
+    'CaptionAnimationHelperBase':update(This, Argument1, Argument2).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, animation}), '$class'})):paintXY(get({This, animation}), Graphics, X, Y).
+        (get({get({This, animation}), '$class'})):paintXY(get({This, animation}), Graphics, X, Y);
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'CaptionAnimationHelperBase':paintXY(This, Argument1, Argument2, Argument3).
 

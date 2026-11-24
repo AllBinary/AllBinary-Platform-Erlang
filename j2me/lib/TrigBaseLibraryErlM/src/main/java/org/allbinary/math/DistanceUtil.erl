@@ -15,8 +15,8 @@
 % import org.allbinary.logic.math.MathUtil
 
 -module('DistanceUtil').
+-allbinary_package('org.allbinary.math').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'DistanceUtil':new()),
@@ -27,6 +27,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,7 +38,7 @@ new() ->
 
 
 getInstance() ->
-        get({'DistanceUtil', instance}).
+        get(allbinary_java:static_key('DistanceUtil', instance)).
 
 getDistance(This, X1, Y1, X2, Y2) when is_integer(X1), is_integer(Y1), is_integer(X2), is_integer(Y2) ->
         Dx = (X1 - X2),

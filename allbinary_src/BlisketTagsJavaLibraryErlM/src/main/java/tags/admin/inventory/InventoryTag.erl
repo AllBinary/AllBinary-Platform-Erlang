@@ -16,9 +16,12 @@
 % import org.allbinary.logic.communication.http.request.AbResponseHandler
 % import org.allbinary.logic.system.security.licensing.LicensingException
 % import tags.StoreValidationTransformTag
+% import org.allbinary.globals.GLOBALS2
 
 -module('InventoryTag').
+-allbinary_package('tags.admin.inventory').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['StoreValidationTransformTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('StoreValidationTransformTag', Function, Arguments).
@@ -28,6 +31,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -44,36 +48,36 @@ doStartTag(This) ->
         try
             case ((get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                case ((fun(Target_N65777) -> (get({Target_N65777, '$class'})):compareTo(Target_N65777, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'VIEW'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                case ((fun(Target_N65802) -> (get({Target_N65802, '$class'})):compareTo(Target_N65802, get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    erlang:error({'Exception', lists:concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])});
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])});
                     false ->
-                    case ((fun(Target_N65851) -> (get({Target_N65851, '$class'})):compareTo(Target_N65851, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65852) -> (get({Target_N65852, '$class'})):compareTo(Target_N65852, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     (get({This, '$class'})):setName(This, "Add Inventory Item Validation View"),
                     (get({This, '$class'})):setObjectFile(This, "views.admin.inventory.AddFileValidationView");
                     false ->
-                    case ((fun(Target_N65904) -> (get({Target_N65904, '$class'})):compareTo(Target_N65904, get({get({This, commonStrings}), 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65905) -> (get({Target_N65905, '$class'})):compareTo(Target_N65905, get({get({This, commonStrings}), 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     (get({This, '$class'})):setName(This, "Delete Inventory Item Validation View"),
                     (get({This, '$class'})):setObjectFile(This, "views.admin.inventory.DeleteFileValidationView");
                     false ->
-                    case ((fun(Target_N65957) -> (get({Target_N65957, '$class'})):compareTo(Target_N65957, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'EDIT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65958) -> (get({Target_N65958, '$class'})):compareTo(Target_N65958, get(allbinary_java:static_key('GLOBALS2', 'EDIT'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     (get({This, '$class'})):setName(This, "Edit Inventory Item Validation View"),
                     (get({This, '$class'})):setObjectFile(This, "views.admin.inventory.EditValidationView");
                     false ->
-                    case ((fun(Target_N66031) -> (get({Target_N66031, '$class'})):compareTo(Target_N66031, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'NEW'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66008) -> (get({Target_N66008, '$class'})):compareTo(Target_N66008, get(allbinary_java:static_key('GLOBALS2', 'NEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     (get({This, '$class'})):setName(This, "New Inventory Item Validation View"),
                     (get({This, '$class'})):setObjectFile(This, "views.admin.inventory.NewValidationView");
                     false ->
-                    case ((fun(Target_N66105) -> (get({Target_N66105, '$class'})):compareTo(Target_N66105, get({get({This, commonStrings}), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66058) -> (get({Target_N66058, '$class'})):compareTo(Target_N66058, get({get({This, commonStrings}), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     (get({This, '$class'})):setName(This, "Update Inventory Item Validation View"),
                     (get({This, '$class'})):setObjectFile(This, "views.admin.inventory.UpdateFileValidationView");
                     false ->
-                    erlang:error({'Exception', lists:concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
                 end
                 end
                 end
@@ -86,7 +90,7 @@ doStartTag(This) ->
             erlang:error({'Exception', "Command Null"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'InventoryTag', 'SKIP_BODY'})
+            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -14,14 +14,16 @@
 % package org.allbinary.input.automation.robot.osgi
 
 -module('InputAutomationRobotChangeEvent').
+-allbinary_package('org.allbinary.input.automation.robot.osgi').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, inputAutomationRobotInterfaceWrapper}, undefined),
+    allbinary_java:init_field(This, inputAutomationRobotInterfaceWrapper, undefined),
     ok.
 
 
 new(InputAutomationRobotInterfaceWrapper) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, InputAutomationRobotInterfaceWrapper),

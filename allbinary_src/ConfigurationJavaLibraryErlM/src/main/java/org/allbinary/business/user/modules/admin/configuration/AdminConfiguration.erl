@@ -26,17 +26,20 @@
 % import org.allbinary.string.CommonStrings
 
 -module('AdminConfiguration').
+-allbinary_package('org.allbinary.business.user.modules.admin.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AdminConfigurationInterface
+-allbinary_implements(['AdminConfigurationInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, contextConfigurationInterface}, undefined),
+    allbinary_java:init_field(This, contextConfigurationInterface, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,9 +48,10 @@ new() ->
 '$init'(This) ->
     init_fields(This),
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({This, contextConfigurationInterface}, (fun(Target_N66227) -> (get({Target_N66227, '$class'})):getInstance(Target_N66227, get({'AdminConfigurationData', 'CONTEXTNAME'})) end)('ContextConfigurationInterfaceFactory':getInstance())).
+        put({This, contextConfigurationInterface}, (fun(Target_N66227) -> (get({Target_N66227, '$class'})):getInstance(Target_N66227, get(allbinary_java:static_key('AdminConfigurationData', 'CONTEXTNAME'))) end)('ContextConfigurationInterfaceFactory':getInstance())).
 
 new(Request) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Request),
@@ -70,7 +74,7 @@ getFormData(This, StoreHashMap) ->
 write(This) ->
         ContextConfigurationDomDocumentMapping = 'ContextConfigurationDomDocumentMapping':new((get({This, '$class'})):getContextConfigurationInterface(This)),
         CryptFileWriter = 'CryptFileWriter':new(get({'ContextConfigurationData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'ContextConfigurationData':getInstance(), 'ENCRYPTED_EXTENSION'})),
-        (get({CryptFileWriter, '$class'})):write(CryptFileWriter, 'ContextConfigurationPathUtil':getAbPath(get({'AdminConfigurationData', 'CONTEXTNAME'})), (get({ContextConfigurationDomDocumentMapping, '$class'})):toXmlDoc(ContextConfigurationDomDocumentMapping)).
+        (get({CryptFileWriter, '$class'})):write(CryptFileWriter, 'ContextConfigurationPathUtil':getAbPath(get(allbinary_java:static_key('AdminConfigurationData', 'CONTEXTNAME'))), (get({ContextConfigurationDomDocumentMapping, '$class'})):toXmlDoc(ContextConfigurationDomDocumentMapping)).
 
 getContextConfigurationInterface(This) ->
         get({This, contextConfigurationInterface}).

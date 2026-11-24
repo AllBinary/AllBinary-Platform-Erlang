@@ -19,18 +19,22 @@
 % import org.allbinary.graphics.color.BasicColor
 
 -module('TileLayerItem').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ABCustomItemInterface
+-allbinary_super(['ABCustomItem']).
+-allbinary_implements(['ABCustomItemInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ABCustomItem', Function, Arguments).
 
 init_fields(This) ->
-    put({This, tiledLayer}, undefined),
+    allbinary_java:init_field(This, tiledLayer, undefined),
     ok.
 
 
 new(Label, TiledLayer, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label, TiledLayer, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor),
@@ -57,17 +61,25 @@ getMinContentWidth(This) ->
         (get({get({This, tiledLayer}), '$class'})):getWidth(get({This, tiledLayer})).
 
 getPrefContentHeight(This, Width) when is_integer(Width) ->
-        (get({get({This, tiledLayer}), '$class'})):getHeight(get({This, tiledLayer})).
+        (get({get({This, tiledLayer}), '$class'})):getHeight(get({This, tiledLayer}));
+getPrefContentHeight(This, Argument1) ->
+    'ABCustomItem':getPrefContentHeight(This, Argument1).
 
 getPrefContentWidth(This, Height) when is_integer(Height) ->
-        (get({get({This, tiledLayer}), '$class'})):getWidth(get({This, tiledLayer})).
+        (get({get({This, tiledLayer}), '$class'})):getWidth(get({This, tiledLayer}));
+getPrefContentWidth(This, Argument1) ->
+    'ABCustomItem':getPrefContentWidth(This, Argument1).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         (get({get({This, tiledLayer}), '$class'})):setPosition(get({This, tiledLayer}), X, Y, (get({get({This, tiledLayer}), '$class'})):getZP(get({This, tiledLayer}))),
-        (get({get({This, tiledLayer}), '$class'})):paint(get({This, tiledLayer}), Graphics).
+        (get({get({This, tiledLayer}), '$class'})):paint(get({This, tiledLayer}), Graphics);
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'ABCustomItem':paintXY(This, Argument1, Argument2, Argument3).
 
 paintUnselected(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        ok.
+        ok;
+paintUnselected(This, Argument1, Argument2, Argument3) ->
+    'ABCustomItem':paintUnselected(This, Argument1, Argument2, Argument3).
 
 getLabel(This) ->
         'ABCustomItem':getLabel(This).

@@ -30,15 +30,16 @@
 % import org.allbinary.input.event.VirtualKeyboardEventHandler
 
 -module('LicenseRegistrationTextBox').
+-allbinary_package('org.allbinary.game.displayable.screen').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['CustomTextBox']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CustomTextBox', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'DISPLAY_COMMAND'}, 'Command':new("Register", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Command', 'SCREEN'}), 3)),
-    put({?MODULE, 'SUBMIT_COMMAND'}, 'Command':new("Submit", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Command', 'SCREEN'}), 3)),
+    put({?MODULE, 'DISPLAY_COMMAND'}, 'Command':new("Register", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 3)),
+    put({?MODULE, 'SUBMIT_COMMAND'}, 'Command':new("Submit", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 3)),
     ok.
 
 init_fields(This) ->
@@ -49,20 +50,21 @@ init_fields(This) ->
 
 
 new(CmdListener, BackgrounBasicColor, ForegroundBasicColor) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CmdListener, BackgrounBasicColor, ForegroundBasicColor),
     This.
 
 '$init'(This, CmdListener, BackgrounBasicColor, ForegroundBasicColor) ->
-        'CustomTextBox':'$init'(This, CmdListener, "Enter Registration Code:", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 60, get({'TextField', 'ANY'}), 'Font':getDefaultFont(), BackgrounBasicColor, ForegroundBasicColor),
+        'CustomTextBox':'$init'(This, CmdListener, "Enter Registration Code:", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 60, get(allbinary_java:static_key('TextField', 'ANY')), 'Font':getDefaultFont(), BackgrounBasicColor, ForegroundBasicColor),
         init_fields(This).
 
 initCommands(This, CmdListener) ->
         (get({This, '$class'})):removeAllCommands(This),
         (get({This, '$class'})):addCommand(This, get({'GameCommandsFactory':getInstance(), 'CLOSE_AND_SHOW_GAME_CANVAS'})),
         (get({This, '$class'})):addCommand(This, get({'GameCommandsFactory':getInstance(), 'TOGGLE_KEYBOARD'})),
-        (get({This, '$class'})):addCommand(This, get({'LicenseRegistrationTextBox', 'SUBMIT_COMMAND'})),
+        (get({This, '$class'})):addCommand(This, get(allbinary_java:static_key('LicenseRegistrationTextBox', 'SUBMIT_COMMAND'))),
         (get({This, '$class'})):setCommandListener(This, CmdListener).
 
 open(This) ->
@@ -94,5 +96,5 @@ paint(This, Graphics) ->
 
 submit(This) ->
         CommandListener = (get({This, '$class'})):getCustomCommandListener(This),
-        (get({CommandListener, '$class'})):commandAction(CommandListener, get({'LicenseRegistrationTextBox', 'SUBMIT_COMMAND'}), This).
+        (get({CommandListener, '$class'})):commandAction(CommandListener, get(allbinary_java:static_key('LicenseRegistrationTextBox', 'SUBMIT_COMMAND')), This).
 

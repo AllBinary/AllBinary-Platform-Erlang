@@ -24,10 +24,12 @@
 % import org.allbinary.logic.string.StringValidationUtil
 % import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('InitializerDatabase').
+-allbinary_package('org.allbinary.business.installer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'MAXDB'}, 30),
@@ -38,17 +40,18 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, adminDbUserName}, undefined),
-    put({This, adminDbPassword}, undefined),
-    put({This, adminJdbcDriver}, undefined),
-    put({This, adminSchema}, undefined),
-    put({This, adminServer}, undefined),
-    put({This, adminPort}, undefined),
-    put({This, initDb}, undefined),
+    allbinary_java:init_field(This, adminDbUserName, undefined),
+    allbinary_java:init_field(This, adminDbPassword, undefined),
+    allbinary_java:init_field(This, adminJdbcDriver, undefined),
+    allbinary_java:init_field(This, adminSchema, undefined),
+    allbinary_java:init_field(This, adminServer, undefined),
+    allbinary_java:init_field(This, adminPort, undefined),
+    allbinary_java:init_field(This, initDb, undefined),
     ok.
 
 
 new(AbeClientInformation, Map) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, Map),
@@ -57,7 +60,7 @@ new(AbeClientInformation, Map) ->
 '$init'(This, AbeClientInformation, Map) ->
     init_fields(This),
         StringBuffer = 'StringMaker':new(),
-        HashMap = (fun(Target_N66416) -> (get({Target_N66416, '$class'})):createHashMap(Target_N66416) end)('StdUtil':getInstance()),
+        HashMap = (fun(Target_N66506) -> (get({Target_N66506, '$class'})):createHashMap(Target_N66506) end)('StdUtil':getInstance()),
         Keys = (get({Map, '$class'})):keySet(Map),
         KeyArray = (get({Keys, '$class'})):toArray(Keys),
         Size = array:size(KeyArray),
@@ -102,17 +105,19 @@ getFormData(This, AbeClientInformation, HashMap) ->
 
 isJdbcDriverValid(This, JdbcDriverClassPathString) when (is_list(JdbcDriverClassPathString) orelse JdbcDriverClassPathString =:= undefined) ->
         try
-            (fun(Target_N68318) -> (get({Target_N68318, '$class'})):newInstance(Target_N68318) end)('Class':forName(JdbcDriverClassPathString)),
-            true
+        try
+            (fun(Target_N68408) -> (get({Target_N68408, '$class'})):newInstance(Target_N68408) end)('Class':forName(JdbcDriverClassPathString)),
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRELOADERERROR'})) of
+            case (fun(Target_N68467) -> (get({Target_N68467, '$class'})):contains(Target_N68467, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'IS_VALID'}), E);
                 false -> ok
             end,
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isValid(This) ->
         put({local, isValid}, true),
@@ -122,12 +127,12 @@ isValid(This) ->
             false -> ok
         end,
         StringValidationUtil = 'StringValidationUtil':getInstance(),
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, adminDbUserName}), get({'InitializerDatabase', 'MIN'}), get({'InitializerDatabase', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, adminDbUserName}), get(allbinary_java:static_key('InitializerDatabase', 'MIN')), get(allbinary_java:static_key('InitializerDatabase', 'MAX')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, adminDbPassword}), get({'InitializerDatabase', 'MINPASSWORD'}), get({'InitializerDatabase', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, adminDbPassword}), get(allbinary_java:static_key('InitializerDatabase', 'MINPASSWORD')), get(allbinary_java:static_key('InitializerDatabase', 'MAX')))) of
             true ->
             put({local, isValid}, false);
             false -> ok
@@ -152,49 +157,55 @@ getInvalidInfo(This) ->
             false -> ok
         end,
         StringValidationUtil = 'StringValidationUtil':getInstance(),
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, adminDbUserName}), get({'InitializerDatabase', 'MIN'}), get({'InitializerDatabase', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, adminDbUserName}), get(allbinary_java:static_key('InitializerDatabase', 'MIN')), get(allbinary_java:static_key('InitializerDatabase', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Admin username should be < ", get({'InitializerDatabase', 'MAX'})]), " and > "]), get({'InitializerDatabase', 'MIN'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Admin username should be < ", get(allbinary_java:static_key('InitializerDatabase', 'MAX'))]), " and > "]), get(allbinary_java:static_key('InitializerDatabase', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, adminDbPassword}), get({'InitializerDatabase', 'MINPASSWORD'}), get({'InitializerDatabase', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, adminDbPassword}), get(allbinary_java:static_key('InitializerDatabase', 'MINPASSWORD')), get(allbinary_java:static_key('InitializerDatabase', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Admin password should be < ", get({'InitializerDatabase', 'MAX'})]), " and > "]), get({'InitializerDatabase', 'MINPASSWORD'})]), " characters in length.<br />"]));
+            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Admin password should be < ", get(allbinary_java:static_key('InitializerDatabase', 'MAX'))]), " and > "]), get(allbinary_java:static_key('InitializerDatabase', 'MINPASSWORD'))]), " characters in length.<br />"]));
             false -> ok
         end,
         case (not get({local, isJdbcDriversValid})) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N69922) -> (get({Target_N69922, '$class'})):getJdbcDriverSolutionInfo(Target_N69922) end)('InitializerData':getInstance()));
+            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N69900) -> (get({Target_N69900, '$class'})):getJdbcDriverSolutionInfo(Target_N69900) end)('InitializerData':getInstance()));
             false -> ok
         end,
         (get({StringBuffer, '$class'})):toString(StringBuffer).
 
 createUsers(This) ->
         try
+        try
             (get({get({This, initDb}), '$class'})):addUsers(get({This, initDb})),
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Unable to Create Users", This, "createUsers()", E),
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 createDatabases(This) ->
         try
+        try
             (get({get({This, initDb}), '$class'})):addDatabases(get({This, initDb})),
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Unable to Create Databases", This, "createDatabases()", E),
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 createTables(This) ->
         try
+        try
             (get({get({This, initDb}), '$class'})):addTables(get({This, initDb})),
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Unable to Create Tables", This, "createTables()", E),
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getAdminDbUserName(This) ->
         get({This, adminDbUserName}).

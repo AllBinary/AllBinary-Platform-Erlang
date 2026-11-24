@@ -19,8 +19,8 @@
 % import org.allbinary.logic.system.loader.WebappClassLoaderInfo
 
 -module('BlisketServletUtil').
+-allbinary_package('org.allbinary.servlet').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'BlisketServletUtil':new()),
@@ -30,6 +30,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,11 +41,11 @@ new() ->
 
 
 getInstance() ->
-        get({'BlisketServletUtil', instance}).
+        get(allbinary_java:static_key('BlisketServletUtil', instance)).
 
 init(This, Request) ->
         UrlGlobals = 'AppUrlGlobals':new(),
         (get({UrlGlobals, '$class'})):setWebappPath(UrlGlobals, (fun(Target_N65894) -> (get({Target_N65894, '$class'})):getRealPath(Target_N65894, get({'AbPathData':getInstance(), 'SEPARATOR'})) end)((get({Request, '$class'})):getServletContext(Request))),
-        (get({get({'BlisketServletUtil', 'URLGLOBALS'}), '$class'})):init(get({'BlisketServletUtil', 'URLGLOBALS'}), UrlGlobals),
-        'WebappClassLoaderInfo':setLoader((fun(Target_N66003) -> (get({Target_N66003, '$class'})):getClassLoader(Target_N66003) end)((get({This, '$class'})):getClass(This))).
+        'URLGLOBALS':init(UrlGlobals),
+        'WebappClassLoaderInfo':setLoader((get({get({This, '$class'}), '$class'})):getClassLoader(get({This, '$class'}))).
 

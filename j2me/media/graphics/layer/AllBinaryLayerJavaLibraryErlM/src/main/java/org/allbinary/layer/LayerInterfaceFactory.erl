@@ -22,8 +22,8 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('LayerInterfaceFactory').
+-allbinary_package('org.allbinary.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'LayerInterfaceFactory':new()),
@@ -36,6 +36,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -46,7 +47,7 @@ new() ->
 
 
 getInstance() ->
-        get({'LayerInterfaceFactory', 'SINGLETON'}).
+        get(allbinary_java:static_key('LayerInterfaceFactory', 'SINGLETON')).
 
 init(This) ->
         put({This, list}, 'BasicArrayListD':new()).
@@ -55,7 +56,7 @@ init(This) ->
 getNexInstance(This, Hashtable, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         CommonStrings = 'CommonStrings':getInstance(),
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66182) -> (get({Target_N66182, '$class'})):toString(Target_N66182) end)((fun(Target_N66189) -> (get({Target_N66189, '$class'})):append(Target_N66189, (fun(Target_N66232) -> (get({Target_N66232, '$class'})):toString(Target_N66232, Hashtable) end)('StringUtil':getInstance())) end)((fun(Target_N66196) -> (get({Target_N66196, '$class'})):append(Target_N66196, get({This, 'HASHTABLE_LABEL'})) end)('StringMaker':new()))), This, get({CommonStrings, 'GET_INSTANCE'})),
-        TypeInteger = (get({Hashtable, '$class'})):get(Hashtable, get({'Layer', 'ID'})),
+        TypeInteger = (get({Hashtable, '$class'})):get(Hashtable, get(allbinary_java:static_key('Layer', 'ID'))),
         LayerInterfaceFactoryInterface = array:get(((get({TypeInteger, '$class'})):intValue(TypeInteger) - 1), get({get({This, list}), objectArray})),
         (get({LayerInterfaceFactoryInterface, '$class'})):getNextInstance(LayerInterfaceFactoryInterface, Hashtable, X, Y, Z).
 

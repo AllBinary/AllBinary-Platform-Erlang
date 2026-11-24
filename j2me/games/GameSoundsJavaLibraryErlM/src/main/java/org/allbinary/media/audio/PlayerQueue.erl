@@ -20,8 +20,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('PlayerQueue').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'TOTAL'}, "Sounds In Queue: "),
@@ -30,11 +30,12 @@ static_init() ->
 init_fields(This) ->
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, list}, 'BasicArrayListD':new()),
-    put({This, max}, 0),
+    allbinary_java:init_field(This, max, 0),
     ok.
 
 
 new(Max) when is_integer(Max) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Max),
@@ -56,6 +57,7 @@ add(This, Sound) ->
         end.
 
 process(This) ->
+        try
         put({local, sound}, 'NoSound':getInstance()),
         try
             put({local, played}, false),
@@ -74,7 +76,7 @@ process(This) ->
                 put({local, played}, true);
                 false -> ok
             end,
-            get({local, played})
+            throw({'$return', get({local, played})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             put({local, resource}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
             case (get({local, sound}) =/= undefined) of
@@ -83,12 +85,13 @@ process(This) ->
                 false -> ok
             end,
             'PreLogUtil':put((fun(Target_N66710) -> (get({Target_N66710, '$class'})):toString(Target_N66710) end)((fun(Target_N66717) -> (get({Target_N66717, '$class'})):append(Target_N66717, get({local, resource})) end)((fun(Target_N66724) -> (get({Target_N66724, '$class'})):append(Target_N66724, get({get({This, commonStrings}), 'EXCEPTION_LABEL'})) end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'PROCESS'})),
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 clear(This) ->
         (get({get({This, list}), '$class'})):clear(get({This, list})).
 
 toString(This) ->
-        (fun(Target_N66915) -> (get({Target_N66915, '$class'})):toString(Target_N66915) end)((fun(Target_N66922) -> (get({Target_N66922, '$class'})):appendint(Target_N66922, (get({get({This, list}), '$class'})):size(get({This, list}))) end)((fun(Target_N66929) -> (get({Target_N66929, '$class'})):append(Target_N66929, get({'PlayerQueue', 'TOTAL'})) end)('StringMaker':new()))).
+        (fun(Target_N66915) -> (get({Target_N66915, '$class'})):toString(Target_N66915) end)((fun(Target_N66922) -> (get({Target_N66922, '$class'})):appendint(Target_N66922, (get({get({This, list}), '$class'})):size(get({This, list}))) end)((fun(Target_N66929) -> (get({Target_N66929, '$class'})):append(Target_N66929, get(allbinary_java:static_key('PlayerQueue', 'TOTAL'))) end)('StringMaker':new()))).
 

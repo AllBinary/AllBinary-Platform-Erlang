@@ -15,8 +15,9 @@
 % import org.allbinary.android.input.motion.GameInputMotionInfo
 
 -module('GameInputMotionInfoAPI1').
+-allbinary_package('org.allbinary.android.input.motion.api1').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['GameInputMotionInfo']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GameInputMotionInfo', Function, Arguments).
@@ -30,9 +31,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'GameInputMotionInfoAPI1', instance}).
+        get(allbinary_java:static_key('GameInputMotionInfoAPI1', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

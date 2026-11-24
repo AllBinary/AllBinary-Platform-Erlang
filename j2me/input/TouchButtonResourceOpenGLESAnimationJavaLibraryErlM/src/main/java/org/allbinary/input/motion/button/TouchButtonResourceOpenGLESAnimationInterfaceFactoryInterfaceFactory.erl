@@ -17,7 +17,9 @@
 % import org.allbinary.image.opengles.OpenGLImageCacheFactory
 
 -module('TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory', Function, Arguments).
@@ -27,6 +29,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,7 +40,9 @@ new() ->
 
 % throws Exception
 init(This, Level) when is_integer(Level) ->
-        'TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory':initImageCache(This, 'OpenGLImageCacheFactory':getInstance(), Level).
+        'TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory':initImageCache(This, 'OpenGLImageCacheFactory':getInstance(), Level);
+init(This, Argument1) ->
+    'TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory':init(This, Argument1).
 
 isFeature(This) ->
         try

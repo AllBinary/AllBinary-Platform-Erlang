@@ -10,8 +10,9 @@
 % import org.microemu.android.device.AndroidImageInterface
 
 -module('OpenGLBitmapFactory').
+-allbinary_package('org.allbinary.graphics').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['PlatformBitmapBaseFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PlatformBitmapBaseFactory', Function, Arguments).
@@ -21,10 +22,11 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, 'ARGB_8888'}, 'Config':new(get({get({'Bitmap', 'Config'}), 'ARGB_8888'}))),
+    put({This, 'ARGB_8888'}, 'OpenGLBitmapConfig':new(get({get(allbinary_java:static_key('Bitmap', 'Config')), 'ARGB_8888'}))),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -36,10 +38,12 @@ new() ->
 
 
 getInstance() ->
-        get({'OpenGLBitmapFactory', instance}).
+        get(allbinary_java:static_key('OpenGLBitmapFactory', instance)).
 
 createBitmap(This, Width, Height, Config) when is_integer(Width), is_integer(Height) ->
-        'OpenGLBitmap':new('Bitmap':createBitmap(Width, Height, get({Config, bitmapConfig}))).
+        'OpenGLBitmap':new('Bitmap':createBitmap(Width, Height, get({Config, bitmapConfig})));
+createBitmap(This, Argument1, Argument2, Argument3) ->
+    'PlatformBitmapBaseFactory':createBitmap(This, Argument1, Argument2, Argument3).
 
 % throws IOException
 decodeStream(This, InputStream) ->
@@ -47,5 +51,4 @@ decodeStream(This, InputStream) ->
 
 createBitmap(This, Image) ->
         'OpenGLBitmap':new((get({(Image), '$class'})):getBitmap((Image))).
-% Java nested class Config: move it to its own module 'Config'
 

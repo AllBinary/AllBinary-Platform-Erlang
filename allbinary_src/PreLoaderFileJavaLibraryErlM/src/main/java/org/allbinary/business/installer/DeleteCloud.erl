@@ -24,6 +24,7 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('DeleteCloud').
+-allbinary_package('org.allbinary.business.installer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -32,6 +33,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,10 +45,11 @@ new() ->
 
 delete(This, PrePath, Current, Total) when (is_list(PrePath) orelse PrePath =:= undefined), is_integer(Current), is_integer(Total) ->
         try
+        try
             case (fun(Target_N66000) -> (get({Target_N66000, '$class'})):isType(Target_N66000, "com.vobject.appengine.java.io") end)('AbIOSystem':getInstance()) of
                 true ->
                 StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'DeleteCloud', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'DeleteCloud', 'URLGLOBALS'}))),
+                (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
                 (get({StringBuffer, '$class'})):append(StringBuffer, PrePath),
                 Path = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
                 File = 'AbFile':createAbFileFromAbPath(Path),
@@ -86,9 +89,10 @@ delete(This, PrePath, Current, Total) when (is_list(PrePath) orelse PrePath =:= 
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Deleted Files From Cloud", This, "initialize()");
                 false -> ok
             end,
-            true
+            throw({'$return', true})
         catch _:E_N67294 when E_N67294 =/= '$break', E_N67294 =/= '$continue', (not is_tuple(E_N67294) orelse element(1, E_N67294) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Unable to copy installer files into cloud", This, "initialize()", E_N67294),
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

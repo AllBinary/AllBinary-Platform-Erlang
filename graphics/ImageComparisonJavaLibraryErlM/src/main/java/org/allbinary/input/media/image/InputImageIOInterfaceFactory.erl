@@ -18,6 +18,7 @@
 % import org.allbinary.media.image.io.ImageIOInterface
 
 -module('InputImageIOInterfaceFactory').
+-allbinary_package('org.allbinary.input.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -25,6 +26,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,19 +39,19 @@ new() ->
 % throws Exception
 getInstance(ImageType) ->
         try
-        case (ImageType =:= get({'InputImageType', 'CAPTURE'})) of
+        case (ImageType =:= get(allbinary_java:static_key('InputImageType', 'CAPTURE'))) of
             true ->
             throw({'$return', 'CapturedImageInputOutput':new()});
             false ->
-            case (ImageType =:= get({'InputImageType', 'COMPARISON'})) of
+            case (ImageType =:= get(allbinary_java:static_key('InputImageType', 'COMPARISON'))) of
             true ->
             throw({'$return', 'ComparisonImageInputOutput':new()});
             false ->
-            case (ImageType =:= get({'InputImageType', 'MOTION'})) of
+            case (ImageType =:= get(allbinary_java:static_key('InputImageType', 'MOTION'))) of
             true ->
             throw({'$return', 'MotionRectanglesImageInputOutput':new()});
             false ->
-            erlang:error({'Exception', lists:concat(["No ImageIOInterface for: ", (get({ImageType, '$class'})):toString(ImageType)])})
+            erlang:error({'Exception', allbinary_java:string_concat(["No ImageIOInterface for: ", (get({ImageType, '$class'})):toString(ImageType)])})
         end
         end
         end

@@ -18,7 +18,9 @@
 % import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType
 
 -module('PathFindingNodeCostInfoFactory').
+-allbinary_package('org.allbinary.media.graphics.geography.pathfinding').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['PathFindingNodeCostInfoFactoryBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PathFindingNodeCostInfoFactoryBase', Function, Arguments).
@@ -28,6 +30,7 @@ init_fields(This) ->
 
 
 new(Max) when is_integer(Max) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Max),
@@ -40,7 +43,9 @@ new(Max) when is_integer(Max) ->
 
 % throws Exception
 create(This, GeographicMapInterface, GoingToGeographicMapCellPosition, GeographicMapCellPosition, CostFromStart, CostToEnd) when is_integer(CostFromStart), is_integer(CostToEnd) ->
-        ok.
+        ok;
+create(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'PathFindingNodeCostInfoFactoryBase':create(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 % throws Exception
 getTotalCost(This, GeographicMapInterface, ComingFromGeographicMapCellPosition, GeographicMapCellPosition) ->

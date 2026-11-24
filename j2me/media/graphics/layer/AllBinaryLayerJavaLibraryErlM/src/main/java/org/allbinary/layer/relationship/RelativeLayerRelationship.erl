@@ -18,17 +18,20 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('RelativeLayerRelationship').
+-allbinary_package('org.allbinary.layer.relationship').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['RelativeRelationship']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RelativeRelationship', Function, Arguments).
 
 init_fields(This) ->
-    put({This, layer}, get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'})),
+    put({This, layer}, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
     ok.
 
 
 new(Layer, Point, TypesAllowedList) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Layer, Point, TypesAllowedList),

@@ -15,7 +15,6 @@
 % import javax.microedition.lcdui.Command
 % import javax.microedition.lcdui.CommandListener
 % import javax.microedition.lcdui.Graphics
-% import org.allbinary.J2MEUtil
 % import org.allbinary.game.GameInfo
 % import org.allbinary.game.commands.GameCommandsFactory
 % import org.allbinary.game.displayable.canvas.GameCommandCanvas
@@ -39,14 +38,14 @@
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.string.StringMaker
 % import org.allbinary.string.CommonStrings
-% import org.allbinary.thread.ARunnable
 % import org.allbinary.thread.SecondaryThreadPool
-% import org.allbinary.logic.ABSystemWrapper
 
 -module('HighScoresCanvas').
+-allbinary_package('org.allbinary.game.score.displayable').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements HighScoresResultsListener
+-allbinary_super(['GameCommandCanvas']).
+-allbinary_implements(['HighScoresResultsListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GameCommandCanvas', Function, Arguments).
@@ -59,25 +58,26 @@ init_fields(This) ->
     put({This, paintable}, 'NullPaintable':getInstance()),
     put({This, highScoreCommandsFactory}, 'HighScoreCommandsFactory':getInstance()),
     put({This, waitPaintable}, 'SimpleTextPaintable':new(get({get({This, commonStrings}), 'PLEASE_WAIT_FOR_SERVER'}), get({'BasicColorFactory':getInstance(), 'WHITE'}))),
-    put({This, highScoresPaintable}, undefined),
-    put({This, highScoresFactoryInterface}, undefined),
-    put({This, colorFillPaintable}, undefined),
+    allbinary_java:init_field(This, highScoresPaintable, undefined),
+    allbinary_java:init_field(This, highScoresFactoryInterface, undefined),
+    allbinary_java:init_field(This, colorFillPaintable, undefined),
     put({This, highScoresHelper}, 'HighScoresHelperBase':new()),
-    put({This, gameInfo}, undefined),
-    put({This, highScoresCanvasInputProcessor}, undefined),
+    allbinary_java:init_field(This, gameInfo, undefined),
+    allbinary_java:init_field(This, highScoresCanvasInputProcessor, undefined),
     put({This, currentCommand}, array:get(0, get({get({This, highScoreCommandsFactory}), 'HIGH_SCORE_COMMANDS'}))),
     put({This, hasPainted}, false),
     ok.
 
 
 new(CommandListener, AllBinaryGameLayerManager, GameInfo, Paintable, HighScoresFactoryInterface, HighScoresCanvasInputProcessorFactoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CommandListener, AllBinaryGameLayerManager, GameInfo, Paintable, HighScoresFactoryInterface, HighScoresCanvasInputProcessorFactoryInterface),
     This.
 
 '$init'(This, CommandListener, AllBinaryGameLayerManager, GameInfo, Paintable, HighScoresFactoryInterface, HighScoresCanvasInputProcessorFactoryInterface) ->
-        'GameCommandCanvas':'$init'(This, CommandListener, get({'HighScoresCanvas', 'NAME'}), (get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), (get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)),
+        'GameCommandCanvas':'$init'(This, CommandListener, get(allbinary_java:static_key('HighScoresCanvas', 'NAME')), (get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), (get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)),
         init_fields(This),
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
         put({This, highScoresPaintable}, Paintable),
@@ -85,9 +85,9 @@ new(CommandListener, AllBinaryGameLayerManager, GameInfo, Paintable, HighScoresF
         put({This, highScoresCanvasInputProcessor}, (get({HighScoresCanvasInputProcessorFactoryInterface, '$class'})):getInstance(HighScoresCanvasInputProcessorFactoryInterface, This)),
         put({This, gameInfo}, GameInfo),
         (get({get({This, waitPaintable}), '$class'})):setBasicColorP(get({This, waitPaintable}), (get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)),
-        (fun(Target_N68332) -> (get({Target_N68332, '$class'})):setBasicColorP(Target_N68332, (get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)) end)((get({This, '$class'})):getHighScoresPaintable(This)),
-        put({This, colorFillPaintable}, (fun(Target_N68389) -> (get({Target_N68389, '$class'})):getInstance(Target_N68389, (get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), false) end)('ColorFillPaintableFactory':getInstance())),
-        case ((get({get({This, highScoresHelper}), '$class'})):getHighScoresArray(get({This, highScoresHelper})) =:= get({'NoHighScoresFactory':getInstance(), 'NO_HIGH_SCORES'})) of
+        (fun(Target_N67236) -> (get({Target_N67236, '$class'})):setBasicColorP(Target_N67236, (get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)) end)((get({This, '$class'})):getHighScoresPaintable(This)),
+        put({This, colorFillPaintable}, (fun(Target_N67293) -> (get({Target_N67293, '$class'})):getInstance(Target_N67293, (get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), false) end)('ColorFillPaintableFactory':getInstance())),
+        case (array:size((get({get({This, highScoresHelper}), '$class'})):getHighScoresArray(get({This, highScoresHelper}))) =:= array:size(get({'NoHighScoresFactory':getInstance(), 'NO_HIGH_SCORES'}))) of
             true ->
             (get({This, '$class'})):setPaintable(This, get({This, waitPaintable}));
             false ->
@@ -95,7 +95,7 @@ new(CommandListener, AllBinaryGameLayerManager, GameInfo, Paintable, HighScoresF
             (get({This, '$class'})):updateCommand(This, get({This, currentCommand})),
             (get({This, '$class'})):setPaintable(This, (get({This, '$class'})):getHighScoresPaintable(This))
         end,
-        (fun(Target_N68646) -> (get({Target_N68646, '$class'})):runTask(Target_N68646, 'HighScoreRunnable':new(This)) end)('SecondaryThreadPool':getInstance()).
+        (fun(Target_N67570) -> (get({Target_N67570, '$class'})):runTask(Target_N67570, 'HighScoreRunnable':new(This)) end)('SecondaryThreadPool':getInstance()).
 
 initCommands(This, CmdListener) ->
         (get({This, '$class'})):removeAllCommands(This),
@@ -136,7 +136,7 @@ setHighScoresArray(This, HighScoresArray) when (is_tuple(HighScoresArray) orelse
         try
             case (HighScoresArray =/= undefined) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69761) -> (get({Target_N69761, '$class'})):toString(Target_N69761) end)((fun(Target_N69768) -> (get({Target_N69768, '$class'})):appendint(Target_N69768, array:size(HighScoresArray)) end)((fun(Target_N69775) -> (get({Target_N69775, '$class'})):append(Target_N69775, get({get({This, commonStrings}), 'START'})) end)('StringMaker':new()))), This, "setHighScoresArray");
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68685) -> (get({Target_N68685, '$class'})):toString(Target_N68685) end)((fun(Target_N68692) -> (get({Target_N68692, '$class'})):appendint(Target_N68692, array:size(HighScoresArray)) end)((fun(Target_N68699) -> (get({Target_N68699, '$class'})):append(Target_N68699, get({get({This, commonStrings}), 'START'})) end)('StringMaker':new()))), This, "setHighScoresArray");
                 false ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "setHighScoresArray")
             end,
@@ -145,11 +145,13 @@ setHighScoresArray(This, HighScoresArray) when (is_tuple(HighScoresArray) orelse
             (get({This, '$class'})):setPaintable(This, (get({This, '$class'})):getHighScoresPaintable(This))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'UPDATE'}), E)
-        end.
+        end;
+setHighScoresArray(This, Argument1) ->
+    'GameCommandCanvas':setHighScoresArray(This, Argument1).
 
 % throws Exception
 updateCommand(This, Command) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N70143) -> (get({Target_N70143, '$class'})):toString(Target_N70143) end)((fun(Target_N70150) -> (get({Target_N70150, '$class'})):append(Target_N70150, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), Command)) end)((fun(Target_N70157) -> (get({Target_N70157, '$class'})):append(Target_N70157, get({get({This, commonStrings}), 'START'})) end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'UPDATE'})),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69067) -> (get({Target_N69067, '$class'})):toString(Target_N69067) end)((fun(Target_N69074) -> (get({Target_N69074, '$class'})):append(Target_N69074, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), Command)) end)((fun(Target_N69081) -> (get({Target_N69081, '$class'})):append(Target_N69081, get({get({This, commonStrings}), 'START'})) end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'UPDATE'})),
         GameCommandsFactory = 'GameCommandsFactory':getInstance(),
         case (get({get({This, highScoreCommandsFactory}), '$class'})):isHighScoreCommand(get({This, highScoreCommandsFactory}), Command) of
             true ->
@@ -163,9 +165,9 @@ updateCommand(This, Command) ->
             end,
             case (array:size(HighScoresArray) > 0) of
                 true ->
-                (fun(Target_N70655) -> (get({Target_N70655, '$class'})):setHighScores(Target_N70655, array:get(Index, HighScoresArray)) end)((get({This, '$class'})):getHighScoresPaintable(This));
+                (fun(Target_N69579) -> (get({Target_N69579, '$class'})):setHighScores(Target_N69579, array:get(Index, HighScoresArray)) end)((get({This, '$class'})):getHighScoresPaintable(This));
                 false ->
-                (fun(Target_N70606) -> (get({Target_N70606, '$class'})):setHighScores(Target_N70606, 'NullHighScoresSingletonFactory':getInstance()) end)((get({This, '$class'})):getHighScoresPaintable(This))
+                (fun(Target_N69530) -> (get({Target_N69530, '$class'})):setHighScores(Target_N69530, 'NullHighScoresSingletonFactory':getInstance()) end)((get({This, '$class'})):getHighScoresPaintable(This))
             end,
             case (Index =/= get({local, nextIndex})) of
                 true ->
@@ -188,5 +190,4 @@ getGameInfo(This) ->
 setPaintable(This, Paintable) ->
         put({This, paintable}, Paintable),
         (get({get({This, repaintBehavior}), '$class'})):onChangeRepaint(get({This, repaintBehavior}), This).
-% Java nested class HighScoreRunnable: move it to its own module 'HighScoreRunnable'
 

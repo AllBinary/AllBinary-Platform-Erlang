@@ -19,15 +19,18 @@
 % import org.allbinary.logic.StdUtil
 
 -module('EmailServerConfigurationMapping').
+-allbinary_package('org.allbinary.logic.communication.smtp.configuration.server').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TableMappingInterface
+-allbinary_implements(['TableMappingInterface']).
 
 init_fields(This) ->
-    put({This, emailServerConfigurationInterface}, undefined),
+    allbinary_java:init_field(This, emailServerConfigurationInterface, undefined),
     ok.
 
 
 new(EmailServerConfigurationInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, EmailServerConfigurationInterface),
@@ -39,14 +42,14 @@ new(EmailServerConfigurationInterface) ->
 
 toHashMap(This) ->
         HashMap = (fun(Target_N65853) -> (get({Target_N65853, '$class'})):createHashMap(Target_N65853) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'EmailServerConfigurationData', 'SERVER'}), (get({get({This, emailServerConfigurationInterface}), '$class'})):getSmtpServer(get({This, emailServerConfigurationInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get({'EmailServerConfigurationData', 'ACCOUNT'}), (get({get({This, emailServerConfigurationInterface}), '$class'})):getAccountName(get({This, emailServerConfigurationInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get({'EmailServerConfigurationData', 'PASSWORD'}), (get({get({This, emailServerConfigurationInterface}), '$class'})):getPassword(get({This, emailServerConfigurationInterface}))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('EmailServerConfigurationData', 'SERVER')), (get({get({This, emailServerConfigurationInterface}), '$class'})):getSmtpServer(get({This, emailServerConfigurationInterface}))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('EmailServerConfigurationData', 'ACCOUNT')), (get({get({This, emailServerConfigurationInterface}), '$class'})):getAccountName(get({This, emailServerConfigurationInterface}))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('EmailServerConfigurationData', 'PASSWORD')), (get({get({This, emailServerConfigurationInterface}), '$class'})):getPassword(get({This, emailServerConfigurationInterface}))),
         HashMap.
 
 % throws Exception
 getKey(This) ->
-        get({'EmailServerConfigurationData', 'NAME'}).
+        get(allbinary_java:static_key('EmailServerConfigurationData', 'NAME')).
 
 % throws Exception
 toVector(This) ->

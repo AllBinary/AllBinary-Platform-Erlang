@@ -21,8 +21,8 @@
 % import org.allbinary.graphics.Rectangle
 
 -module('DisplaysUtil').
+-allbinary_package('org.allbinary.media').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'DisplaysUtil':new()),
@@ -32,6 +32,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,7 +43,7 @@ new() ->
 
 
 getInstance() ->
-        get({'DisplaysUtil', instance}).
+        get(allbinary_java:static_key('DisplaysUtil', instance)).
 
 getPrimaryScreenSize(This) ->
         Dimension = (fun(Target_N65866) -> (get({Target_N65866, '$class'})):getScreenSize(Target_N65866) end)('Toolkit':getDefaultToolkit()),

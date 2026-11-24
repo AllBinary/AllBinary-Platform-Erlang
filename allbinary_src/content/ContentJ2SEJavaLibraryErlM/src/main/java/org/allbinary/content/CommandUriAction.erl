@@ -19,8 +19,8 @@
 % import org.allbinary.util.ABHashtable
 
 -module('CommandUriAction').
+-allbinary_package('org.allbinary.content').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'CommandUriAction':new()),
@@ -33,6 +33,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,7 +44,7 @@ new() ->
 
 
 getInstance() ->
-        get({'CommandUriAction', instance}).
+        get(allbinary_java:static_key('CommandUriAction', instance)).
 
 add(This, Command, Url) when (is_list(Url) orelse Url =:= undefined) ->
         (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), Command, Url).

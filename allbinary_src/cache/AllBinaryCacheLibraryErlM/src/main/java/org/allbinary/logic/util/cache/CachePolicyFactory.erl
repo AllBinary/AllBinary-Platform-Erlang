@@ -14,8 +14,8 @@
 % package org.allbinary.logic.util.cache
 
 -module('CachePolicyFactory').
+-allbinary_package('org.allbinary.logic.util.cache').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'CachePolicyFactory':new()),
@@ -23,7 +23,7 @@ static_init() ->
 
 init_fields(This) ->
     put({This, 'NAME'}, "lru"),
-    put({This, 'MAX_TIME_THOUSAND_MAX'}, 'CachePolicy':new(get({This, 'NAME'}), get({'Long', 'MAX_VALUE'}), 1000)),
+    put({This, 'MAX_TIME_THOUSAND_MAX'}, 'CachePolicy':new(get({This, 'NAME'}), 'Long':'MAX_VALUE'(), 1000)),
     put({This, 'THIRTY_MINUTES_TEN_THOUSAND_MAX'}, 'CachePolicy':new(get({This, 'NAME'}), ((1000 * 60) * 30), 10000)),
     put({This, 'THIRTY_MINUTES_FIFTY_THOUSAND_MAX'}, 'CachePolicy':new(get({This, 'NAME'}), ((1000 * 60) * 30), 100000)),
     put({This, 'ONE_MINUTE_FIVE_MAX'}, 'CachePolicy':new(get({This, 'NAME'}), ((1000 * 60) * 1), 5)),
@@ -32,6 +32,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,5 +43,5 @@ new() ->
 
 
 getInstance() ->
-        get({'CachePolicyFactory', instance}).
+        get(allbinary_java:static_key('CachePolicyFactory', instance)).
 

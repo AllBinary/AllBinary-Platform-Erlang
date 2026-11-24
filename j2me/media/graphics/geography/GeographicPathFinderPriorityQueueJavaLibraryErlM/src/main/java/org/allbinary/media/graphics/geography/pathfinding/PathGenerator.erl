@@ -17,9 +17,10 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('PathGenerator').
+-allbinary_package('org.allbinary.media.graphics.geography.pathfinding').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements PathGeneratorInterface
+-allbinary_implements(['PathGeneratorInterface']).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'PathGenerator':new()),
@@ -30,9 +31,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'PathGenerator', 'SINGLETON'}).
+        get(allbinary_java:static_key('PathGenerator', 'SINGLETON')).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

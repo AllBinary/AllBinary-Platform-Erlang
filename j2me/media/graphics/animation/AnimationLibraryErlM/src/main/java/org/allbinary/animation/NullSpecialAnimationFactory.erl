@@ -16,10 +16,11 @@
 % import org.allbinary.media.ScaleProperties
 
 -module('NullSpecialAnimationFactory').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements AnimationInterfaceFactoryInterface
 % implements ProceduralAnimationInterfaceFactoryInterface
+-allbinary_implements(['AnimationInterfaceFactoryInterface', 'ProceduralAnimationInterfaceFactoryInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_SPECIAL_ANIMATION_FACTORY'}, 'NullSpecialAnimationFactory':new()),
@@ -30,6 +31,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,7 +42,7 @@ new() ->
         ok.
 
 getFactoryInstance() ->
-        get({'NullSpecialAnimationFactory', 'NULL_SPECIAL_ANIMATION_FACTORY'}).
+        get(allbinary_java:static_key('NullSpecialAnimationFactory', 'NULL_SPECIAL_ANIMATION_FACTORY')).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->

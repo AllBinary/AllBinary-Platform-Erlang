@@ -18,6 +18,7 @@
 % import org.allbinary.util.ABHashtable
 
 -module('ArtificialIntelligenceInterfaceFactoryInterface').
+-allbinary_package('org.allbinary.game.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

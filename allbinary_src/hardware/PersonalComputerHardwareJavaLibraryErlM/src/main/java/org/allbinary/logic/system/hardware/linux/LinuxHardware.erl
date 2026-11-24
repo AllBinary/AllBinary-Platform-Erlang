@@ -43,9 +43,10 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('LinuxHardware').
+-allbinary_package('org.allbinary.logic.system.hardware.linux').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements HardwareInterface
+-allbinary_implements(['HardwareInterface']).
 
 static_init() ->
     put({?MODULE, 'PCIFILE'}, "/proc/pci"),
@@ -54,24 +55,25 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, componentInterfaceVector}, undefined),
-    put({This, videoInterfaceVector}, undefined),
-    put({This, hardDriveControllerInterfaceVector}, undefined),
-    put({This, cpuInterfaceVector}, undefined),
-    put({This, usbInterfaceVector}, undefined),
-    put({This, ethernetInterfaceVector}, undefined),
-    put({This, multimediaInterfaceVector}, undefined),
-    put({This, fireWireInterfaceVector}, undefined),
-    put({This, bridgeInterfaceVector}, undefined),
-    put({This, hardDriveInterfaceVector}, undefined),
-    put({This, macInterfaceVector}, undefined),
-    put({This, monitorInterfaceVector}, undefined),
+    allbinary_java:init_field(This, componentInterfaceVector, undefined),
+    allbinary_java:init_field(This, videoInterfaceVector, undefined),
+    allbinary_java:init_field(This, hardDriveControllerInterfaceVector, undefined),
+    allbinary_java:init_field(This, cpuInterfaceVector, undefined),
+    allbinary_java:init_field(This, usbInterfaceVector, undefined),
+    allbinary_java:init_field(This, ethernetInterfaceVector, undefined),
+    allbinary_java:init_field(This, multimediaInterfaceVector, undefined),
+    allbinary_java:init_field(This, fireWireInterfaceVector, undefined),
+    allbinary_java:init_field(This, bridgeInterfaceVector, undefined),
+    allbinary_java:init_field(This, hardDriveInterfaceVector, undefined),
+    allbinary_java:init_field(This, macInterfaceVector, undefined),
+    allbinary_java:init_field(This, monitorInterfaceVector, undefined),
     put({This, 'NAME'}, "Linux Hardware Profile"),
     put({This, 'MINHARDWARE'}, 5),
     ok.
 
 
 new(Path) when (is_list(Path) orelse Path =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Path),
@@ -82,6 +84,7 @@ new(Path) when (is_list(Path) orelse Path =:= undefined) ->
         (get({This, '$class'})):init(This, Path).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -89,7 +92,7 @@ new() ->
 
 '$init'(This) ->
     init_fields(This),
-        (get({This, '$class'})):init(This, get({'LinuxHardware', 'PCIFILE'})),
+        (get({This, '$class'})):init(This, get(allbinary_java:static_key('LinuxHardware', 'PCIFILE'))),
         case ((get({get({This, componentInterfaceVector}), '$class'})):size(get({This, componentInterfaceVector})) < get({This, 'MINHARDWARE'})) of
             true ->
             erlang:error({'Exception', "Not Enough Data For A Valid License On Linux"});
@@ -102,9 +105,9 @@ new() ->
             (get({get({This, componentInterfaceVector}), '$class'})):add(get({This, componentInterfaceVector}), Cpu);
             false -> ok
         end,
-        case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'OS'})) of
+        case (fun(Target_N67576) -> (get({Target_N67576, '$class'})):contains(Target_N67576, get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Hardware Data: ", (get({This, '$class'})):toString(This)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Hardware Data: ", (get({This, '$class'})):toString(This)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
             false -> ok
         end.
 
@@ -114,9 +117,9 @@ init(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
         try
             (get({This, '$class'})):init(This, LineNumberReader, FilePath)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'OS'})) of
+            case (fun(Target_N67823) -> (get({Target_N67823, '$class'})):contains(Target_N67823, get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["Hardware Data: ", (get({This, '$class'})):toString(This)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat(["Hardware Data: ", (get({This, '$class'})):toString(This)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
                 false -> ok
             end,
             erlang:error(E)
@@ -158,13 +161,13 @@ init(This, LineNumberReader, FilePath) when (is_list(FilePath) orelse FilePath =
             end,
             case (get({local, lineNumberReader}) =/= undefined) of
                 true ->
-                case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'OS'})) of
+                case (fun(Target_N69086) -> (get({Target_N69086, '$class'})):contains(Target_N69086, get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "PCI File Found", This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
                     false -> ok
                 end,
                 put({local, nextLine}, (get({get({local, lineNumberReader}), '$class'})):readLine(get({local, lineNumberReader}))),
-                (fun Loop() -> case ((get({local, lineNumberReader}) =/= undefined) andalso (get({local, nextLine}) =/= undefined)) of true ->
+                try (fun Loop() -> case (get({local, nextLine}) =/= undefined) of true ->
                     case (get({This, '$class'})):isNextHardware(This, get({local, nextLine})) of
                         true ->
                         throw('$break');
@@ -172,19 +175,19 @@ init(This, LineNumberReader, FilePath) when (is_list(FilePath) orelse FilePath =
                     end,
                     put({local, nextLine}, (get({get({local, lineNumberReader}), '$class'})):readLine(get({local, lineNumberReader}))),
                     Loop();
-                false -> ok end end)(),
+                false -> ok end end)() catch throw:'$break' -> ok end,
                 (fun Loop() -> case (get({This, '$class'})):isNextHardware(This, get({local, nextLine})) of true ->
                     ComponentData = 'StringMaker':new(),
-                    case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'OS'})) of
+                    case (fun(Target_N69394) -> (get({Target_N69394, '$class'})):contains(Target_N69394, get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                         true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Found Hardware Device: ", (get({get({This, componentInterfaceVector}), '$class'})):size(get({This, componentInterfaceVector}))]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Found Hardware Device: ", (get({get({This, componentInterfaceVector}), '$class'})):size(get({This, componentInterfaceVector}))]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
                         false -> ok
                     end,
                     (get({ComponentData, '$class'})):append(ComponentData, get({local, nextLine})),
                     (get({ComponentData, '$class'})):append(ComponentData, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
                     put({local, nextLine}, (get({get({local, lineNumberReader}), '$class'})):readLine(get({local, lineNumberReader}))),
-                    ComponentType = (fun(Target_N69676) -> (get({Target_N69676, '$class'})):getComponentType(Target_N69676, get({local, nextLine})) end)('PCComponentFactory':getInstance()),
-                    (fun Loop() -> case (get({local, lineNumberReader}) =/= undefined) of true ->
+                    ComponentType = (fun(Target_N69655) -> (get({Target_N69655, '$class'})):getComponentType(Target_N69655, get({local, nextLine})) end)('PCComponentFactory':getInstance()),
+                    try (fun Loop() -> case true of true ->
                         (get({ComponentData, '$class'})):append(ComponentData, get({local, nextLine})),
                         (get({ComponentData, '$class'})):append(ComponentData, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
                         put({local, nextLine}, (get({get({local, lineNumberReader}), '$class'})):readLine(get({local, lineNumberReader}))),
@@ -194,8 +197,8 @@ init(This, LineNumberReader, FilePath) when (is_list(FilePath) orelse FilePath =
                             false -> ok
                         end,
                         Loop();
-                    false -> ok end end)(),
-                    ComponentInterface = (fun(Target_N69933) -> (get({Target_N69933, '$class'})):getInstance(Target_N69933, ComponentType, (get({ComponentData, '$class'})):toString(ComponentData)) end)('PCComponentFactory':getInstance()),
+                    false -> ok end end)() catch throw:'$break' -> ok end,
+                    ComponentInterface = (fun(Target_N69904) -> (get({Target_N69904, '$class'})):getInstance(Target_N69904, ComponentType, (get({ComponentData, '$class'})):toString(ComponentData)) end)('PCComponentFactory':getInstance()),
                     case (ComponentInterface =/= undefined) of
                         true ->
                         (get({get({This, componentInterfaceVector}), '$class'})):add(get({This, componentInterfaceVector}), ComponentInterface);
@@ -204,7 +207,7 @@ init(This, LineNumberReader, FilePath) when (is_list(FilePath) orelse FilePath =
                     Loop();
                 false -> ok end end)();
                 false ->
-                case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'OS'})) of
+                case (fun(Target_N68965) -> (get({Target_N68965, '$class'})):contains(Target_N68965, get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Could not load PCI File", This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
                     false -> ok

@@ -16,18 +16,20 @@
 % import org.allbinary.math.AngleInfo
 
 -module('ImageArrayRotationAnimationInfo').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, imageArray}, undefined),
-    put({This, angleIncrement}, 0),
-    put({This, totalAngle}, 0),
-    put({This, dx}, 0),
-    put({This, dy}, 0),
+    allbinary_java:init_field(This, imageArray, undefined),
+    allbinary_java:init_field(This, angleIncrement, 0),
+    allbinary_java:init_field(This, totalAngle, 0),
+    allbinary_java:init_field(This, dx, 0),
+    allbinary_java:init_field(This, dy, 0),
     ok.
 
 
 new(ImageArray, AngleIncrement, TotalAngle, Dx, Dy) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(AngleIncrement), is_integer(TotalAngle), is_integer(Dx), is_integer(Dy) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ImageArray, AngleIncrement, TotalAngle, Dx, Dy),

@@ -22,7 +22,9 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('GeographicMapTopViewLayerBehavior').
+-allbinary_package('org.allbinary.game.behavior.topview').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TopViewGameLayerBehavior']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TopViewGameLayerBehavior', Function, Arguments).
@@ -32,6 +34,7 @@ init_fields(This) ->
 
 
 new(MaxGravityActionIndex) when is_integer(MaxGravityActionIndex) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MaxGravityActionIndex),
@@ -42,35 +45,51 @@ new(MaxGravityActionIndex) when is_integer(MaxGravityActionIndex) ->
 
 % throws Exception
 getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, VelocityProperties, Layer, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined), is_integer(X), is_integer(Y) ->
-        get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'}).
+        get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
+getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6) ->
+    'TopViewGameLayerBehavior':getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6).
 
 % throws Exception
 getGeographicMapCellPositionIfNotSolidBlockOrOffMap(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPosition, VelocityProperties, Layer) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
-        get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'}).
+        get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
+getGeographicMapCellPositionIfNotSolidBlockOrOffMap(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'TopViewGameLayerBehavior':getGeographicMapCellPositionIfNotSolidBlockOrOffMap(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 % throws Exception
 getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPositionList, VelocityProperties, Layer) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
-        get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'}).
+        get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
+getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'TopViewGameLayerBehavior':getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 % throws Exception
 gravity(This, VelocityProperties, GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPosition) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
-        ok.
+        ok;
+gravity(This, Argument1, Argument2, Argument3, Argument4) ->
+    'TopViewGameLayerBehavior':gravity(This, Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 left(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, VelocityProperties, Layer) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
-        ok.
+        ok;
+left(This, Argument1, Argument2, Argument3, Argument4) ->
+    'TopViewGameLayerBehavior':left(This, Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 move(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, VelocityProperties, Layer, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined), is_integer(X), is_integer(Y) ->
-        false.
+        false;
+move(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6) ->
+    'TopViewGameLayerBehavior':move(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6).
 
 % throws Exception
 moveAndLand(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPosition, VelocityProperties, Layer, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined), is_integer(X), is_integer(Y) ->
-        ok.
+        ok;
+moveAndLand(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7) ->
+    'TopViewGameLayerBehavior':moveAndLand(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7).
 
 % throws Exception
 right(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, VelocityProperties, Layer) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
-        ok.
+        ok;
+right(This, Argument1, Argument2, Argument3, Argument4) ->
+    'TopViewGameLayerBehavior':right(This, Argument1, Argument2, Argument3, Argument4).
 
 hasSolidBlock(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
         try
@@ -85,7 +104,9 @@ hasSolidBlock(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray) whe
             end
         end, lists:seq(0, Size - 1)),
         false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+hasSolidBlock(This, Argument1, Argument2) ->
+    'TopViewGameLayerBehavior':hasSolidBlock(This, Argument1, Argument2).
 
 isOffMap(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
         try
@@ -100,5 +121,7 @@ isOffMap(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray) when (is
             end
         end, lists:seq(0, Size - 1)),
         false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+isOffMap(This, Argument1, Argument2) ->
+    'TopViewGameLayerBehavior':isOffMap(This, Argument1, Argument2).
 

@@ -21,7 +21,9 @@
 % import org.allbinary.util.ABHashtable
 
 -module('MultiKeyPressesAI').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['KeyPressesAI']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('KeyPressesAI', Function, Arguments).
@@ -33,6 +35,7 @@ init_fields(This) ->
 
 
 new(Hashtable, OwnerLayerInterface, GameInput) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Hashtable, OwnerLayerInterface, GameInput),

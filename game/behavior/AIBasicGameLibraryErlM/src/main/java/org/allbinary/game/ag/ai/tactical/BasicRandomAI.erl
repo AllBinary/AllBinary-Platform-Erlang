@@ -23,21 +23,24 @@
 % import org.allbinary.time.GameTickTimeDelayHelperFactory
 
 -module('BasicRandomAI').
+-allbinary_package('org.allbinary.game.ag.ai.tactical').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicAI']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicAI', Function, Arguments).
 
 init_fields(This) ->
     put({This, i_random}, 0),
-    put({This, inputProbability}, undefined),
-    put({This, visitor}, undefined),
-    put({This, keyArray}, array:from_list([get({'Canvas', 'UP'}), get({'Canvas', 'DOWN'}), get({'Canvas', 'LEFT'}), get({'Canvas', 'RIGHT'}), get({'Canvas', 'KEY_NUM1'}), get({'Canvas', 'KEY_NUM7'}), get({'Canvas', 'KEY_NUM9'})])),
+    allbinary_java:init_field(This, inputProbability, undefined),
+    allbinary_java:init_field(This, visitor, undefined),
+    put({This, keyArray}, array:from_list([get(allbinary_java:static_key('Canvas', 'UP')), get(allbinary_java:static_key('Canvas', 'DOWN')), get(allbinary_java:static_key('Canvas', 'LEFT')), get(allbinary_java:static_key('Canvas', 'RIGHT')), get(allbinary_java:static_key('Canvas', 'KEY_NUM1')), get(allbinary_java:static_key('Canvas', 'KEY_NUM7')), get(allbinary_java:static_key('Canvas', 'KEY_NUM9'))])),
     put({This, myRandomFactory}, 'MyRandomFactory':getInstance()),
     ok.
 
 
 new(OwnerLayerInterface, GameInput, InputProbability, Visitor) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayerInterface, GameInput, InputProbability, Visitor),
@@ -67,7 +70,7 @@ processAI(This, AllBinaryLayerManager) ->
                 put({This, i_random}, (get({get({This, myRandomFactory}), '$class'})):getAbsoluteNextInt(get({This, myRandomFactory}), (get({get({This, inputProbability}), '$class'})):getMax(get({This, inputProbability})))),
                 Size = array:size(get({This, keyArray})),
                 put({local, likelyhoodIntegerKeyArray}, undefined),
-                lists:foreach(fun(Index) ->
+                try lists:foreach(fun(Index) ->
                     Key = array:get(Index, get({This, keyArray})),
                     put({local, likelyhoodIntegerKeyArray}, array:get(Key, LikelyhoodIntegerArray)),
                     case ((array:size(LikelyhoodIntegerArray) >= Key) andalso (array:get(0, get({local, likelyhoodIntegerKeyArray})) =/= undefined)) of
@@ -80,7 +83,7 @@ processAI(This, AllBinaryLayerManager) ->
                         end;
                         false -> ok
                     end
-                end, lists:seq(0, Size - 1));
+                end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end;
                 false -> ok
             end,
             (get({get({This, visitor}), '$class'})):visit(get({This, visitor}), This);

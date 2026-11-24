@@ -34,8 +34,8 @@
 % import org.allbinary.logic.io.NullCloseable
 
 -module('OpenGLConfiguration').
+-allbinary_package('org.allbinary.graphics.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -55,14 +55,15 @@ init_fields(This) ->
 
 
 getInstance() ->
-        case (get({'OpenGLConfiguration', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('OpenGLConfiguration', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'OpenGLConfiguration', instance}, 'OpenGLConfiguration':new());
+            put(allbinary_java:static_key('OpenGLConfiguration', instance), 'OpenGLConfiguration':new());
             false -> ok
         end,
-        get({'OpenGLConfiguration', instance}).
+        get(allbinary_java:static_key('OpenGLConfiguration', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -108,7 +109,7 @@ read(This) ->
             true ->
             (get({This, '$class'})):setVersionSelector(This, get({OpenGLFeatureFactory, 'OPENGL_MINIMUM'}));
             false ->
-            erlang:error({'Exception', lists:concat(["OpenGLConfiguration: Error reading version selector: ", Version])})
+            erlang:error({'Exception', allbinary_java:string_concat(["OpenGLConfiguration: Error reading version selector: ", Version])})
         end
         end,
         Type = (get({DataInputStream, '$class'})):readUTF(DataInputStream),
@@ -136,7 +137,7 @@ read(This) ->
             true ->
             (get({This, '$class'})):setImageColor(This, get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'}));
             false ->
-            erlang:error({'Exception', lists:concat(["OpenGLConfiguration: Error reading image color: ", ImageColor])})
+            erlang:error({'Exception', allbinary_java:string_concat(["OpenGLConfiguration: Error reading image color: ", ImageColor])})
         end
         end
         end,
@@ -153,17 +154,17 @@ read(This) ->
             true ->
             (get({This, '$class'})):setColor(This, get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_8888'}));
             false ->
-            erlang:error({'Exception', lists:concat(["OpenGLConfiguration: Error reading color: ", Color])})
+            erlang:error({'Exception', allbinary_java:string_concat(["OpenGLConfiguration: Error reading color: ", Color])})
         end
         end
         end,
-        'PreLogUtil':put(lists:concat(["Read Configuration: ", (get({This, '$class'})):toString(This)]), This, "read").
+        'PreLogUtil':put(allbinary_java:string_concat(["Read Configuration: ", (get({This, '$class'})):toString(This)]), This, "read").
 
 % throws Exception
 write(This) ->
-        put({local, closeable}, get({'NullCloseable', 'NULL_CLOSEABLE'})),
+        put({local, closeable}, get(allbinary_java:static_key('NullCloseable', 'NULL_CLOSEABLE'))),
         try
-            'PreLogUtil':put(lists:concat(["Write Configuration: ", (get({This, '$class'})):toString(This)]), This, "write"),
+            'PreLogUtil':put(allbinary_java:string_concat(["Write Configuration: ", (get({This, '$class'})):toString(This)]), This, "write"),
             FileInputStreamFactory = 'FileStreamFactory':getInstance(),
             FileOutputStream = (get({FileInputStreamFactory, '$class'})):getFileOutputStreamInstance(FileInputStreamFactory, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({This, 'FILE'})),
             DataOutputStream = 'AbDataOutputStream':new(FileOutputStream),
@@ -199,13 +200,13 @@ init(This) ->
                         true ->
                         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Turning on OpenGL as Default", This, get({get({This, commonStrings}), 'INIT'})),
                         (get({Features, '$class'})):addDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Using OpenGL Type Feature: ", (get({This, '$class'})):getType(This)]), This, get({get({This, commonStrings}), 'INIT'})),
+                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Using OpenGL Type Feature: ", (get({This, '$class'})):getType(This)]), This, get({get({This, commonStrings}), 'INIT'})),
                         (get({Features, '$class'})):addDefault(Features, (get({This, '$class'})):getType(This)),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Using OpenGL ImageColor Feature: ", (get({This, '$class'})):getImageColor(This)]), This, get({get({This, commonStrings}), 'INIT'})),
+                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Using OpenGL ImageColor Feature: ", (get({This, '$class'})):getImageColor(This)]), This, get({get({This, commonStrings}), 'INIT'})),
                         (get({Features, '$class'})):addDefault(Features, (get({This, '$class'})):getImageColor(This)),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Using OpenGL Color Feature: ", (get({This, '$class'})):getColor(This)]), This, get({get({This, commonStrings}), 'INIT'})),
+                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Using OpenGL Color Feature: ", (get({This, '$class'})):getColor(This)]), This, get({get({This, commonStrings}), 'INIT'})),
                         (get({Features, '$class'})):addDefault(Features, (get({This, '$class'})):getColor(This)),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Using OpenGL Version Selector Feature: ", (get({This, '$class'})):getVersionSelector(This)]), This, get({get({This, commonStrings}), 'INIT'})),
+                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Using OpenGL Version Selector Feature: ", (get({This, '$class'})):getVersionSelector(This)]), This, get({get({This, commonStrings}), 'INIT'})),
                         (get({Features, '$class'})):addDefault(Features, (get({This, '$class'})):getVersionSelector(This));
                         false -> ok
                     end;

@@ -16,6 +16,7 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('ValidatorBaseInterface').
+-allbinary_package('org.allbinary.logic.control.validate').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

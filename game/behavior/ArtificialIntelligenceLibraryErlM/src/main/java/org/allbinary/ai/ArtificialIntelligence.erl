@@ -15,9 +15,10 @@
 % import org.allbinary.layer.AllBinaryLayerManager
 
 -module('ArtificialIntelligence').
+-allbinary_package('org.allbinary.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements ArtificialIntelligenceInterface
+-allbinary_implements(['ArtificialIntelligenceInterface']).
 
 static_init() ->
     put({?MODULE, 'AI_ID'}, 2),
@@ -29,9 +30,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'ArtificialIntelligence', instance}).
+        get(allbinary_java:static_key('ArtificialIntelligence', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

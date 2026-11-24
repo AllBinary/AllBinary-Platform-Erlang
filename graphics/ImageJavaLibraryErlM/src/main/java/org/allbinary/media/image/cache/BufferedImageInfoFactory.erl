@@ -17,8 +17,8 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('BufferedImageInfoFactory').
+-allbinary_package('org.allbinary.media.image.cache').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, hashMap}, (fun(Target_N65682) -> (get({Target_N65682, '$class'})):createHashMap(Target_N65682) end)('StdUtil':getInstance())),
@@ -29,6 +29,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -44,11 +45,11 @@ getInstance(Width, Height, Type) when is_integer(Width), is_integer(Height), is_
         (get({Stringbuffer, '$class'})):appendint(Stringbuffer, Height),
         (get({Stringbuffer, '$class'})):appendint(Stringbuffer, Type),
         Key = (get({Stringbuffer, '$class'})):toString(Stringbuffer),
-        put({local, bufferedImageInfo}, (get({get({'BufferedImageInfoFactory', hashMap}), '$class'})):get(get({'BufferedImageInfoFactory', hashMap}), Key)),
+        put({local, bufferedImageInfo}, (fun(Target_N65936) -> (get({Target_N65936, '$class'})):get(Target_N65936, Key) end)(get(allbinary_java:static_key('BufferedImageInfoFactory', hashMap)))),
         case (get({local, bufferedImageInfo}) =:= undefined) of
             true ->
             put({local, bufferedImageInfo}, 'BufferedImageInfo':new(Width, Height, Type)),
-            (get({get({'BufferedImageInfoFactory', hashMap}), '$class'})):put(get({'BufferedImageInfoFactory', hashMap}), Key, get({local, bufferedImageInfo}));
+            (fun(Target_N66079) -> (get({Target_N66079, '$class'})):put(Target_N66079, Key, get({local, bufferedImageInfo})) end)(get(allbinary_java:static_key('BufferedImageInfoFactory', hashMap)));
             false -> ok
         end,
         get({local, bufferedImageInfo}).

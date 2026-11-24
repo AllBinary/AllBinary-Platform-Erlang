@@ -19,7 +19,9 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('DelayedConstantVelocityMovement').
+-allbinary_package('org.allbinary.physics.movement').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicConstantVelocityMovement']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicConstantVelocityMovement', Function, Arguments).
@@ -30,6 +32,7 @@ init_fields(This) ->
 
 
 new(BasicDecimal, VelocityProperties) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasicDecimal, VelocityProperties),
@@ -40,7 +43,9 @@ new(BasicDecimal, VelocityProperties) ->
         init_fields(This).
 
 init(This, SpeedBasicDecimal, Angle, OtherAngle) when is_integer(Angle), is_integer(OtherAngle) ->
-        ok.
+        ok;
+init(This, Argument1, Argument2, Argument3) ->
+    'BasicConstantVelocityMovement':init(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 process(This, Layer) ->

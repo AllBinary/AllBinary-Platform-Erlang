@@ -16,19 +16,22 @@
 % import org.allbinary.layer.AllBinaryLayer
 
 -module('PickedUpLayerInterfaceFactory').
+-allbinary_package('org.allbinary.game.layer.pickup').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['PickedUpLayerInterfaceFactoryBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PickedUpLayerInterfaceFactoryBase', Function, Arguments).
 
 init_fields(This) ->
-    put({This, pickedUpLayerType}, undefined),
-    put({This, iconLayer}, undefined),
-    put({This, animationInterface}, undefined),
+    allbinary_java:init_field(This, pickedUpLayerType, undefined),
+    allbinary_java:init_field(This, iconLayer, undefined),
+    allbinary_java:init_field(This, animationInterface, undefined),
     ok.
 
 
 new(PickeUpLayerType, IconLayer, AnimationInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PickeUpLayerType, IconLayer, AnimationInterface),

@@ -15,6 +15,7 @@
 % import javax.microedition.lcdui.Command
 
 -module('MyCommandInterface').
+-allbinary_package('org.allbinary.graphics.displayable.command').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

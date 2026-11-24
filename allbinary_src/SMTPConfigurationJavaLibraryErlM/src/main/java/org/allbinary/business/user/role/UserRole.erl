@@ -16,16 +16,19 @@
 % import org.allbinary.business.user.UserFactoryInterface
 
 -module('UserRole').
+-allbinary_package('org.allbinary.business.user.role').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements Serializable
+-allbinary_implements(['Serializable']).
 
 init_fields(This) ->
-    put({This, basicUserRole}, undefined),
-    put({This, userFactoryInterface}, undefined),
+    allbinary_java:init_field(This, basicUserRole, undefined),
+    allbinary_java:init_field(This, userFactoryInterface, undefined),
     ok.
 
 
 new(ABasicUserRole, AUserFactoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ABasicUserRole, AUserFactoryInterface),

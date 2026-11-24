@@ -15,20 +15,22 @@
 % import org.allbinary.logic.math.SmallIntegerSingletonFactory
 
 -module('Scoreable').
+-allbinary_package('org.allbinary.game.score').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements ScoreableInterface
+-allbinary_implements(['ScoreableInterface']).
 
 static_init() ->
     put({?MODULE, 'ID'}, (fun(Target_N65643) -> (get({Target_N65643, '$class'})):getAt(Target_N65643, 3) end)('SmallIntegerSingletonFactory':getInstance())),
     ok.
 
 init_fields(This) ->
-    put({This, points}, 0),
+    allbinary_java:init_field(This, points, 0),
     ok.
 
 
 new(Points) when is_integer(Points) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Points),

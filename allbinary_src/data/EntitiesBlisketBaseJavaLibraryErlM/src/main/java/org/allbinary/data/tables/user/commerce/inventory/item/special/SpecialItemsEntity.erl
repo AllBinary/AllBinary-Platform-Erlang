@@ -22,10 +22,15 @@
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.communication.sql.AbSqlBean
 % import org.allbinary.logic.string.StringMaker
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('SpecialItemsEntity').
+-allbinary_package('org.allbinary.data.tables.user.commerce.inventory.item.special').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements SpecialItemsEntityInterface
+-allbinary_super(['AbSqlBean']).
+-allbinary_implements(['SpecialItemsEntityInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbSqlBean', Function, Arguments).
@@ -38,6 +43,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -51,15 +57,15 @@ new() ->
 insert(This, Values) ->
         try
             'AbSqlBean':insert(This, Values),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66304) -> (get({Target_N66304, '$class'})):contains(Target_N66304, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({'SpecialItemsEntity', 'INSERT'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66434) -> (get({Target_N66434, '$class'})):contains(Target_N66434, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({'SpecialItemsEntity', 'INSERT'}), E);
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')), E);
                 false -> ok
             end
         end.
@@ -67,22 +73,24 @@ insert(This, Values) ->
 delete(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         try
             'AbSqlBean':deleteWhere(This, get({get({This, basicItemData}), 'ID'}), Value),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66677) -> (get({Target_N66677, '$class'})):contains(Target_N66677, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({get({This, commonStrings}), delete}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66818) -> (get({Target_N66818, '$class'})):contains(Target_N66818, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), delete}), E);
                 false -> ok
             end
-        end.
+        end;
+delete(This, Argument1) ->
+    'AbSqlBean':delete(This, Argument1).
 
 createTableStatement(This) ->
         StringBuffer = 'StringMaker':new(),
-        (fun(Target_N67419) -> (get({Target_N67419, '$class'})):append(Target_N67419, get({get({This, sqlStrings}), 'END'})) end)((fun(Target_N67426) -> (get({Target_N67426, '$class'})):append(Target_N67426, get({get({This, basicItemData}), 'ID'})) end)((fun(Target_N67433) -> (get({Target_N67433, '$class'})):append(Target_N67433, get({get({This, sqlStrings}), 'PRIMARY_KEY'})) end)((fun(Target_N67440) -> (get({Target_N67440, '$class'})):append(Target_N67440, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N67447) -> (get({Target_N67447, '$class'})):append(Target_N67447, get({'EntryData':getInstance(), 'LASTMODIFIED'})) end)((fun(Target_N67454) -> (get({Target_N67454, '$class'})):append(Target_N67454, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N67461) -> (get({Target_N67461, '$class'})):append(Target_N67461, get({'EntryData':getInstance(), 'TIMECREATED'})) end)((fun(Target_N67468) -> (get({Target_N67468, '$class'})):append(Target_N67468, " DECIMAL (11,2) NOT NULL,") end)((fun(Target_N67475) -> (get({Target_N67475, '$class'})):append(Target_N67475, get({get({This, basicItemData}), 'PRICE'})) end)((fun(Target_N67482) -> (get({Target_N67482, '$class'})):append(Target_N67482, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N67489) -> (get({Target_N67489, '$class'})):append(Target_N67489, get({'SpecialItemData', 'END_TIME'})) end)((fun(Target_N67496) -> (get({Target_N67496, '$class'})):append(Target_N67496, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N67503) -> (get({Target_N67503, '$class'})):append(Target_N67503, get({'SpecialItemData', 'START_TIME'})) end)((fun(Target_N67510) -> (get({Target_N67510, '$class'})):append(Target_N67510, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N67517) -> (get({Target_N67517, '$class'})):append(Target_N67517, get({'EntryData':getInstance(), 'ENABLE'})) end)((fun(Target_N67524) -> (get({Target_N67524, '$class'})):append(Target_N67524, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N67531) -> (get({Target_N67531, '$class'})):append(Target_N67531, get({get({This, basicItemData}), 'NUMBER'})) end)((fun(Target_N67538) -> (get({Target_N67538, '$class'})):append(Target_N67538, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N67545) -> (get({Target_N67545, '$class'})):append(Target_N67545, get({get({This, basicItemData}), 'ID'})) end)((fun(Target_N67552) -> (get({Target_N67552, '$class'})):append(Target_N67552, get({get({This, sqlStrings}), 'START'})) end)((fun(Target_N67559) -> (get({Target_N67559, '$class'})):append(Target_N67559, get({This, tableName})) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'}))))))))))))))))))))))),
+        (fun(Target_N67061) -> (get({Target_N67061, '$class'})):append(Target_N67061, get({get({This, sqlStrings}), 'END'})) end)((fun(Target_N67068) -> (get({Target_N67068, '$class'})):append(Target_N67068, get({get({This, basicItemData}), 'ID'})) end)((fun(Target_N67075) -> (get({Target_N67075, '$class'})):append(Target_N67075, get({get({This, sqlStrings}), 'PRIMARY_KEY'})) end)((fun(Target_N67082) -> (get({Target_N67082, '$class'})):append(Target_N67082, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N67089) -> (get({Target_N67089, '$class'})):append(Target_N67089, get({'EntryData':getInstance(), 'LASTMODIFIED'})) end)((fun(Target_N67096) -> (get({Target_N67096, '$class'})):append(Target_N67096, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N67103) -> (get({Target_N67103, '$class'})):append(Target_N67103, get({'EntryData':getInstance(), 'TIMECREATED'})) end)((fun(Target_N67110) -> (get({Target_N67110, '$class'})):append(Target_N67110, " DECIMAL (11,2) NOT NULL,") end)((fun(Target_N67117) -> (get({Target_N67117, '$class'})):append(Target_N67117, get({get({This, basicItemData}), 'PRICE'})) end)((fun(Target_N67124) -> (get({Target_N67124, '$class'})):append(Target_N67124, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N67131) -> (get({Target_N67131, '$class'})):append(Target_N67131, get(allbinary_java:static_key('SpecialItemData', 'END_TIME'))) end)((fun(Target_N67138) -> (get({Target_N67138, '$class'})):append(Target_N67138, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N67145) -> (get({Target_N67145, '$class'})):append(Target_N67145, get(allbinary_java:static_key('SpecialItemData', 'START_TIME'))) end)((fun(Target_N67152) -> (get({Target_N67152, '$class'})):append(Target_N67152, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N67159) -> (get({Target_N67159, '$class'})):append(Target_N67159, get({'EntryData':getInstance(), 'ENABLE'})) end)((fun(Target_N67166) -> (get({Target_N67166, '$class'})):append(Target_N67166, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N67173) -> (get({Target_N67173, '$class'})):append(Target_N67173, get({get({This, basicItemData}), 'NUMBER'})) end)((fun(Target_N67180) -> (get({Target_N67180, '$class'})):append(Target_N67180, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N67187) -> (get({Target_N67187, '$class'})):append(Target_N67187, get({get({This, basicItemData}), 'ID'})) end)((fun(Target_N67194) -> (get({Target_N67194, '$class'})):append(Target_N67194, get({get({This, sqlStrings}), 'START'})) end)((fun(Target_N67201) -> (get({Target_N67201, '$class'})):append(Target_N67201, get({This, tableName})) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'}))))))))))))))))))))))),
         (get({StringBuffer, '$class'})):toString(StringBuffer).
 
 createTable(This) ->

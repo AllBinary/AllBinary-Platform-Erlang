@@ -24,17 +24,19 @@
 % import org.allbinary.string.CommonSeps
 
 -module('BasicPaymentType').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.types').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, value}, undefined),
-    put({This, paymentGatewayInterfaceFactoryInterface}, undefined),
-    put({This, paymentGatewayDomNodeFactoryInterface}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, value, undefined),
+    allbinary_java:init_field(This, paymentGatewayInterfaceFactoryInterface, undefined),
+    allbinary_java:init_field(This, paymentGatewayDomNodeFactoryInterface, undefined),
     ok.
 
 
 new(PaymentMethod) when (is_list(PaymentMethod) orelse PaymentMethod =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PaymentMethod),
@@ -45,6 +47,7 @@ new(PaymentMethod) when (is_list(PaymentMethod) orelse PaymentMethod =:= undefin
         (get({This, '$class'})):init(This, PaymentMethod).
 
 new(PaymentMethod, PaymentGatewayInterfaceFactoryInterface, PaymentGatewayDomNodeFactoryInterface) when (is_list(PaymentMethod) orelse PaymentMethod =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PaymentMethod, PaymentGatewayInterfaceFactoryInterface, PaymentGatewayDomNodeFactoryInterface),
@@ -102,8 +105,8 @@ toVector(This) ->
 
 toHashMap(This) ->
         HashMap = (fun(Target_N67263) -> (get({Target_N67263, '$class'})):createHashMap(Target_N67263) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'})), get({This, name})),
-        (get({HashMap, '$class'})):put(HashMap, (get({get({'PaymentGatewayData', 'VALUE'}), '$class'})):toString(get({'PaymentGatewayData', 'VALUE'})), get({This, value})),
+        (get({HashMap, '$class'})):put(HashMap, (fun(Target_N67323) -> (get({Target_N67323, '$class'})):toString(Target_N67323) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))), get({This, name})),
+        (get({HashMap, '$class'})):put(HashMap, (fun(Target_N67381) -> (get({Target_N67381, '$class'})):toString(Target_N67381) end)(get(allbinary_java:static_key('PaymentGatewayData', 'VALUE'))), get({This, value})),
         HashMap.
 
 toString(This) ->

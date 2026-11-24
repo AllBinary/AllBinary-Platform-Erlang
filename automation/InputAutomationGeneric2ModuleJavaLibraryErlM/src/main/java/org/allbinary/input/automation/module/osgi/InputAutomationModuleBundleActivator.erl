@@ -26,18 +26,21 @@
 % import org.allbinary.string.CommonStrings
 
 -module('InputAutomationModuleBundleActivator').
+-allbinary_package('org.allbinary.input.automation.module.osgi').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements BundleActivator
+-allbinary_implements(['BundleActivator']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, inputAutomationModuleInterface}, undefined),
-    put({This, serviceFactory}, undefined),
+    allbinary_java:init_field(This, inputAutomationModuleInterface, undefined),
+    allbinary_java:init_field(This, serviceFactory, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -65,7 +68,7 @@ getInputAutomationConfigurationModuleChangeListener(This, Context) ->
             end,
             throw({'$return', InputAutomationConfigurationModuleChangeListener});
             false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["No ServiceReference: ", (get({'InputAutomationConfigurationModuleChangeListener', '$class'})):getName('InputAutomationConfigurationModuleChangeListener')]), This, "addModules"),
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["No ServiceReference: ", (get({'InputAutomationConfigurationModuleChangeListener', '$class'})):getName('InputAutomationConfigurationModuleChangeListener')]), This, "addModules"),
             throw({'$return', undefined})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

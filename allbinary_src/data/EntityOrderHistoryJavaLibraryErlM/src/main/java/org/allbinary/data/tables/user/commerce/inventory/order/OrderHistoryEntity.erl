@@ -52,10 +52,15 @@
 % import org.allbinary.logic.string.StringUtil
 % import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 % import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('OrderHistoryEntity').
+-allbinary_package('org.allbinary.data.tables.user.commerce.inventory.order').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements OrderHistoryEntityInterface
+-allbinary_super(['AbSqlBean']).
+-allbinary_implements(['OrderHistoryEntityInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbSqlBean', Function, Arguments).
@@ -67,6 +72,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -80,16 +86,16 @@ new() ->
 insert(This, UserName, Order) when (is_list(UserName) orelse UserName =:= undefined) ->
         Vector = 'BasicArrayListD':new(),
         try
-            PaymentInterface = (fun(Target_N67334) -> (get({Target_N67334, '$class'})):getDefault(Target_N67334, UserName) end)('PaymentEntity':new()),
-            BillingAddress = (fun(Target_N67399) -> (get({Target_N67399, '$class'})):getDefault(Target_N67399) end)('BillingAddressesEntity':new(UserName)),
-            ShippingAddress = (fun(Target_N67464) -> (get({Target_N67464, '$class'})):getDefault(Target_N67464) end)('ShippingAddressesEntity':new(UserName)),
+            PaymentInterface = (fun(Target_N67424) -> (get({Target_N67424, '$class'})):getDefault(Target_N67424, UserName) end)('PaymentEntity':new()),
+            BillingAddress = (fun(Target_N67489) -> (get({Target_N67489, '$class'})):getDefault(Target_N67489) end)('BillingAddressesEntity':new(UserName)),
+            ShippingAddress = (fun(Target_N67554) -> (get({Target_N67554, '$class'})):getDefault(Target_N67554) end)('ShippingAddressesEntity':new(UserName)),
             AbeClientInformation = 'ServiceClientInformationInterfaceFactory':getInstance(),
             StoreFrontInterface = 'StoreFrontFactory':getInstance((get({Order, '$class'})):getStoreName(Order)),
-            ShippingInterface = (fun(Target_N67648) -> (get({Target_N67648, '$class'})):getShippingInterface(Target_N67648, (get({Order, '$class'})):getShippingMethod(Order)) end)('ShippingMethods':new(AbeClientInformation, StoreFrontInterface)),
+            ShippingInterface = (fun(Target_N67738) -> (get({Target_N67738, '$class'})):getShippingInterface(Target_N67738, (get({Order, '$class'})):getShippingMethod(Order)) end)('ShippingMethods':new(AbeClientInformation, StoreFrontInterface)),
             ShippingCost = (get({ShippingInterface, '$class'})):getCost(ShippingInterface, Order),
             BasketInterface = (get({Order, '$class'})):getBasket(Order),
             SubTotal = (get({BasketInterface, '$class'})):getSubTotal(BasketInterface),
-            TaxRate = (fun(Target_N67901) -> (get({Target_N67901, '$class'})):getTaxRate(Target_N67901, ShippingAddress, StoreFrontInterface) end)((fun(Target_N67908) -> (get({Target_N67908, '$class'})):getInstance(Target_N67908, AbeClientInformation, StoreFrontInterface) end)('TaxFactory':getInstance())),
+            TaxRate = (fun(Target_N67991) -> (get({Target_N67991, '$class'})):getTaxRate(Target_N67991, ShippingAddress, StoreFrontInterface) end)((fun(Target_N67998) -> (get({Target_N67998, '$class'})):getInstance(Target_N67998, AbeClientInformation, StoreFrontInterface) end)('TaxFactory':getInstance())),
             Tax = 'Money':new(),
             Total = 'Money':new(),
             (get({Total, '$class'})):add(Total, (get({ShippingCost, '$class'})):toString(ShippingCost)),
@@ -98,26 +104,26 @@ insert(This, UserName, Order) when (is_list(UserName) orelse UserName =:= undefi
             (get({Tax, '$class'})):multiply(Tax, TaxRate),
             (get({Total, '$class'})):add(Total, (get({Tax, '$class'})):toString(Tax)),
             Empty = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-            (get({Vector, '$class'})):add(Vector, (fun(Target_N68344) -> (get({Target_N68344, '$class'})):getNext(Target_N68344) end)('OrderHistoryIdGenerator':new())),
+            (get({Vector, '$class'})):add(Vector, (fun(Target_N68434) -> (get({Target_N68434, '$class'})):getNext(Target_N68434) end)('OrderHistoryIdGenerator':new())),
             ZERO = get({'TableDataFactory':getInstance(), 'ZERO_STRING'}),
             (get({Vector, '$class'})):add(Vector, (get({Order, '$class'})):getId(Order)),
             (get({Vector, '$class'})):add(Vector, UserName),
             (get({Vector, '$class'})):add(Vector, (get({Order, '$class'})):getStoreName(Order)),
-            Calendar = 'Calendar':getInstance(),
-            Time = allbinary_java:to_string((fun(Target_N68605) -> (get({Target_N68605, '$class'})):toString(Target_N68605) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+            Calendar = 'JavaCalendar':getInstance(),
+            Time = allbinary_java:to_string((fun(Target_N68695) -> (get({Target_N68695, '$class'})):toString(Target_N68695) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
             (get({Vector, '$class'})):add(Vector, ZERO),
             (get({Vector, '$class'})):add(Vector, Time),
             (get({Vector, '$class'})):add(Vector, ZERO),
             (get({Vector, '$class'})):add(Vector, ZERO),
-            (get({Vector, '$class'})):add(Vector, get({'OrderHistoryData', 'PREPROCESSING'})),
+            (get({Vector, '$class'})):add(Vector, get(allbinary_java:static_key('OrderHistoryData', 'PREPROCESSING'))),
             (get({Vector, '$class'})):add(Vector, (get({Order, '$class'})):getPaymentMethod(Order)),
             case (PaymentInterface =/= undefined) of
                 true ->
                 (get({Vector, '$class'})):add(Vector, (get({PaymentInterface, '$class'})):getName(PaymentInterface)),
                 (get({Vector, '$class'})):add(Vector, (get({PaymentInterface, '$class'})):getType(PaymentInterface)),
                 (get({Vector, '$class'})):add(Vector, (get({PaymentInterface, '$class'})):getExpiration(PaymentInterface)),
-                Random = (fun(Target_N69178) -> (get({Target_N69178, '$class'})):nextInt(Target_N69178, get({'SuperCrypt', 'KEYMAX'})) end)('Random':new()),
-                (get({Vector, '$class'})):add(Vector, (fun(Target_N69249) -> (get({Target_N69249, '$class'})):encrypt(Target_N69249, (get({PaymentInterface, '$class'})):getNumber(PaymentInterface)) end)('SuperCrypt':new(Random))),
+                Random = (fun(Target_N69268) -> (get({Target_N69268, '$class'})):nextInt(Target_N69268, get(allbinary_java:static_key('SuperCrypt', 'KEYMAX'))) end)('JavaRandom':new()),
+                (get({Vector, '$class'})):add(Vector, (fun(Target_N69339) -> (get({Target_N69339, '$class'})):encrypt(Target_N69339, (get({PaymentInterface, '$class'})):getNumber(PaymentInterface)) end)('SuperCrypt':new(Random))),
                 (get({Vector, '$class'})):add(Vector, (get({Random, '$class'})):toString(Random));
                 false ->
                 (get({Vector, '$class'})):add(Vector, Empty),
@@ -169,80 +175,86 @@ insert(This, UserName, Order) when (is_list(UserName) orelse UserName =:= undefi
             (get({Vector, '$class'})):add(Vector, (get({Order, '$class'})):getStoreComments(Order)),
             (get({Vector, '$class'})):add(Vector, (get({Order, '$class'})):getStoreCancelComments(Order)),
             (get({This, '$class'})):insert(This, Vector),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N70776) -> (get({Target_N70776, '$class'})):contains(Target_N70776, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({'OrderHistoryEntity', 'INSERT'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N70906) -> (get({Target_N70906, '$class'})):contains(Target_N70906, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["Command Failed: ", Vector]), This, get({'OrderHistoryEntity', 'INSERT'}), E);
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat(["Command Failed: ", Vector]), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')), E);
                 false -> ok
             end
-        end.
+        end;
+insert(This, Argument1, Argument2) ->
+    'AbSqlBean':insert(This, Argument1, Argument2).
 
 insert(This, Values) ->
         try
             'AbSqlBean':insert(This, Values),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N71148) -> (get({Target_N71148, '$class'})):contains(Target_N71148, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({'OrderHistoryEntity', 'INSERT'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N71278) -> (get({Target_N71278, '$class'})):contains(Target_N71278, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({'OrderHistoryEntity', 'INSERT'}), E);
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')), E);
                 false -> ok
             end
         end.
 
 setStatus(This, OrderId, Status) when (is_list(OrderId) orelse OrderId =:= undefined), (is_list(Status) orelse Status =:= undefined) ->
         try
-            Calendar = 'Calendar':getInstance(),
-            Time = allbinary_java:to_string((fun(Target_N71901) -> (get({Target_N71901, '$class'})):toString(Target_N71901) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-            UpdateHashMap = (fun(Target_N71969) -> (get({Target_N71969, '$class'})):createHashMap(Target_N71969) end)('StdUtil':getInstance()),
-            (get({UpdateHashMap, '$class'})):put(UpdateHashMap, get({'OrderHistoryData', 'STATUS'}), Status),
-            case ((get({Status, '$class'})):compareTo(Status, get({'OrderHistoryData', 'CANCELLED'})) =:= 0) of
+            Calendar = 'JavaCalendar':getInstance(),
+            Time = allbinary_java:to_string((fun(Target_N71543) -> (get({Target_N71543, '$class'})):toString(Target_N71543) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+            UpdateHashMap = (fun(Target_N71611) -> (get({Target_N71611, '$class'})):createHashMap(Target_N71611) end)('StdUtil':getInstance()),
+            (get({UpdateHashMap, '$class'})):put(UpdateHashMap, get(allbinary_java:static_key('OrderHistoryData', 'STATUS')), Status),
+            case ((get({Status, '$class'})):compareTo(Status, get(allbinary_java:static_key('OrderHistoryData', 'CANCELLED'))) =:= 0) of
                 true ->
-                (get({UpdateHashMap, '$class'})):put(UpdateHashMap, get({'OrderHistoryData', 'CANCELDATE'}), Time);
+                (get({UpdateHashMap, '$class'})):put(UpdateHashMap, get(allbinary_java:static_key('OrderHistoryData', 'CANCELDATE')), Time);
                 false ->
-                case ((get({Status, '$class'})):compareTo(Status, get({'OrderHistoryData', 'SHIPPED'})) =:= 0) of
+                case ((get({Status, '$class'})):compareTo(Status, get(allbinary_java:static_key('OrderHistoryData', 'SHIPPED'))) =:= 0) of
                 true ->
-                (get({UpdateHashMap, '$class'})):put(UpdateHashMap, get({'OrderHistoryData', 'SHIPPEDDATE'}), Time);
+                (get({UpdateHashMap, '$class'})):put(UpdateHashMap, get(allbinary_java:static_key('OrderHistoryData', 'SHIPPEDDATE')), Time);
                 false -> ok
             end
             end,
-            'AbSqlBean':updateWhere(This, get({'OrderData', 'ID'}), OrderId, UpdateHashMap)
+            'AbSqlBean':updateWhere(This, get(allbinary_java:static_key('OrderData', 'ID')), OrderId, UpdateHashMap)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N71967) -> (get({Target_N71967, '$class'})):contains(Target_N71967, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "setStatus", E);
                 false -> ok
             end
-        end.
+        end;
+setStatus(This, Argument1, Argument2) ->
+    'AbSqlBean':setStatus(This, Argument1, Argument2).
 
 setPaymentMethod(This, OrderId, PaymentMethod) when (is_list(OrderId) orelse OrderId =:= undefined), (is_list(PaymentMethod) orelse PaymentMethod =:= undefined) ->
         try
-            Calendar = 'Calendar':getInstance(),
-            Time = allbinary_java:to_string((fun(Target_N72715) -> (get({Target_N72715, '$class'})):toString(Target_N72715) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-            UpdateHashMap = (fun(Target_N72783) -> (get({Target_N72783, '$class'})):createHashMap(Target_N72783) end)('StdUtil':getInstance()),
-            (get({UpdateHashMap, '$class'})):put(UpdateHashMap, get({'PaymentData', 'METHOD'}), PaymentMethod),
-            (get({UpdateHashMap, '$class'})):put(UpdateHashMap, get({'OrderHistoryData', 'TRANSDATE'}), Time),
-            'AbSqlBean':updateWhere(This, get({'OrderData', 'ID'}), OrderId, UpdateHashMap)
+            Calendar = 'JavaCalendar':getInstance(),
+            Time = allbinary_java:to_string((fun(Target_N72245) -> (get({Target_N72245, '$class'})):toString(Target_N72245) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+            UpdateHashMap = (fun(Target_N72313) -> (get({Target_N72313, '$class'})):createHashMap(Target_N72313) end)('StdUtil':getInstance()),
+            (get({UpdateHashMap, '$class'})):put(UpdateHashMap, get(allbinary_java:static_key('PaymentData', 'METHOD')), PaymentMethod),
+            (get({UpdateHashMap, '$class'})):put(UpdateHashMap, get(allbinary_java:static_key('OrderHistoryData', 'TRANSDATE')), Time),
+            'AbSqlBean':updateWhere(This, get(allbinary_java:static_key('OrderData', 'ID')), OrderId, UpdateHashMap)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N72512) -> (get({Target_N72512, '$class'})):contains(Target_N72512, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "setPaymentMethod", E);
                 false -> ok
             end
-        end.
+        end;
+setPaymentMethod(This, Argument1, Argument2) ->
+    'AbSqlBean':setPaymentMethod(This, Argument1, Argument2).
 
 % throws Exception
 getStoreOrders(This, StoreFrontInterface) ->
         OrderReviewVector = 'BasicArrayListD':new(),
-        WhereHashMap = (fun(Target_N73347) -> (get({Target_N73347, '$class'})):createHashMap(Target_N73347) end)('StdUtil':getInstance()),
+        WhereHashMap = (fun(Target_N72765) -> (get({Target_N72765, '$class'})):createHashMap(Target_N72765) end)('StdUtil':getInstance()),
         (get({WhereHashMap, '$class'})):put(WhereHashMap, get({'StoreFrontData':getInstance(), 'NAME'}), (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
         OrderHashMapVector = 'AbSqlBean':getRows(This, WhereHashMap),
         Size = (get({OrderHashMapVector, '$class'})):size(OrderHashMapVector),
@@ -256,8 +268,8 @@ getStoreOrders(This, StoreFrontInterface) ->
 % throws Exception
 getOrders(This, UserName) when (is_list(UserName) orelse UserName =:= undefined) ->
         OrderReviewVector = 'BasicArrayListD':new(),
-        WhereHashMap = (fun(Target_N73898) -> (get({Target_N73898, '$class'})):createHashMap(Target_N73898) end)('StdUtil':getInstance()),
-        (get({WhereHashMap, '$class'})):put(WhereHashMap, get({'UserData', 'USERNAME'}), UserName),
+        WhereHashMap = (fun(Target_N73316) -> (get({Target_N73316, '$class'})):createHashMap(Target_N73316) end)('StdUtil':getInstance()),
+        (get({WhereHashMap, '$class'})):put(WhereHashMap, get(allbinary_java:static_key('UserData', 'USERNAME')), UserName),
         OrderHashMapVector = 'AbSqlBean':getRows(This, WhereHashMap),
         Size = (get({OrderHashMapVector, '$class'})):size(OrderHashMapVector),
         lists:foreach(fun(Index) ->
@@ -265,39 +277,45 @@ getOrders(This, UserName) when (is_list(UserName) orelse UserName =:= undefined)
             OrderReview = 'OrderHistory':new('Basket':new(), OrderReviewHashMap),
             (get({OrderReviewVector, '$class'})):add(OrderReviewVector, OrderReview)
         end, lists:seq(0, Size - 1)),
-        OrderReviewVector.
+        OrderReviewVector;
+getOrders(This, Argument1) ->
+    'AbSqlBean':getOrders(This, Argument1).
 
 % throws Exception
 getOrders(This, Status, FromDate, ToDate) when (is_list(Status) orelse Status =:= undefined), (is_list(FromDate) orelse FromDate =:= undefined), (is_list(ToDate) orelse ToDate =:= undefined) ->
         OrderReviewVector = 'BasicArrayListD':new(),
-        WhereHashMap = (fun(Target_N74436) -> (get({Target_N74436, '$class'})):createHashMap(Target_N74436) end)('StdUtil':getInstance()),
-        (get({WhereHashMap, '$class'})):put(WhereHashMap, get({'OrderHistoryData', 'STATUS'}), Status),
-        OrderHashMapVector = 'AbSqlBean':getRowsWhereBetween(This, WhereHashMap, get({'OrderHistoryData', 'ORDERDATE'}), FromDate, ToDate),
+        WhereHashMap = (fun(Target_N73854) -> (get({Target_N73854, '$class'})):createHashMap(Target_N73854) end)('StdUtil':getInstance()),
+        (get({WhereHashMap, '$class'})):put(WhereHashMap, get(allbinary_java:static_key('OrderHistoryData', 'STATUS')), Status),
+        OrderHashMapVector = 'AbSqlBean':getRowsWhereBetween(This, WhereHashMap, get(allbinary_java:static_key('OrderHistoryData', 'ORDERDATE')), FromDate, ToDate),
         Size = (get({OrderHashMapVector, '$class'})):size(OrderHashMapVector),
         lists:foreach(fun(Index) ->
             OrderReviewHashMap = (get({OrderHashMapVector, '$class'})):get(OrderHashMapVector, Index),
             OrderReview = 'OrderHistory':new('Basket':new(), OrderReviewHashMap),
             (get({OrderReviewVector, '$class'})):add(OrderReviewVector, OrderReview)
         end, lists:seq(0, Size - 1)),
-        OrderReviewVector.
+        OrderReviewVector;
+getOrders(This, Argument1, Argument2, Argument3) ->
+    'AbSqlBean':getOrders(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 getOrders(This, FromDate, ToDate) when (is_list(FromDate) orelse FromDate =:= undefined), (is_list(ToDate) orelse ToDate =:= undefined) ->
         OrderReviewVector = 'BasicArrayListD':new(),
-        OrderHashMapVector = 'AbSqlBean':getRowsWhereBetween(This, get({'OrderHistoryData', 'ORDERDATE'}), FromDate, ToDate),
+        OrderHashMapVector = 'AbSqlBean':getRowsWhereBetween(This, get(allbinary_java:static_key('OrderHistoryData', 'ORDERDATE')), FromDate, ToDate),
         Size = (get({OrderHashMapVector, '$class'})):size(OrderHashMapVector),
         lists:foreach(fun(Index) ->
             OrderReviewHashMap = (get({OrderHashMapVector, '$class'})):get(OrderHashMapVector, Index),
             OrderReview = 'OrderHistory':new('Basket':new(), OrderReviewHashMap),
             (get({OrderReviewVector, '$class'})):add(OrderReviewVector, OrderReview)
         end, lists:seq(0, Size - 1)),
-        OrderReviewVector.
+        OrderReviewVector;
+getOrders(This, Argument1, Argument2) ->
+    'AbSqlBean':getOrders(This, Argument1, Argument2).
 
 % throws Exception
 getOrder(This, Id) when (is_list(Id) orelse Id =:= undefined) ->
         try
-        WhereHashMap = (fun(Target_N75482) -> (get({Target_N75482, '$class'})):createHashMap(Target_N75482) end)('StdUtil':getInstance()),
-        (get({WhereHashMap, '$class'})):put(WhereHashMap, get({'OrderData', 'ID'}), Id),
+        WhereHashMap = (fun(Target_N74900) -> (get({Target_N74900, '$class'})):createHashMap(Target_N74900) end)('StdUtil':getInstance()),
+        (get({WhereHashMap, '$class'})):put(WhereHashMap, get(allbinary_java:static_key('OrderData', 'ID')), Id),
         OrderReviewHashMap = 'AbSqlBean':getRow(This, WhereHashMap),
         case (OrderReviewHashMap =/= undefined) of
             true ->
@@ -306,7 +324,9 @@ getOrder(This, Id) when (is_list(Id) orelse Id =:= undefined) ->
             false ->
             throw({'$return', undefined})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getOrder(This, Argument1) ->
+    'AbSqlBean':getOrder(This, Argument1).
 
 createTableStatement(This) ->
         EntryData = 'EntryData':getInstance(),
@@ -316,77 +336,77 @@ createTableStatement(This) ->
         (get({StringBuffer, '$class'})):append(StringBuffer, " ("),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({EntryData, 'ID'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderData', 'ID'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('OrderData', 'ID'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'UserData', 'USERNAME'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('UserData', 'USERNAME'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'StoreFrontData':getInstance(), 'NAME'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'SHIPPEDDATE'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('OrderHistoryData', 'SHIPPEDDATE'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, " BIGINT(19) UNSIGNED ,"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'ORDERDATE'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('OrderHistoryData', 'ORDERDATE'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'TRANSDATE'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('OrderHistoryData', 'TRANSDATE'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, " BIGINT(19) UNSIGNED ,"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'CANCELDATE'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('OrderHistoryData', 'CANCELDATE'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, " BIGINT(19) UNSIGNED ,"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'STATUS'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('OrderHistoryData', 'STATUS'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'PaymentData', 'METHOD'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('PaymentData', 'METHOD'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'PaymentData', 'NAME'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('PaymentData', 'NAME'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, " VARCHAR(255) ,"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'PaymentData', 'TYPE'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('PaymentData', 'TYPE'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, " VARCHAR(255) ,"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'PaymentData', 'EXPIRATION'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('PaymentData', 'EXPIRATION'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, " VARCHAR(255) ,"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'PaymentData', 'NUMBER'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('PaymentData', 'NUMBER'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, " VARCHAR(255) ,"),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({EntryData, 'ENCRYPTION'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, " BIGINT(19) UNSIGNED ,"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'BillingAddressData', 'NAME'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('BillingAddressData', 'NAME'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'BillingAddressData', 'STREET'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('BillingAddressData', 'STREET'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'BillingAddressData', 'CITY'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('BillingAddressData', 'CITY'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'BillingAddressData', 'STATE'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('BillingAddressData', 'STATE'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'BillingAddressData', 'CODE'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('BillingAddressData', 'CODE'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'BillingAddressData', 'COUNTRY'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('BillingAddressData', 'COUNTRY'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingAddressData', 'NAME'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('ShippingAddressData', 'NAME'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingAddressData', 'STREET'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('ShippingAddressData', 'STREET'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingAddressData', 'CITY'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('ShippingAddressData', 'CITY'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingAddressData', 'STATE'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('ShippingAddressData', 'STATE'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingAddressData', 'CODE'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('ShippingAddressData', 'CODE'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingAddressData', 'COUNTRY'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('ShippingAddressData', 'COUNTRY'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingMethodData', 'NAME'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('ShippingMethodData', 'NAME'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'SUBTOTAL'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('OrderHistoryData', 'SUBTOTAL'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'SHIPPINGCOST'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('OrderHistoryData', 'SHIPPINGCOST'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'TAX'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('OrderHistoryData', 'TAX'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'TOTAL'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('OrderHistoryData', 'TOTAL'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({EntryData, 'SPECIAL'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, " VARCHAR(255) ,"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderData', 'CUSTOMERCOMMENT'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('OrderData', 'CUSTOMERCOMMENT'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderData', 'CUSTOMERCANCELCOMMENT'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('OrderData', 'CUSTOMERCANCELCOMMENT'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderData', 'STORECOMMENT'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('OrderData', 'STORECOMMENT'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderData', 'STORECANCELCOMMENT'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('OrderData', 'STORECANCELCOMMENT'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, "PRIMARY KEY("),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({EntryData, 'ID'})),

@@ -22,22 +22,25 @@
 % import org.allbinary.util.CircularIndexUtil
 
 -module('TweenedImageAnimation').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['IndexedAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('IndexedAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, image}, undefined),
-    put({This, dx}, 0),
-    put({This, dy}, 0),
-    put({This, totalFrames}, 0),
-    put({This, circularIndexUtil}, undefined),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
+    allbinary_java:init_field(This, image, undefined),
+    allbinary_java:init_field(This, dx, 0),
+    allbinary_java:init_field(This, dy, 0),
+    allbinary_java:init_field(This, totalFrames, 0),
+    allbinary_java:init_field(This, circularIndexUtil, undefined),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(Image, Dx, Dy, TotalFrames, AnimationBehavior) when is_integer(Dx), is_integer(Dy), is_integer(TotalFrames) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, Dx, Dy, TotalFrames, AnimationBehavior),
@@ -63,7 +66,9 @@ previousFrame(This) ->
         (get({get({This, circularIndexUtil}), '$class'})):previous(get({This, circularIndexUtil})).
 
 setFrame(This, Index) when is_integer(Index) ->
-        (get({get({This, circularIndexUtil}), '$class'})):setIndex(get({This, circularIndexUtil}), Index).
+        (get({get({This, circularIndexUtil}), '$class'})):setIndex(get({This, circularIndexUtil}), Index);
+setFrame(This, Argument1) ->
+    'IndexedAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
         (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})).
@@ -72,7 +77,9 @@ getSize(This) ->
         get({This, totalFrames}).
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
-        ok.
+        ok;
+setSequence(This, Argument1) ->
+    'IndexedAnimation':setSequence(This, Argument1).
 
 getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
@@ -81,7 +88,9 @@ paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         Frame = (get({This, '$class'})):getFrame(This),
         CurrentX = (get({This, dx}) * Frame),
         CurrentY = (get({This, dy}) * Frame),
-        (get({Graphics, '$class'})):drawImage(Graphics, get({This, image}), (X + CurrentX), (Y + CurrentY), get({This, anchor})).
+        (get({Graphics, '$class'})):drawImage(Graphics, get({This, image}), (X + CurrentX), (Y + CurrentY), get({This, anchor}));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'IndexedAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 close(This) ->

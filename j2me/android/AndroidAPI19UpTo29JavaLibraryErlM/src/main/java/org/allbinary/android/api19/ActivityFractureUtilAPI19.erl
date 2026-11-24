@@ -17,8 +17,9 @@
 % import org.allbinary.android.api5.ActivityFractureUtilAPI5
 
 -module('ActivityFractureUtilAPI19').
+-allbinary_package('org.allbinary.android.api19').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['ActivityFractureUtilAPI5']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ActivityFractureUtilAPI5', Function, Arguments).
@@ -31,6 +32,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,10 +44,10 @@ new() ->
 
 
 getInstance() ->
-        get({'ActivityFractureUtilAPI19', instance19}).
+        get(allbinary_java:static_key('ActivityFractureUtilAPI19', instance19)).
 
 setFullScreen(This, Activity) ->
         DecorView = (fun(Target_N65798) -> (get({Target_N65798, '$class'})):getDecorView(Target_N65798) end)((get({Activity, '$class'})):getWindow(Activity)),
-        Visibility = ((get({'View', 'SYSTEM_UI_FLAG_IMMERSIVE_STICKY'}) bor get({'View', 'SYSTEM_UI_FLAG_HIDE_NAVIGATION'})) bor get({'View', 'SYSTEM_UI_FLAG_FULLSCREEN'})),
+        Visibility = ((get(allbinary_java:static_key('View', 'SYSTEM_UI_FLAG_IMMERSIVE_STICKY')) bor get(allbinary_java:static_key('View', 'SYSTEM_UI_FLAG_HIDE_NAVIGATION'))) bor get(allbinary_java:static_key('View', 'SYSTEM_UI_FLAG_FULLSCREEN'))),
         (get({DecorView, '$class'})):setSystemUiVisibility(DecorView, Visibility).
 

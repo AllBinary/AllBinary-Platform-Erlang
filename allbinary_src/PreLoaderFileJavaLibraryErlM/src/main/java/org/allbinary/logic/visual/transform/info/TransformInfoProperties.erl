@@ -14,19 +14,21 @@
 % package org.allbinary.logic.visual.transform.info
 
 -module('TransformInfoProperties').
+-allbinary_package('org.allbinary.logic.visual.transform.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, label}, undefined),
-    put({This, description}, undefined),
-    put({This, objectFileName}, undefined),
-    put({This, objectConfigFileName}, undefined),
-    put({This, templateFileName}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, label, undefined),
+    allbinary_java:init_field(This, description, undefined),
+    allbinary_java:init_field(This, objectFileName, undefined),
+    allbinary_java:init_field(This, objectConfigFileName, undefined),
+    allbinary_java:init_field(This, templateFileName, undefined),
     ok.
 
 
 new(Name, Label, Description, ObjectFileName, ObjectConfigFileName, TemplateFileName) when (is_list(Name) orelse Name =:= undefined), (is_list(Label) orelse Label =:= undefined), (is_list(Description) orelse Description =:= undefined), (is_list(ObjectFileName) orelse ObjectFileName =:= undefined), (is_list(ObjectConfigFileName) orelse ObjectConfigFileName =:= undefined), (is_list(TemplateFileName) orelse TemplateFileName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Label, Description, ObjectFileName, ObjectConfigFileName, TemplateFileName),

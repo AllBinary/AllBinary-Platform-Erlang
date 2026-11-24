@@ -21,6 +21,7 @@
 % import org.w3c.dom.NodeList
 
 -module('CssPropertiesValidationFactory').
+-allbinary_package('org.allbinary.logic.visual.dhtml.style.css.property').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -28,6 +29,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -52,5 +54,23 @@ getInstance(NodeList) ->
         PropertiesVector
 % unreachable Java overload getInstance(HashMap hashMap) has the same guards as an earlier clause
 .
+
+% throws Exception
+getInstance__LNodeList_2(NodeList) ->
+        PropertiesVector = 'BasicArrayListD':new(),
+        lists:foreach(fun(Index) ->
+            Node = (get({NodeList, '$class'})):item(NodeList, Index),
+            case ((fun(Target_N65917) -> (get({Target_N65917, '$class'})):compareTo(Target_N65917, get({'CssPropertyData':getInstance(), 'NAME'})) end)((get({Node, '$class'})):getNodeName(Node)) =:= 0) of
+                true ->
+                CssPropertyValidationInterface = 'CssPropertyValidationFactory':getInstance(Node),
+                (get({PropertiesVector, '$class'})):add(PropertiesVector, CssPropertyValidationInterface);
+                false -> ok
+            end
+        end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)),
+        PropertiesVector.
+
+getInstance__LHashMap_2(HashMap) ->
+        Styles = 'BasicArrayListD':new(),
+        Styles.
 
 

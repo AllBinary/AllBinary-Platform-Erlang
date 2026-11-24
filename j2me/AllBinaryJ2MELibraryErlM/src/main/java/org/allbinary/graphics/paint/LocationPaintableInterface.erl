@@ -15,6 +15,7 @@
 % import javax.microedition.lcdui.Graphics
 
 -module('LocationPaintableInterface').
+-allbinary_package('org.allbinary.graphics.paint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

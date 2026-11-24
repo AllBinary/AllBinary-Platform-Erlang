@@ -16,8 +16,8 @@
 % import org.allbinary.graphics.displayable.MyCanvas
 
 -module('PostGameCommandFactory').
+-allbinary_package('org.allbinary').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PostGameCommandFactory':new()),
@@ -27,6 +27,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,7 +38,7 @@ new() ->
 
 
 getInstance() ->
-        get({'PostGameCommandFactory', instance}).
+        get(allbinary_java:static_key('PostGameCommandFactory', instance)).
 
 addCommands(This, Canvas) ->
         (fun(Target_N65761) -> (get({Target_N65761, '$class'})):addCommands(Target_N65761, Canvas) end)('MultiPlayerGameFeatureFactory':getInstance()).

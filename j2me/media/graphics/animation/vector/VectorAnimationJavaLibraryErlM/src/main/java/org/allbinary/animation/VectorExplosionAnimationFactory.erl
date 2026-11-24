@@ -16,17 +16,20 @@
 % import org.allbinary.graphics.color.BasicColorFactory
 
 -module('VectorExplosionAnimationFactory').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ProceduralAnimationInterfaceFactoryInterface
+-allbinary_implements(['ProceduralAnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
     put({This, vectorExplosionGenerator}, 'VectorExplosionGenerator':getInstance()),
     put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'WHITE'})),
-    put({This, animationBehaviorFactory}, undefined),
+    allbinary_java:init_field(This, animationBehaviorFactory, undefined),
     ok.
 
 
 new(BasicColor, AnimationBehaviorFactory) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasicColor, AnimationBehaviorFactory),

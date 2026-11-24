@@ -19,8 +19,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('AbFileSystem').
+-allbinary_package('org.allbinary.logic.io.file').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AbFileSystem':new()),
@@ -32,6 +32,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,7 +43,7 @@ new() ->
 
 
 getInstance() ->
-        get({'AbFileSystem', instance}).
+        get(allbinary_java:static_key('AbFileSystem', instance)).
 
 isDirectoryOrFile(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         false.
@@ -62,15 +63,17 @@ readAsString(This, FileName, Bytes) when (is_list(FileName) orelse FileName =:= 
 
 close(This, Closeable) ->
         try
+        try
             case (Closeable =/= undefined) of
                 true ->
                 InputStream = (Closeable),
                 (get({InputStream, '$class'})):close(InputStream);
                 false -> ok
             end,
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CLOSE'}), E),
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

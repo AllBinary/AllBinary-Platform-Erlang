@@ -25,8 +25,8 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('GameConfigurationCentral').
+-allbinary_package('org.allbinary.game.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -34,34 +34,35 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'SCALE'}, undefined),
-    put({This, 'ORIENTATION'}, undefined),
-    put({This, 'SENSOR_UPDATE_RATE'}, undefined),
-    put({This, 'VIBRATION'}, undefined),
-    put({This, 'CHALLENGE_LEVEL'}, undefined),
-    put({This, 'COLLIDE_DAMAGE'}, undefined),
-    put({This, 'DURABILITY_CHALLENGE_LEVEL'}, undefined),
-    put({This, 'SPEED_CHALLENGE_LEVEL'}, undefined),
-    put({This, 'ATTACK_CHALLENGE_LEVEL'}, undefined),
-    put({This, 'CONTROL_LEVEL'}, undefined),
-    put({This, 'PLAYER_INPUT_WAIT'}, undefined),
-    put({This, 'SPEED'}, undefined),
-    put({This, 'SOUND_VOLUME'}, undefined),
-    put({This, 'MAX_GAME_OBJECTS'}, undefined),
-    put({This, 'MAX_LAYERS'}, undefined),
+    allbinary_java:init_field(This, 'SCALE', undefined),
+    allbinary_java:init_field(This, 'ORIENTATION', undefined),
+    allbinary_java:init_field(This, 'SENSOR_UPDATE_RATE', undefined),
+    allbinary_java:init_field(This, 'VIBRATION', undefined),
+    allbinary_java:init_field(This, 'CHALLENGE_LEVEL', undefined),
+    allbinary_java:init_field(This, 'COLLIDE_DAMAGE', undefined),
+    allbinary_java:init_field(This, 'DURABILITY_CHALLENGE_LEVEL', undefined),
+    allbinary_java:init_field(This, 'SPEED_CHALLENGE_LEVEL', undefined),
+    allbinary_java:init_field(This, 'ATTACK_CHALLENGE_LEVEL', undefined),
+    allbinary_java:init_field(This, 'CONTROL_LEVEL', undefined),
+    allbinary_java:init_field(This, 'PLAYER_INPUT_WAIT', undefined),
+    allbinary_java:init_field(This, 'SPEED', undefined),
+    allbinary_java:init_field(This, 'SOUND_VOLUME', undefined),
+    allbinary_java:init_field(This, 'MAX_GAME_OBJECTS', undefined),
+    allbinary_java:init_field(This, 'MAX_LAYERS', undefined),
     put({This, gameControlFidelity}, 36),
     ok.
 
 
 getInstance() ->
-        case (get({'GameConfigurationCentral', 'SINGLETON'}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('GameConfigurationCentral', 'SINGLETON')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'GameConfigurationCentral', 'SINGLETON'}, 'GameConfigurationCentral':new());
+            put(allbinary_java:static_key('GameConfigurationCentral', 'SINGLETON'), 'GameConfigurationCentral':new());
             false -> ok
         end,
-        get({'GameConfigurationCentral', 'SINGLETON'}).
+        get(allbinary_java:static_key('GameConfigurationCentral', 'SINGLETON')).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

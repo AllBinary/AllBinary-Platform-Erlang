@@ -16,9 +16,10 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
 
 -module('PathFindingNodeCostInfoFactoryBase').
+-allbinary_package('org.allbinary.media.graphics.geography.pathfinding').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements PathFindingNodeCostInfoFactoryBaseInterface
+-allbinary_implements(['PathFindingNodeCostInfoFactoryBaseInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE'}, 'PathFindingNodeCostInfoFactoryBase':new()),
@@ -28,6 +29,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

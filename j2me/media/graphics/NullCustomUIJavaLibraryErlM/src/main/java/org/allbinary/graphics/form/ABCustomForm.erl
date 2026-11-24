@@ -8,7 +8,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ABCustomForm').
+-allbinary_package('org.allbinary.graphics.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CustomScreen']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CustomScreen', Function, Arguments).
@@ -20,6 +22,7 @@ init_fields(This) ->
 
 
 new(Title, Items, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined), (is_tuple(Items) orelse Items =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Title, Items, BackgroundBasicColor, ForegroundBasicColor),
@@ -37,7 +40,9 @@ size(This) ->
         0.
 
 setSelectedIndex(This, Index) when is_integer(Index) ->
-        ok.
+        ok;
+setSelectedIndex(This, Argument1) ->
+    'CustomScreen':setSelectedIndex(This, Argument1).
 
 getSelectedIndex(This) ->
         0.
@@ -46,19 +51,27 @@ deleteAll(This) ->
         ok.
 
 delete(This, ItemNum) when is_integer(ItemNum) ->
-        ok.
+        ok;
+delete(This, Argument1) ->
+    'CustomScreen':delete(This, Argument1).
 
 append(This, Item) ->
         (-1).
 
 insert(This, ItemNum, Item) when is_integer(ItemNum) ->
-        ok.
+        ok;
+insert(This, Argument1, Argument2) ->
+    'CustomScreen':insert(This, Argument1, Argument2).
 
 set(This, ItemNum, Item) when is_integer(ItemNum) ->
-        ok.
+        ok;
+set(This, Argument1, Argument2) ->
+    'CustomScreen':set(This, Argument1, Argument2).
 
 get(This, ItemNum) when is_integer(ItemNum) ->
-        'ABCustomItem':getNullInstance().
+        'ABCustomItem':getNullInstance();
+get(This, Argument1) ->
+    'CustomScreen':get(This, Argument1).
 
 getWidth(This) ->
         erlang:error({'RuntimeException'}).

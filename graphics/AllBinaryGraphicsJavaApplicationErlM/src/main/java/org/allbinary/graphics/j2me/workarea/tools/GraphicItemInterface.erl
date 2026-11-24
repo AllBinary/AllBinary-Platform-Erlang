@@ -12,14 +12,18 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.j2me.workarea.tools
-% import java.awt
+% import java.awt.Color
+% import java.awt.Graphics
 % import javax.swing.tree.MutableTreeNode
 % import org.allbinary.graphics.GPoint
 % import org.allbinary.graphics.j2me.workarea.canvas.CanvasDom
 % import org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension
 % import org.w3c.dom.Node
+% import java.awt.event.KeyEvent
+% import java.awt.event.MouseEvent
 
 -module('GraphicItemInterface').
+-allbinary_package('org.allbinary.graphics.j2me.workarea.tools').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

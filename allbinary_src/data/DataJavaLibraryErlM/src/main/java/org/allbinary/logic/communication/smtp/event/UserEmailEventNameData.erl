@@ -17,8 +17,8 @@
 % import org.allbinary.logic.StdUtil
 
 -module('UserEmailEventNameData').
+-allbinary_package('org.allbinary.logic.communication.smtp.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, userNameEvenNameHashMap}, (fun(Target_N65702) -> (get({Target_N65702, '$class'})):createHashMap(Target_N65702) end)('StdUtil':getInstance())),
@@ -40,22 +40,23 @@ static_init() ->
     put({?MODULE, 'PRODUCTISOLD'}, 'UserEmailEventNameData':new("Product Is Old")),
     put({?MODULE, 'PRODUCTISONSALE'}, 'UserEmailEventNameData':new("Product Is On Sale")),
     put({?MODULE, 'PRODUCTSALEISOVER'}, 'UserEmailEventNameData':new("Product Sale Is Over")),
-    put({?MODULE, 'ORDERPREPROCESSING'}, 'UserEmailEventNameData':new(get({'OrderHistoryData', 'PREPROCESSING'}))),
-    put({?MODULE, 'ORDERPROCESSING'}, 'UserEmailEventNameData':new(get({'OrderHistoryData', 'PROCESSING'}))),
-    put({?MODULE, 'ORDERCANCELLED'}, 'UserEmailEventNameData':new(get({'OrderHistoryData', 'CANCELLED'}))),
-    put({?MODULE, 'ORDERPARTIALLYSHIPPED'}, 'UserEmailEventNameData':new(get({'OrderHistoryData', 'PARTIALLYSHIPPED'}))),
-    put({?MODULE, 'ORDERSHIPPED'}, 'UserEmailEventNameData':new(get({'OrderHistoryData', 'SHIPPED'}))),
+    put({?MODULE, 'ORDERPREPROCESSING'}, 'UserEmailEventNameData':new(get(allbinary_java:static_key('OrderHistoryData', 'PREPROCESSING')))),
+    put({?MODULE, 'ORDERPROCESSING'}, 'UserEmailEventNameData':new(get(allbinary_java:static_key('OrderHistoryData', 'PROCESSING')))),
+    put({?MODULE, 'ORDERCANCELLED'}, 'UserEmailEventNameData':new(get(allbinary_java:static_key('OrderHistoryData', 'CANCELLED')))),
+    put({?MODULE, 'ORDERPARTIALLYSHIPPED'}, 'UserEmailEventNameData':new(get(allbinary_java:static_key('OrderHistoryData', 'PARTIALLYSHIPPED')))),
+    put({?MODULE, 'ORDERSHIPPED'}, 'UserEmailEventNameData':new(get(allbinary_java:static_key('OrderHistoryData', 'SHIPPED')))),
     put({?MODULE, 'QUOTEREQUEST'}, 'UserEmailEventNameData':new("Quote Request")),
     put({?MODULE, 'NEWPASSWORD'}, 'UserEmailEventNameData':new("New Password")),
     ok.
 
 init_fields(This) ->
-    put({This, eventNameId}, 0),
-    put({This, eventHandlerName}, undefined),
+    allbinary_java:init_field(This, eventNameId, 0),
+    allbinary_java:init_field(This, eventHandlerName, undefined),
     ok.
 
 
 new(EventHandlerName) when (is_list(EventHandlerName) orelse EventHandlerName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, EventHandlerName),
@@ -65,19 +66,19 @@ new(EventHandlerName) when (is_list(EventHandlerName) orelse EventHandlerName =:
     init_fields(This),
         put({This, eventHandlerName}, EventHandlerName),
         (get({This, '$class'})):initNextId(This),
-        (get({get({'UserEmailEventNameData', userNameEvenNameHashMap}), '$class'})):put(get({'UserEmailEventNameData', userNameEvenNameHashMap}), get({This, eventHandlerName}), This).
+        (fun(Target_N65885) -> (get({Target_N65885, '$class'})):put(Target_N65885, get({This, eventHandlerName}), This) end)(get(allbinary_java:static_key('UserEmailEventNameData', userNameEvenNameHashMap))).
 
 initNextId(This) ->
-        put({This, eventNameId}, get({'UserEmailEventNameData', nextId})),
-        put({'UserEmailEventNameData', nextId}, get({'UserEmailEventNameData', nextId}) + 1).
+        put({This, eventNameId}, get(allbinary_java:static_key('UserEmailEventNameData', nextId))),
+        put(allbinary_java:static_key('UserEmailEventNameData', nextId), get(allbinary_java:static_key('UserEmailEventNameData', nextId)) + 1).
 
 isEvent(This, UserEmailEventNameString) when (is_list(UserEmailEventNameString) orelse UserEmailEventNameString =:= undefined) ->
-        (get({get({'UserEmailEventNameData', userNameEvenNameHashMap}), '$class'})):containsKey(get({'UserEmailEventNameData', userNameEvenNameHashMap}), UserEmailEventNameString).
+        (fun(Target_N67514) -> (get({Target_N67514, '$class'})):containsKey(Target_N67514, UserEmailEventNameString) end)(get(allbinary_java:static_key('UserEmailEventNameData', userNameEvenNameHashMap))).
 
 % throws Exception
 getInstance(UserEmailEventNameString) when (is_list(UserEmailEventNameString) orelse UserEmailEventNameString =:= undefined) ->
         try
-        UserEmailEventNameData = (get({get({'UserEmailEventNameData', userNameEvenNameHashMap}), '$class'})):get(get({'UserEmailEventNameData', userNameEvenNameHashMap}), UserEmailEventNameString),
+        UserEmailEventNameData = (fun(Target_N67610) -> (get({Target_N67610, '$class'})):get(Target_N67610, UserEmailEventNameString) end)(get(allbinary_java:static_key('UserEmailEventNameData', userNameEvenNameHashMap))),
         case (UserEmailEventNameData =:= undefined) of
             true ->
             erlang:error({'Exception'});

@@ -14,14 +14,16 @@
 % package org.allbinary.business.user.commerce.money.payment.types
 
 -module('TransactionType').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.types').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, name}, undefined),
+    allbinary_java:init_field(This, name, undefined),
     ok.
 
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
@@ -32,12 +34,14 @@ new(Name) when (is_list(Name) orelse Name =:= undefined) ->
         put({This, name}, Name).
 
 isEqual(This, TransactionType) ->
+        try
         case ((fun(Target_N65715) -> (get({Target_N65715, '$class'})):compareTo(Target_N65715, (get({TransactionType, '$class'})):toString(TransactionType)) end)((get({This, '$class'})):toString(This)) =:= 0) of
             true ->
-            true;
+            throw({'$return', true});
             false ->
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toString(This) ->
         get({This, name}).

@@ -15,8 +15,8 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('Orientation').
+-allbinary_package('org.allbinary.logic.math').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NONE'}, 'Orientation':new(0, 0, 0)),
@@ -31,12 +31,13 @@ init_fields(This) ->
 
 
 getInstance(Yaw, Pitch, Roll) when is_integer(Yaw), is_integer(Pitch), is_integer(Roll) ->
-        (get({get({get({'Orientation', 'SINGLETON'}), yaw}), '$class'})):setint(get({get({'Orientation', 'SINGLETON'}), yaw}), Yaw),
-        (get({get({get({'Orientation', 'SINGLETON'}), pitch}), '$class'})):setint(get({get({'Orientation', 'SINGLETON'}), pitch}), Pitch),
-        (get({get({get({'Orientation', 'SINGLETON'}), roll}), '$class'})):setint(get({get({'Orientation', 'SINGLETON'}), roll}), Roll),
-        get({'Orientation', 'SINGLETON'}).
+        (fun(Target_N65893) -> (get({Target_N65893, '$class'})):setint(Target_N65893, Yaw) end)(get({get(allbinary_java:static_key('Orientation', 'SINGLETON')), yaw})),
+        (fun(Target_N65940) -> (get({Target_N65940, '$class'})):setint(Target_N65940, Pitch) end)(get({get(allbinary_java:static_key('Orientation', 'SINGLETON')), pitch})),
+        (fun(Target_N65987) -> (get({Target_N65987, '$class'})):setint(Target_N65987, Roll) end)(get({get(allbinary_java:static_key('Orientation', 'SINGLETON')), roll})),
+        get(allbinary_java:static_key('Orientation', 'SINGLETON')).
 
 new(Yaw, Pitch, Roll) when is_integer(Yaw), is_integer(Pitch), is_integer(Roll) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Yaw, Pitch, Roll),

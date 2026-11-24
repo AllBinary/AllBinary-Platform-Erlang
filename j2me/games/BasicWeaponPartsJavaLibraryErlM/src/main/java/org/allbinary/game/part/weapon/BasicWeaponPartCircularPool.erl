@@ -18,18 +18,19 @@
 % import org.allbinary.layer.AllBinaryLayer
 
 -module('BasicWeaponPartCircularPool').
+-allbinary_package('org.allbinary.game.part.weapon').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NULL_BASIC_WEAPON_PART_CIRCULAR_POOL'}, 'BasicWeaponPartCircularPool':new()),
     ok.
 
 init_fields(This) ->
-    put({This, basicWeaponPart}, get({'BasicWeaponPart', 'NULL_BASIC_WEAPON_PART'})),
+    put({This, basicWeaponPart}, get(allbinary_java:static_key('BasicWeaponPart', 'NULL_BASIC_WEAPON_PART'))),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

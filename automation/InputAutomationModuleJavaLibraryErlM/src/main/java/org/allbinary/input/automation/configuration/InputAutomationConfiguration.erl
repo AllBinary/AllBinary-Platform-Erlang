@@ -32,8 +32,8 @@
 % import org.w3c.dom.Document
 
 -module('InputAutomationConfiguration').
+-allbinary_package('org.allbinary.input.automation.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'FILENAME'}, "InputAutomationConfig.xml"),
@@ -41,12 +41,13 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, installed}, false),
-    put({This, inputAutomationModuleConfigurationList}, undefined),
+    allbinary_java:init_field(This, installed, false),
+    allbinary_java:init_field(This, inputAutomationModuleConfigurationList, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -57,14 +58,14 @@ new() ->
         ok.
 
 getFile() ->
-        'File':new(get({'InputAutomationConfiguration', 'FILENAME'})).
+        'JavaFile':new(get(allbinary_java:static_key('InputAutomationConfiguration', 'FILENAME'))).
 
 isInstalled(This) ->
         get({This, installed}).
 
 setInstalled(This, Installed) when is_boolean(Installed) ->
         put({This, installed}, Installed),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Installed: ", Installed]), This, "setIntalled").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Installed: ", Installed]), This, "setIntalled").
 
 getInputAutomationModuleConfigurationList(This) ->
         get({This, inputAutomationModuleConfigurationList}).
@@ -72,11 +73,11 @@ getInputAutomationModuleConfigurationList(This) ->
 % throws Exception
 save(This) ->
         Document = 'DomDocumentHelper':create(),
-        File = 'File':new(get({'InputAutomationConfiguration', 'FILENAME'})),
-        (fun(Target_N66779) -> (get({Target_N66779, '$class'})):copy(Target_N66779, 'AbPath':new((get({File, '$class'})):getAbsolutePath(File), get({'StringUtil':getInstance(), 'EMPTY_STRING'})), 'AbPath':new(lists:concat([(get({File, '$class'})):getAbsolutePath(File), ".bak.xml"]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))) end)('FileUtil':getInstance()),
+        File = 'JavaFile':new(get(allbinary_java:static_key('InputAutomationConfiguration', 'FILENAME'))),
+        (fun(Target_N66779) -> (get({Target_N66779, '$class'})):copy(Target_N66779, 'AbPath':new((get({File, '$class'})):getAbsolutePath(File), get({'StringUtil':getInstance(), 'EMPTY_STRING'})), 'AbPath':new(allbinary_java:string_concat([(get({File, '$class'})):getAbsolutePath(File), ".bak.xml"]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))) end)('FileUtil':getInstance()),
         JaxbContext = 'JAXBContext':newInstance('InputAutomationConfiguration'),
         Marshaller = (get({JaxbContext, '$class'})):createMarshaller(JaxbContext),
-        (get({Marshaller, '$class'})):setProperty(Marshaller, get({'Marshaller', 'JAXB_FORMATTED_OUTPUT'}), true),
+        (get({Marshaller, '$class'})):setProperty(Marshaller, get(allbinary_java:static_key('Marshaller', 'JAXB_FORMATTED_OUTPUT')), true),
         (get({Marshaller, '$class'})):marshal(Marshaller, This, Document),
         'DomDocumentFileHelper':save('FileWrapperUtil':wrapFile(File), Document).
 

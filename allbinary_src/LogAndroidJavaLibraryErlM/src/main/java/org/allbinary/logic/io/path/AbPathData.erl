@@ -17,8 +17,8 @@
 % import org.allbinary.string.CommonSeps
 
 -module('AbPathData').
+-allbinary_package('org.allbinary.logic.io.path').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AbPathData':new()),
@@ -32,9 +32,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'AbPathData', instance}).
+        get(allbinary_java:static_key('AbPathData', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -46,8 +47,8 @@ new() ->
 
 getExtensionIndex(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
         try
-        IndexOfFileExtensionDelmiter = (get({FilePath, '$class'})):lastIndexOf(FilePath, get({This, 'EXTENSION_SEP'})),
-        IndexOfLatDelimiter = (get({FilePath, '$class'})):lastIndexOf(FilePath, get({This, 'SEPARATORCHAR'})),
+        IndexOfFileExtensionDelmiter = allbinary_java:last_index_of(FilePath, get({This, 'EXTENSION_SEP'})),
+        IndexOfLatDelimiter = allbinary_java:last_index_of(FilePath, get({This, 'SEPARATORCHAR'})),
         case (IndexOfFileExtensionDelmiter < 0) of
             true ->
             throw({'$return', (-1)});
@@ -83,10 +84,10 @@ getExtension(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefin
 
 getNameFromPath(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
-        put({local, endIndex}, (get({Path, '$class'})):lastIndexOf(Path, get({This, 'SEPARATORCHAR'}))),
+        put({local, endIndex}, allbinary_java:last_index_of(Path, get({This, 'SEPARATORCHAR'}))),
         case (get({local, endIndex}) < 0) of
             true ->
-            put({local, endIndex}, (get({Path, '$class'})):lastIndexOf(Path, get({'FilePathData':getInstance(), 'SEPARATORCHAR'})));
+            put({local, endIndex}, allbinary_java:last_index_of(Path, get({'FilePathData':getInstance(), 'SEPARATORCHAR'})));
             false -> ok
         end,
         case (get({local, endIndex}) < 0) of
@@ -106,10 +107,10 @@ getNameFromPath(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
 
 removeNameFromPath(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
-        put({local, endIndex}, (get({Path, '$class'})):lastIndexOf(Path, get({This, 'SEPARATORCHAR'}))),
+        put({local, endIndex}, allbinary_java:last_index_of(Path, get({This, 'SEPARATORCHAR'}))),
         case (get({local, endIndex}) < 0) of
             true ->
-            put({local, endIndex}, (get({Path, '$class'})):lastIndexOf(Path, get({'FilePathData':getInstance(), 'SEPARATORCHAR'})));
+            put({local, endIndex}, allbinary_java:last_index_of(Path, get({'FilePathData':getInstance(), 'SEPARATORCHAR'})));
             false -> ok
         end,
         case (get({local, endIndex}) < 0) of

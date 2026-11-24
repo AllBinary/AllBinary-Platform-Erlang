@@ -20,6 +20,7 @@
 % import org.allbinary.util.ABHashtable
 
 -module('LicenseRegistrationUtil').
+-allbinary_package('org.allbinary.logic.system.security.licensing.registration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -27,6 +28,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,7 +41,7 @@ new() ->
 process(AbeClientInformation, RegistrationId) when (is_list(RegistrationId) orelse RegistrationId =:= undefined) ->
         try
             CommonStrings = 'CommonStrings':getInstance(),
-            'PreLogUtil':put(lists:concat([get({'CommonLabels':getInstance(), 'START_LABEL'}), "License Registration"]), "LicenseRegistrationUtil", get({CommonStrings, 'PROCESS'})),
+            'PreLogUtil':put(allbinary_java:string_concat([get({'CommonLabels':getInstance(), 'START_LABEL'}), "License Registration"]), "LicenseRegistrationUtil", get({CommonStrings, 'PROCESS'})),
             RegistrationConfiguration = 'RegistrationConfiguration':getInstance(),
             (get({RegistrationConfiguration, '$class'})):setRegistrationCode(RegistrationConfiguration, RegistrationId),
             (get({RegistrationConfiguration, '$class'})):write(RegistrationConfiguration),

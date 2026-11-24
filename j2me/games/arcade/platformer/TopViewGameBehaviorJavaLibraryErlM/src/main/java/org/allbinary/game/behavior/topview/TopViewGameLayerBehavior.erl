@@ -17,13 +17,15 @@
 % import org.allbinary.game.physics.velocity.VelocityProperties
 
 -module('TopViewGameLayerBehavior').
+-allbinary_package('org.allbinary.game.behavior.topview').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GameLayerBehavior']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GameLayerBehavior', Function, Arguments).
 
 init_fields(This) ->
-    put({This, maxGravityActionIndex}, 0),
+    allbinary_java:init_field(This, maxGravityActionIndex, 0),
     put({This, isJumpAction}, true),
     put({This, isJumpOver}, false),
     put({This, isFallingWithoutJumpAttempt}, false),
@@ -32,6 +34,7 @@ init_fields(This) ->
 
 
 new(MaxGravityActionIndex) when is_integer(MaxGravityActionIndex) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MaxGravityActionIndex),
@@ -80,7 +83,9 @@ up(This, VelocityProperties, Acceleration, JumpBehavior, AccelerationMultiplier)
             (get({JumpBehavior, '$class'})):process(JumpBehavior),
             put({This, isJumpAction}, false);
             false -> ok
-        end.
+        end;
+up(This, Argument1, Argument2, Argument3, Argument4) ->
+    'GameLayerBehavior':up(This, Argument1, Argument2, Argument3, Argument4).
 
 inputFrames(This, VelocityProperties) ->
         case ((get({This, gravityActionIndex}) > 0) andalso ((fun(Target_N66721) -> (get({Target_N66721, '$class'})):getUnscaled(Target_N66721) end)((get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)) > 0)) of

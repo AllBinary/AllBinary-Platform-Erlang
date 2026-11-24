@@ -21,22 +21,22 @@
 % import org.allbinary.util.ABHashtable
 
 -module('GameInfo').
+-allbinary_package('org.allbinary.game').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
-    put({?MODULE, 'NONE'}, 'GameInfo':new(get({'GameTypeFactory':getInstance(), 'NONE'}), get({'GameMode', 'NONE'}), get({'PlayerTypesFactory':getInstance(), 'PLAYER_TYPE_ONE'}), (-1), (-1))),
+    put({?MODULE, 'NONE'}, 'GameInfo':new(get({'GameTypeFactory':getInstance(), 'NONE'}), get(allbinary_java:static_key('GameMode', 'NONE')), get({'PlayerTypesFactory':getInstance(), 'PLAYER_TYPE_ONE'}), (-1), (-1))),
     put({?MODULE, 'LEVEL_NAME'}, "LEVEL"),
     ok.
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, gameInfoData}, 'GameInfoData':getInstance()),
-    put({This, gameType}, undefined),
-    put({This, gameMode}, undefined),
-    put({This, playerType}, undefined),
-    put({This, highestLevel}, 0),
-    put({This, currentLevel}, 0),
+    allbinary_java:init_field(This, gameType, undefined),
+    allbinary_java:init_field(This, gameMode, undefined),
+    allbinary_java:init_field(This, playerType, undefined),
+    allbinary_java:init_field(This, highestLevel, 0),
+    allbinary_java:init_field(This, currentLevel, 0),
     put({This, 'NEW_LEVEL'}, "New Level: "),
     put({This, 'SET_CURRENT_LEVEL'}, "setCurrentLevel"),
     put({This, 'NEXT_GAME_LEVEL'}, "nextGameLevel"),
@@ -44,6 +44,7 @@ init_fields(This) ->
 
 
 new(GameType, GameMode, PlayerType, HighestLevel, CurrentLevel) when is_integer(HighestLevel), is_integer(CurrentLevel) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameType, GameMode, PlayerType, HighestLevel, CurrentLevel),

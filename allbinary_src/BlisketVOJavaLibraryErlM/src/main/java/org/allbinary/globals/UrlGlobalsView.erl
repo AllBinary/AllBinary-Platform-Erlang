@@ -20,14 +20,17 @@
 % import org.w3c.dom.Node
 
 -module('UrlGlobalsView').
+-allbinary_package('org.allbinary.globals').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,7 +43,7 @@ new() ->
 % throws Exception
 toXmlNode(This, Document) ->
         HashMap = (fun(Target_N65791) -> (get({Target_N65791, '$class'})):createHashMap(Target_N65791) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'UrlGlobalsData', 'WEBAPPPATH'}), (get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):getWebappPath(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}))),
-        Node = 'ModDomHelper':createNameValueNodes(Document, get({'UrlGlobalsData', 'NAME'}), HashMap),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('UrlGlobalsData', 'WEBAPPPATH')), (fun(Target_N65867) -> (get({Target_N65867, '$class'})):getWebappPath(Target_N65867) end)(get(allbinary_java:static_key('UrlGlobalsView', 'URLGLOBALS')))),
+        Node = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('UrlGlobalsData', 'NAME')), HashMap),
         Node.
 

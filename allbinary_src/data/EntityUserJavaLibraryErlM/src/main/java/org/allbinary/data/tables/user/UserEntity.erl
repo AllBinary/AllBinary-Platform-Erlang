@@ -33,10 +33,15 @@
 % import org.allbinary.logic.control.crypt.SuperCrypt
 % import org.allbinary.logic.string.StringMaker
 % import org.allbinary.string.CommonSeps
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('UserEntity').
+-allbinary_package('org.allbinary.data.tables.user').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UserEntityInterface
+-allbinary_super(['AbSqlBean']).
+-allbinary_implements(['UserEntityInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbSqlBean', Function, Arguments).
@@ -55,6 +60,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -68,15 +74,15 @@ new() ->
 insert(This, Values) ->
         try
             'AbSqlBean':insert(This, Values),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66845) -> (get({Target_N66845, '$class'})):contains(Target_N66845, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({'UserEntity', 'INSERT'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66975) -> (get({Target_N66975, '$class'})):contains(Target_N66975, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({'UserEntity', 'INSERT'}), E);
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')), E);
                 false -> ok
             end
         end.
@@ -87,10 +93,10 @@ getAdministrators(This) ->
 
 % throws Exception
 getStoreManagers(This, StoreFrontInterface) ->
-        KeysAndValues = (fun(Target_N67393) -> (get({Target_N67393, '$class'})):createHashMap(Target_N67393) end)('StdUtil':getInstance()),
+        KeysAndValues = (fun(Target_N67259) -> (get({Target_N67259, '$class'})):createHashMap(Target_N67259) end)('StdUtil':getInstance()),
         UsersVector = 'BasicArrayListD':new(),
-        (get({KeysAndValues, '$class'})):put(KeysAndValues, (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'})), (fun(Target_N67516) -> (get({Target_N67516, '$class'})):toString(Target_N67516) end)(get({'UserRoleFactory':getInstance(), 'STOREMANAGER'}))),
-        (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'UserData', 'PERMISSIONS'}), (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
+        (get({KeysAndValues, '$class'})):put(KeysAndValues, (fun(Target_N67358) -> (get({Target_N67358, '$class'})):toString(Target_N67358) end)(get(allbinary_java:static_key('UserRoleData', 'NAME'))), (fun(Target_N67382) -> (get({Target_N67382, '$class'})):toString(Target_N67382) end)(get({'UserRoleFactory':getInstance(), 'STOREMANAGER'}))),
+        (get({KeysAndValues, '$class'})):put(KeysAndValues, get(allbinary_java:static_key('UserData', 'PERMISSIONS')), (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
         UsersHashMapVector = 'AbSqlBean':getRows(This, KeysAndValues),
         Size = (get({UsersHashMapVector, '$class'})):size(UsersHashMapVector),
         lists:foreach(fun(I) ->
@@ -109,9 +115,9 @@ getCustomers(This) ->
 
 % throws Exception
 getUsersWithRole(This, UserRole) ->
-        KeysAndValues = (fun(Target_N68067) -> (get({Target_N68067, '$class'})):createHashMap(Target_N68067) end)('StdUtil':getInstance()),
+        KeysAndValues = (fun(Target_N67933) -> (get({Target_N67933, '$class'})):createHashMap(Target_N67933) end)('StdUtil':getInstance()),
         UsersVector = 'BasicArrayListD':new(),
-        (get({KeysAndValues, '$class'})):put(KeysAndValues, (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'})), (get({UserRole, '$class'})):toString(UserRole)),
+        (get({KeysAndValues, '$class'})):put(KeysAndValues, (fun(Target_N68032) -> (get({Target_N68032, '$class'})):toString(Target_N68032) end)(get(allbinary_java:static_key('UserRoleData', 'NAME'))), (get({UserRole, '$class'})):toString(UserRole)),
         UsersHashMapVector = 'AbSqlBean':getRows(This, KeysAndValues),
         Size = (get({UsersHashMapVector, '$class'})):size(UsersHashMapVector),
         lists:foreach(fun(Index) ->
@@ -126,7 +132,7 @@ getUsersWithRole(This, UserRole) ->
 
 % throws Exception
 getUsers(This, StoreFrontInterface) ->
-        KeysAndValues = (fun(Target_N68594) -> (get({Target_N68594, '$class'})):createHashMap(Target_N68594) end)('StdUtil':getInstance()),
+        KeysAndValues = (fun(Target_N68460) -> (get({Target_N68460, '$class'})):createHashMap(Target_N68460) end)('StdUtil':getInstance()),
         UsersVector = 'BasicArrayListD':new(),
         (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'StoreFrontData':getInstance(), 'NAME'}), (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
         UsersHashMapVector = 'AbSqlBean':getRows(This, KeysAndValues),
@@ -144,8 +150,8 @@ getUsers(This, StoreFrontInterface) ->
 % throws Exception
 getUser(This, UserName) when (is_list(UserName) orelse UserName =:= undefined) ->
         try
-        Row = (fun(Target_N69121) -> (get({Target_N69121, '$class'})):createHashMap(Target_N69121) end)('StdUtil':getInstance()),
-        (get({Row, '$class'})):put(Row, get({'UserData', 'USERNAME'}), UserName),
+        Row = (fun(Target_N68987) -> (get({Target_N68987, '$class'})):createHashMap(Target_N68987) end)('StdUtil':getInstance()),
+        (get({Row, '$class'})):put(Row, get(allbinary_java:static_key('UserData', 'USERNAME')), UserName),
         UserHashMap = 'AbSqlBean':getRow(This, Row),
         case (UserHashMap =/= undefined) of
             true ->
@@ -153,44 +159,48 @@ getUser(This, UserName) when (is_list(UserName) orelse UserName =:= undefined) -
             false ->
             throw({'$return', undefined})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getUser(This, Argument1) ->
+    'AbSqlBean':getUser(This, Argument1).
 
 deleteWhere(This, Key, Value) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
         try
             'AbSqlBean':deleteWhere(This, Key, Value),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N69301) -> (get({Target_N69301, '$class'})):contains(Target_N69301, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, "deleteWhere");
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N69427) -> (get({Target_N69427, '$class'})):contains(Target_N69427, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "deleteWhere", E);
                 false -> ok
             end
-        end.
+        end;
+deleteWhere(This, Argument1, Argument2) ->
+    'AbSqlBean':deleteWhere(This, Argument1, Argument2).
 
 login(This, UserName, Password) when (is_list(UserName) orelse UserName =:= undefined), (is_list(Password) orelse Password =:= undefined) ->
         try
         try
             put({local, isUserNameAndPasswordCorrect}, 0),
-            Result = 'AbSqlBean':getField(This, get({'UserData', 'USERNAME'}), UserName, get({'UserData', 'PASSWORD'})),
-            Encryption = 'AbSqlBean':getField(This, get({'UserData', 'USERNAME'}), UserName, get({'EntryData':getInstance(), 'ENCRYPTION'})),
+            Result = 'AbSqlBean':getField(This, get(allbinary_java:static_key('UserData', 'USERNAME')), UserName, get(allbinary_java:static_key('UserData', 'PASSWORD'))),
+            Encryption = 'AbSqlBean':getField(This, get(allbinary_java:static_key('UserData', 'USERNAME')), UserName, get({'EntryData':getInstance(), 'ENCRYPTION'})),
             case ((Encryption =/= undefined) andalso ((get({Encryption, '$class'})):compareTo(Encryption, get({get({This, stringUtil}), 'EMPTY_STRING'})) =/= 0)) of
                 true ->
-                put({local, isUserNameAndPasswordCorrect}, (get({Result, '$class'})):compareTo(Result, (fun(Target_N70556) -> (get({Target_N70556, '$class'})):encrypt(Target_N70556, Password) end)('SuperCrypt':new((get({Encryption, '$class'})):intValue(Encryption)))));
+                put({local, isUserNameAndPasswordCorrect}, (get({Result, '$class'})):compareTo(Result, (fun(Target_N70086) -> (get({Target_N70086, '$class'})):encrypt(Target_N70086, Password) end)('SuperCrypt':new((get({Encryption, '$class'})):intValue(Encryption)))));
                 false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+                case (fun(Target_N69914) -> (get({Target_N69914, '$class'})):contains(Target_N69914, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat(["Command Success but login failed for user: ", UserName]), " because user did not exist"]), This, "login");
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat(["Command Success but login failed for user: ", UserName]), " because user did not exist"]), This, "login");
                     false -> ok
                 end,
-                throw({'$return', get({get({'UserEntity', 'GLOBALS2'}), 'LOGINFAILED'})})
+                throw({'$return', get(allbinary_java:static_key('GLOBALS2', 'LOGINFAILED'))})
             end,
             case (get({local, isUserNameAndPasswordCorrect}) =:= 0) of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+                case (fun(Target_N70647) -> (get({Target_N70647, '$class'})):contains(Target_N70647, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     put({local, stringBuffer}, 'StringMaker':new()),
                     (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'COMMAND_SUCCESS_FOR_USER'})),
@@ -202,35 +212,39 @@ login(This, UserName, Password) when (is_list(UserName) orelse UserName =:= unde
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, "login");
                     false -> ok
                 end,
-                throw({'$return', get({get({'UserEntity', 'GLOBALS2'}), 'LOGINSUCCESS'})});
+                throw({'$return', get(allbinary_java:static_key('GLOBALS2', 'LOGINSUCCESS'))});
                 false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+                case (fun(Target_N70184) -> (get({Target_N70184, '$class'})):contains(Target_N70184, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     put({local, stringBuffer}, 'StringMaker':new()),
                     (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'COMMAND_SUCCESS_BUT_LOGIN_FAILED'})),
                     (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), UserName),
                     (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'INVALID_PASSWORD_LABEL'})),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (fun(Target_N70980) -> (get({Target_N70980, '$class'})):encrypt(Target_N70980, Password) end)('SuperCrypt':new((get({Encryption, '$class'})):intValue(Encryption)))),
+                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (fun(Target_N70398) -> (get({Target_N70398, '$class'})):encrypt(Target_N70398, Password) end)('SuperCrypt':new((get({Encryption, '$class'})):intValue(Encryption)))),
                     (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'NOT_EQUAL'})),
                     (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), Result),
                     (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'END_QUOTES'})),
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, "login");
                     false -> ok
                 end,
-                throw({'$return', get({get({'UserEntity', 'GLOBALS2'}), 'LOGINFAILED'})})
+                throw({'$return', get(allbinary_java:static_key('GLOBALS2', 'LOGINFAILED'))})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N71027) -> (get({Target_N71027, '$class'})):contains(Target_N71027, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "login", E);
                 false -> ok
             end,
-            "Error"
+            throw({'$return', "Error"})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+login(This, Argument1, Argument2) ->
+    'AbSqlBean':login(This, Argument1, Argument2).
 
 update(This, UserName, UpdatedValues) when (is_list(UserName) orelse UserName =:= undefined) ->
-        'AbSqlBean':updateWhere(This, get({'UserData', 'USERNAME'}), UserName, UpdatedValues).
+        'AbSqlBean':updateWhere(This, get(allbinary_java:static_key('UserData', 'USERNAME')), UserName, UpdatedValues);
+update(This, Argument1, Argument2) ->
+    'AbSqlBean':update(This, Argument1, Argument2).
 
 dropTables(This) ->
         'AbSqlBean':dropTable(This).
@@ -238,7 +252,7 @@ dropTables(This) ->
 createTableStatement(This) ->
         EntryData = 'EntryData':getInstance(),
         StringBuffer = 'StringMaker':new(),
-        (fun(Target_N72313) -> (get({Target_N72313, '$class'})):append(Target_N72313, get({get({This, sqlStrings}), 'END'})) end)((fun(Target_N72320) -> (get({Target_N72320, '$class'})):append(Target_N72320, get({'UserData', 'USERNAME'})) end)((fun(Target_N72327) -> (get({Target_N72327, '$class'})):append(Target_N72327, get({get({This, sqlStrings}), 'PRIMARY_KEY'})) end)((fun(Target_N72334) -> (get({Target_N72334, '$class'})):append(Target_N72334, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N72341) -> (get({Target_N72341, '$class'})):append(Target_N72341, get({EntryData, 'LASTMODIFIED'})) end)((fun(Target_N72348) -> (get({Target_N72348, '$class'})):append(Target_N72348, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N72355) -> (get({Target_N72355, '$class'})):append(Target_N72355, get({EntryData, 'TIMECREATED'})) end)((fun(Target_N72362) -> (get({Target_N72362, '$class'})):append(Target_N72362, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72369) -> (get({Target_N72369, '$class'})):append(Target_N72369, get({EntryData, 'ENABLE'})) end)((fun(Target_N72376) -> (get({Target_N72376, '$class'})):append(Target_N72376, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N72383) -> (get({Target_N72383, '$class'})):append(Target_N72383, get({'UserData', 'PASSWORD'})) end)((fun(Target_N72390) -> (get({Target_N72390, '$class'})):append(Target_N72390, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72397) -> (get({Target_N72397, '$class'})):append(Target_N72397, get({'UserData', 'SECRET'})) end)((fun(Target_N72404) -> (get({Target_N72404, '$class'})):append(Target_N72404, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N72411) -> (get({Target_N72411, '$class'})):append(Target_N72411, get({EntryData, 'ENCRYPTION'})) end)((fun(Target_N72418) -> (get({Target_N72418, '$class'})):append(Target_N72418, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72425) -> (get({Target_N72425, '$class'})):append(Target_N72425, get({'UserData', 'PERMISSIONS'})) end)((fun(Target_N72432) -> (get({Target_N72432, '$class'})):append(Target_N72432, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})) end)((fun(Target_N72439) -> (get({Target_N72439, '$class'})):append(Target_N72439, get({'UserData', 'CONFIGURATION'})) end)((fun(Target_N72446) -> (get({Target_N72446, '$class'})):append(Target_N72446, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N72453) -> (get({Target_N72453, '$class'})):append(Target_N72453, (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'}))) end)((fun(Target_N72460) -> (get({Target_N72460, '$class'})):append(Target_N72460, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72467) -> (get({Target_N72467, '$class'})):append(Target_N72467, get({'UserData', 'FAX'})) end)((fun(Target_N72474) -> (get({Target_N72474, '$class'})):append(Target_N72474, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72481) -> (get({Target_N72481, '$class'})):append(Target_N72481, get({'UserData', 'ELECTRONICDEVICE'})) end)((fun(Target_N72488) -> (get({Target_N72488, '$class'})):append(Target_N72488, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72495) -> (get({Target_N72495, '$class'})):append(Target_N72495, get({'UserData', 'OTHERCONTACT'})) end)((fun(Target_N72502) -> (get({Target_N72502, '$class'})):append(Target_N72502, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72509) -> (get({Target_N72509, '$class'})):append(Target_N72509, get({'UserData', 'WORKPHONE'})) end)((fun(Target_N72516) -> (get({Target_N72516, '$class'})):append(Target_N72516, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72523) -> (get({Target_N72523, '$class'})):append(Target_N72523, get({'UserData', 'CELLPHONE'})) end)((fun(Target_N72530) -> (get({Target_N72530, '$class'})):append(Target_N72530, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72537) -> (get({Target_N72537, '$class'})):append(Target_N72537, get({'UserData', 'HOMEPHONE'})) end)((fun(Target_N72544) -> (get({Target_N72544, '$class'})):append(Target_N72544, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72551) -> (get({Target_N72551, '$class'})):append(Target_N72551, get({'UserData', 'SECONDARYEMAIL'})) end)((fun(Target_N72558) -> (get({Target_N72558, '$class'})):append(Target_N72558, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N72565) -> (get({Target_N72565, '$class'})):append(Target_N72565, get({'UserData', 'MAINEMAIL'})) end)((fun(Target_N72572) -> (get({Target_N72572, '$class'})):append(Target_N72572, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72579) -> (get({Target_N72579, '$class'})):append(Target_N72579, get({'UserData', 'POSITIONATCOMPANY'})) end)((fun(Target_N72586) -> (get({Target_N72586, '$class'})):append(Target_N72586, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72593) -> (get({Target_N72593, '$class'})):append(Target_N72593, get({'UserData', 'COMPANY'})) end)((fun(Target_N72600) -> (get({Target_N72600, '$class'})):append(Target_N72600, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72607) -> (get({Target_N72607, '$class'})):append(Target_N72607, get({'UserData', 'SUFFIXNAME'})) end)((fun(Target_N72614) -> (get({Target_N72614, '$class'})):append(Target_N72614, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72621) -> (get({Target_N72621, '$class'})):append(Target_N72621, get({'UserData', 'MIDDLENAME'})) end)((fun(Target_N72628) -> (get({Target_N72628, '$class'})):append(Target_N72628, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72635) -> (get({Target_N72635, '$class'})):append(Target_N72635, get({'UserData', 'LASTNAME'})) end)((fun(Target_N72642) -> (get({Target_N72642, '$class'})):append(Target_N72642, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72649) -> (get({Target_N72649, '$class'})):append(Target_N72649, get({'UserData', 'FIRSTNAME'})) end)((fun(Target_N72656) -> (get({Target_N72656, '$class'})):append(Target_N72656, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72663) -> (get({Target_N72663, '$class'})):append(Target_N72663, get({'UserData', 'PREFIXNAME'})) end)((fun(Target_N72670) -> (get({Target_N72670, '$class'})):append(Target_N72670, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N72677) -> (get({Target_N72677, '$class'})):append(Target_N72677, get({'UserData', 'USERNAME'})) end)((fun(Target_N72684) -> (get({Target_N72684, '$class'})):append(Target_N72684, get({get({This, sqlStrings}), 'START'})) end)((fun(Target_N72691) -> (get({Target_N72691, '$class'})):append(Target_N72691, get({This, tableName})) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'}))))))))))))))))))))))))))))))))))))))))))))))))))))))))),
+        (fun(Target_N71507) -> (get({Target_N71507, '$class'})):append(Target_N71507, get({get({This, sqlStrings}), 'END'})) end)((fun(Target_N71514) -> (get({Target_N71514, '$class'})):append(Target_N71514, get(allbinary_java:static_key('UserData', 'USERNAME'))) end)((fun(Target_N71521) -> (get({Target_N71521, '$class'})):append(Target_N71521, get({get({This, sqlStrings}), 'PRIMARY_KEY'})) end)((fun(Target_N71528) -> (get({Target_N71528, '$class'})):append(Target_N71528, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N71535) -> (get({Target_N71535, '$class'})):append(Target_N71535, get({EntryData, 'LASTMODIFIED'})) end)((fun(Target_N71542) -> (get({Target_N71542, '$class'})):append(Target_N71542, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N71549) -> (get({Target_N71549, '$class'})):append(Target_N71549, get({EntryData, 'TIMECREATED'})) end)((fun(Target_N71556) -> (get({Target_N71556, '$class'})):append(Target_N71556, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71563) -> (get({Target_N71563, '$class'})):append(Target_N71563, get({EntryData, 'ENABLE'})) end)((fun(Target_N71570) -> (get({Target_N71570, '$class'})):append(Target_N71570, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N71577) -> (get({Target_N71577, '$class'})):append(Target_N71577, get(allbinary_java:static_key('UserData', 'PASSWORD'))) end)((fun(Target_N71584) -> (get({Target_N71584, '$class'})):append(Target_N71584, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71591) -> (get({Target_N71591, '$class'})):append(Target_N71591, get(allbinary_java:static_key('UserData', 'SECRET'))) end)((fun(Target_N71598) -> (get({Target_N71598, '$class'})):append(Target_N71598, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N71605) -> (get({Target_N71605, '$class'})):append(Target_N71605, get({EntryData, 'ENCRYPTION'})) end)((fun(Target_N71612) -> (get({Target_N71612, '$class'})):append(Target_N71612, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71619) -> (get({Target_N71619, '$class'})):append(Target_N71619, get(allbinary_java:static_key('UserData', 'PERMISSIONS'))) end)((fun(Target_N71626) -> (get({Target_N71626, '$class'})):append(Target_N71626, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})) end)((fun(Target_N71633) -> (get({Target_N71633, '$class'})):append(Target_N71633, get(allbinary_java:static_key('UserData', 'CONFIGURATION'))) end)((fun(Target_N71640) -> (get({Target_N71640, '$class'})):append(Target_N71640, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N71647) -> (get({Target_N71647, '$class'})):append(Target_N71647, (fun(Target_N72655) -> (get({Target_N72655, '$class'})):toString(Target_N72655) end)(get(allbinary_java:static_key('UserRoleData', 'NAME')))) end)((fun(Target_N71654) -> (get({Target_N71654, '$class'})):append(Target_N71654, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71661) -> (get({Target_N71661, '$class'})):append(Target_N71661, get(allbinary_java:static_key('UserData', 'FAX'))) end)((fun(Target_N71668) -> (get({Target_N71668, '$class'})):append(Target_N71668, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71675) -> (get({Target_N71675, '$class'})):append(Target_N71675, get(allbinary_java:static_key('UserData', 'ELECTRONICDEVICE'))) end)((fun(Target_N71682) -> (get({Target_N71682, '$class'})):append(Target_N71682, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71689) -> (get({Target_N71689, '$class'})):append(Target_N71689, get(allbinary_java:static_key('UserData', 'OTHERCONTACT'))) end)((fun(Target_N71696) -> (get({Target_N71696, '$class'})):append(Target_N71696, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71703) -> (get({Target_N71703, '$class'})):append(Target_N71703, get(allbinary_java:static_key('UserData', 'WORKPHONE'))) end)((fun(Target_N71710) -> (get({Target_N71710, '$class'})):append(Target_N71710, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71717) -> (get({Target_N71717, '$class'})):append(Target_N71717, get(allbinary_java:static_key('UserData', 'CELLPHONE'))) end)((fun(Target_N71724) -> (get({Target_N71724, '$class'})):append(Target_N71724, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71731) -> (get({Target_N71731, '$class'})):append(Target_N71731, get(allbinary_java:static_key('UserData', 'HOMEPHONE'))) end)((fun(Target_N71738) -> (get({Target_N71738, '$class'})):append(Target_N71738, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71745) -> (get({Target_N71745, '$class'})):append(Target_N71745, get(allbinary_java:static_key('UserData', 'SECONDARYEMAIL'))) end)((fun(Target_N71752) -> (get({Target_N71752, '$class'})):append(Target_N71752, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N71759) -> (get({Target_N71759, '$class'})):append(Target_N71759, get(allbinary_java:static_key('UserData', 'MAINEMAIL'))) end)((fun(Target_N71766) -> (get({Target_N71766, '$class'})):append(Target_N71766, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71773) -> (get({Target_N71773, '$class'})):append(Target_N71773, get(allbinary_java:static_key('UserData', 'POSITIONATCOMPANY'))) end)((fun(Target_N71780) -> (get({Target_N71780, '$class'})):append(Target_N71780, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71787) -> (get({Target_N71787, '$class'})):append(Target_N71787, get(allbinary_java:static_key('UserData', 'COMPANY'))) end)((fun(Target_N71794) -> (get({Target_N71794, '$class'})):append(Target_N71794, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71801) -> (get({Target_N71801, '$class'})):append(Target_N71801, get(allbinary_java:static_key('UserData', 'SUFFIXNAME'))) end)((fun(Target_N71808) -> (get({Target_N71808, '$class'})):append(Target_N71808, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71815) -> (get({Target_N71815, '$class'})):append(Target_N71815, get(allbinary_java:static_key('UserData', 'MIDDLENAME'))) end)((fun(Target_N71822) -> (get({Target_N71822, '$class'})):append(Target_N71822, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71829) -> (get({Target_N71829, '$class'})):append(Target_N71829, get(allbinary_java:static_key('UserData', 'LASTNAME'))) end)((fun(Target_N71836) -> (get({Target_N71836, '$class'})):append(Target_N71836, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71843) -> (get({Target_N71843, '$class'})):append(Target_N71843, get(allbinary_java:static_key('UserData', 'FIRSTNAME'))) end)((fun(Target_N71850) -> (get({Target_N71850, '$class'})):append(Target_N71850, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N71857) -> (get({Target_N71857, '$class'})):append(Target_N71857, get(allbinary_java:static_key('UserData', 'PREFIXNAME'))) end)((fun(Target_N71864) -> (get({Target_N71864, '$class'})):append(Target_N71864, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N71871) -> (get({Target_N71871, '$class'})):append(Target_N71871, get(allbinary_java:static_key('UserData', 'USERNAME'))) end)((fun(Target_N71878) -> (get({Target_N71878, '$class'})):append(Target_N71878, get({get({This, sqlStrings}), 'START'})) end)((fun(Target_N71885) -> (get({Target_N71885, '$class'})):append(Target_N71885, get({This, tableName})) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'}))))))))))))))))))))))))))))))))))))))))))))))))))))))))),
         (get({StringBuffer, '$class'})):toString(StringBuffer).
 
 createTable(This) ->

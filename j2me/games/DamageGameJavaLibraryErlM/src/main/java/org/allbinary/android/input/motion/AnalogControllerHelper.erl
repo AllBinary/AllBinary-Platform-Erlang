@@ -16,10 +16,11 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('AnalogControllerHelper').
+-allbinary_package('org.allbinary.android.input.motion').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, reduceTimeFactor}, 0),
+    allbinary_java:init_field(This, reduceTimeFactor, 0),
     put({This, 'SCALE_VALUE'}, get({'AnalogControllerConfigurationFactory':getInstance(), 'SCALE_VALUE'})),
     put({This, rightTimeElapsedHelper}, 'TimeDelayHelper':new(0)),
     put({This, leftTimeElapsedHelper}, 'TimeDelayHelper':new(0)),
@@ -29,6 +30,7 @@ init_fields(This) ->
 
 
 new(ReduceTimeFactor) when is_integer(ReduceTimeFactor) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ReduceTimeFactor),

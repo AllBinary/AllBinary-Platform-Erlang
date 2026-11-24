@@ -15,8 +15,8 @@
 % import org.allbinary.string.CommonLabels
 
 -module('UnitWaypointStrings').
+-allbinary_package('org.allbinary.game.layer.unit').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'UnitWaypointStrings':new()),
@@ -36,7 +36,7 @@ init_fields(This) ->
     put({This, 'ALL_VISITED'}, "All Visited"),
     put({This, 'ALREADY_THERE_SHORT'}, "Again?"),
     put({This, 'ALREADY_THERE'}, "Already There"),
-    put({This, 'NEXT_PATH_NODE'}, lists:concat([get({'CommonLabels':getInstance(), 'NEXT'}), " Path Node"])),
+    put({This, 'NEXT_PATH_NODE'}, allbinary_java:string_concat([get({'CommonLabels':getInstance(), 'NEXT'}), " Path Node"])),
     put({This, '_ALL_VISITED_SHORT'}, " Arrived"),
     put({This, '_ALREADY_THERE_SHORT'}, " Again?"),
     put({This, 'VISITED_MOST_OF_THE_PATH'}, " visited most of the path"),
@@ -44,6 +44,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -54,5 +55,5 @@ new() ->
 
 
 getInstance() ->
-        get({'UnitWaypointStrings', instance}).
+        get(allbinary_java:static_key('UnitWaypointStrings', instance)).
 

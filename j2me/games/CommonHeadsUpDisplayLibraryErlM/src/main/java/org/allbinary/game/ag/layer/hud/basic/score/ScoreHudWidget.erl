@@ -19,7 +19,9 @@
 % import org.allbinary.graphics.color.BasicColorFactory
 
 -module('ScoreHudWidget').
+-allbinary_package('org.allbinary.game.ag.layer.hud.basic.score').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['NumberStringHud']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('NumberStringHud', Function, Arguments).
@@ -30,9 +32,12 @@ init_fields(This) ->
 
 % throws Exception
 getInstance(Maxscore, Location, Direction) when is_integer(Maxscore), is_integer(Location), is_integer(Direction) ->
-        'ScoreHudWidget':new(Maxscore, Location, Direction, 2, get({'BasicColorFactory':getInstance(), 'GREY'})).
+        'ScoreHudWidget':new(Maxscore, Location, Direction, 2, get({'BasicColorFactory':getInstance(), 'GREY'}));
+getInstance(Argument1, Argument2, Argument3) ->
+    'NumberStringHud':getInstance(Argument1, Argument2, Argument3).
 
 new(Maxscore, Location, Direction, BufferZone, BasicColor) when is_integer(Maxscore), is_integer(Location), is_integer(Direction), is_integer(BufferZone) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Maxscore, Location, Direction, BufferZone, BasicColor),

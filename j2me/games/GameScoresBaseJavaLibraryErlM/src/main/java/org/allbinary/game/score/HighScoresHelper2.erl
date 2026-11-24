@@ -15,7 +15,9 @@
 % import org.allbinary.util.CircularIndexUtil
 
 -module('HighScoresHelper2').
+-allbinary_package('org.allbinary.game.score').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['HighScoresHelperBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HighScoresHelperBase', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,7 +48,9 @@ getSelectedHighScores(This) ->
 setHighScoresArray(This, HighScoresArrayP) when (is_tuple(HighScoresArrayP) orelse HighScoresArrayP =:= undefined) ->
         'HighScoresHelperBase':setHighScoresArray(This, HighScoresArrayP),
         (get({get({This, circularIndexUtil}), '$class'})):setSize(get({This, circularIndexUtil}), array:size(get({This, highScoresArrayP}))),
-        (get({This, '$class'})):selectHighScores(This).
+        (get({This, '$class'})):selectHighScores(This);
+setHighScoresArray(This, Argument1) ->
+    'HighScoresHelperBase':setHighScoresArray(This, Argument1).
 
 selectHighScores(This) ->
         try

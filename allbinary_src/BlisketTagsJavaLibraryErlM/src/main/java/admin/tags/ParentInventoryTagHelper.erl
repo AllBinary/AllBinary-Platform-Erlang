@@ -14,10 +14,11 @@
 % package admin.tags
 % import javax.servlet.jsp.tagext.Tag
 % import org.allbinary.logic.string.StringMaker
+% import tags.HelperTag
 
 -module('ParentInventoryTagHelper').
+-allbinary_package('admin.tags').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ParentInventoryTagHelper':new()),
@@ -27,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,7 +39,7 @@ new() ->
 
 
 getInstance() ->
-        get({'ParentInventoryTagHelper', instance}).
+        get(allbinary_java:static_key('ParentInventoryTagHelper', instance)).
 
 % throws Exception
 isValid(This, TagClass, ParentTag) ->
@@ -45,7 +47,7 @@ isValid(This, TagClass, ParentTag) ->
             true ->
             erlang:error({'Exception', "Must have parent tag."});
             false ->
-            case (not (allbinary_java:instance_of(ParentTag, 'HelperTag'))) of
+            case (not allbinary_java:instance_of(ParentTag, 'HelperTag')) of
             true ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, "Must have at least a "),

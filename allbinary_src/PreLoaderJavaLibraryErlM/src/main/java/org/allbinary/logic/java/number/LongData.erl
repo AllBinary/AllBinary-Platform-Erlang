@@ -14,11 +14,11 @@
 % package org.allbinary.logic.java.number
 
 -module('LongData').
+-allbinary_package('org.allbinary.logic.java.number').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
-    put({?MODULE, 'MAX_LONG_LENGTH'}, string:length((get({get({'Long', 'MAX_VALUE'}), '$class'})):toString(get({'Long', 'MAX_VALUE'})))),
+    put({?MODULE, 'MAX_LONG_LENGTH'}, string:length((fun(Target_N65611) -> (get({Target_N65611, '$class'})):toString(Target_N65611) end)('Long':'MAX_VALUE'()))),
     ok.
 
 init_fields(This) ->
@@ -26,6 +26,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

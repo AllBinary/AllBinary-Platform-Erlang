@@ -13,10 +13,18 @@
 % Generated Code Do Not Modify
 % package org.allbinary.opengles
 % import com.jogamp.opengl.glu.GLU
+% import com.jogamp.opengl.GL
+% import com.jogamp.opengl.GL2
+% import java.nio.Buffer
+% import java.nio.FloatBuffer
+% import java.nio.IntBuffer
+% import javax.microedition.khronos.opengles.GL10
 
 -module('JOGL10').
+-allbinary_package('org.allbinary.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements GL10
+-allbinary_implements(['GL10']).
 
 init_fields(This) ->
     put({This, 'RED'}, "red: "),
@@ -30,14 +38,15 @@ init_fields(This) ->
     put({This, 'LIGHT'}, "light: "),
     put({This, 'FACE'}, "face: "),
     put({This, 'TARGET'}, "target: "),
-    put({This, gl10}, undefined),
-    put({This, glu}, undefined),
-    put({This, 'GL_LINE'}, 0),
-    put({This, 'GL_QUAD_STRIP'}, 0),
+    allbinary_java:init_field(This, gl10, undefined),
+    allbinary_java:init_field(This, glu, undefined),
+    allbinary_java:init_field(This, 'GL_LINE', 0),
+    allbinary_java:init_field(This, 'GL_QUAD_STRIP', 0),
     ok.
 
 
 new(Gl, Gl2) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Gl, Gl2),
@@ -47,8 +56,8 @@ new(Gl, Gl2) ->
     init_fields(This),
         put({This, gl10}, Gl2),
         put({This, glu}, 'GLU':createGLU(get({This, gl10}))),
-        put({This, 'GL_LINE'}, get({get({get({get({'com', jogamp}), opengl}), 'GL2'}), 'GL_LINE'})),
-        put({This, 'GL_QUAD_STRIP'}, get({get({get({get({'com', jogamp}), opengl}), 'GL2'}), 'GL_QUAD_STRIP'})).
+        put({This, 'GL_LINE'}, get(allbinary_java:static_key('GL2', 'GL_LINE'))),
+        put({This, 'GL_QUAD_STRIP'}, get(allbinary_java:static_key('GL2', 'GL_QUAD_STRIP'))).
 
 getJOGLGL(This) ->
         get({This, gl10}).

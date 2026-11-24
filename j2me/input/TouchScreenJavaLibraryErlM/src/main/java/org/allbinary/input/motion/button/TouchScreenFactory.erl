@@ -18,8 +18,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('TouchScreenFactory').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'TouchScreenFactory':new()),
@@ -27,14 +27,15 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, touch}, false),
-    put({This, multiTouch}, false),
-    put({This, multiTouchDistinct}, false),
+    allbinary_java:init_field(This, touch, false),
+    allbinary_java:init_field(This, multiTouch, false),
+    allbinary_java:init_field(This, multiTouchDistinct, false),
     put({This, touchScreenType}, get({'TouchScreenTypesFactory':getInstance(), 'NOTOUCH'})),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -47,11 +48,11 @@ new() ->
             (get({This, '$class'})):setMultiTouch(This, false)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), get({'TouchScreenFactory', 'SINGLETON'}), get({CommonStrings, 'GET_INSTANCE'}), E)
+            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), get(allbinary_java:static_key('TouchScreenFactory', 'SINGLETON')), get({CommonStrings, 'GET_INSTANCE'}), E)
         end.
 
 getInstance() ->
-        get({'TouchScreenFactory', 'SINGLETON'}).
+        get(allbinary_java:static_key('TouchScreenFactory', 'SINGLETON')).
 
 setMultiTouch(This, MultiTouch) when is_boolean(MultiTouch) ->
         put({This, multiTouch}, MultiTouch).

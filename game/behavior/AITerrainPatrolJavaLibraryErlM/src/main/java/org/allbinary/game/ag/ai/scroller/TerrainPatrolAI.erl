@@ -25,7 +25,9 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('TerrainPatrolAI').
+-allbinary_package('org.allbinary.game.ag.ai.scroller').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['PacePatrolAI']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PacePatrolAI', Function, Arguments).
@@ -38,6 +40,7 @@ init_fields(This) ->
 
 
 new(Hashtable, OwnerLayerInterface, GameInput) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Hashtable, OwnerLayerInterface, GameInput),

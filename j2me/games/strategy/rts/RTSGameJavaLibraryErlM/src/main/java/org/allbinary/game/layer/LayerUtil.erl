@@ -19,8 +19,8 @@
 % import org.allbinary.util.ABHashtable
 
 -module('LayerUtil').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'HASHTABLE'}, "Hashtable: "),
@@ -30,6 +30,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,7 +44,7 @@ toString(Hashtable, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         CommonSeps = 'CommonSeps':getInstance(),
         PositionStrings = 'PositionStrings':getInstance(),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'LayerUtil', 'HASHTABLE'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('LayerUtil', 'HASHTABLE'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65973) -> (get({Target_N65973, '$class'})):toString(Target_N65973, Hashtable) end)('StringUtil':getInstance())),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'SPACE'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({PositionStrings, 'X_LABEL'})),

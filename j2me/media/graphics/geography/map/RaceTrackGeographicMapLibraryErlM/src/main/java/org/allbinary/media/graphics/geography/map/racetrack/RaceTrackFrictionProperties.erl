@@ -15,15 +15,17 @@
 % import org.allbinary.game.physics.friction.FrictionData
 
 -module('RaceTrackFrictionProperties').
+-allbinary_package('org.allbinary.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, 'ROAD_FRICTION_NOMINATOR'}, 0),
-    put({This, 'GROUND_FRICTION_NOMINATOR'}, 0),
+    allbinary_java:init_field(This, 'ROAD_FRICTION_NOMINATOR', 0),
+    allbinary_java:init_field(This, 'GROUND_FRICTION_NOMINATOR', 0),
     ok.
 
 
 new(RoadFriction, GroundFriction) when is_integer(RoadFriction), is_integer(GroundFriction) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RoadFriction, GroundFriction),

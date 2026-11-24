@@ -18,17 +18,20 @@
 % import org.allbinary.string.CommonSeps
 
 -module('ColorDelta').
+-allbinary_package('org.allbinary.media.image.comparison.color').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CacheableInterface
+-allbinary_implements(['CacheableInterface']).
 
 init_fields(This) ->
-    put({This, rgb1}, 0),
-    put({This, rgb2}, 0),
-    put({This, key}, undefined),
+    allbinary_java:init_field(This, rgb1, 0),
+    allbinary_java:init_field(This, rgb2, 0),
+    allbinary_java:init_field(This, key, undefined),
     ok.
 
 
 new(Rgb1, Rgb2) when is_integer(Rgb1), is_integer(Rgb2) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Rgb1, Rgb2),

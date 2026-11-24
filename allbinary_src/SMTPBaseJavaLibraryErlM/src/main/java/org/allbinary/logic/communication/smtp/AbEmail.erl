@@ -16,17 +16,22 @@
 % import javax.mail.internet.MimeMessage
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('AbEmail').
+-allbinary_package('org.allbinary.logic.communication.smtp').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements EmailInterface
+-allbinary_implements(['EmailInterface']).
 
 init_fields(This) ->
-    put({This, email}, undefined),
+    allbinary_java:init_field(This, email, undefined),
     ok.
 
 
 new(Server, From, To, Subject, TextBody, HtmlAttachment, ContentBase) when (is_list(Server) orelse Server =:= undefined), (is_list(From) orelse From =:= undefined), (is_list(To) orelse To =:= undefined), (is_list(Subject) orelse Subject =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined), (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Server, From, To, Subject, TextBody, HtmlAttachment, ContentBase),
@@ -34,7 +39,7 @@ new(Server, From, To, Subject, TextBody, HtmlAttachment, ContentBase) when (is_l
 
 '$init'(This, Server, From, To, Subject, TextBody, HtmlAttachment, ContentBase) when (is_list(Server) orelse Server =:= undefined), (is_list(From) orelse From =:= undefined), (is_list(To) orelse To =:= undefined), (is_list(Subject) orelse Subject =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined), (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined) ->
     init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGINGERROR'})) of
+        case (fun(Target_N65825) -> (get({Target_N65825, '$class'})):contains(Target_N65825, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             put({This, email}, 'Email':new(From, To, Subject, Server, TextBody, HtmlAttachment, ContentBase, true));
             false ->

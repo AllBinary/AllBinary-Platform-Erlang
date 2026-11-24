@@ -15,8 +15,8 @@
 % import org.allbinary.logic.io.file.CommonDataFileStrings
 
 -module('TransformInfoDataData').
+-allbinary_package('org.allbinary.logic.visual.transform.info.data').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'TransformInfoDataData':new()),
@@ -29,9 +29,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'TransformInfoDataData', instance}).
+        get(allbinary_java:static_key('TransformInfoDataData', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

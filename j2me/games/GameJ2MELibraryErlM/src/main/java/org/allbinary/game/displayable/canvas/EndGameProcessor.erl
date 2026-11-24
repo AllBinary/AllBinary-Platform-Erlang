@@ -20,19 +20,22 @@
 % import org.allbinary.graphics.paint.NullPaintable
 
 -module('EndGameProcessor').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Processor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Processor', Function, Arguments).
 
 init_fields(This) ->
     put({This, gameStateFactory}, 'GameStateFactory':getInstance()),
-    put({This, gameCanvas}, undefined),
+    allbinary_java:init_field(This, gameCanvas, undefined),
     put({This, 'WAIT'}, 5000),
     ok.
 
 
 new(GameCanvas) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameCanvas),

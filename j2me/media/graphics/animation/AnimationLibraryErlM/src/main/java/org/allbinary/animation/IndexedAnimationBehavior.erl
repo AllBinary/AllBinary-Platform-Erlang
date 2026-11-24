@@ -14,20 +14,23 @@
 % package org.allbinary.animation
 
 -module('IndexedAnimationBehavior').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AnimationBehavior']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AnimationBehavior', Function, Arguments).
 
 init_fields(This) ->
-    put({This, frameDelayTime}, 0),
-    put({This, loopTotal}, 0),
-    put({This, elapsedTime}, 0),
-    put({This, loopIndex}, 0),
+    allbinary_java:init_field(This, frameDelayTime, 0),
+    allbinary_java:init_field(This, loopTotal, 0),
+    allbinary_java:init_field(This, elapsedTime, 0),
+    allbinary_java:init_field(This, loopIndex, 0),
     ok.
 
 
 new(LoopTotal, FrameDelayTime) when is_integer(LoopTotal), is_integer(FrameDelayTime) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, LoopTotal, FrameDelayTime),

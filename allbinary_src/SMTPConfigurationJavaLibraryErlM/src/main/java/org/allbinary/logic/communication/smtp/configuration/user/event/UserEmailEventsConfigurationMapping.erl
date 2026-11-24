@@ -19,15 +19,18 @@
 % import org.allbinary.logic.StdUtil
 
 -module('UserEmailEventsConfigurationMapping').
+-allbinary_package('org.allbinary.logic.communication.smtp.configuration.user.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TableMappingInterface
+-allbinary_implements(['TableMappingInterface']).
 
 init_fields(This) ->
-    put({This, userEmailEventsConfigurationInterface}, undefined),
+    allbinary_java:init_field(This, userEmailEventsConfigurationInterface, undefined),
     ok.
 
 
 new(UserEmailEventsConfigurationInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, UserEmailEventsConfigurationInterface),
@@ -43,7 +46,7 @@ toHashMap(This) ->
 
 % throws Exception
 getKey(This) ->
-        get({'UserEmailEventsConfigurationData', 'NAME'}).
+        get(allbinary_java:static_key('UserEmailEventsConfigurationData', 'NAME')).
 
 % throws Exception
 toVector(This) ->

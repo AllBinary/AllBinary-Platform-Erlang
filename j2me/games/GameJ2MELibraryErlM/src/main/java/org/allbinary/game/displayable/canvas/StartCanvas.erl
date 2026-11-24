@@ -99,11 +99,13 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('StartCanvas').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements GameCanvasRunnableInterface
 % implements MenuListener
 % implements DisplayChangeEventListener
+-allbinary_super(['RunnableCanvas']).
+-allbinary_implements(['GameCanvasRunnableInterface', 'MenuListener', 'DisplayChangeEventListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RunnableCanvas', Function, Arguments).
@@ -131,14 +133,14 @@ init_fields(This) ->
     put({This, highScoresPaintable}, 'NullPaintable':getInstance()),
     put({This, state}, 0),
     put({This, timeDelayHelper}, 'TimeDelayHelper':new(6000)),
-    put({This, highScoresFactoryInterface}, undefined),
+    allbinary_java:init_field(This, highScoresFactoryInterface, undefined),
     put({This, menuInputProcessor}, 'NoMenuInputProcessor':getInstance()),
     put({This, menuForm}, 'ScrollSelectionForm':getNullScrollSelectionForm()),
-    put({This, gameInitializationInterfaceFactoryInterface}, undefined),
-    put({This, initialized}, false),
+    allbinary_java:init_field(This, gameInitializationInterfaceFactoryInterface, undefined),
+    allbinary_java:init_field(This, initialized, false),
     put({This, defaultPaintableInterface}, 'NullPaintable':getInstance()),
     put({This, paintableInterface}, 'NullPaintable':getInstance()),
-    put({This, overlayPaintable}, undefined),
+    allbinary_java:init_field(This, overlayPaintable, undefined),
     put({This, tempWait}, get({'NullWaitGameRunnable':getInstance(), 'WAIT'})),
     put({This, inputToGameKeyMapping}, (fun(Target_N69459) -> (get({Target_N69459, '$class'})):getInputMapping(Target_N69459) end)((fun(Target_N69466) -> (get({Target_N69466, '$class'})):getPersistentInputMappingInstance(Target_N69466) end)('PlatformInputMappingFactory':getInstance()))),
     put({This, gameRunnable}, 'NullWaitGameRunnable':getInstance()),
@@ -152,6 +154,7 @@ init_fields(This) ->
 
 
 new(AbeClientInformation, CommandListener, HighScoresFactoryInterface, Paintable, OverlayPaintable, GameInitializationInterfaceFactoryInterface, IsContinue) when is_boolean(IsContinue) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, CommandListener, HighScoresFactoryInterface, Paintable, OverlayPaintable, GameInitializationInterfaceFactoryInterface, IsContinue),
@@ -203,7 +206,7 @@ getCustomCommands(This) ->
         GameCommandsFactory = 'GameCommandsFactory':getInstance(),
         case 'J2MEUtil':isHTML() of
             true ->
-            put({local, commandArray}, array:from_list([get({GameCommandsFactory, 'START_COMMAND'}), get({'HighScoreCommands':getInstance(), 'DISPLAY'}), get({'GameInputMappingCanvas', 'DISPLAY'}), get({GameCommandsFactory, 'DISPLAY_ABOUT'})])),
+            put({local, commandArray}, array:from_list([get({GameCommandsFactory, 'START_COMMAND'}), get({'HighScoreCommands':getInstance(), 'DISPLAY'}), get(allbinary_java:static_key('GameInputMappingCanvas', 'DISPLAY')), get({GameCommandsFactory, 'DISPLAY_ABOUT'})])),
             throw({'$return', get({local, commandArray})});
             false ->
             CommandList = 'BasicArrayListD':new(),
@@ -222,15 +225,15 @@ getCustomCommands(This) ->
             (get({CommandList, '$class'})):add(CommandList, get({'HighScoreCommands':getInstance(), 'DISPLAY'})),
             try
                 IsOverScan = (fun(Target_N71313) -> (get({Target_N71313, '$class'})):isOverScan(Target_N71313) end)((fun(Target_N71320) -> (get({Target_N71320, '$class'})):getOperatingSystemInstance(Target_N71320) end)('OperatingSystemFactory':getInstance())),
-                case get({'SWTUtil', isSWT}) of
+                case get(allbinary_java:static_key('SWTUtil', isSWT)) of
                     true ->
-                    (get({CommandList, '$class'})):add(CommandList, get({'GameInputMappingCanvas', 'DISPLAY'}));
+                    (get({CommandList, '$class'})):add(CommandList, get(allbinary_java:static_key('GameInputMappingCanvas', 'DISPLAY')));
                     false ->
                     case (not IsOverScan) of
                     true ->
                     (get({CommandList, '$class'})):add(CommandList, get({GameCommandsFactory, 'DISPLAY_OPTIONS'})),
                     (get({CommandList, '$class'})):add(CommandList, get({GameCommandsFactory, 'DISPLAY_LOAD_FORM'})),
-                    (get({CommandList, '$class'})):add(CommandList, get({'GameInputMappingCanvas', 'DISPLAY'}));
+                    (get({CommandList, '$class'})):add(CommandList, get(allbinary_java:static_key('GameInputMappingCanvas', 'DISPLAY')));
                     false -> ok
                 end
                 end
@@ -278,29 +281,41 @@ close(This) ->
         (fun(Target_N72684) -> (get({Target_N72684, '$class'})):removeListener(Target_N72684, (get({This, '$class'})):getMenuInputProcessor(This)) end)('GameKeyEventHandler':getInstance()).
 
 getSourceId(This) ->
-        get({'StartCanvas', id}).
+        get(allbinary_java:static_key('StartCanvas', id)).
 
 keyPressed(This, KeyCode) when is_integer(KeyCode) ->
-        (get({This, '$class'})):keyPressedByDevice(This, KeyCode, 0).
+        (get({This, '$class'})):keyPressedByDevice(This, KeyCode, 0);
+keyPressed(This, Argument1) ->
+    'RunnableCanvas':keyPressed(This, Argument1).
 
 keyReleased(This, KeyCode) when is_integer(KeyCode) ->
-        (get({This, '$class'})):keyReleasedByDevice(This, KeyCode, 0).
+        (get({This, '$class'})):keyReleasedByDevice(This, KeyCode, 0);
+keyReleased(This, Argument1) ->
+    'RunnableCanvas':keyReleased(This, Argument1).
 
 keyRepeated(This, KeyCode) when is_integer(KeyCode) ->
-        (get({This, '$class'})):keyRepeatedByDevice(This, KeyCode, 0).
+        (get({This, '$class'})):keyRepeatedByDevice(This, KeyCode, 0);
+keyRepeated(This, Argument1) ->
+    'RunnableCanvas':keyRepeated(This, Argument1).
 
 keyPressedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
-        (get({This, '$class'})):addGameKeyEvent(This, KeyCode, false).
+        (get({This, '$class'})):addGameKeyEvent(This, KeyCode, false);
+keyPressedByDevice(This, Argument1, Argument2) ->
+    'RunnableCanvas':keyPressedByDevice(This, Argument1, Argument2).
 
 keyReleasedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
-        (get({This, '$class'})):removeGameKeyEvent(This, KeyCode, false).
+        (get({This, '$class'})):removeGameKeyEvent(This, KeyCode, false);
+keyReleasedByDevice(This, Argument1, Argument2) ->
+    'RunnableCanvas':keyReleasedByDevice(This, Argument1, Argument2).
 
 keyRepeatedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
         case get({This, isSingleKeyRepeatableProcessing}) of
             true ->
             (get({This, '$class'})):addGameKeyEvent(This, KeyCode, true);
             false -> ok
-        end.
+        end;
+keyRepeatedByDevice(This, Argument1, Argument2) ->
+    'RunnableCanvas':keyRepeatedByDevice(This, Argument1, Argument2).
 
 addGameKeyEvent(This, KeyCode, Repeated) when is_integer(KeyCode), is_boolean(Repeated) ->
         try
@@ -314,7 +329,9 @@ addGameKeyEvent(This, KeyCode, Repeated) when is_integer(KeyCode), is_boolean(Re
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Key Event Error", This, get({get({This, gameInputStrings}), 'ADD_KEY_EVENT'}), E)
-        end.
+        end;
+addGameKeyEvent(This, Argument1, Argument2) ->
+    'RunnableCanvas':addGameKeyEvent(This, Argument1, Argument2).
 
 removeGameKeyEvent(This, KeyCode, Repeated) when is_integer(KeyCode), is_boolean(Repeated) ->
         try
@@ -328,7 +345,9 @@ removeGameKeyEvent(This, KeyCode, Repeated) when is_integer(KeyCode), is_boolean
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Key Event Error", This, get({get({This, gameInputStrings}), 'REMOVE_KEY_EVENT'}), E)
-        end.
+        end;
+removeGameKeyEvent(This, Argument1, Argument2) ->
+    'RunnableCanvas':removeGameKeyEvent(This, Argument1, Argument2).
 
 pause(This) ->
         (get({This, '$class'})):close(This),
@@ -367,7 +386,9 @@ getCurrentStateHashtable(This) ->
         get({get({This, stdUtil}), 'NULL_TABLE'}).
 
 setHighScoreSubmitted(This, IsNotUsed) when is_boolean(IsNotUsed) ->
-        ok.
+        ok;
+setHighScoreSubmitted(This, Argument1) ->
+    'RunnableCanvas':setHighScoreSubmitted(This, Argument1).
 
 paint(This, Graphics) ->
         (get({get({This, paintableInterface}), '$class'})):paint(get({This, paintableInterface}), Graphics),
@@ -439,11 +460,15 @@ getNextRandom(This) ->
 
 % throws Exception
 createGameLayerManager(This, RandomValue) when is_integer(RandomValue) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})});
+createGameLayerManager(This, Argument1) ->
+    'RunnableCanvas':createGameLayerManager(This, Argument1).
 
 % throws Exception
 createRunnable(This, RandomLevel) when is_integer(RandomLevel) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})});
+createRunnable(This, Argument1) ->
+    'RunnableCanvas':createRunnable(This, Argument1).
 
 % throws Exception
 createCanvas(This) ->
@@ -534,12 +559,14 @@ setRunning(This, Running) when is_boolean(Running) ->
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({This, 'SET_RUNNING'}), E)
-        end.
+        end;
+setRunning(This, Argument1) ->
+    'RunnableCanvas':setRunning(This, Argument1).
 
 % throws Exception
 'end'(This) ->
         ProgressCanvas = 'ProgressCanvasFactory':getInstance(),
-        (get({get({This, baseGameStatistics}), '$class'})):add(get({This, baseGameStatistics}), (fun(Target_N79154) -> (get({Target_N79154, '$class'})):toString(Target_N79154) end)((fun(Target_N79161) -> (get({Target_N79161, '$class'})):append(Target_N79161, get({'CommonSeps':getInstance(), 'NEW_LINE'})) end)((fun(Target_N79168) -> (get({Target_N79168, '$class'})):append(Target_N79168, (get({get({This, baseGameStatistics}), '$class'})):toString(get({This, baseGameStatistics}))) end)((fun(Target_N79175) -> (get({Target_N79175, '$class'})):append(Target_N79175, get({'StartCanvas', 'BOT_GAME_STATS'})) end)('StringMaker':new()))))),
+        (get({get({This, baseGameStatistics}), '$class'})):add(get({This, baseGameStatistics}), (fun(Target_N79154) -> (get({Target_N79154, '$class'})):toString(Target_N79154) end)((fun(Target_N79161) -> (get({Target_N79161, '$class'})):append(Target_N79161, get({'CommonSeps':getInstance(), 'NEW_LINE'})) end)((fun(Target_N79168) -> (get({Target_N79168, '$class'})):append(Target_N79168, (get({get({This, baseGameStatistics}), '$class'})):toString(get({This, baseGameStatistics}))) end)((fun(Target_N79175) -> (get({Target_N79175, '$class'})):append(Target_N79175, get(allbinary_java:static_key('StartCanvas', 'BOT_GAME_STATS'))) end)('StringMaker':new()))))),
         (get({get({This, baseGameStatistics}), '$class'})):init(get({This, baseGameStatistics})),
         case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({'MainFeatureFactory':getInstance(), 'LOAD_ONDEMAND'})) of
             true ->
@@ -560,7 +587,9 @@ getState(This) ->
         get({This, state}).
 
 setState(This, State) when is_integer(State) ->
-        put({This, state}, State).
+        put({This, state}, State);
+setState(This, Argument1) ->
+    'RunnableCanvas':setState(This, Argument1).
 
 isHighScoreSubmitted(This) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Wow the AI got a high score!", This, "isHighScoreSubmitted"),
@@ -616,13 +645,15 @@ getBasicGameDemoPaintable(This) ->
         get({This, basicGameDemoPaintable}).
 
 setTempWait(This, TempWait) when is_integer(TempWait) ->
-        put({This, tempWait}, TempWait).
+        put({This, tempWait}, TempWait);
+setTempWait(This, Argument1) ->
+    'RunnableCanvas':setTempWait(This, Argument1).
 
 getTempWait(This) ->
         get({This, tempWait}).
 
 isSingleThread(This) ->
-        ((fun(Target_N80881) -> (get({Target_N80881, '$class'})):isAnyThreed(Target_N80881) end)('OpenGLFeatureUtil':getInstance()) orelse get({'SWTUtil', isSWT})).
+        ((fun(Target_N80881) -> (get({Target_N80881, '$class'})):isAnyThreed(Target_N80881) end)('OpenGLFeatureUtil':getInstance()) orelse get(allbinary_java:static_key('SWTUtil', isSWT))).
 
 isRunningInAnotherThread(This) ->
         try

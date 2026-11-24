@@ -14,7 +14,9 @@
 % package org.allbinary.logic.visual.transform.info
 
 -module('TransformInfoHttpStoreInterface').
+-allbinary_package('org.allbinary.logic.visual.transform.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TransformInfoHttpInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

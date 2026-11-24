@@ -20,24 +20,25 @@
 % import jsinterop.annotations.JsConstructor
 
 -module('AngleIncrementInfo').
+-allbinary_package('org.allbinary.math').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'INCREMENT'}, "Inc: "),
     ok.
 
 init_fields(This) ->
-    put({This, angleIncrement}, 0),
-    put({This, 'DOWN_FRAME'}, undefined),
-    put({This, 'UP_FRAME'}, undefined),
-    put({This, 'LEFT_FRAME'}, undefined),
-    put({This, 'RIGHT_FRAME'}, undefined),
+    allbinary_java:init_field(This, angleIncrement, 0),
+    allbinary_java:init_field(This, 'DOWN_FRAME', undefined),
+    allbinary_java:init_field(This, 'UP_FRAME', undefined),
+    allbinary_java:init_field(This, 'LEFT_FRAME', undefined),
+    allbinary_java:init_field(This, 'RIGHT_FRAME', undefined),
     put({This, frameUtil}, 'FrameUtil':getInstance()),
     ok.
 
 
 new(AngleIncrement) when is_integer(AngleIncrement) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AngleIncrement),
@@ -60,7 +61,7 @@ getAngleIncrement(This) ->
         get({This, angleIncrement}).
 
 toString(This) ->
-        (fun(Target_N66686) -> (get({Target_N66686, '$class'})):toString(Target_N66686) end)((fun(Target_N66693) -> (get({Target_N66693, '$class'})):appendshort(Target_N66693, get({This, angleIncrement})) end)((fun(Target_N66700) -> (get({Target_N66700, '$class'})):append(Target_N66700, get({'AngleIncrementInfo', 'INCREMENT'})) end)('StringMaker':new()))).
+        (fun(Target_N66686) -> (get({Target_N66686, '$class'})):toString(Target_N66686) end)((fun(Target_N66693) -> (get({Target_N66693, '$class'})):appendshort(Target_N66693, get({This, angleIncrement})) end)((fun(Target_N66700) -> (get({Target_N66700, '$class'})):append(Target_N66700, get(allbinary_java:static_key('AngleIncrementInfo', 'INCREMENT'))) end)('StringMaker':new()))).
 
 getClosestGeneralDirection(This, Angle) when is_integer(Angle) ->
         put({local, closestDirection}, (fun(Target_N66808) -> (get({Target_N66808, '$class'})):getAt(Target_N66808, 360) end)('SmallIntegerSingletonFactory':getInstance())),

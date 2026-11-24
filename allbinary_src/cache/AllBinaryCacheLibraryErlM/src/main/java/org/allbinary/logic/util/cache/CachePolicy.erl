@@ -14,16 +14,18 @@
 % package org.allbinary.logic.util.cache
 
 -module('CachePolicy').
+-allbinary_package('org.allbinary.logic.util.cache').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, maxTime}, 0),
-    put({This, maxSize}, 0),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, maxTime, 0),
+    allbinary_java:init_field(This, maxSize, 0),
     ok.
 
 
 new(Name, MaxTime, MaxSize) when (is_list(Name) orelse Name =:= undefined), is_integer(MaxTime), is_integer(MaxSize) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, MaxTime, MaxSize),

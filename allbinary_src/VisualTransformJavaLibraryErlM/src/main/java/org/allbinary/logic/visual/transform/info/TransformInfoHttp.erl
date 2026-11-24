@@ -26,26 +26,33 @@
 % import org.allbinary.logic.io.path.AbPath
 % import org.allbinary.logic.string.StringValidationUtil
 % import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('TransformInfoHttp').
+-allbinary_package('org.allbinary.logic.visual.transform.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TransformInfoHttpInterface
+-allbinary_super(['TransformInfo']).
+-allbinary_implements(['TransformInfoHttpInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TransformInfo', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, abContext}, undefined),
+    allbinary_java:init_field(This, abContext, undefined),
     ok.
 
 
 new(PropertiesHashMap, PageContext, Crud) when is_boolean(Crud) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext, Crud),
     This;
 new(Request, PropertiesHashMap, PageContext) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Request, PropertiesHashMap, PageContext),
@@ -55,9 +62,9 @@ new(Request, PropertiesHashMap, PageContext) ->
         'TransformInfo':'$init'(This),
         init_fields(This),
         put({This, abContext}, 'AbContext':new(PropertiesHashMap, PageContext)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N66310) -> (get({Target_N66310, '$class'})):contains(Target_N66310, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Properties HashMap: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "Constructor(HashMap, PageContext, boolean)");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Properties HashMap: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "Constructor(HashMap, PageContext, boolean)");
             false -> ok
         end,
         (get({This, '$class'})):override(This, PropertiesHashMap);
@@ -65,12 +72,12 @@ new(Request, PropertiesHashMap, PageContext) ->
         'TransformInfo':'$init'(This),
         init_fields(This),
         put({This, abContext}, 'AbContext':new(PropertiesHashMap, PageContext)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N66598) -> (get({Target_N66598, '$class'})):contains(Target_N66598, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Properties HashMap: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "Constructor(HttpServletRequest, HashMap, PageContext)");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Properties HashMap: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "Constructor(HttpServletRequest, HashMap, PageContext)");
             false -> ok
         end,
-        (get({This, '$class'})):set(This, (fun(Target_N66864) -> (get({Target_N66864, '$class'})):toHashMap(Target_N66864) end)('RequestParams':new(Request))),
+        (get({This, '$class'})):set(This, (fun(Target_N66730) -> (get({Target_N66730, '$class'})):toHashMap(Target_N66730) end)('RequestParams':new(Request))),
         (get({This, '$class'})):override(This, PropertiesHashMap)
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
@@ -78,6 +85,7 @@ new(Request, PropertiesHashMap, PageContext) ->
 
 
 new(PropertiesHashMap, PageContext) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext),
@@ -87,14 +95,15 @@ new(PropertiesHashMap, PageContext) ->
         'TransformInfo':'$init'(This),
         init_fields(This),
         put({This, abContext}, 'AbContext':new(PropertiesHashMap, PageContext)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N67239) -> (get({Target_N67239, '$class'})):contains(Target_N67239, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Properties HashMap: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "Constructor(HashMap, PageContext)");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Properties HashMap: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "Constructor(HashMap, PageContext)");
             false -> ok
         end,
         (get({This, '$class'})):set(This, PropertiesHashMap).
 
 new(ParentViewOfThisTransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ParentViewOfThisTransformInfoInterface),
@@ -107,9 +116,9 @@ new(ParentViewOfThisTransformInfoInterface) ->
 
 % throws Exception
 set(This, HashMap) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N67583) -> (get({Target_N67583, '$class'})):contains(Target_N67583, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Properties HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "set()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Properties HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "set()");
             false -> ok
         end,
         TransformInfoData = 'TransformInfoData':getInstance(),
@@ -119,11 +128,11 @@ set(This, HashMap) ->
         (get({This, '$class'})):setObject(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'OBJECT'}))),
         StringValidationUtil = 'StringValidationUtil':getInstance(),
         ObjectConfigString = (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'OBJECTCONFIG'})),
-        case (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, ObjectConfigString, 10, get({'AbSqlData', 'MAXBLOB'})) of
+        case (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, ObjectConfigString, 10, get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))) of
             true ->
             (get({This, '$class'})):setObjectConfig(This, ObjectConfigString);
             false ->
-            (get({This, '$class'})):setObjectConfig(This, (fun(Target_N68668) -> (get({Target_N68668, '$class'})):toString(Target_N68668) end)('TransformInfoObjectConfig':new(This)))
+            (get({This, '$class'})):setObjectConfig(This, (fun(Target_N68198) -> (get({Target_N68198, '$class'})):toString(Target_N68198) end)('TransformInfoObjectConfig':new(This)))
         end,
         case (not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'OBJECTCONFIGFILENAME'})))) of
             true ->
@@ -134,7 +143,7 @@ set(This, HashMap) ->
         (get({This, '$class'})):setTemplate(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'TEMPLATE'}))),
         (get({This, '$class'})):setDataFile(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'DATAFILENAME'}))),
         (get({This, '$class'})):setData(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'DATA'}))),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
+        case (fun(Target_N68673) -> (get({Target_N68673, '$class'})):contains(Target_N68673, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({This, '$class'})):log(This), This, "set()");
             false -> ok
@@ -151,13 +160,13 @@ getPropertiesHashMap(This) ->
 
 % throws Exception
 getTemplateFilePath(This) ->
-        'AbPath':new(((get({get({'TransformInfoHttp', 'URLGLOBALS'}), '$class'})):getMainPath(get({'TransformInfoHttp', 'URLGLOBALS'})) + get({(get({get({'TransformInfoHttp', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'TransformInfoHttp', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})), (get({This, '$class'})):getTemplateFile(This)).
+        'AbPath':new(('URLGLOBALS':getMainPath() + get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), (get({This, '$class'})):getTemplateFile(This)).
 
 % throws Exception
 getObjectConfigFilePath(This) ->
-        'AbPath':new(((get({get({'TransformInfoHttp', 'URLGLOBALS'}), '$class'})):getMainPath(get({'TransformInfoHttp', 'URLGLOBALS'})) + get({(get({get({'TransformInfoHttp', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'TransformInfoHttp', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})), (get({This, '$class'})):getObjectConfigFile(This)).
+        'AbPath':new(('URLGLOBALS':getMainPath() + get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), (get({This, '$class'})):getObjectConfigFile(This)).
 
 % throws Exception
 getDataFilePath(This) ->
-        'AbPath':new(((get({get({'TransformInfoHttp', 'URLGLOBALS'}), '$class'})):getMainPath(get({'TransformInfoHttp', 'URLGLOBALS'})) + get({(get({get({'TransformInfoHttp', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'TransformInfoHttp', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})), (get({This, '$class'})):getDataFile(This)).
+        'AbPath':new(('URLGLOBALS':getMainPath() + get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), (get({This, '$class'})):getDataFile(This)).
 

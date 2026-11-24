@@ -40,40 +40,45 @@
 % import org.allbinary.string.CommonStrings
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('User').
+-allbinary_package('org.allbinary.business.user.modules').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UserInterface
+-allbinary_implements(['UserInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, userName}, undefined),
-    put({This, prefixName}, undefined),
-    put({This, firstName}, undefined),
-    put({This, lastName}, undefined),
-    put({This, middleName}, undefined),
-    put({This, suffixName}, undefined),
-    put({This, company}, undefined),
-    put({This, positionAtCompany}, undefined),
-    put({This, mainEmail}, undefined),
-    put({This, secondaryEmail}, undefined),
-    put({This, homePhone}, undefined),
-    put({This, cellPhone}, undefined),
-    put({This, workPhone}, undefined),
-    put({This, otherContact}, undefined),
-    put({This, electronicDevice}, undefined),
-    put({This, fax}, undefined),
-    put({This, role}, undefined),
-    put({This, encryption}, undefined),
-    put({This, secret}, undefined),
-    put({This, password}, undefined),
-    put({This, enable}, undefined),
-    put({This, permissions}, undefined),
-    put({This, userConfigurationInterface}, undefined),
+    allbinary_java:init_field(This, userName, undefined),
+    allbinary_java:init_field(This, prefixName, undefined),
+    allbinary_java:init_field(This, firstName, undefined),
+    allbinary_java:init_field(This, lastName, undefined),
+    allbinary_java:init_field(This, middleName, undefined),
+    allbinary_java:init_field(This, suffixName, undefined),
+    allbinary_java:init_field(This, company, undefined),
+    allbinary_java:init_field(This, positionAtCompany, undefined),
+    allbinary_java:init_field(This, mainEmail, undefined),
+    allbinary_java:init_field(This, secondaryEmail, undefined),
+    allbinary_java:init_field(This, homePhone, undefined),
+    allbinary_java:init_field(This, cellPhone, undefined),
+    allbinary_java:init_field(This, workPhone, undefined),
+    allbinary_java:init_field(This, otherContact, undefined),
+    allbinary_java:init_field(This, electronicDevice, undefined),
+    allbinary_java:init_field(This, fax, undefined),
+    allbinary_java:init_field(This, role, undefined),
+    allbinary_java:init_field(This, encryption, undefined),
+    allbinary_java:init_field(This, secret, undefined),
+    allbinary_java:init_field(This, password, undefined),
+    allbinary_java:init_field(This, enable, undefined),
+    allbinary_java:init_field(This, permissions, undefined),
+    allbinary_java:init_field(This, userConfigurationInterface, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -85,6 +90,7 @@ new() ->
         put({This, password}, 'Password':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
 
 new(Request) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Request),
@@ -92,7 +98,7 @@ new(Request) ->
 
 '$init'(This, Request) ->
     init_fields(This),
-        (get({This, '$class'})):getFormData(This, (fun(Target_N67393) -> (get({Target_N67393, '$class'})):toHashMap(Target_N67393) end)('RequestParams':new(Request))),
+        (get({This, '$class'})):getFormData(This, (fun(Target_N67483) -> (get({Target_N67483, '$class'})):toHashMap(Target_N67483) end)('RequestParams':new(Request))),
         put({This, userConfigurationInterface}, 'UserConfigurationInterfaceFactory':getInstance((get({This, '$class'})):getRole(This)))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
@@ -100,36 +106,36 @@ new(Request) ->
 
 % throws Exception
 getFormData(This, UserHashMap) ->
-        put({This, userName}, (fun(Target_N67699) -> (get({Target_N67699, '$class'})):get(Target_N67699) end)('UserName':new(UserHashMap))),
+        put({This, userName}, (fun(Target_N67789) -> (get({Target_N67789, '$class'})):get(Target_N67789) end)('UserName':new(UserHashMap))),
         StringUtil = 'StringUtil':getInstance(),
-        put({local, passwordString}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'PASSWORD'})))),
+        put({local, passwordString}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'PASSWORD'))))),
         StringValidationUtil = 'StringValidationUtil':getInstance(),
         case ((get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, get({This, userName})) andalso (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, get({local, passwordString}))) of
             true ->
-            put({This, userName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'WeblisketSessionData', 'REMOVABLEUSERNAME'})))),
-            put({local, passwordString}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'WeblisketSessionData', 'REMOVABLEPASSWORD'}))));
+            put({This, userName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('WeblisketSessionData', 'REMOVABLEUSERNAME'))))),
+            put({local, passwordString}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('WeblisketSessionData', 'REMOVABLEPASSWORD')))));
             false -> ok
         end,
         Encryption = (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'EntryData':getInstance(), 'ENCRYPTION'}))),
-        Secret = (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'SECRET'}))),
+        Secret = (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'SECRET')))),
         put({This, password}, 'Password':new(get({local, passwordString}))),
-        put({This, prefixName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'PREFIXNAME'})))),
-        put({This, firstName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'FIRSTNAME'})))),
-        put({This, lastName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'LASTNAME'})))),
-        put({This, middleName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'MIDDLENAME'})))),
-        put({This, suffixName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'SUFFIXNAME'})))),
-        put({This, company}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'COMPANY'})))),
-        put({This, positionAtCompany}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'POSITIONATCOMPANY'})))),
-        put({This, mainEmail}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'MAINEMAIL'})))),
-        put({This, secondaryEmail}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'SECONDARYEMAIL'})))),
-        put({This, homePhone}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'HOMEPHONE'})))),
-        put({This, cellPhone}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'CELLPHONE'})))),
-        put({This, workPhone}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'WORKPHONE'})))),
-        put({This, otherContact}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'OTHERCONTACT'})))),
-        put({This, electronicDevice}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'ELECTRONICDEVICE'})))),
-        put({This, fax}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'FAX'})))),
-        put({This, role}, 'UserRoleB':getRole((get({UserHashMap, '$class'})):get(UserHashMap, (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'}))))),
-        put({This, permissions}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'PERMISSIONS'})))),
+        put({This, prefixName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'PREFIXNAME'))))),
+        put({This, firstName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'FIRSTNAME'))))),
+        put({This, lastName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'LASTNAME'))))),
+        put({This, middleName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'MIDDLENAME'))))),
+        put({This, suffixName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'SUFFIXNAME'))))),
+        put({This, company}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'COMPANY'))))),
+        put({This, positionAtCompany}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'POSITIONATCOMPANY'))))),
+        put({This, mainEmail}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'MAINEMAIL'))))),
+        put({This, secondaryEmail}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'SECONDARYEMAIL'))))),
+        put({This, homePhone}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'HOMEPHONE'))))),
+        put({This, cellPhone}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'CELLPHONE'))))),
+        put({This, workPhone}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'WORKPHONE'))))),
+        put({This, otherContact}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'OTHERCONTACT'))))),
+        put({This, electronicDevice}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'ELECTRONICDEVICE'))))),
+        put({This, fax}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'FAX'))))),
+        put({This, role}, 'UserRoleB':getRole((get({UserHashMap, '$class'})):get(UserHashMap, (fun(Target_N69839) -> (get({Target_N69839, '$class'})):toString(Target_N69839) end)(get(allbinary_java:static_key('UserRoleData', 'NAME')))))),
+        put({This, permissions}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'PERMISSIONS'))))),
         case ((not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, get({This, permissions}))) andalso ((get({get({This, permissions}), '$class'})):compareTo(get({This, permissions}), get({'StoreFrontData':getInstance(), 'NAME'})) =:= 0)) of
             true ->
             put({This, permissions}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'StoreFrontData':getInstance(), 'NAME'}))));
@@ -144,74 +150,78 @@ getFormData(This, UserHashMap) ->
 
 isValid(This) ->
         try
+        try
             put({local, valid}, true),
-            case (not (fun(Target_N70340) -> (get({Target_N70340, '$class'})):booleanValue(Target_N70340) end)((fun(Target_N70347) -> (get({Target_N70347, '$class'})):isValid(Target_N70347, get({This, userName})) end)('UserName':getInstance()))) of
+            case (not (fun(Target_N70430) -> (get({Target_N70430, '$class'})):booleanValue(Target_N70430) end)((fun(Target_N70437) -> (get({Target_N70437, '$class'})):isValid(Target_N70437, get({This, userName})) end)('UserName':getInstance()))) of
                 true ->
                 put({local, valid}, false);
                 false -> ok
             end,
-            case (not (fun(Target_N70435) -> (get({Target_N70435, '$class'})):booleanValue(Target_N70435) end)((get({get({This, password}), '$class'})):isValid(get({This, password})))) of
+            case (not (fun(Target_N70525) -> (get({Target_N70525, '$class'})):booleanValue(Target_N70525) end)((get({get({This, password}), '$class'})):isValid(get({This, password})))) of
                 true ->
                 put({local, valid}, false);
                 false -> ok
             end,
             StringValidationUtil = 'StringValidationUtil':getInstance(),
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, firstName}), 1, get({'UserData', 'MAXLEN'}))) of
+            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, firstName}), 1, get(allbinary_java:static_key('UserData', 'MAXLEN')))) of
                 true ->
                 put({local, valid}, false);
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, lastName}), 1, get({'UserData', 'MAXLEN'}))) of
+            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, lastName}), 1, get(allbinary_java:static_key('UserData', 'MAXLEN')))) of
                 true ->
                 put({local, valid}, false);
                 false -> ok
             end,
-            case ((not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, mainEmail}), 1, get({'UserData', 'MAXLEN'}))) orelse (allbinary_java:index_of(get({This, mainEmail}), "@") =:= (-1))) of
+            case ((not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, mainEmail}), 1, get(allbinary_java:static_key('UserData', 'MAXLEN')))) orelse (allbinary_java:index_of(get({This, mainEmail}), "@") =:= (-1))) of
                 true ->
                 put({local, valid}, false);
                 false -> ok
             end,
-            get({local, valid})
+            throw({'$return', get({local, valid})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VALIDATIONERROR'})) of
+            case (fun(Target_N71013) -> (get({Target_N71013, '$class'})):contains(Target_N71013, get({'LogConfigTypeFactory':getInstance(), 'VALIDATIONERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({CommonStrings, 'IS_VALID'}), E);
                 false -> ok
             end,
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 validationInfo(This) ->
+        try
         try
             StringValidationUtil = 'StringValidationUtil':getInstance(),
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, 'UserName':getValidationInfo(get({This, userName}))),
             (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, password}), '$class'})):getValidationInfo(get({This, password}))),
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, firstName}), 1, get({'UserData', 'MAXLEN'}))) of
+            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, firstName}), 1, get(allbinary_java:static_key('UserData', 'MAXLEN')))) of
                 true ->
                 (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid First Name.<br />");
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, lastName}), 1, get({'UserData', 'MAXLEN'}))) of
+            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, lastName}), 1, get(allbinary_java:static_key('UserData', 'MAXLEN')))) of
                 true ->
                 (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid Last Name.<br />");
                 false -> ok
             end,
-            case ((not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, mainEmail}), 1, get({'UserData', 'MAXLEN'}))) orelse (allbinary_java:index_of(get({This, mainEmail}), "@") =:= (-1))) of
+            case ((not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, mainEmail}), 1, get(allbinary_java:static_key('UserData', 'MAXLEN')))) orelse (allbinary_java:index_of(get({This, mainEmail}), "@") =:= (-1))) of
                 true ->
                 (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid email address.<br />");
                 false -> ok
             end,
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
+            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N71809) -> (get({Target_N71809, '$class'})):contains(Target_N71809, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
                 false -> ok
             end,
-            "Error Validating Form"
-        end.
+            throw({'$return', "Error Validating Form"})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         put({This, userName}, Value).
@@ -367,49 +377,49 @@ toVector(This) ->
         (get({Values, '$class'})):add(Values, get({This, otherContact})),
         (get({Values, '$class'})):add(Values, get({This, electronicDevice})),
         (get({Values, '$class'})):add(Values, get({This, fax})),
-        (get({Values, '$class'})):add(Values, (fun(Target_N75369) -> (get({Target_N75369, '$class'})):toString(Target_N75369) end)((get({This, '$class'})):getRole(This))),
+        (get({Values, '$class'})):add(Values, (fun(Target_N75235) -> (get({Target_N75235, '$class'})):toString(Target_N75235) end)((get({This, '$class'})):getRole(This))),
         UserConfigurationDomDocumentMapping = 'UserConfigurationDomDocumentMapping':new((get({This, '$class'})):getUserConfigurationInterface(This)),
         (get({Values, '$class'})):add(Values, (get({UserConfigurationDomDocumentMapping, '$class'})):toDomDocumentString(UserConfigurationDomDocumentMapping)),
         (get({Values, '$class'})):add(Values, get({This, permissions})),
         (get({Values, '$class'})):addAllList(Values, (get({get({This, password}), '$class'})):toVector(get({This, password}), get({This, secret}))),
         (get({Values, '$class'})):add(Values, get({This, enable})),
-        Calendar = 'Calendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N75674) -> (get({Target_N75674, '$class'})):toString(Target_N75674) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+        Calendar = 'JavaCalendar':getInstance(),
+        Time = allbinary_java:to_string((fun(Target_N75540) -> (get({Target_N75540, '$class'})):toString(Target_N75540) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
         (get({Values, '$class'})):add(Values, Time),
         (get({Values, '$class'})):add(Values, Time),
         Values.
 
 % throws Exception
 toHashMap(This) ->
-        Values = (fun(Target_N75857) -> (get({Target_N75857, '$class'})):createHashMap(Target_N75857) end)('StdUtil':getInstance()),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'USERNAME'}), get({This, userName})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'PREFIXNAME'}), get({This, prefixName})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'FIRSTNAME'}), get({This, firstName})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'LASTNAME'}), get({This, lastName})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'MIDDLENAME'}), get({This, middleName})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'SUFFIXNAME'}), get({This, suffixName})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'COMPANY'}), get({This, company})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'POSITIONATCOMPANY'}), get({This, positionAtCompany})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'MAINEMAIL'}), get({This, mainEmail})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'SECONDARYEMAIL'}), get({This, secondaryEmail})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'HOMEPHONE'}), get({This, homePhone})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'CELLPHONE'}), get({This, cellPhone})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'WORKPHONE'}), get({This, workPhone})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'OTHERCONTACT'}), get({This, otherContact})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'ELECTRONICDEVICE'}), get({This, electronicDevice})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'FAX'}), get({This, fax})),
+        Values = (fun(Target_N75723) -> (get({Target_N75723, '$class'})):createHashMap(Target_N75723) end)('StdUtil':getInstance()),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'USERNAME')), get({This, userName})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'PREFIXNAME')), get({This, prefixName})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'FIRSTNAME')), get({This, firstName})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'LASTNAME')), get({This, lastName})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'MIDDLENAME')), get({This, middleName})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'SUFFIXNAME')), get({This, suffixName})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'COMPANY')), get({This, company})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'POSITIONATCOMPANY')), get({This, positionAtCompany})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'MAINEMAIL')), get({This, mainEmail})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'SECONDARYEMAIL')), get({This, secondaryEmail})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'HOMEPHONE')), get({This, homePhone})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'CELLPHONE')), get({This, cellPhone})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'WORKPHONE')), get({This, workPhone})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'OTHERCONTACT')), get({This, otherContact})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'ELECTRONICDEVICE')), get({This, electronicDevice})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'FAX')), get({This, fax})),
         case ((get({This, '$class'})):getRole(This) =/= undefined) of
             true ->
-            (get({Values, '$class'})):put(Values, (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'})), (fun(Target_N76720) -> (get({Target_N76720, '$class'})):toString(Target_N76720) end)((get({This, '$class'})):getRole(This)));
+            (get({Values, '$class'})):put(Values, (fun(Target_N76562) -> (get({Target_N76562, '$class'})):toString(Target_N76562) end)(get(allbinary_java:static_key('UserRoleData', 'NAME'))), (fun(Target_N76586) -> (get({Target_N76586, '$class'})):toString(Target_N76586) end)((get({This, '$class'})):getRole(This)));
             false -> ok
         end,
         UserConfigurationDomDocumentMapping = 'UserConfigurationDomDocumentMapping':new((get({This, '$class'})):getUserConfigurationInterface(This)),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'CONFIGURATION'}), (get({UserConfigurationDomDocumentMapping, '$class'})):toDomDocumentString(UserConfigurationDomDocumentMapping)),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'PERMISSIONS'}), get({This, permissions})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'CONFIGURATION')), (get({UserConfigurationDomDocumentMapping, '$class'})):toDomDocumentString(UserConfigurationDomDocumentMapping)),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'PERMISSIONS')), get({This, permissions})),
         (get({Values, '$class'})):putAll(Values, (get({get({This, password}), '$class'})):toHashMap(get({This, password}), get({This, secret}))),
         (get({Values, '$class'})):put(Values, get({'EntryData':getInstance(), 'ENABLE'}), get({This, enable})),
-        Calendar = 'Calendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N77084) -> (get({Target_N77084, '$class'})):toString(Target_N77084) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+        Calendar = 'JavaCalendar':getInstance(),
+        Time = allbinary_java:to_string((fun(Target_N76950) -> (get({Target_N76950, '$class'})):toString(Target_N76950) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
         (get({Values, '$class'})):put(Values, get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
         Values.
 

@@ -17,8 +17,9 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('GameKeyEvent').
+-allbinary_package('org.allbinary.game.input.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['AllBinaryEventObject']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryEventObject', Function, Arguments).
@@ -28,18 +29,21 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, sourceId}, 0),
-    put({This, repeated}, false),
-    put({This, key}, 0),
-    put({This, gameActionKey}, 0),
-    put({This, originalKey}, 0),
+    allbinary_java:init_field(This, sourceId, 0),
+    allbinary_java:init_field(This, repeated, false),
+    allbinary_java:init_field(This, key, 0),
+    allbinary_java:init_field(This, gameActionKey, 0),
+    allbinary_java:init_field(This, originalKey, 0),
     ok.
 
 
 createEvent(AnyType, SourceId, Key) when is_integer(SourceId), is_integer(Key) ->
-        'GameKeyEvent':new(AnyType, SourceId, 0, 0, Key, false).
+        'GameKeyEvent':new(AnyType, SourceId, 0, 0, Key, false);
+createEvent(Argument1, Argument2, Argument3) ->
+    'AllBinaryEventObject':createEvent(Argument1, Argument2, Argument3).
 
 new(AnyType, SourceId, OriginalKey, GameActionKey, Key, Repeated) when is_integer(SourceId), is_integer(OriginalKey), is_integer(GameActionKey), is_integer(Key), is_boolean(Repeated) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType, SourceId, OriginalKey, GameActionKey, Key, Repeated),
@@ -58,7 +62,9 @@ init(This, AnyType) ->
         (get({This, '$class'})):setSource(This, AnyType).
 
 setRepeatEvents(This, Repeated) when is_boolean(Repeated) ->
-        put({This, repeated}, Repeated).
+        put({This, repeated}, Repeated);
+setRepeatEvents(This, Argument1) ->
+    'AllBinaryEventObject':setRepeatEvents(This, Argument1).
 
 hasRepeatEvents(This) ->
         get({This, repeated}).
@@ -76,13 +82,17 @@ getOriginalKey(This) ->
         get({This, originalKey}).
 
 setOriginalKey(This, OriginalKey) when is_integer(OriginalKey) ->
-        put({This, originalKey}, OriginalKey).
+        put({This, originalKey}, OriginalKey);
+setOriginalKey(This, Argument1) ->
+    'AllBinaryEventObject':setOriginalKey(This, Argument1).
 
 getGameActionKey(This) ->
         get({This, gameActionKey}).
 
 setGameActionKey(This, GameActionKey) when is_integer(GameActionKey) ->
-        put({This, gameActionKey}, GameActionKey).
+        put({This, gameActionKey}, GameActionKey);
+setGameActionKey(This, Argument1) ->
+    'AllBinaryEventObject':setGameActionKey(This, Argument1).
 
 getSourceId(This) ->
         get({This, sourceId}).

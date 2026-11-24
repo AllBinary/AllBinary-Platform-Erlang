@@ -17,18 +17,21 @@
 % import org.allbinary.animation.AnimationBehavior
 
 -module('AdjustedLeftToRightImageAnimation').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['LeftToRightImageAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('LeftToRightImageAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, dx}, 0),
-    put({This, dy}, 0),
+    allbinary_java:init_field(This, dx, 0),
+    allbinary_java:init_field(This, dy, 0),
     ok.
 
 
 new(Image, SequenceArray, Dx, Dy, AnimationBehavior) when (is_tuple(SequenceArray) orelse SequenceArray =:= undefined), is_integer(Dx), is_integer(Dy) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, SequenceArray, Dx, Dy, AnimationBehavior),
@@ -42,8 +45,12 @@ new(Image, SequenceArray, Dx, Dy, AnimationBehavior) when (is_tuple(SequenceArra
 % throws Exception
 init(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
         put({This, dx}, Dx),
-        put({This, dy}, Dy).
+        put({This, dy}, Dy);
+init(This, Argument1, Argument2) ->
+    'LeftToRightImageAnimation':init(This, Argument1, Argument2).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        'LeftToRightImageAnimation':paintXY(This, Graphics, (X + get({This, dx})), (Y + get({This, dy}))).
+        'LeftToRightImageAnimation':paintXY(This, Graphics, (X + get({This, dx})), (Y + get({This, dy})));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'LeftToRightImageAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

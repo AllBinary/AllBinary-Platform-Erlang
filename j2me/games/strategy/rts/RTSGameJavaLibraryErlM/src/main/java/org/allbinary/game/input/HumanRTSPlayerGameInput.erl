@@ -59,8 +59,11 @@
 % import org.allbinary.view.ViewPositionBase
 
 -module('HumanRTSPlayerGameInput').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements BaseMotionGestureEventListener
+-allbinary_super(['RTSPlayerGameInput']).
+-allbinary_implements(['BaseMotionGestureEventListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RTSPlayerGameInput', Function, Arguments).
@@ -72,8 +75,8 @@ init_fields(This) ->
     put({This, touchMotionGestureFactory}, 'TouchMotionGestureFactory':getInstance()),
     put({This, 'PRESSED'}, get({get({This, touchMotionGestureFactory}), 'PRESSED'})),
     put({This, 'RELEASED'}, get({get({This, touchMotionGestureFactory}), 'RELEASED'})),
-    put({This, touchButtonsBuilderFactory}, undefined),
-    put({This, notYoursGameNotificationEvent}, undefined),
+    allbinary_java:init_field(This, touchButtonsBuilderFactory, undefined),
+    allbinary_java:init_field(This, notYoursGameNotificationEvent, undefined),
     put({This, selectedRtsLayer}, 'CollidableDestroyableDamageableLayer':getNullInstance()),
     put({This, startPoint}, get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
     put({This, endPoint}, get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
@@ -87,6 +90,7 @@ init_fields(This) ->
 
 
 new(GameCanvas, InputList, PlayerInputId, TowerInfoPaintable, RtsPlayerLayerInterface, LayerPositionFinderInterface, SelectRTSLayerVisitorFactoryInterface, TouchButtonsBuilderFactory) when is_integer(PlayerInputId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameCanvas, InputList, PlayerInputId, TowerInfoPaintable, RtsPlayerLayerInterface, LayerPositionFinderInterface, SelectRTSLayerVisitorFactoryInterface, TouchButtonsBuilderFactory),

@@ -14,8 +14,8 @@
 % package org.allbinary.image
 
 -module('ImageCacheFactory').
+-allbinary_package('org.allbinary.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'IMAGE_CACHE'}, 'ImageCache':new()),
@@ -25,6 +25,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -35,7 +36,7 @@ new() ->
 
 
 getInstance() ->
-        get({'ImageCacheFactory', 'IMAGE_CACHE'}).
+        get(allbinary_java:static_key('ImageCacheFactory', 'IMAGE_CACHE')).
 
 init() ->
         ok.

@@ -16,7 +16,9 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('J2MEGameKey').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Input']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Input', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new(Key, KeyName) when is_integer(Key), (is_list(KeyName) orelse KeyName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Key, KeyName),
@@ -53,5 +56,7 @@ getString(KeyCode) when is_integer(KeyCode) ->
             false ->
             throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getString(Argument1) ->
+    'Input':getString(Argument1).
 

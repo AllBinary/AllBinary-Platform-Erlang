@@ -14,22 +14,22 @@
 % package org.allbinary.logic.communication.java.vm.stats
 
 -module('JvmStatisticsData').
+-allbinary_package('org.allbinary.logic.communication.java.vm.stats').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'JVM_STATISTICS'}, "JVM_STATISTICS_"),
-    put({?MODULE, 'NAME'}, lists:concat([get({'JvmStatisticsData', 'JVM_STATISTICS'}), "NAME"])),
-    put({?MODULE, 'TOTAL_MEMORY_BYTES'}, lists:concat([get({'JvmStatisticsData', 'JVM_STATISTICS'}), "TOTAL_MEMORY_BYTES"])),
-    put({?MODULE, 'TOTAL_MEMORY_KILOBYTES'}, lists:concat([get({'JvmStatisticsData', 'JVM_STATISTICS'}), "TOTAL_MEMORY_KILOBYTES"])),
-    put({?MODULE, 'TOTAL_MEMORY_MEGABYTES'}, lists:concat([get({'JvmStatisticsData', 'JVM_STATISTICS'}), "TOTAL_MEMORY_MEGABYTES"])),
-    put({?MODULE, 'FREE_MEMORY_BYTES'}, lists:concat([get({'JvmStatisticsData', 'JVM_STATISTICS'}), "FREE_MEMORY_BYTES"])),
-    put({?MODULE, 'FREE_MEMORY_KILOBYTES'}, lists:concat([get({'JvmStatisticsData', 'JVM_STATISTICS'}), "FREE_MEMORY_KILOBYTES"])),
-    put({?MODULE, 'FREE_MEMORY_MEGABYTES'}, lists:concat([get({'JvmStatisticsData', 'JVM_STATISTICS'}), "FREE_MEMORY_MEGABYTES"])),
-    put({?MODULE, 'MAX_MEMORY_BYTES'}, lists:concat([get({'JvmStatisticsData', 'JVM_STATISTICS'}), "MAX_MEMORY_BYTES"])),
-    put({?MODULE, 'MAX_MEMORY_KILOBYTES'}, lists:concat([get({'JvmStatisticsData', 'JVM_STATISTICS'}), "MAX_MEMORY_KILOBYTES"])),
-    put({?MODULE, 'MAX_MEMORY_MEGABYTES'}, lists:concat([get({'JvmStatisticsData', 'JVM_STATISTICS'}), "MAX_MEMORY_MEGABYTES"])),
-    put({?MODULE, 'NUMBER_OF_THREADS'}, lists:concat([get({'JvmStatisticsData', 'JVM_STATISTICS'}), "NUMBER_OF_THREADS"])),
+    put({?MODULE, 'NAME'}, allbinary_java:string_concat([get(allbinary_java:static_key('JvmStatisticsData', 'JVM_STATISTICS')), "NAME"])),
+    put({?MODULE, 'TOTAL_MEMORY_BYTES'}, allbinary_java:string_concat([get(allbinary_java:static_key('JvmStatisticsData', 'JVM_STATISTICS')), "TOTAL_MEMORY_BYTES"])),
+    put({?MODULE, 'TOTAL_MEMORY_KILOBYTES'}, allbinary_java:string_concat([get(allbinary_java:static_key('JvmStatisticsData', 'JVM_STATISTICS')), "TOTAL_MEMORY_KILOBYTES"])),
+    put({?MODULE, 'TOTAL_MEMORY_MEGABYTES'}, allbinary_java:string_concat([get(allbinary_java:static_key('JvmStatisticsData', 'JVM_STATISTICS')), "TOTAL_MEMORY_MEGABYTES"])),
+    put({?MODULE, 'FREE_MEMORY_BYTES'}, allbinary_java:string_concat([get(allbinary_java:static_key('JvmStatisticsData', 'JVM_STATISTICS')), "FREE_MEMORY_BYTES"])),
+    put({?MODULE, 'FREE_MEMORY_KILOBYTES'}, allbinary_java:string_concat([get(allbinary_java:static_key('JvmStatisticsData', 'JVM_STATISTICS')), "FREE_MEMORY_KILOBYTES"])),
+    put({?MODULE, 'FREE_MEMORY_MEGABYTES'}, allbinary_java:string_concat([get(allbinary_java:static_key('JvmStatisticsData', 'JVM_STATISTICS')), "FREE_MEMORY_MEGABYTES"])),
+    put({?MODULE, 'MAX_MEMORY_BYTES'}, allbinary_java:string_concat([get(allbinary_java:static_key('JvmStatisticsData', 'JVM_STATISTICS')), "MAX_MEMORY_BYTES"])),
+    put({?MODULE, 'MAX_MEMORY_KILOBYTES'}, allbinary_java:string_concat([get(allbinary_java:static_key('JvmStatisticsData', 'JVM_STATISTICS')), "MAX_MEMORY_KILOBYTES"])),
+    put({?MODULE, 'MAX_MEMORY_MEGABYTES'}, allbinary_java:string_concat([get(allbinary_java:static_key('JvmStatisticsData', 'JVM_STATISTICS')), "MAX_MEMORY_MEGABYTES"])),
+    put({?MODULE, 'NUMBER_OF_THREADS'}, allbinary_java:string_concat([get(allbinary_java:static_key('JvmStatisticsData', 'JVM_STATISTICS')), "NUMBER_OF_THREADS"])),
     ok.
 
 init_fields(This) ->
@@ -37,6 +37,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

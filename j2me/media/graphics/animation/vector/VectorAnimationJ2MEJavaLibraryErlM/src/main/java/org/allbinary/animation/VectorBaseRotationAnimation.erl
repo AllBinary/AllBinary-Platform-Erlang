@@ -20,8 +20,11 @@
 % import org.allbinary.util.CircularIndexUtil
 
 -module('VectorBaseRotationAnimation').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements VectorAnimationInterface
+-allbinary_super(['RotationAnimation']).
+-allbinary_implements(['VectorAnimationInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RotationAnimation', Function, Arguments).
@@ -32,6 +35,7 @@ init_fields(This) ->
 
 
 new(AngleInfo, CurrentPoints, BasicColor, AnimationBehavior) when (is_tuple(CurrentPoints) orelse CurrentPoints =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AngleInfo, CurrentPoints, BasicColor, AnimationBehavior),
@@ -51,7 +55,9 @@ getFrame(This) ->
         (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})).
 
 setFrame(This, Index) when is_integer(Index) ->
-        (get({get({This, circularIndexUtil}), '$class'})):setIndex(get({This, circularIndexUtil}), Index).
+        (get({get({This, circularIndexUtil}), '$class'})):setIndex(get({This, circularIndexUtil}), Index);
+setFrame(This, Argument1) ->
+    'RotationAnimation':setFrame(This, Argument1).
 
 nextFrame(This) ->
         (get({get({This, circularIndexUtil}), '$class'})):next(get({This, circularIndexUtil})).
@@ -63,7 +69,9 @@ getSize(This) ->
         array:size(get({This, currentPoints})).
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
-        ok.
+        ok;
+setSequence(This, Argument1) ->
+    'RotationAnimation':setSequence(This, Argument1).
 
 getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
@@ -93,14 +101,20 @@ paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
             false -> ok end end)()
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "paintVectors", E)
-        end.
+        end;
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'RotationAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 getPoints(This, Frame) when is_integer(Frame) ->
-        array:get(Frame, get({This, currentPoints})).
+        array:get(Frame, get({This, currentPoints}));
+getPoints(This, Argument1) ->
+    'RotationAnimation':getPoints(This, Argument1).
 
 setPoints(This, CurrentPoints) when (is_tuple(CurrentPoints) orelse CurrentPoints =:= undefined) ->
         put({This, currentPoints}, CurrentPoints),
-        put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(array:size(get({This, currentPoints})))).
+        put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(array:size(get({This, currentPoints}))));
+setPoints(This, Argument1) ->
+    'RotationAnimation':setPoints(This, Argument1).
 
 getBasicColorP(This) ->
         'RotationAnimation':getBasicColorP(This).

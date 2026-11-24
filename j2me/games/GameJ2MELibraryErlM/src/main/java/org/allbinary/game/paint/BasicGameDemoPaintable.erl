@@ -18,20 +18,23 @@
 % import org.allbinary.graphics.paint.StatePaintable
 
 -module('BasicGameDemoPaintable').
+-allbinary_package('org.allbinary.game.paint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['StatePaintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('StatePaintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, mainDemoStatePaintable}, undefined),
-    put({This, ownershipPaintable}, undefined),
-    put({This, helpPaintableInterface}, undefined),
+    allbinary_java:init_field(This, mainDemoStatePaintable, undefined),
+    allbinary_java:init_field(This, ownershipPaintable, undefined),
+    allbinary_java:init_field(This, helpPaintableInterface, undefined),
     put({This, currentStatePaintable}, 'NullPaintable':getInstance()),
     ok.
 
 
 new(MainDemoStatePaintable, OwnershipPaintable, HelpPaintableInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MainDemoStatePaintable, OwnershipPaintable, HelpPaintableInterface),
@@ -56,7 +59,9 @@ setState(This, State) when is_integer(State) ->
             false ->
             (get({This, '$class'})):setCurrentStatePaintable(This, get({This, ownershipPaintable}))
         end
-        end.
+        end;
+setState(This, Argument1) ->
+    'StatePaintable':setState(This, Argument1).
 
 paint(This, Graphics) ->
         (fun(Target_N66284) -> (get({Target_N66284, '$class'})):paint(Target_N66284, Graphics) end)((get({This, '$class'})):getCurrentStatePaintable(This)).

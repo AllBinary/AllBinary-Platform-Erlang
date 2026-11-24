@@ -26,8 +26,11 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('PressStartMenuPaintable').
+-allbinary_package('org.allbinary.game.paint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['Paintable']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Paintable', Function, Arguments).
@@ -40,14 +43,15 @@ init_fields(This) ->
     put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     put({This, startString}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     put({This, timeDelayHelper}, 'TimeDelayHelper':new(1100)),
-    put({This, flash}, false),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
-    put({This, beginWidth}, 0),
-    put({This, line}, 0),
+    allbinary_java:init_field(This, flash, false),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    allbinary_java:init_field(This, beginWidth, 0),
+    allbinary_java:init_field(This, line, 0),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -93,7 +97,9 @@ paint(This, Graphics) ->
         end.
 
 setFlash(This, Flash) when is_boolean(Flash) ->
-        put({This, flash}, Flash).
+        put({This, flash}, Flash);
+setFlash(This, Argument1) ->
+    'Paintable':setFlash(This, Argument1).
 
 isFlash(This) ->
         get({This, flash}).

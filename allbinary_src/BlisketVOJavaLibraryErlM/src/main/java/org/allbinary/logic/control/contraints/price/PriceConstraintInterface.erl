@@ -15,7 +15,9 @@
 % import org.allbinary.logic.control.contraints.MinMaxDoubleConstraintInterface
 
 -module('PriceConstraintInterface').
+-allbinary_package('org.allbinary.logic.control.contraints.price').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['MinMaxDoubleConstraintInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

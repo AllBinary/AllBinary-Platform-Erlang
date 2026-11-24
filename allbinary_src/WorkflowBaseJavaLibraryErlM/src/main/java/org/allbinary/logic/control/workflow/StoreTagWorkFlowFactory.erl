@@ -21,10 +21,12 @@
 % import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 % import org.allbinary.logic.system.security.licensing.LicensingException
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('StoreTagWorkFlowFactory').
+-allbinary_package('org.allbinary.logic.control.workflow').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'StoreTagWorkFlowFactory':new()),
@@ -36,9 +38,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'StoreTagWorkFlowFactory', instance}).
+        get(allbinary_java:static_key('StoreTagWorkFlowFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -51,14 +54,15 @@ new() ->
 % throws Exception, LicensingException
 getInstance(This, AbeClientInformation, PropertiesHashMap, PageContext) ->
         try
-            put({local, workFlowClassName}, (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get({'DynamicObjectData', 'NAME'}))),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
+        try
+            put({local, workFlowClassName}, (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get(allbinary_java:static_key('DynamicObjectData', 'NAME')))),
+            case (fun(Target_N66218) -> (get({Target_N66218, '$class'})):contains(Target_N66218, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 put({local, stringBuffer}, 'StringMaker':new()),
                 (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Creating WorkFlow: "),
                 (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({local, workFlowClassName})),
                 (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "->"),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), atom_to_list(get({get({'StoreTagWorkFlowFactory', instance}), '$class'}))),
+                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), atom_to_list(get({get(allbinary_java:static_key('StoreTagWorkFlowFactory', instance)), '$class'}))),
                 put({local, commonStrings}, 'CommonStrings':getInstance()),
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({local, commonStrings}), 'GET_INSTANCE'}));
                 false -> ok
@@ -66,23 +70,24 @@ getInstance(This, AbeClientInformation, PropertiesHashMap, PageContext) ->
             Params = array:new(2, {default, undefined}),
             Classes = array:new(2, {default, undefined}),
             array:set(0, get({PropertiesHashMap, '$class'}), Classes),
-            array:set(1, (fun(Target_N66767) -> (get({Target_N66767, '$class'})):getClass(Target_N66767, AbeClientInformation, "javax.servlet.jsp.PageContext") end)('AbeFactory':getInstance()), Classes),
+            array:set(1, (fun(Target_N66745) -> (get({Target_N66745, '$class'})):getClass(Target_N66745, AbeClientInformation, "javax.servlet.jsp.PageContext") end)('AbeFactory':getInstance()), Classes),
             array:set(0, PropertiesHashMap, Params),
             array:set(1, PageContext, Params),
-            (fun(Target_N66908) -> (get({Target_N66908, '$class'})):getInstance(Target_N66908, AbeClientInformation, get({local, workFlowClassName}), Classes, Params) end)('AbeFactory':getInstance())
+            throw({'$return', (fun(Target_N66886) -> (get({Target_N66886, '$class'})):getInstance(Target_N66886, AbeClientInformation, get({local, workFlowClassName}), Classes, Params) end)('AbeFactory':getInstance())})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORYERROR'})) of
+            case (fun(Target_N66970) -> (get({Target_N66970, '$class'})):contains(Target_N66970, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                put({local, workFlowClassName}, (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get({'DynamicObjectData', 'NAME'}))),
+                put({local, workFlowClassName}, (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get(allbinary_java:static_key('DynamicObjectData', 'NAME')))),
                 put({local, stringBuffer}, 'StringMaker':new()),
                 (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Error Creating WorkFlow: "),
                 (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({local, workFlowClassName})),
                 (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "->"),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), atom_to_list(get({get({'StoreTagWorkFlowFactory', instance}), '$class'}))),
+                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), atom_to_list(get({get(allbinary_java:static_key('StoreTagWorkFlowFactory', instance)), '$class'}))),
                 put({local, commonStrings}, 'CommonStrings':getInstance()),
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({local, commonStrings}), 'GET_INSTANCE'}), E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

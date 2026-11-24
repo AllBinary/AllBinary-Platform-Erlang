@@ -14,8 +14,9 @@
 % package org.allbinary.input
 
 -module('NoAllBinarySensor').
+-allbinary_package('org.allbinary.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['AllBinarySensor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinarySensor', Function, Arguments).
@@ -29,9 +30,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'NoAllBinarySensor', instance}).
+        get(allbinary_java:static_key('NoAllBinarySensor', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

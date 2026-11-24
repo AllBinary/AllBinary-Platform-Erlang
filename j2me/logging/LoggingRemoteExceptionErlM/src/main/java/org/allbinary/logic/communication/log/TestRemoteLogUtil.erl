@@ -16,8 +16,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('TestRemoteLogUtil').
+-allbinary_package('org.allbinary.logic.communication.log').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'PATH'}, "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"),
@@ -28,6 +28,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -35,7 +36,7 @@ new() ->
 
 '$init'(This) ->
     init_fields(This),
-        (fun(Target_N65699) -> (get({Target_N65699, '$class'})):init(Target_N65699, (get({get({This, '$class'}), '$class'})):getClassLoader(get({This, '$class'})), get({'TestRemoteLogUtil', 'PATH'})) end)('Globals':getInstance()),
+        (fun(Target_N65699) -> (get({Target_N65699, '$class'})):init(Target_N65699, (get({get({This, '$class'}), '$class'})):getClassLoader(get({This, '$class'})), get(allbinary_java:static_key('TestRemoteLogUtil', 'PATH'))) end)('Globals':getInstance()),
         LogUtil = 'LogUtil':getInstance(),
         CommonStrings = 'CommonStrings':getInstance(),
         (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), "Test", "TestClass", {'Exception', "Pretend Exception"}).

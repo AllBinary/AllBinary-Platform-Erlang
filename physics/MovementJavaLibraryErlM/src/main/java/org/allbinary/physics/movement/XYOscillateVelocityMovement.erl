@@ -17,20 +17,23 @@
 % import org.allbinary.logic.math.BasicDecimal
 
 -module('XYOscillateVelocityMovement').
+-allbinary_package('org.allbinary.physics.movement').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicConstantVelocityMovement']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicConstantVelocityMovement', Function, Arguments).
 
 init_fields(This) ->
-    put({This, oscillateMin}, 0),
-    put({This, oscillateMax}, 0),
-    put({This, oscillate}, 0),
-    put({This, oscillatePositive}, false),
+    allbinary_java:init_field(This, oscillateMin, 0),
+    allbinary_java:init_field(This, oscillateMax, 0),
+    allbinary_java:init_field(This, oscillate, 0),
+    allbinary_java:init_field(This, oscillatePositive, false),
     ok.
 
 
 new(SpeedBasicDecimal, OscillateMin, OscillateMax) when is_integer(OscillateMin), is_integer(OscillateMax) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, SpeedBasicDecimal, OscillateMin, OscillateMax),

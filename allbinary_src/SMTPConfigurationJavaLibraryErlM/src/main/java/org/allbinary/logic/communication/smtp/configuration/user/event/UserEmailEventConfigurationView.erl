@@ -22,15 +22,18 @@
 % import org.w3c.dom.NodeList
 
 -module('UserEmailEventConfigurationView').
+-allbinary_package('org.allbinary.logic.communication.smtp.configuration.user.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, userEmailEventConfigurationInterface}, undefined),
+    allbinary_java:init_field(This, userEmailEventConfigurationInterface, undefined),
     ok.
 
 
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
@@ -40,10 +43,10 @@ new(Node) ->
     init_fields(This),
         ChildNodeList = (get({Node, '$class'})):getChildNodes(Node),
         HashMap = (fun(Target_N65931) -> (get({Target_N65931, '$class'})):createHashMap(Target_N65931) end)('StdUtil':getInstance()),
-        Name = 'DomNodeHelper':getTextNodeValue(get({'UserEmailEventConfigurationData', 'NAME'}), ChildNodeList),
-        (get({HashMap, '$class'})):put(HashMap, get({'UserEmailEventConfigurationData', 'NAME'}), Name),
-        EventListenerClassPath = 'DomNodeHelper':getTextNodeValue(get({'UserEmailEventConfigurationData', 'LISTENER_CLASSPATH'}), ChildNodeList),
-        (get({HashMap, '$class'})):put(HashMap, get({'UserEmailEventConfigurationData', 'LISTENER_CLASSPATH'}), EventListenerClassPath),
+        Name = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('UserEmailEventConfigurationData', 'NAME')), ChildNodeList),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('UserEmailEventConfigurationData', 'NAME')), Name),
+        EventListenerClassPath = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')), ChildNodeList),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')), EventListenerClassPath),
         (get({This, '$class'})):setUserEmailEventConfigurationInterface(This, 'UserEmailEventConfiguration':new(HashMap))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
@@ -53,7 +56,7 @@ new(Node) ->
 toXmlNode(This, Document) ->
         UserEmailEventConfigurationMapping = 'UserEmailEventConfigurationMapping':new((get({This, '$class'})):getUserEmailEventConfigurationInterface(This)),
         HashMap = (get({UserEmailEventConfigurationMapping, '$class'})):toHashMap(UserEmailEventConfigurationMapping),
-        Node = 'ModDomHelper':createNameValueNodes(Document, get({'UserEmailEventConfigurationData', 'NAME'}), HashMap),
+        Node = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('UserEmailEventConfigurationData', 'NAME')), HashMap),
         Node.
 
 getUserEmailEventConfigurationInterface(This) ->

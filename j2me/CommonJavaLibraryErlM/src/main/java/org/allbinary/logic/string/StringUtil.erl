@@ -18,8 +18,8 @@
 % import jsinterop.annotations.JsProperty
 
 -module('StringUtil').
+-allbinary_package('org.allbinary.logic.string').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'StringUtil':new()),
@@ -36,9 +36,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'StringUtil', instance}).
+        get(allbinary_java:static_key('StringUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -49,14 +50,7 @@ new() ->
         ok.
 
 getNonNull(This, String) when (is_list(String) orelse String =:= undefined) ->
-        try
-        case (String =:= undefined) of
-            true ->
-            throw({'$return', get({This, 'EMPTY_STRING'})});
-            false ->
-            throw({'$return', String})
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        String.
 
 getArrayInstance(This) ->
         get({This, stringArray}).

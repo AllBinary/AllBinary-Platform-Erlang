@@ -21,8 +21,8 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('AndroidServicesUtil').
+-allbinary_package('org.allbinary.android').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AndroidServicesUtil':new()),
@@ -37,6 +37,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -47,11 +48,11 @@ new() ->
 
 
 getInstance() ->
-        get({'AndroidServicesUtil', instance}).
+        get(allbinary_java:static_key('AndroidServicesUtil', instance)).
 
 isServiceRunning(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
         try
-        ActivityManager = (fun(Target_N66107) -> (get({Target_N66107, '$class'})):getSystemService(Target_N66107, get({'Context', 'ACTIVITY_SERVICE'})) end)((get({get({This, resourceUtil}), '$class'})):getContext(get({This, resourceUtil}))),
+        ActivityManager = (fun(Target_N66107) -> (get({Target_N66107, '$class'})):getSystemService(Target_N66107, get(allbinary_java:static_key('Context', 'ACTIVITY_SERVICE'))) end)((get({get({This, resourceUtil}), '$class'})):getContext(get({This, resourceUtil}))),
         RunningServicesList = (get({ActivityManager, '$class'})):getRunningServices(ActivityManager, get({This, 'SERVICE_LIMIT_MAX'})),
         put({local, runningServiceInfo}, undefined),
         put({local, serviceComponent}, undefined),
@@ -67,7 +68,7 @@ isServiceRunning(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'SERVICE_NOT_FOUND_RUNNING'}), Name]), This, get({This, 'IS_SERVICE_RUNNING'})),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'SERVICE_NOT_FOUND_RUNNING'}), Name]), This, get({This, 'IS_SERVICE_RUNNING'})),
         false
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -19,8 +19,8 @@
 % import org.microemu.device.playn.PlaynImage
 
 -module('ImageCompleteUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImageCompleteUtil':new()),
@@ -32,6 +32,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,7 +43,7 @@ new() ->
 
 
 getInstance() ->
-        get({'ImageCompleteUtil', instance}).
+        get(allbinary_java:static_key('ImageCompleteUtil', instance)).
 
 % throws Exception
 waitForImage(This, Image, Name) when (is_list(Name) orelse Name =:= undefined) ->
@@ -64,13 +65,13 @@ isReady(This, Image, Name, TimeDelayHelper) when (is_list(Name) orelse Name =:= 
             (get({Image, '$class'})):init(Image, (get({Image, '$class'})):getImage(Image)),
             case (not (get({Image, '$class'})):isReady(Image)) of
                 true ->
-                'PreLogUtil':put(lists:concat(["Waiting for Not Ready Image: ", (get({Image, '$class'})):getName(Image)]), This, get({This, 'ISREADY'}));
+                'PreLogUtil':put(allbinary_java:string_concat(["Waiting for Not Ready Image: ", (get({Image, '$class'})):getName(Image)]), This, get({This, 'ISREADY'}));
                 false -> ok
             end;
             false -> ok
         end,
         CommonStrings = 'CommonStrings':getInstance(),
-        'PreLogUtil':put(lists:concat([get({This, 'COMPLETE'}), (get({Image, '$class'})):getName(Image)]), This, get({CommonStrings, 'SUCCESS'})),
+        'PreLogUtil':put(allbinary_java:string_concat([get({This, 'COMPLETE'}), (get({Image, '$class'})):getName(Image)]), This, get({CommonStrings, 'SUCCESS'})),
         true
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

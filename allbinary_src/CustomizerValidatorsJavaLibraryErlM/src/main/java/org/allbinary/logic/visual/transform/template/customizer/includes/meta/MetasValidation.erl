@@ -27,27 +27,34 @@
 % import org.allbinary.string.CommonStrings
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('MetasValidation').
+-allbinary_package('org.allbinary.logic.visual.transform.template.customizer.includes.meta').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_super(['Validation']).
+-allbinary_implements(['DomNodeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Validation', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, storeFrontInterface}, undefined),
-    put({This, metaValidationVector}, undefined),
+    allbinary_java:init_field(This, storeFrontInterface, undefined),
+    allbinary_java:init_field(This, metaValidationVector, undefined),
     ok.
 
 
 new(StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, StoreName),
     This;
 new(Document) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Document),
@@ -58,7 +65,7 @@ new(Document) ->
     init_fields(This),
         put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName)),
         put({This, metaValidationVector}, 'BasicArrayListD':new()),
-        ContentValue = lists:concat([(get({get({This, storeFrontInterface}), '$class'})):getName(get({This, storeFrontInterface})), " E-Commerce Site"]),
+        ContentValue = allbinary_java:string_concat([(get({get({This, storeFrontInterface}), '$class'})):getName(get({This, storeFrontInterface})), " E-Commerce Site"]),
         KeywordsMetaValidation = 'MetaValidation':new(get({'HtmlMetaAttributeDataFactory':getInstance(), 'NAME'}), "Keywords", get({'HtmlMetaAttributeValuesData':getInstance(), 'KEYWORDS'}), ContentValue),
         AbstractMetaValidation = 'MetaValidation':new(get({'HtmlMetaAttributeDataFactory':getInstance(), 'NAME'}), "Abstract", get({'HtmlMetaAttributeValuesData':getInstance(), 'ABSTRACT'}), ContentValue),
         DescriptionMetaValidation = 'MetaValidation':new(get({'HtmlMetaAttributeDataFactory':getInstance(), 'NAME'}), "Description", get({'HtmlMetaAttributeValuesData':getInstance(), 'DESCRIPTION'}), ContentValue),
@@ -73,29 +80,33 @@ new(Document) ->
 
 isValid(This) ->
         try
+        try
             Valid = true,
-            Valid
+            throw({'$return', Valid})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N67123) -> (get({Target_N67123, '$class'})):contains(Target_N67123, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
                 false -> ok
             end,
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 validationInfo(This) ->
         try
+        try
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
+            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N67404) -> (get({Target_N67404, '$class'})):contains(Target_N67404, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
                 false -> ok
             end,
-            "Error Validating Form"
-        end.
+            throw({'$return', "Error Validating Form"})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toValidationInfoDoc(This) ->
         undefined.

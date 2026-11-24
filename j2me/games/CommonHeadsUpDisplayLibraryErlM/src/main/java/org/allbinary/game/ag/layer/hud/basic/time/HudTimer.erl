@@ -17,23 +17,25 @@
 % import org.allbinary.time.GameTickTimeDelayHelper
 % import org.allbinary.time.GameTickTimeDelayHelperFactory
 
--module('Timer').
+-module('HudTimer').
+-allbinary_package('org.allbinary.game.ag.layer.hud.basic.time').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, startTime}, (-1)),
-    put({This, hundredthTime}, 0),
-    put({This, maxTime}, 0),
-    put({This, modifier}, 0),
+    allbinary_java:init_field(This, hundredthTime, 0),
+    allbinary_java:init_field(This, maxTime, 0),
+    allbinary_java:init_field(This, modifier, 0),
     put({This, hundrethsString}, get({'PrimitiveLongSingleton':getInstance(), 'ZERO'})),
     put({This, totalDigits}, 1),
-    put({This, primitiveLongUtil}, undefined),
+    allbinary_java:init_field(This, primitiveLongUtil, undefined),
     put({This, 'MAX'}, array:from_list([$L, $O, $L])),
     put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
     ok.
 
 
 new(MaxTime) when is_integer(MaxTime) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MaxTime),

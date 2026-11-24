@@ -9,8 +9,8 @@
 % import jsinterop.annotations.JsProperty
 
 -module('BasicArrayList').
+-allbinary_package('org.allbinary.util').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SIZE'}, ", Size: "),
@@ -18,12 +18,13 @@ static_init() ->
 
 init_fields(This) ->
     put({This, arrayUtil}, 'ArrayUtil':getInstance()),
-    put({This, objectArray}, undefined),
+    allbinary_java:init_field(This, objectArray, undefined),
     put({This, currentIndex}, 0),
     ok.
 
 
 new(ObjectArray) when (is_tuple(ObjectArray) orelse ObjectArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ObjectArray),
@@ -39,13 +40,13 @@ addAt(This, Index, Element) when is_integer(Index) ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonLabels':getInstance(), 'INDEX_LABEL'})),
             (get({StringBuffer, '$class'})):appendint(StringBuffer, Index),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'BasicArrayList', 'SIZE'})),
+            (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('BasicArrayList', 'SIZE'))),
             (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, currentIndex})),
             erlang:error({'IndexOutOfBoundsException', (get({StringBuffer, '$class'})):toString(StringBuffer)});
             false -> ok
         end,
         (get({This, '$class'})):ensureCapacity(This, (get({This, currentIndex}) + 1)),
-        allbinary_java:array_copy(get({This, objectArray}), Index, get({This, objectArray}), (Index + 1), (get({This, currentIndex}) - Index)),
+        put({This, objectArray}, allbinary_java:array_copy(get({This, objectArray}), Index, get({This, objectArray}), (Index + 1), (get({This, currentIndex}) - Index))),
         put({This, objectArray}, array:set(Index, Element, get({This, objectArray}))),
         put({This, currentIndex}, get({This, currentIndex}) + 1).
 
@@ -60,7 +61,7 @@ removeAt(This, Index) when is_integer(Index) ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonLabels':getInstance(), 'INDEX_LABEL'})),
             (get({StringBuffer, '$class'})):appendint(StringBuffer, Index),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'BasicArrayList', 'SIZE'})),
+            (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('BasicArrayList', 'SIZE'))),
             (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, currentIndex})),
             erlang:error({'IndexOutOfBoundsException', (get({StringBuffer, '$class'})):toString(StringBuffer)});
             false -> ok
@@ -69,7 +70,7 @@ removeAt(This, Index) when is_integer(Index) ->
         NumMoved = ((get({This, currentIndex}) - Index) - 1),
         case (NumMoved > 0) of
             true ->
-            allbinary_java:array_copy(get({This, objectArray}), (Index + 1), get({This, objectArray}), Index, NumMoved);
+            put({This, objectArray}, allbinary_java:array_copy(get({This, objectArray}), (Index + 1), get({This, objectArray}), Index, NumMoved));
             false -> ok
         end,
         put({This, objectArray}, array:set(begin put({This, currentIndex}, get({This, currentIndex}) - 1), get({This, currentIndex}) end, undefined, get({This, objectArray}))),
@@ -85,7 +86,7 @@ remove(This, AnyType) ->
                     put({local, numMoved}, ((get({This, currentIndex}) - Index) - 1)),
                     case (get({local, numMoved}) > 0) of
                         true ->
-                        allbinary_java:array_copy(get({This, objectArray}), (Index + 1), get({This, objectArray}), Index, get({local, numMoved}));
+                        put({This, objectArray}, allbinary_java:array_copy(get({This, objectArray}), (Index + 1), get({This, objectArray}), Index, get({local, numMoved})));
                         false -> ok
                     end,
                     put({This, objectArray}, array:set(begin put({This, currentIndex}, get({This, currentIndex}) - 1), get({This, currentIndex}) end, undefined, get({This, objectArray}))),
@@ -100,7 +101,7 @@ remove(This, AnyType) ->
                     put({local, numMoved}, ((get({This, currentIndex}) - Index) - 1)),
                     case (get({local, numMoved}) > 0) of
                         true ->
-                        allbinary_java:array_copy(get({This, objectArray}), (Index + 1), get({This, objectArray}), Index, get({local, numMoved}));
+                        put({This, objectArray}, allbinary_java:array_copy(get({This, objectArray}), (Index + 1), get({This, objectArray}), Index, get({local, numMoved})));
                         false -> ok
                     end,
                     put({This, objectArray}, array:set(begin put({This, currentIndex}, get({This, currentIndex}) - 1), get({This, currentIndex}) end, undefined, get({This, objectArray}))),
@@ -140,7 +141,7 @@ addAllList(This, List) ->
 addAll(This, NewObjectArray) when (is_tuple(NewObjectArray) orelse NewObjectArray =:= undefined) ->
         NumSize = array:size(NewObjectArray),
         (get({This, '$class'})):ensureCapacity(This, (get({This, currentIndex}) + NumSize)),
-        allbinary_java:array_copy(NewObjectArray, 0, get({This, objectArray}), get({This, currentIndex}), NumSize),
+        put({This, objectArray}, allbinary_java:array_copy(NewObjectArray, 0, get({This, objectArray}), get({This, currentIndex}), NumSize)),
         put({This, currentIndex}, (get({This, currentIndex}) + NumSize)),
         (NumSize =/= 0).
 
@@ -218,7 +219,7 @@ get(This, Index) when is_integer(Index) ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonLabels':getInstance(), 'INDEX_LABEL'})),
             (get({StringBuffer, '$class'})):appendint(StringBuffer, Index),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'BasicArrayList', 'SIZE'})),
+            (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('BasicArrayList', 'SIZE'))),
             (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, currentIndex})),
             erlang:error({'IndexOutOfBoundsException', (get({StringBuffer, '$class'})):toString(StringBuffer)});
             false -> ok
@@ -231,7 +232,7 @@ set(This, Index, Element) when is_integer(Index) ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonLabels':getInstance(), 'INDEX_LABEL'})),
             (get({StringBuffer, '$class'})):appendint(StringBuffer, Index),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'BasicArrayList', 'SIZE'})),
+            (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('BasicArrayList', 'SIZE'))),
             (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, currentIndex})),
             erlang:error({'IndexOutOfBoundsException', (get({StringBuffer, '$class'})):toString(StringBuffer)});
             false -> ok
@@ -260,18 +261,18 @@ toArray(This) ->
 
 toArrayType(This, ObjectArray) when (is_tuple(ObjectArray) orelse ObjectArray =:= undefined) ->
         try
-        case (array:size(ObjectArray) < get({This, currentIndex})) of
+        case (array:size(get({local, objectArray})) < get({This, currentIndex})) of
             true ->
-            throw({'$return', (get({get({This, arrayUtil}), '$class'})):copyOfType(get({This, arrayUtil}), get({This, objectArray}), get({This, currentIndex}), get({ObjectArray, '$class'}))});
+            throw({'$return', (get({get({This, arrayUtil}), '$class'})):copyOfType(get({This, arrayUtil}), get({This, objectArray}), get({This, currentIndex}), get({get({local, objectArray}), '$class'}))});
             false -> ok
         end,
-        allbinary_java:array_copy(get({This, objectArray}), 0, ObjectArray, 0, get({This, currentIndex})),
-        case (array:size(ObjectArray) > get({This, currentIndex})) of
+        put({local, objectArray}, allbinary_java:array_copy(get({This, objectArray}), 0, get({local, objectArray}), 0, get({This, currentIndex}))),
+        case (array:size(get({local, objectArray})) > get({This, currentIndex})) of
             true ->
-            array:set(get({This, currentIndex}), undefined, ObjectArray);
+            put({local, objectArray}, array:set(get({This, currentIndex}), undefined, get({local, objectArray})));
             false -> ok
         end,
-        ObjectArray
+        get({local, objectArray})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 clone(This) ->

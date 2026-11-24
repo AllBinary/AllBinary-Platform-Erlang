@@ -15,8 +15,8 @@
 % import org.allbinary.logic.NullUtil
 
 -module('BaseSecretComposite').
+-allbinary_package('org.allbinary.logic.system.security.crypt.jcehelper').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NULL_SECRET_COMPOSITE'}, 'BaseSecretComposite':new()),
@@ -26,6 +26,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -19,7 +19,9 @@
 % import org.allbinary.logic.communication.log.ForcedLogUtil
 
 -module('CompoundRotationAnimationInterfaceFactory').
+-allbinary_package('org.allbinary.animation.compound').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CompoundAnimationInterfaceFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CompoundAnimationInterfaceFactory', Function, Arguments).
@@ -29,6 +31,7 @@ init_fields(This) ->
 
 
 new(BasicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory) when (is_tuple(BasicAnimationInterfaceFactoryInterfaceArray) orelse BasicAnimationInterfaceFactoryInterfaceArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory),
@@ -43,8 +46,12 @@ new(BasicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory) when
         end.
 
 createArray(This, Size) when is_integer(Size) ->
-        array:new(Size, {default, undefined}).
+        array:new(Size, {default, undefined});
+createArray(This, Argument1) ->
+    'CompoundAnimationInterfaceFactory':createArray(This, Argument1).
 
 createAnimation(This, AnimationInterfaceArray) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined) ->
-        'CompoundRotationAnimation':new(AnimationInterfaceArray, (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory}))).
+        'CompoundRotationAnimation':new(AnimationInterfaceArray, (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})));
+createAnimation(This, Argument1) ->
+    'CompoundAnimationInterfaceFactory':createAnimation(This, Argument1).
 

@@ -21,16 +21,18 @@
 % import org.allbinary.logic.communication.smtp.info.EmailInfo
 
 -module('UserEmailEventHandler').
+-allbinary_package('org.allbinary.logic.communication.smtp.event.handler').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, emailVector}, undefined),
-    put({This, emailInfo}, undefined),
-    put({This, userEmailEventNameData}, undefined),
+    allbinary_java:init_field(This, emailVector, undefined),
+    allbinary_java:init_field(This, emailInfo, undefined),
+    allbinary_java:init_field(This, userEmailEventNameData, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -54,6 +56,16 @@ addListener(This, Vector) ->
         end, lists:seq(0, Size - 1))
 % unreachable Java overload addListener(UserEmailEventListenerInterface emailEventListenerInterface) has the same guards as an earlier clause
 .
+
+addListener__LBasicArrayList_2(This, Vector) ->
+        Size = (get({Vector, '$class'})):size(Vector),
+        lists:foreach(fun(Index) ->
+            UserEmailEventListenerInterface = (get({Vector, '$class'})):get(Vector, Index),
+            (get({This, '$class'})):addListener(This, UserEmailEventListenerInterface)
+        end, lists:seq(0, Size - 1)).
+
+addListener__LUserEmailEventListenerInterface_2(This, EmailEventListenerInterface) ->
+        (get({get({This, emailVector}), '$class'})):add(get({This, emailVector}), EmailEventListenerInterface).
 
 
 removeListener(This, EmailEventListenerInterface) ->

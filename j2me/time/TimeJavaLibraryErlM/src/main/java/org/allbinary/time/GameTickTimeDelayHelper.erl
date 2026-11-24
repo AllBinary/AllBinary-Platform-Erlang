@@ -14,16 +14,18 @@
 % package org.allbinary.time
 
 -module('GameTickTimeDelayHelper').
+-allbinary_package('org.allbinary.time').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, timeDelta}, 0),
-    put({This, startTime}, 0),
-    put({This, lastStartTime}, 0),
+    allbinary_java:init_field(This, timeDelta, 0),
+    allbinary_java:init_field(This, startTime, 0),
+    allbinary_java:init_field(This, lastStartTime, 0),
     ok.
 
 
 new(StartTime) when is_integer(StartTime) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, StartTime),
@@ -39,7 +41,7 @@ setStartTime(This) ->
         get({This, startTime}).
 
 loop(This) ->
-        case (get({This, lastStartTime}) =:= get({'Long', 'MIN_VALUE'})) of
+        case (get({This, lastStartTime}) =:= 'Long':'MIN_VALUE'()) of
             true ->
             put({This, timeDelta}, 0);
             false ->

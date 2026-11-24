@@ -22,8 +22,11 @@
 % import org.allbinary.string.CommonStrings
 
 -module('GameKeyCompleteMotionGestureInputEvent').
+-allbinary_package('org.allbinary.game.input.motion.action').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements GameKeyEventSourceInterface
+-allbinary_super(['CompleteMotionGestureInputEvent']).
+-allbinary_implements(['GameKeyEventSourceInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CompleteMotionGestureInputEvent', Function, Arguments).
@@ -31,13 +34,14 @@
 init_fields(This) ->
     put({This, gameKeyEventFactory}, 'GameKeyEventFactory':getInstance()),
     put({This, 'SOURCE_ID'}, get({get({This, gameKeyEventFactory}), 'MOTION_GESTURE_SOURCE_ID'})),
-    put({This, gameKey}, get({'GameKey', 'NULL_GAME_KEY'})),
-    put({This, gameKeyEvent}, get({'GameKeyEvent', 'NONE'})),
-    put({This, inputToGameKeyMapping}, undefined),
+    put({This, gameKey}, get(allbinary_java:static_key('GameKey', 'NULL_GAME_KEY'))),
+    put({This, gameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
+    allbinary_java:init_field(This, inputToGameKeyMapping, undefined),
     ok.
 
 
 new(Name, MotionGestureInput, InputToGameKeyMapping) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, MotionGestureInput, InputToGameKeyMapping),

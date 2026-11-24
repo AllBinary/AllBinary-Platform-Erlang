@@ -16,7 +16,9 @@
 % import org.allbinary.animation.AnimationBehaviorFactory
 
 -module('AllBinaryPlatformImageRotationAnimationFactory').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryJ2SEImageRotationAnimationFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryJ2SEImageRotationAnimationFactory', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement), is_boolean(ResizeCanvasForRotation) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation),

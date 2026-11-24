@@ -19,25 +19,29 @@
 % import org.allbinary.string.CommonPhoneStrings
 
 -module('Money').
+-allbinary_package('org.allbinary.business.user.commerce.money').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, units}, undefined),
+    allbinary_java:init_field(This, units, undefined),
     put({This, 'DEFAULT_CURRENCY'}, "USD"),
     ok.
 
 
 new(UsDollarStr) when (is_list(UsDollarStr) orelse UsDollarStr =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, UsDollarStr),
     This;
 new(Units) when is_integer(Units) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Units),
     This;
 new(Money) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Money),
@@ -58,6 +62,7 @@ new(Money) ->
         put({This, units}, (get({Money, '$class'})):getUnits(Money)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -71,7 +76,7 @@ new() ->
 
 isValid(This) ->
         try
-        case (((get({This, units}) =/= undefined) andalso ((get({get({This, units}), '$class'})):longValue(get({This, units})) > 0)) andalso ((get({get({This, units}), '$class'})):longValue(get({This, units})) < get({'Long', 'MAX_VALUE'}))) of
+        case (((get({This, units}) =/= undefined) andalso ((get({get({This, units}), '$class'})):longValue(get({This, units})) > 0)) andalso ((get({get({This, units}), '$class'})):longValue(get({This, units})) < 'Long':'MAX_VALUE'())) of
             true ->
             throw({'$return', true});
             false ->

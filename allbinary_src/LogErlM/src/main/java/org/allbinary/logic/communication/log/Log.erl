@@ -16,18 +16,20 @@
 % import org.allbinary.logic.communication.log.LogFormatUtil
 
 -module('Log').
+-allbinary_package('org.allbinary.logic.communication.log').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logFormatUtil}, 'LogFormatUtil':getInstance()),
-    put({This, specialMessage}, undefined),
-    put({This, anyType}, undefined),
-    put({This, functionName}, undefined),
-    put({This, exception}, undefined),
+    allbinary_java:init_field(This, specialMessage, undefined),
+    allbinary_java:init_field(This, anyType, undefined),
+    allbinary_java:init_field(This, functionName, undefined),
+    allbinary_java:init_field(This, exception, undefined),
     ok.
 
 
 new(SpecialMessage, AnyType, FunctionName, Exception) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, SpecialMessage, AnyType, FunctionName, Exception),
@@ -55,9 +57,9 @@ getThrowable(This) ->
 toString(This) ->
         put({local, className}, get({'CommonStrings':getInstance(), 'EMPTY'})),
         Clazz = get({get({This, anyType}), '$class'}),
-        case ((get({Clazz, '$class'})):getName(Clazz) =/= undefined) of
+        case ('Class':getName(Clazz) =/= undefined) of
             true ->
-            put({local, className}, (get({Clazz, '$class'})):getName(Clazz));
+            put({local, className}, 'Class':getName(Clazz));
             false -> ok
         end,
         (get({get({This, logFormatUtil}), '$class'})):get(get({This, logFormatUtil}), get({local, className}), get({This, functionName}), get({This, specialMessage}), get({This, exception})).

@@ -18,8 +18,8 @@
 % import java.nio.FloatBuffer
 
 -module('GLUtil').
+-allbinary_package('org.allbinary.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'GLUtil':new()),
@@ -31,6 +31,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,7 +42,7 @@ new() ->
 
 
 getInstance() ->
-        get({'GLUtil', instance}).
+        get(allbinary_java:static_key('GLUtil', instance)).
 
 makeFloatBuffer3(This, P_a, P_b, P_c) when is_number(P_a), is_number(P_b), is_number(P_c) ->
         B = 'ByteBuffer':allocateDirect((3 * get({This, 'BYTES_PER_FLOAT'}))),

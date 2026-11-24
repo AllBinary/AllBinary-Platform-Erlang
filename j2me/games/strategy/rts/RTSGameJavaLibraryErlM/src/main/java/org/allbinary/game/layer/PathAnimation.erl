@@ -27,15 +27,17 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('PathAnimation').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Animation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Animation', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, linePathAnimation}, undefined),
-    put({This, pathFindingLayer}, undefined),
+    allbinary_java:init_field(This, linePathAnimation, undefined),
+    allbinary_java:init_field(This, pathFindingLayer, undefined),
     put({This, allBinaryGameLayerManagerP}, 'AllBinaryGameLayerManager':getNullInstance()),
     put({This, startColor}, get({'BasicColorFactory':getInstance(), 'RED'})),
     put({This, middleColor}, get({'BasicColorFactory':getInstance(), 'BLUE'})),
@@ -44,6 +46,7 @@ init_fields(This) ->
 
 
 new(PathFindingLayer, LinePathAnimation) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PathFindingLayer, LinePathAnimation),
@@ -76,7 +79,7 @@ paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
                     GeographicMapCompositeInterface = get({This, allBinaryGameLayerManagerP}),
                     GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
                     TiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-                    put({local, geographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
+                    put({local, geographicMapCellPosition}, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
                     put({local, nextPoint}, undefined),
                     put({local, point}, undefined),
                     Start = (Size - 2),
@@ -107,5 +110,7 @@ paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Cleared Target", This, get({'CanvasStrings':getInstance(), 'PAINT'}))
-        end.
+        end;
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'Animation':paintXY(This, Argument1, Argument2, Argument3).
 

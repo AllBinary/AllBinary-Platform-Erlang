@@ -17,8 +17,8 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('LocalPlayerInputIdFactory').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'LocalPlayerInputIdFactory':new()),
@@ -36,6 +36,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,7 +49,7 @@ new() ->
         end, lists:seq((array:size(get({This, deviceIdToplayerId})) - 1), 0, -1)).
 
 getInstance() ->
-        get({'LocalPlayerInputIdFactory', instance}).
+        get(allbinary_java:static_key('LocalPlayerInputIdFactory', instance)).
 
 getDeviceId(This, PlayerInputId) when is_integer(PlayerInputId) ->
         array:get(PlayerInputId, get({This, playerIdToDeviceId})).

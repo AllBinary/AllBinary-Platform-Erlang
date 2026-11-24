@@ -16,33 +16,34 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('FREEBLISKET_PATH_GLOBALS').
+-allbinary_package('org.allbinary.globals').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'FREEBLISKET_PATH_GLOBALS':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'INSTALLPATH'}, undefined),
-    put({This, 'XSLPATH'}, undefined),
-    put({This, 'TEMPLATEPATH'}, lists:concat(["template", get({'AbPathData':getInstance(), 'SEPARATOR'})])),
-    put({This, 'STYLEPATH'}, lists:concat([lists:concat([get({This, 'TEMPLATEPATH'}), "style"]), get({'AbPathData':getInstance(), 'SEPARATOR'})])),
-    put({This, 'THEMEPATH'}, lists:concat([lists:concat([get({This, 'STYLEPATH'}), "theme"]), get({'AbPathData':getInstance(), 'SEPARATOR'})])),
-    put({This, 'DBINITPATH'}, lists:concat([lists:concat([get({(get({get({'FREEBLISKET_PATH_GLOBALS', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'FREEBLISKET_PATH_GLOBALS', 'PATH_GLOBALS'})), 'INIT_PATH'}), "db"]), get({'AbPathData':getInstance(), 'SEPARATOR'})])),
-    put({This, 'LINEDATAPATH'}, lists:concat([lists:concat([get({(get({get({'FREEBLISKET_PATH_GLOBALS', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'FREEBLISKET_PATH_GLOBALS', 'PATH_GLOBALS'})), 'INIT_PATH'}), "lineData"]), get({'AbPathData':getInstance(), 'SEPARATOR'})])),
-    put({This, 'CONFIGURATIONPATH'}, undefined),
-    put({This, 'USERCONFIGURATIONPATH'}, undefined),
-    put({This, 'CONTEXTCONFIGURATIONPATH'}, undefined),
+    allbinary_java:init_field(This, 'INSTALLPATH', undefined),
+    allbinary_java:init_field(This, 'XSLPATH', undefined),
+    put({This, 'TEMPLATEPATH'}, allbinary_java:string_concat(["template", get({'AbPathData':getInstance(), 'SEPARATOR'})])),
+    put({This, 'STYLEPATH'}, allbinary_java:string_concat([allbinary_java:string_concat([get({This, 'TEMPLATEPATH'}), "style"]), get({'AbPathData':getInstance(), 'SEPARATOR'})])),
+    put({This, 'THEMEPATH'}, allbinary_java:string_concat([allbinary_java:string_concat([get({This, 'STYLEPATH'}), "theme"]), get({'AbPathData':getInstance(), 'SEPARATOR'})])),
+    put({This, 'DBINITPATH'}, allbinary_java:string_concat([allbinary_java:string_concat([get({(fun(Target_N66086) -> (get({Target_N66086, '$class'})):getInstance(Target_N66086) end)(get(allbinary_java:static_key('FREEBLISKET_PATH_GLOBALS', 'PATH_GLOBALS'))), 'INIT_PATH'}), "db"]), get({'AbPathData':getInstance(), 'SEPARATOR'})])),
+    put({This, 'LINEDATAPATH'}, allbinary_java:string_concat([allbinary_java:string_concat([get({(fun(Target_N66182) -> (get({Target_N66182, '$class'})):getInstance(Target_N66182) end)(get(allbinary_java:static_key('FREEBLISKET_PATH_GLOBALS', 'PATH_GLOBALS'))), 'INIT_PATH'}), "lineData"]), get({'AbPathData':getInstance(), 'SEPARATOR'})])),
+    allbinary_java:init_field(This, 'CONFIGURATIONPATH', undefined),
+    allbinary_java:init_field(This, 'USERCONFIGURATIONPATH', undefined),
+    allbinary_java:init_field(This, 'CONTEXTCONFIGURATIONPATH', undefined),
     put({This, 'LICENSEERRORPAGE'}, "LicensingError.jsp"),
     put({This, 'ERRORPAGE'}, "Error.jsp"),
     ok.
 
 
 getInstance() ->
-        get({get({'FREEBLISKET_PATH_GLOBALS', 'FREEBLISKET_PATH_GLOBALS'}), instance}).
+        get(allbinary_java:static_key('FREEBLISKET_PATH_GLOBALS', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -55,7 +56,7 @@ new() ->
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
         put({This, 'INSTALLPATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
         (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'FREEBLISKET_PATH_GLOBALS', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'FREEBLISKET_PATH_GLOBALS', 'PATH_GLOBALS'})), 'INIT_PATH'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get({(fun(Target_N66649) -> (get({Target_N66649, '$class'})):getInstance(Target_N66649) end)(get(allbinary_java:static_key('FREEBLISKET_PATH_GLOBALS', 'PATH_GLOBALS'))), 'INIT_PATH'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, "views"),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
         put({This, 'XSLPATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),

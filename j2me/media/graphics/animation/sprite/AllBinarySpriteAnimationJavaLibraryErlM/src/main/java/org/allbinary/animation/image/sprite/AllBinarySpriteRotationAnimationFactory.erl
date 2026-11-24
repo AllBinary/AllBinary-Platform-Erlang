@@ -23,8 +23,11 @@
 % import org.allbinary.logic.math.PrimitiveIntUtil
 
 -module('AllBinarySpriteRotationAnimationFactory').
+-allbinary_package('org.allbinary.animation.image.sprite').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ProceduralAnimationInterfaceFactoryInterface
+-allbinary_super(['BaseImageAnimationFactory']).
+-allbinary_implements(['ProceduralAnimationInterfaceFactoryInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseImageAnimationFactory', Function, Arguments).
@@ -38,7 +41,9 @@ init_fields(This) ->
 createWHDY(Image, Dx, Dy, AnimationBehaviorFactory) when is_integer(Dx), is_integer(Dy) ->
         SpriteRotationAnimationFactory = 'AllBinarySpriteRotationAnimationFactory':new(Image, 'PrimitiveIntUtil':getArrayInstance(), (((get({Image, '$class'})):getHeight(Image) bsr 2)), (((get({Image, '$class'})):getHeight(Image) bsr 2)), 0, 0, AnimationBehaviorFactory),
         (get({SpriteRotationAnimationFactory, '$class'})):initWH(SpriteRotationAnimationFactory, Dx, Dy),
-        SpriteRotationAnimationFactory.
+        SpriteRotationAnimationFactory;
+createWHDY(Argument1, Argument2, Argument3, Argument4) ->
+    'BaseImageAnimationFactory':createWHDY(Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 createWH(Image, AnimationBehaviorFactory) ->
@@ -48,13 +53,17 @@ createWH(Image, AnimationBehaviorFactory) ->
 createDXY(Image, Dx, Dy, AnimationBehaviorFactory) when is_integer(Dx), is_integer(Dy) ->
         SpriteRotationAnimationFactory = 'AllBinarySpriteRotationAnimationFactory':new(Image, 'PrimitiveIntUtil':getArrayInstance(), (get({Image, '$class'})):getHeight(Image), (get({Image, '$class'})):getHeight(Image), 0, 0, AnimationBehaviorFactory),
         (get({SpriteRotationAnimationFactory, '$class'})):init(SpriteRotationAnimationFactory, Dx, Dy),
-        SpriteRotationAnimationFactory.
+        SpriteRotationAnimationFactory;
+createDXY(Argument1, Argument2, Argument3, Argument4) ->
+    'BaseImageAnimationFactory':createDXY(Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 createDXYQ(Image, Dx, Dy, AnimationBehaviorFactory) when is_integer(Dx), is_integer(Dy) ->
         SpriteRotationAnimationFactory = 'AllBinarySpriteRotationAnimationFactory':new(Image, 'PrimitiveIntUtil':getArrayInstance(), (((get({Image, '$class'})):getHeight(Image) bsr 2)), (((get({Image, '$class'})):getHeight(Image) bsr 2)), 0, 0, AnimationBehaviorFactory),
         (get({SpriteRotationAnimationFactory, '$class'})):init(SpriteRotationAnimationFactory, Dx, Dy),
-        SpriteRotationAnimationFactory.
+        SpriteRotationAnimationFactory;
+createDXYQ(Argument1, Argument2, Argument3, Argument4) ->
+    'BaseImageAnimationFactory':createDXYQ(Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 createQ(Image, AnimationBehaviorFactory) ->
@@ -65,6 +74,7 @@ createWHF(Image, AnimationBehaviorFactory) ->
         'AllBinarySpriteRotationAnimationFactory':new(Image, 'PrimitiveIntUtil':getArrayInstance(), (get({Image, '$class'})):getHeight(Image), (get({Image, '$class'})):getHeight(Image), 0, 0, AnimationBehaviorFactory).
 
 new(Image, SequenceArray, Width, Height, Dx, Dy, AnimationBehaviorFactory) when (is_tuple(SequenceArray) orelse SequenceArray =:= undefined), is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, SequenceArray, Width, Height, Dx, Dy, AnimationBehaviorFactory),
@@ -81,12 +91,16 @@ new(Image, SequenceArray, Width, Height, Dx, Dy, AnimationBehaviorFactory) when 
 
 init(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
         put({get({This, animationFactoryInitializationVisitor}), dx}, Dx),
-        put({get({This, animationFactoryInitializationVisitor}), dy}, Dy).
+        put({get({This, animationFactoryInitializationVisitor}), dy}, Dy);
+init(This, Argument1, Argument2) ->
+    'BaseImageAnimationFactory':init(This, Argument1, Argument2).
 
 initWH(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
         (get({This, '$class'})):init(This, Dx, Dy),
         put({get({This, animationFactoryInitializationVisitor}), dx}, (get({get({This, animationFactoryInitializationVisitor}), dx}) + ((-get({get({This, animationFactoryInitializationVisitor}), width})) / 5))),
-        put({get({This, animationFactoryInitializationVisitor}), dy}, (get({get({This, animationFactoryInitializationVisitor}), dy}) + ((-get({get({This, animationFactoryInitializationVisitor}), height})) / 5))).
+        put({get({This, animationFactoryInitializationVisitor}), dy}, (get({get({This, animationFactoryInitializationVisitor}), dy}) + ((-get({get({This, animationFactoryInitializationVisitor}), height})) / 5)));
+initWH(This, Argument1, Argument2) ->
+    'BaseImageAnimationFactory':initWH(This, Argument1, Argument2).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
@@ -98,7 +112,9 @@ getInstance(This, InstanceId) when is_integer(InstanceId) ->
             false ->
             throw({'$return', 'AllBinarySpriteRotationAnimation':new(Sprite, (get({This, '$class'})):getImage(This), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getInstance(This, Argument1) ->
+    'BaseImageAnimationFactory':getInstance(This, Argument1).
 
 % throws Exception
 getInstanceAnimation(This, AnimationInterface) ->

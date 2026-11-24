@@ -16,21 +16,22 @@
 % import org.allbinary.logic.StdUtil
 
 -module('MediaData').
+-allbinary_package('org.allbinary.logic.visual.media').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, hashMap}, (fun(Target_N65652) -> (get({Target_N65652, '$class'})):createHashMap(Target_N65652) end)('StdUtil':getInstance())),
     ok.
 
 init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, type}, undefined),
-    put({This, extension}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, type, undefined),
+    allbinary_java:init_field(This, extension, undefined),
     ok.
 
 
 new(A_Name) when (is_list(A_Name) orelse A_Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, A_Name),
@@ -39,9 +40,9 @@ new(A_Name) when (is_list(A_Name) orelse A_Name =:= undefined) ->
 '$init'(This, A_Name) when (is_list(A_Name) orelse A_Name =:= undefined) ->
     init_fields(This),
         put({This, name}, A_Name),
-        put({This, extension}, lists:concat([".", get({This, name})])),
+        put({This, extension}, allbinary_java:string_concat([".", get({This, name})])),
         put({This, type}, get({'MediaTypeData':getInstance(), 'NOT_RESIZABLE_MEDIA'})),
-        (get({get({'MediaData', hashMap}), '$class'})):put(get({'MediaData', hashMap}), A_Name, This).
+        (fun(Target_N65904) -> (get({Target_N65904, '$class'})):put(Target_N65904, A_Name, This) end)(get(allbinary_java:static_key('MediaData', hashMap))).
 
 getName(This) ->
         get({This, name}).
@@ -68,7 +69,7 @@ toString(This) ->
 % throws Exception
 get(A_Name) when (is_list(A_Name) orelse A_Name =:= undefined) ->
         try
-        MediaData = (get({get({'MediaData', hashMap}), '$class'})):get(get({'MediaData', hashMap}), A_Name),
+        MediaData = (fun(Target_N66326) -> (get({Target_N66326, '$class'})):get(Target_N66326, A_Name) end)(get(allbinary_java:static_key('MediaData', hashMap))),
         case (MediaData =/= undefined) of
             true ->
             throw({'$return', MediaData});
@@ -81,5 +82,5 @@ getDefault() ->
         get({'MediaDataFactory':getInstance(), 'JPG'}).
 
 toHashMap() ->
-        get({'MediaData', hashMap}).
+        get(allbinary_java:static_key('MediaData', hashMap)).
 

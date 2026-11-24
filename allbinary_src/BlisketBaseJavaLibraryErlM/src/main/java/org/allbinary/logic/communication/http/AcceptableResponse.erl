@@ -16,6 +16,7 @@
 % import org.allbinary.string.CommonStrings
 
 -module('AcceptableResponse').
+-allbinary_package('org.allbinary.logic.communication.http').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -25,6 +26,7 @@ init_fields(This) ->
 
 
 new(Candidate, TagName, Index) when (is_list(Candidate) orelse Candidate =:= undefined), (is_list(TagName) orelse TagName =:= undefined), is_integer(Index) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Candidate, TagName, Index),

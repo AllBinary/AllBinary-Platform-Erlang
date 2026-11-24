@@ -12,21 +12,26 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.gui.swing.workers
-% import javax.swing
+% import javax.swing.SwingWorker
+% import javax.swing.JList
+% import javax.swing.ListModel
 
 -module('JListSwingWorker').
+-allbinary_package('org.allbinary.gui.swing.workers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['SwingWorker']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('SwingWorker', Function, Arguments).
 
 init_fields(This) ->
-    put({This, jList}, undefined),
-    put({This, listModel}, undefined),
+    allbinary_java:init_field(This, jList, undefined),
+    allbinary_java:init_field(This, listModel, undefined),
     ok.
 
 
 new(JList, ListModel) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, JList, ListModel),
@@ -42,7 +47,7 @@ doInBackground(This) ->
         undefined.
 
 done(This) ->
-        (fun(Target_N65833) -> (get({Target_N65833, '$class'})):setModel(Target_N65833, (get({This, '$class'})):getListModel(This)) end)((get({This, '$class'})):getJList(This)).
+        (fun(Target_N65864) -> (get({Target_N65864, '$class'})):setModel(Target_N65864, (get({This, '$class'})):getListModel(This)) end)((get({This, '$class'})):getJList(This)).
 
 getJList(This) ->
         get({This, jList}).

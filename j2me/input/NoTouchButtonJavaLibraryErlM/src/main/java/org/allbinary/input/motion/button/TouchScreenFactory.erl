@@ -14,21 +14,22 @@
 % package org.allbinary.input.motion.button
 
 -module('TouchScreenFactory').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'TouchScreenFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, multiTouch}, false),
-    put({This, touch}, false),
+    allbinary_java:init_field(This, multiTouch, false),
+    allbinary_java:init_field(This, touch, false),
     put({This, touchScreenType}, get({'TouchScreenTypesFactory':getInstance(), 'NOTOUCH'})),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,7 +40,7 @@ new() ->
         ok.
 
 getInstance() ->
-        get({'TouchScreenFactory', 'SINGLETON'}).
+        get(allbinary_java:static_key('TouchScreenFactory', 'SINGLETON')).
 
 isMultiTouch(This) ->
         get({This, multiTouch}).

@@ -19,7 +19,9 @@
 % import org.allbinary.layer.AllBinaryLayerFactoryInterface
 
 -module('LifeLayerCircularStaticPool').
+-allbinary_package('org.allbinary.game.ag.layer.pickup.life').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryLayerCircularPool']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryLayerCircularPool', Function, Arguments).
@@ -29,6 +31,7 @@ init_fields(This) ->
 
 
 new(AllbinaryLayerFactoryInterface, Total) when is_integer(Total) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AllbinaryLayerFactoryInterface, Total),

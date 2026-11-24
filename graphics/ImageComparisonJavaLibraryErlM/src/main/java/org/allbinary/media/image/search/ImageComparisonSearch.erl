@@ -22,25 +22,27 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ImageComparisonSearch').
+-allbinary_package('org.allbinary.media.image.search').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, isSameHeight}, false),
-    put({This, isSameWidth}, false),
-    put({This, pixelsThatMatch}, 0),
-    put({This, pixelsIgnored}, 0),
-    put({This, imageHeight}, 0),
-    put({This, imageWidth}, 0),
-    put({This, tolerance}, 0),
-    put({This, nonMatchingPixelVector}, undefined),
-    put({This, bufferedImages}, undefined),
+    allbinary_java:init_field(This, isSameHeight, false),
+    allbinary_java:init_field(This, isSameWidth, false),
+    allbinary_java:init_field(This, pixelsThatMatch, 0),
+    allbinary_java:init_field(This, pixelsIgnored, 0),
+    allbinary_java:init_field(This, imageHeight, 0),
+    allbinary_java:init_field(This, imageWidth, 0),
+    allbinary_java:init_field(This, tolerance, 0),
+    allbinary_java:init_field(This, nonMatchingPixelVector, undefined),
+    allbinary_java:init_field(This, bufferedImages, undefined),
     put({This, matchingPercent}, float((-1))),
     ok.
 
 
 new(BufferedImage, BufferedImage2, Tolerance) when is_integer(Tolerance) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BufferedImage, BufferedImage2, Tolerance),
@@ -80,8 +82,8 @@ new(BufferedImage, BufferedImage2, Tolerance) when is_integer(Tolerance) ->
             true ->
             ImageUtil = 'ImageUtil':getInstance(),
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Images were not the same size? Most likely a resolution change.", This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["1: ", (get({ImageUtil, '$class'})):toString(ImageUtil, BufferedImage)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["2: ", (get({ImageUtil, '$class'})):toString(ImageUtil, BufferedImage2)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["1: ", (get({ImageUtil, '$class'})):toString(ImageUtil, BufferedImage)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["2: ", (get({ImageUtil, '$class'})):toString(ImageUtil, BufferedImage2)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
             false -> ok
         end.
 
@@ -100,7 +102,7 @@ getNonMatchingPixelVector(This) ->
         get({This, nonMatchingPixelVector}).
 
 toString(This) ->
-        lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat(["ImageComparisonInfo: ", " Number Of Matching Pixels: "]), get({This, pixelsThatMatch})]), "\nNumber Of Non-Matching Pixels: "]), (fun(Target_N67516) -> (get({Target_N67516, '$class'})):size(Target_N67516) end)((get({This, '$class'})):getNonMatchingPixelVector(This))]), "\nNumber Of Pixels Ignored: "]), get({This, pixelsIgnored})]), "\nMatching Percentage: "]), (get({This, '$class'})):getMatchingPercent(This)]).
+        allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["ImageComparisonInfo: ", " Number Of Matching Pixels: "]), get({This, pixelsThatMatch})]), "\nNumber Of Non-Matching Pixels: "]), (fun(Target_N67516) -> (get({Target_N67516, '$class'})):size(Target_N67516) end)((get({This, '$class'})):getNonMatchingPixelVector(This))]), "\nNumber Of Pixels Ignored: "]), get({This, pixelsIgnored})]), "\nMatching Percentage: "]), (get({This, '$class'})):getMatchingPercent(This)]).
 
 getBufferedImages(This) ->
         get({This, bufferedImages}).

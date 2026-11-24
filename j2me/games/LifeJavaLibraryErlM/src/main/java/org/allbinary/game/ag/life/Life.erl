@@ -14,29 +14,33 @@
 % package org.allbinary.game.ag.life
 
 -module('Life').
+-allbinary_package('org.allbinary.game.ag.life').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements LifeInterface
+-allbinary_implements(['LifeInterface']).
 
 static_init() ->
     put({?MODULE, 'NO_LIFE'}, 'Life':createLife()),
     ok.
 
 init_fields(This) ->
-    put({This, lives}, 0),
-    put({This, startLives}, 0),
-    put({This, maxlives}, 0),
+    allbinary_java:init_field(This, lives, 0),
+    allbinary_java:init_field(This, startLives, 0),
+    allbinary_java:init_field(This, maxlives, 0),
     ok.
 
 
 createLife() ->
         try
-            'Life':new(0, 0)
+        try
+            throw({'$return', 'Life':new(0, 0)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error({'RuntimeException'})
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 new(Lives, Maxlives) when is_integer(Lives), is_integer(Maxlives) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Lives, Maxlives),

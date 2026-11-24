@@ -15,8 +15,8 @@
 % import org.allbinary.logic.system.os.OperatingSystemInterface
 
 -module('HardwareFactory').
+-allbinary_package('org.allbinary.logic.system.hardware').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'HardwareFactory':new()),
@@ -28,9 +28,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'HardwareFactory', instance}).
+        get(allbinary_java:static_key('HardwareFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,8 +44,10 @@ new() ->
 % throws Exception
 getInstance(This, Os) ->
         try
-            get({This, 'SINGLETON'})
+        try
+            throw({'$return', get({This, 'SINGLETON'})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

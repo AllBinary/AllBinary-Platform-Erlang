@@ -16,8 +16,9 @@
 % import org.allbinary.logic.util.event.EventListenerInterface
 
 -module('DownGameKeyEventHandler').
+-allbinary_package('org.allbinary.game.input.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['DownGameKeyEventHandlerBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('DownGameKeyEventHandlerBase', Function, Arguments).
@@ -33,16 +34,21 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'DownGameKeyEventHandler', instance}).
+        get(allbinary_java:static_key('DownGameKeyEventHandler', instance)).
 
 getInstanceForDevice(This, DeviceId) when is_integer(DeviceId) ->
         PlayerInputId = (get({get({This, playerInputIdFactory}), '$class'})):getPlayerForDevice(get({This, playerInputIdFactory}), DeviceId),
-        array:get(PlayerInputId, get({'DownGameKeyEventHandler', instanceArray})).
+        array:get(PlayerInputId, get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray)));
+getInstanceForDevice(This, Argument1) ->
+    'DownGameKeyEventHandlerBase':getInstanceForDevice(This, Argument1).
 
 getInstanceForPlayer(This, PlayerInputId) when is_integer(PlayerInputId) ->
-        array:get(PlayerInputId, get({'DownGameKeyEventHandler', instanceArray})).
+        array:get(PlayerInputId, get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray)));
+getInstanceForPlayer(This, Argument1) ->
+    'DownGameKeyEventHandlerBase':getInstanceForPlayer(This, Argument1).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -56,18 +62,18 @@ new() ->
 removeAllListeners(This) ->
         'DownGameKeyEventHandlerBase':removeAllListeners(This),
         lists:foreach(fun(Index) ->
-            (fun(Target_N66208) -> (get({Target_N66208, '$class'})):removeAllListeners(Target_N66208) end)(array:get(Index, get({'DownGameKeyEventHandler', instanceArray})))
-        end, lists:seq((array:size(get({'DownGameKeyEventHandler', instanceArray})) - 1), 0, -1)).
+            (fun(Target_N66208) -> (get({Target_N66208, '$class'})):removeAllListeners(Target_N66208) end)(array:get(Index, get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))))
+        end, lists:seq((array:size(get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))) - 1), 0, -1)).
 
 removeListenerSingleThreaded(This, EventListenerInterface) ->
         'DownGameKeyEventHandlerBase':removeListenerSingleThreaded(This, EventListenerInterface),
         lists:foreach(fun(Index) ->
-            (fun(Target_N66409) -> (get({Target_N66409, '$class'})):removeListenerSingleThreaded(Target_N66409, EventListenerInterface) end)(array:get(Index, get({'DownGameKeyEventHandler', instanceArray})))
-        end, lists:seq((array:size(get({'DownGameKeyEventHandler', instanceArray})) - 1), 0, -1)).
+            (fun(Target_N66409) -> (get({Target_N66409, '$class'})):removeListenerSingleThreaded(Target_N66409, EventListenerInterface) end)(array:get(Index, get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))))
+        end, lists:seq((array:size(get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))) - 1), 0, -1)).
 
 removeListener(This, EventListenerInterface) ->
         'DownGameKeyEventHandlerBase':removeListener(This, EventListenerInterface),
         lists:foreach(fun(Index) ->
-            (fun(Target_N66641) -> (get({Target_N66641, '$class'})):removeListener(Target_N66641, EventListenerInterface) end)(array:get(Index, get({'DownGameKeyEventHandler', instanceArray})))
-        end, lists:seq((array:size(get({'DownGameKeyEventHandler', instanceArray})) - 1), 0, -1)).
+            (fun(Target_N66641) -> (get({Target_N66641, '$class'})):removeListener(Target_N66641, EventListenerInterface) end)(array:get(Index, get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))))
+        end, lists:seq((array:size(get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))) - 1), 0, -1)).
 

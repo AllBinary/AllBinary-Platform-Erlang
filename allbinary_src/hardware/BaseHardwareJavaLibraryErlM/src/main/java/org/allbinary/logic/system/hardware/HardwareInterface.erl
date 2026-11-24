@@ -16,6 +16,7 @@
 % import org.allbinary.util.ABHashtable
 
 -module('HardwareInterface').
+-allbinary_package('org.allbinary.logic.system.hardware').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

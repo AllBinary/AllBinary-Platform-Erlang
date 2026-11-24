@@ -27,10 +27,12 @@
 % import org.allbinary.logic.visual.transform.info.TransformInfoHttpSearch
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('InventorySearchProductUtil').
+-allbinary_package('views.generic.inventory').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'InventorySearchProductUtil':new()),
@@ -43,6 +45,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -53,26 +56,26 @@ new() ->
 
 
 getInstance() ->
-        get({'InventorySearchProductUtil', instance}).
+        get(allbinary_java:static_key('InventorySearchProductUtil', instance)).
 
 % throws Exception
 getProduct(This, AbeClientInformation, SearchRequest, Product) when (is_list(Product) orelse Product =:= undefined) ->
         try
         try
-            InventoryEntityInterface = (fun(Target_N66436) -> (get({Target_N66436, '$class'})):getInventoryEntityInstance(Target_N66436) end)('InventoryEntityFactory':getInstance()),
+            InventoryEntityInterface = (fun(Target_N66526) -> (get({Target_N66526, '$class'})):getInventoryEntityInstance(Target_N66526) end)('InventoryEntityFactory':getInstance()),
             ItemInterface = (get({InventoryEntityInterface, '$class'})):getItem(InventoryEntityInterface, Product),
             case (ItemInterface =/= undefined) of
                 true ->
                 ViewDocumentInterface = 'TransformStoreDocumentFactory':getInstance(SearchRequest),
-                (fun(Target_N66633) -> (get({Target_N66633, '$class'})):appendChild(Target_N66633, (fun(Target_N66658) -> (get({Target_N66658, '$class'})):toXmlNode(Target_N66658, (get({ViewDocumentInterface, '$class'})):getDoc(ViewDocumentInterface)) end)('BasicItemView':new(ItemInterface, 'BasicArrayListD':new()))) end)((get({ViewDocumentInterface, '$class'})):getBaseNode(ViewDocumentInterface)),
+                (fun(Target_N66723) -> (get({Target_N66723, '$class'})):appendChild(Target_N66723, (fun(Target_N66748) -> (get({Target_N66748, '$class'})):toXmlNode(Target_N66748, (get({ViewDocumentInterface, '$class'})):getDoc(ViewDocumentInterface)) end)('BasicItemView':new(ItemInterface, 'BasicArrayListD':new()))) end)((get({ViewDocumentInterface, '$class'})):getBaseNode(ViewDocumentInterface)),
                 Success = 'XmlDocumentHelper':toString((get({ViewDocumentInterface, '$class'})):getDoc(ViewDocumentInterface)),
-                OutputStr = (fun(Target_N66796) -> (get({Target_N66796, '$class'})):translate(Target_N66796, Success) end)('StoreTransformer':new(AbeClientInformation, 'TransformInfoHttpSearch':new(SearchRequest))),
+                OutputStr = (fun(Target_N66886) -> (get({Target_N66886, '$class'})):translate(Target_N66886, Success) end)('StoreTransformer':new(AbeClientInformation, 'TransformInfoHttpSearch':new(SearchRequest))),
                 throw({'$return', OutputStr});
                 false ->
                 throw({'$return', get({This, 'ITEM_NOT_FOUND'})})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRODUCTSEARCHLOGGINGERROR'})) of
+            case (fun(Target_N67009) -> (get({Target_N67009, '$class'})):contains(Target_N67009, get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "getProduct", E);
                 false -> ok

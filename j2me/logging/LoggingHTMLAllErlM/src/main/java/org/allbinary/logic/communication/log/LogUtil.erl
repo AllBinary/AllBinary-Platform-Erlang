@@ -16,8 +16,8 @@
 % import playn.core.PlayN
 
 -module('LogUtil').
+-allbinary_package('org.allbinary.logic.communication.log').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'LogUtil':new()),
@@ -30,9 +30,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'LogUtil', instance}).
+        get(allbinary_java:static_key('LogUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -57,11 +58,11 @@ putF(This, SpecialMessage, AnyType, FunctionName) when (is_list(SpecialMessage) 
             false -> ok
         end,
         Message = (get({get({This, logFormatUtil}), '$class'})):getS(get({This, logFormatUtil}), get({local, className}), FunctionName, SpecialMessage),
-        (fun(Target_N66378) -> (get({Target_N66378, '$class'})):debug(Target_N66378, lists:concat([get({This, 'LOG_SUCCESS'}), Message])) end)('PlayN':log()).
+        (fun(Target_N66378) -> (get({Target_N66378, '$class'})):debug(Target_N66378, allbinary_java:string_concat([get({This, 'LOG_SUCCESS'}), Message])) end)('PlayN':log()).
 
 putFS(This, SpecialMessage, ClassName, FunctionName) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(ClassName) orelse ClassName =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
         Message = (get({get({This, logFormatUtil}), '$class'})):getS(get({This, logFormatUtil}), ClassName, FunctionName, SpecialMessage),
-        (fun(Target_N66621) -> (get({Target_N66621, '$class'})):debug(Target_N66621, lists:concat([get({This, 'LOG_SUCCESS'}), Message])) end)('PlayN':log()).
+        (fun(Target_N66621) -> (get({Target_N66621, '$class'})):debug(Target_N66621, allbinary_java:string_concat([get({This, 'LOG_SUCCESS'}), Message])) end)('PlayN':log()).
 
 put(This, SpecialMessage, AnyType, FunctionName, Exception) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
         put({local, className}, 'PreLogUtil':getClassName(AnyType)),
@@ -73,8 +74,8 @@ put(This, SpecialMessage, AnyType, FunctionName, Exception) when (is_list(Specia
         Message = (get({get({This, logFormatUtil}), '$class'})):get(get({This, logFormatUtil}), get({local, className}), FunctionName, SpecialMessage, Exception),
         case (Exception =/= undefined) of
             true ->
-            (fun(Target_N67080) -> (get({Target_N67080, '$class'})):error(Target_N67080, lists:concat([get({This, 'LOG_SUCCESS'}), Message]), Exception) end)('PlayN':log());
+            (fun(Target_N67080) -> (get({Target_N67080, '$class'})):error(Target_N67080, allbinary_java:string_concat([get({This, 'LOG_SUCCESS'}), Message]), Exception) end)('PlayN':log());
             false ->
-            (fun(Target_N67018) -> (get({Target_N67018, '$class'})):debug(Target_N67018, lists:concat([get({This, 'LOG_SUCCESS'}), Message])) end)('PlayN':log())
+            (fun(Target_N67018) -> (get({Target_N67018, '$class'})):debug(Target_N67018, allbinary_java:string_concat([get({This, 'LOG_SUCCESS'}), Message])) end)('PlayN':log())
         end.
 

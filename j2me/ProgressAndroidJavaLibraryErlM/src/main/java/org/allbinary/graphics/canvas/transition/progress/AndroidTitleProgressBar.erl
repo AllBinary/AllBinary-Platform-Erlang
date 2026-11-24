@@ -20,7 +20,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('AndroidTitleProgressBar').
+-allbinary_package('org.allbinary.graphics.canvas.transition.progress').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ProgressCanvas']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ProgressCanvas', Function, Arguments).
@@ -30,12 +32,13 @@ init_fields(This) ->
     put({This, dismissTitleProgressBarRunnable}, 'DismissTitleProgressBarRunnable':new(This)),
     put({This, progressDialogPortionSetProgressRunnable}, 'TitleProgressBarPortionSetProgressRunnable':new(This)),
     put({This, progressDialogSetProgressRunnable}, 'TitleProgressBarSetProgressRunnable':new(This)),
-    put({This, progressActivity}, get({'NullProgressActivity', 'NULL_PROGRESS_ACTIVITY'})),
+    put({This, progressActivity}, get(allbinary_java:static_key('NullProgressActivity', 'NULL_PROGRESS_ACTIVITY'))),
     put({This, portion}, 0),
     ok.
 
 
 new(Title, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Title, BackgroundBasicColor, ForegroundBasicColor),
@@ -50,7 +53,7 @@ init(This, Activity) ->
 
 isInitialized(This) ->
         try
-        case (get({This, progressActivity}) =/= get({'NullProgressActivity', 'NULL_PROGRESS_ACTIVITY'})) of
+        case (get({This, progressActivity}) =/= get(allbinary_java:static_key('NullProgressActivity', 'NULL_PROGRESS_ACTIVITY'))) of
             true ->
             throw({'$return', true});
             false ->
@@ -83,7 +86,9 @@ addPortion(This, Value, Text, Index) when is_integer(Value), (is_list(Text) orel
             (get({get({This, progressActivity}), '$class'})):runOnUiThread(get({This, progressActivity}), get({This, progressDialogPortionSetProgressRunnable}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({This, 'ADD_PORTION'}), E)
-        end.
+        end;
+addPortion(This, Argument1, Argument2, Argument3) ->
+    'ProgressCanvas':addPortion(This, Argument1, Argument2, Argument3).
 
 addNormalPortion(This, Value, Text) when is_integer(Value), (is_list(Text) orelse Text =:= undefined) ->
         try
@@ -92,7 +97,9 @@ addNormalPortion(This, Value, Text) when is_integer(Value), (is_list(Text) orels
             (get({get({This, progressActivity}), '$class'})):runOnUiThread(get({This, progressActivity}), get({This, progressDialogPortionSetProgressRunnable}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({This, 'ADD_PORTION'}), E)
-        end.
+        end;
+addNormalPortion(This, Argument1, Argument2) ->
+    'ProgressCanvas':addNormalPortion(This, Argument1, Argument2).
 
 setValue(This, Value) when is_integer(Value) ->
         try
@@ -100,7 +107,9 @@ setValue(This, Value) when is_integer(Value) ->
             (get({get({This, progressActivity}), '$class'})):runOnUiThread(get({This, progressActivity}), get({This, progressDialogSetProgressRunnable}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setValue", E)
-        end.
+        end;
+setValue(This, Argument1) ->
+    'ProgressCanvas':setValue(This, Argument1).
 
 waitUntilDisplayed(This) ->
         ok.

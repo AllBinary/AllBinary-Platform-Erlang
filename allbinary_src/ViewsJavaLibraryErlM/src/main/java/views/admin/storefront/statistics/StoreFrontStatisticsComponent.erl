@@ -20,21 +20,26 @@
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 % import views.business.context.modules.storefront.HttpStoreComponentView
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('StoreFrontStatisticsComponent').
+-allbinary_package('views.admin.storefront.statistics').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['HttpStoreComponentView']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HttpStoreComponentView', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, newStoreFrontInterface}, undefined),
-    put({This, domNodeInterface}, undefined),
+    allbinary_java:init_field(This, newStoreFrontInterface, undefined),
+    allbinary_java:init_field(This, domNodeInterface, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -44,7 +49,7 @@ new(TransformInfoInterface) ->
         'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
         init_fields(This),
         put({This, newStoreFrontInterface}, 'StoreFrontFactory':getInstance((get({TransformInfoInterface, '$class'})):getStoreName(TransformInfoInterface))),
-        put({This, domNodeInterface}, 'RealTimeStoreFrontStatisticsView':new('RealTimeStoreFrontStatistics':new(get({This, newStoreFrontInterface})), (fun(Target_N66167) -> (get({Target_N66167, '$class'})):getRole(Target_N66167) end)((get({This, '$class'})):getWeblisketSession(This)))).
+        put({This, domNodeInterface}, 'RealTimeStoreFrontStatisticsView':new('RealTimeStoreFrontStatistics':new(get({This, newStoreFrontInterface})), (fun(Target_N66257) -> (get({Target_N66257, '$class'})):getRole(Target_N66257) end)((get({This, '$class'})):getWeblisketSession(This)))).
 
 addDomNodeInterfaces(This) ->
         (get({This, '$class'})):addDomNodeInterface(This, get({This, domNodeInterface})).
@@ -52,14 +57,16 @@ addDomNodeInterfaces(This) ->
 % throws Exception
 view(This) ->
         try
+        try
             (get({This, '$class'})):addDomNodeInterfaces(This),
-            'HttpStoreComponentView':view(This)
+            throw({'$return', 'HttpStoreComponentView':view(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
+            case (fun(Target_N66456) -> (get({Target_N66456, '$class'})):contains(Target_N66456, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

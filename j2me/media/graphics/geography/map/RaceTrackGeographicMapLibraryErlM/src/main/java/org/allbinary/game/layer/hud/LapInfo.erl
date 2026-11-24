@@ -15,20 +15,21 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('LapInfo').
+-allbinary_package('org.allbinary.game.layer.hud').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NULL_LAP_INFO'}, 'LapInfo':new((-1))),
     ok.
 
 init_fields(This) ->
-    put({This, numberOfLaps}, 0),
-    put({This, totalLaps}, 0),
+    allbinary_java:init_field(This, numberOfLaps, 0),
+    allbinary_java:init_field(This, totalLaps, 0),
     ok.
 
 
 new(TotalLaps) when is_integer(TotalLaps) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TotalLaps),

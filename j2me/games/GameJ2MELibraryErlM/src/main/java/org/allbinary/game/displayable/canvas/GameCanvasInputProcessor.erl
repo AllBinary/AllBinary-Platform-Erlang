@@ -29,14 +29,16 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('GameCanvasInputProcessor').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['InputProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('InputProcessor', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, allBinaryGameCanvas}, undefined),
+    allbinary_java:init_field(This, allBinaryGameCanvas, undefined),
     put({This, downGameKeyEventHandler}, 'DownGameKeyEventHandler':getInstance()),
     put({This, upGameKeyEventHandler}, 'UpGameKeyEventHandler':getInstance()),
     put({This, downKeyEventHandler}, 'DownKeyEventHandler':getInstance()),
@@ -48,6 +50,7 @@ init_fields(This) ->
 
 
 new(AllBinaryGameCanvas) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AllBinaryGameCanvas),
@@ -75,10 +78,14 @@ keyPressedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer
             (fun(Target_N67172) -> (get({Target_N67172, '$class'})):fireEventI(Target_N67172, KeyCodeAsInteger) end)((get({get({This, downKeyEventHandler}), '$class'})):getInstanceForDevice(get({This, downKeyEventHandler}), DeviceId))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Key Event Error", This, get({get({This, gameInputStrings}), 'ADD_KEY_EVENT'}), E)
-        end.
+        end;
+keyPressedByDevice(This, Argument1, Argument2) ->
+    'InputProcessor':keyPressedByDevice(This, Argument1, Argument2).
 
 keyReleasedByDevice(This, Canvas, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
-        (get({This, '$class'})):removeGameKeyEvent(This, Canvas, KeyCode, DeviceId, false).
+        (get({This, '$class'})):removeGameKeyEvent(This, Canvas, KeyCode, DeviceId, false);
+keyReleasedByDevice(This, Argument1, Argument2, Argument3) ->
+    'InputProcessor':keyReleasedByDevice(This, Argument1, Argument2, Argument3).
 
 removeGameKeyEvent(This, Canvas, KeyCode, DeviceId, Repeated) when is_integer(KeyCode), is_integer(DeviceId), is_boolean(Repeated) ->
         try
@@ -94,5 +101,7 @@ removeGameKeyEvent(This, Canvas, KeyCode, DeviceId, Repeated) when is_integer(Ke
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Key Event Error", This, get({get({This, gameInputStrings}), 'REMOVE_KEY_EVENT'}), E)
-        end.
+        end;
+removeGameKeyEvent(This, Argument1, Argument2, Argument3, Argument4) ->
+    'InputProcessor':removeGameKeyEvent(This, Argument1, Argument2, Argument3, Argument4).
 

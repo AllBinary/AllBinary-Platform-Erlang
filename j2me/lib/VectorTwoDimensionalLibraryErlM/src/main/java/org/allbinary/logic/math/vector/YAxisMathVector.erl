@@ -15,7 +15,9 @@
 % import org.allbinary.logic.math.BasicDecimal
 
 -module('YAxisMathVector').
+-allbinary_package('org.allbinary.logic.math.vector').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['MathVector']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MathVector', Function, Arguments).
@@ -25,6 +27,7 @@ init_fields(This) ->
 
 
 new(MagnitudeBasicDecimal, Direction) when is_integer(Direction) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MagnitudeBasicDecimal, Direction),

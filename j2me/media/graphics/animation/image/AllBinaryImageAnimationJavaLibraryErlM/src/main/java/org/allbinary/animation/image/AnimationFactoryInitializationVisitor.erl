@@ -18,18 +18,20 @@
 % import org.allbinary.string.CommonSeps
 
 -module('AnimationFactoryInitializationVisitor').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, width}, 0),
-    put({This, height}, 0),
-    put({This, dx}, 0),
-    put({This, dy}, 0),
-    put({This, originalDx}, 0),
-    put({This, originalDy}, 0),
+    allbinary_java:init_field(This, width, 0),
+    allbinary_java:init_field(This, height, 0),
+    allbinary_java:init_field(This, dx, 0),
+    allbinary_java:init_field(This, dy, 0),
+    allbinary_java:init_field(This, originalDx, 0),
+    allbinary_java:init_field(This, originalDy, 0),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

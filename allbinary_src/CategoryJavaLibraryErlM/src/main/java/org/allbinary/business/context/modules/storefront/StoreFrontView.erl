@@ -20,18 +20,23 @@
 % import org.allbinary.string.CommonStrings
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('StoreFrontView').
+-allbinary_package('org.allbinary.business.context.modules.storefront').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, storeFrontInterface}, undefined),
+    allbinary_java:init_field(This, storeFrontInterface, undefined),
     ok.
 
 
 new(StoreFrontInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFrontInterface),
@@ -39,10 +44,10 @@ new(StoreFrontInterface) ->
 
 '$init'(This, StoreFrontInterface) ->
     init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N66030) -> (get({Target_N66030, '$class'})):contains(Target_N66030, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Constructing: StoreFrontView for: ", (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)]), This, get({CommonStrings, 'GET_INSTANCE'}));
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Constructing: StoreFrontView for: ", (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)]), This, get({CommonStrings, 'GET_INSTANCE'}));
             false -> ok
         end,
         put({This, storeFrontInterface}, StoreFrontInterface).
@@ -55,7 +60,7 @@ toXmlNode(This, Document) ->
         (get({HashMap, '$class'})):put(HashMap, get({StoreFrontData, 'CURRENTHOMEHOSTNAMEPATH'}), (get({get({This, storeFrontInterface}), '$class'})):getCurrentHomeHostNamePath(get({This, storeFrontInterface}))),
         (get({HashMap, '$class'})):put(HashMap, get({StoreFrontData, 'CURRENTHOSTNAME'}), (get({get({This, storeFrontInterface}), '$class'})):getCurrentHostName(get({This, storeFrontInterface}))),
         (get({HashMap, '$class'})):put(HashMap, get({StoreFrontData, 'CURRENTHOSTNAMEPATH'}), (get({get({This, storeFrontInterface}), '$class'})):getCurrentHostNamePath(get({This, storeFrontInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get({'BasketData', 'NAME'}), (get({get({This, storeFrontInterface}), '$class'})):getBasketName(get({This, storeFrontInterface}))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('BasketData', 'NAME')), (get({get({This, storeFrontInterface}), '$class'})):getBasketName(get({This, storeFrontInterface}))),
         Node = 'ModDomHelper':createNameValueNodes(Document, get({StoreFrontData, 'NAME'}), HashMap),
         Node.
 

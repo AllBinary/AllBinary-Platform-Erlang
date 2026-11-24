@@ -20,7 +20,9 @@
 % import org.allbinary.util.ABHashtable
 
 -module('RandomPatrolAI').
+-allbinary_package('org.allbinary.game.ag.ai.scroller').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasePatrolAI']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasePatrolAI', Function, Arguments).
@@ -31,6 +33,7 @@ init_fields(This) ->
 
 
 new(Hashtable, OwnerLayerInterface, GameInput) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Hashtable, OwnerLayerInterface, GameInput),
@@ -50,7 +53,7 @@ processAI(This, AllBinaryLayerManager) ->
         'BasePatrolAI':processKeyAI(This, get({This, keyDirection})),
         case get({This, changedDirection}) of
             true ->
-            'BasePatrolAI':processKeyAI(This, get({'Canvas', 'KEY_NUM1'})),
+            'BasePatrolAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'KEY_NUM1'))),
             (get({This, '$class'})):updateRandomDistance(This),
             put({This, changedDirection}, false);
             false -> ok

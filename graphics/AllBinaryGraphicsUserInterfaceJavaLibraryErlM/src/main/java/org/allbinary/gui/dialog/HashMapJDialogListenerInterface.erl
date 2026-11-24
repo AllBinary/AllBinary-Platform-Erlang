@@ -15,6 +15,7 @@
 % import java.util.HashMap
 
 -module('HashMapJDialogListenerInterface').
+-allbinary_package('org.allbinary.gui.dialog').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

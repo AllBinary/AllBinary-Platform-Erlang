@@ -28,10 +28,15 @@
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('HttpComponentView').
+-allbinary_package('views').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TransformInterface
+-allbinary_super(['TransformInfoHttpComposite']).
+-allbinary_implements(['TransformInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TransformInfoHttpComposite', Function, Arguments).
@@ -39,13 +44,14 @@
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
-    put({This, domNodeInterfaceVector}, undefined),
-    put({This, transformDocumentInterface}, undefined),
+    allbinary_java:init_field(This, domNodeInterfaceVector, undefined),
+    allbinary_java:init_field(This, transformDocumentInterface, undefined),
     put({This, 'NO_TYPE'}, 0),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -54,9 +60,9 @@ new(TransformInfoInterface) ->
 '$init'(This, TransformInfoInterface) ->
         'TransformInfoHttpComposite':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N66422) -> (get({Target_N66422, '$class'})):contains(Target_N66422, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["View Name: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View Name: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
             false -> ok
         end,
         put({This, domNodeInterfaceVector}, 'BasicArrayListD':new()),
@@ -77,52 +83,56 @@ addDomNodeInterface(This, DomNodeInterface) ->
 % throws Exception
 toXmlDoc(This) ->
         try
+        try
             Size = (get({get({This, domNodeInterfaceVector}), '$class'})):size(get({This, domNodeInterfaceVector})),
             lists:foreach(fun(Index) ->
                 DomNodeInterface = (get({get({This, domNodeInterfaceVector}), '$class'})):get(get({This, domNodeInterfaceVector}), Index),
-                (fun(Target_N67125) -> (get({Target_N67125, '$class'})):appendChild(Target_N67125, (get({DomNodeInterface, '$class'})):toXmlNode(DomNodeInterface, (get({get({This, transformDocumentInterface}), '$class'})):getDoc(get({This, transformDocumentInterface})))) end)((get({get({This, transformDocumentInterface}), '$class'})):getBaseNode(get({This, transformDocumentInterface})))
+                (fun(Target_N67103) -> (get({Target_N67103, '$class'})):appendChild(Target_N67103, (get({DomNodeInterface, '$class'})):toXmlNode(DomNodeInterface, (get({get({This, transformDocumentInterface}), '$class'})):getDoc(get({This, transformDocumentInterface})))) end)((get({get({This, transformDocumentInterface}), '$class'})):getBaseNode(get({This, transformDocumentInterface})))
             end, lists:seq(0, Size - 1)),
-            (fun(Target_N67263) -> (get({Target_N67263, '$class'})):getDoc(Target_N67263) end)((get({This, '$class'})):getTransformDocumentInterface(This))
+            throw({'$return', (fun(Target_N67241) -> (get({Target_N67241, '$class'})):getDoc(Target_N67241) end)((get({This, '$class'})):getTransformDocumentInterface(This))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N67276) -> (get({Target_N67276, '$class'})):contains(Target_N67276, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "toXmlDoc()", E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 getDoc(This) ->
-        Document = (fun(Target_N67615) -> (get({Target_N67615, '$class'})):getDataDocument(Target_N67615) end)((get({This, '$class'})):getTransformInfoInterface(This)),
+        Document = (fun(Target_N67481) -> (get({Target_N67481, '$class'})):getDataDocument(Target_N67481) end)((get({This, '$class'})):getTransformInfoInterface(This)),
         Node = 'DomNodeHelper':getFirstChildElement(Document),
         case (Node =/= undefined) of
             true ->
-            DataNode = (fun(Target_N67739) -> (get({Target_N67739, '$class'})):importNode(Target_N67739, Node, true) end)((fun(Target_N67746) -> (get({Target_N67746, '$class'})):getDoc(Target_N67746) end)((get({This, '$class'})):getTransformDocumentInterface(This))),
+            DataNode = (fun(Target_N67605) -> (get({Target_N67605, '$class'})):importNode(Target_N67605, Node, true) end)((fun(Target_N67612) -> (get({Target_N67612, '$class'})):getDoc(Target_N67612) end)((get({This, '$class'})):getTransformDocumentInterface(This))),
             case (DataNode =/= undefined) of
                 true ->
-                (fun(Target_N67824) -> (get({Target_N67824, '$class'})):appendChild(Target_N67824, DataNode) end)((fun(Target_N67831) -> (get({Target_N67831, '$class'})):getBaseNode(Target_N67831) end)((get({This, '$class'})):getTransformDocumentInterface(This)));
+                (fun(Target_N67690) -> (get({Target_N67690, '$class'})):appendChild(Target_N67690, DataNode) end)((fun(Target_N67697) -> (get({Target_N67697, '$class'})):getBaseNode(Target_N67697) end)((get({This, '$class'})):getTransformDocumentInterface(This)));
                 false -> ok
             end;
             false -> ok
         end,
-        (fun(Target_N67872) -> (get({Target_N67872, '$class'})):getDoc(Target_N67872) end)((get({This, '$class'})):getTransformDocumentInterface(This)).
+        (fun(Target_N67738) -> (get({Target_N67738, '$class'})):getDoc(Target_N67738) end)((get({This, '$class'})):getTransformDocumentInterface(This)).
 
 % throws Exception
 view(This) ->
         try
+        try
             (get({This, '$class'})):toXmlDoc(This),
             Success = 'XmlDocumentHelper':toString((get({This, '$class'})):getDoc(This)),
-            Result = (fun(Target_N68024) -> (get({Target_N68024, '$class'})):translate(Target_N68024, Success) end)('BasicTransformer':new(get({This, abeClientInformation}), (get({This, '$class'})):getTransformInfoInterface(This))),
-            Result
+            Result = (fun(Target_N67890) -> (get({Target_N67890, '$class'})):translate(Target_N67890, Success) end)('BasicTransformer':new(get({This, abeClientInformation}), (get({This, '$class'})):getTransformInfoInterface(This))),
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
+            case (fun(Target_N67989) -> (get({Target_N67989, '$class'})):contains(Target_N67989, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 getTransformInfoInterface(This) ->

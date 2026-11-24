@@ -21,15 +21,18 @@
 % import org.w3c.dom.NodeList
 
 -module('EmailServerConfigurationView').
+-allbinary_package('org.allbinary.logic.communication.smtp.configuration.server').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, emailServerConfigurationInterface}, undefined),
+    allbinary_java:init_field(This, emailServerConfigurationInterface, undefined),
     ok.
 
 
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
@@ -38,9 +41,9 @@ new(Node) ->
 '$init'(This, Node) ->
     init_fields(This),
         ChildNodeList = (get({Node, '$class'})):getChildNodes(Node),
-        Server = 'DomNodeHelper':getTextNodeValue(get({'EmailServerConfigurationData', 'SERVER'}), ChildNodeList),
-        AccountName = 'DomNodeHelper':getTextNodeValue(get({'EmailServerConfigurationData', 'ACCOUNT'}), ChildNodeList),
-        Password = 'DomNodeHelper':getTextNodeValue(get({'EmailServerConfigurationData', 'PASSWORD'}), ChildNodeList),
+        Server = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('EmailServerConfigurationData', 'SERVER')), ChildNodeList),
+        AccountName = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('EmailServerConfigurationData', 'ACCOUNT')), ChildNodeList),
+        Password = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('EmailServerConfigurationData', 'PASSWORD')), ChildNodeList),
         put({This, emailServerConfigurationInterface}, 'EmailServerConfiguration':new(AccountName, Password, Server))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
@@ -53,6 +56,6 @@ getEmailConfigurationInterface(This) ->
 toXmlNode(This, Document) ->
         EmailConfigurationMapping = 'EmailServerConfigurationMapping':new(get({This, emailServerConfigurationInterface})),
         HashMap = (get({EmailConfigurationMapping, '$class'})):toHashMap(EmailConfigurationMapping),
-        Node = 'ModDomHelper':createNodeWithValueNodes(Document, get({'EmailServerConfigurationData', 'NAME'}), HashMap),
+        Node = 'ModDomHelper':createNodeWithValueNodes(Document, get(allbinary_java:static_key('EmailServerConfigurationData', 'NAME')), HashMap),
         Node.
 

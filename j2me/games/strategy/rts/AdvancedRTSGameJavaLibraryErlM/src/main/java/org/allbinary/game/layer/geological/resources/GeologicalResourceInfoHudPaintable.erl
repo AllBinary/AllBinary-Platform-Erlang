@@ -20,8 +20,9 @@
 % import org.allbinary.graphics.draw.KeyValueDrawCharArray
 
 -module('GeologicalResourceInfoHudPaintable').
+-allbinary_package('org.allbinary.game.layer.geological.resources').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['WaypointInfoHudPaintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('WaypointInfoHudPaintable', Function, Arguments).
@@ -31,12 +32,13 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, keyvalueDrawString}, undefined),
+    allbinary_java:init_field(This, keyvalueDrawString, undefined),
     put({This, fontHeight}, 0),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,7 +47,7 @@ new() ->
 '$init'(This) ->
     'WaypointInfoHudPaintable':'$init'(This),
     init_fields(This),
-        put({This, keyvalueDrawString}, 'KeyValueDrawCharArray':new(get({'GeologicalResourceInfoHudPaintable', 'RESOURCES'}), get({This, textX}))).
+        put({This, keyvalueDrawString}, 'KeyValueDrawCharArray':new(get(allbinary_java:static_key('GeologicalResourceInfoHudPaintable', 'RESOURCES')), get({This, textX}))).
 
 updateMeasurement(This, Graphics) ->
         'WaypointInfoHudPaintable':updateMeasurement(This, Graphics),

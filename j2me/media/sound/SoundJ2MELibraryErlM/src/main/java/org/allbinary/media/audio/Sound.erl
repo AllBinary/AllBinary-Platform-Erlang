@@ -17,17 +17,20 @@
 % import org.allbinary.string.CommonStrings
 
 -module('Sound').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements SoundInterface
 % implements Runnable
+-allbinary_implements(['SoundInterface', 'Runnable']).
 
 init_fields(This) ->
-    put({This, resource}, undefined),
-    put({This, player}, get({'NoPlayer', 'NO_PLAYER'})),
+    allbinary_java:init_field(This, resource, undefined),
+    put({This, player}, get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))),
     ok.
 
 
 new(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Resource),

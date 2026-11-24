@@ -29,20 +29,23 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('AndroidHardware').
+-allbinary_package('org.allbinary.logic.system.hardware.android').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements HardwareInterface
+-allbinary_implements(['HardwareInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, componentInterfaceVector}, 'BasicArrayListD':new()),
     put({This, 'PROC_BUS_INPUT_DIRECTORY'}, "/proc/bus/input/"),
-    put({This, 'DEVICES'}, lists:concat([get({This, 'PROC_BUS_INPUT_DIRECTORY'}), "devices/"])),
+    put({This, 'DEVICES'}, allbinary_java:string_concat([get({This, 'PROC_BUS_INPUT_DIRECTORY'}), "devices/"])),
     put({This, 'MINHARDWARE'}, 3),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -60,11 +63,11 @@ new() ->
 
 % throws Exception
 init(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        put({local, lineNumberReader}, get({'NullCloseable', 'NULL_CLOSEABLE'})),
+        put({local, lineNumberReader}, get(allbinary_java:static_key('NullCloseable', 'NULL_CLOSEABLE'))),
         try
             put({local, lineNumberReader}, (get({This, '$class'})):get(This, FilePath))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["Hardware Data: ", (get({This, '$class'})):toString(This)]), This, get({get({This, commonStrings}), 'INIT'}), E),
+            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat(["Hardware Data: ", (get({This, '$class'})):toString(This)]), This, get({get({This, commonStrings}), 'INIT'}), E),
             erlang:error(E)
         after
             case (get({local, lineNumberReader}) =/= undefined) of

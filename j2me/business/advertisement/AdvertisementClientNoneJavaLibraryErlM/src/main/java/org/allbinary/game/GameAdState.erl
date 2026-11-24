@@ -20,8 +20,11 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('GameAdState').
+-allbinary_package('org.allbinary.game').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements VirtualKeyboardEventListenerInterface
+-allbinary_super(['GameAdStateBase']).
+-allbinary_implements(['VirtualKeyboardEventListenerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GameAdStateBase', Function, Arguments).
@@ -31,6 +34,7 @@ init_fields(This) ->
 
 
 new(AdConfiguration) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AdConfiguration),

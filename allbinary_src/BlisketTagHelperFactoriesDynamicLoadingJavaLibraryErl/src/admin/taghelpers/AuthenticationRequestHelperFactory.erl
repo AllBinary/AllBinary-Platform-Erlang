@@ -18,9 +18,10 @@
 % import javax.servlet.http.HttpServletRequest
 
 -module('AuthenticationRequestHelperFactory').
+-allbinary_package('admin.taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements TagHelperFactoryInterface
+-allbinary_implements(['TagHelperFactoryInterface']).
 
 static_init() ->
     put({?MODULE, 'CLASSNAME'}, "admin.taghelpers.AuthenticationRequestHelper"),
@@ -32,6 +33,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,8 +45,16 @@ new() ->
 
 % throws LicensingException
 getInstance(This, HashMap, PageContext) ->
-        'HelperFactory':getInstance(get({'AuthenticationRequestHelperFactory', 'FACTORYNAME'}), get({'AuthenticationRequestHelperFactory', 'CLASSNAME'}), HashMap, PageContext)
+        'HelperFactory':getInstance(get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'CLASSNAME')), HashMap, PageContext)
 % unreachable Java overload getInstance(HashMap hashMap, HttpServletRequest httpServletRequest) has the same guards as an earlier clause
 .
+
+% throws LicensingException
+getInstance__LHashMap_2LPageContext_2(This, HashMap, PageContext) ->
+        'HelperFactory':getInstance(get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'CLASSNAME')), HashMap, PageContext).
+
+% throws LicensingException
+getInstance__LHashMap_2LHttpServletRequest_2(This, HashMap, HttpServletRequest) ->
+        'HelperFactory':getInstance(get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'CLASSNAME')), HashMap, HttpServletRequest).
 
 

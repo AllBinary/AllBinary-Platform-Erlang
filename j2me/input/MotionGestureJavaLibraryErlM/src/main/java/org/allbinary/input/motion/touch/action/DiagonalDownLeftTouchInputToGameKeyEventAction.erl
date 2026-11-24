@@ -18,8 +18,9 @@
 % import org.allbinary.logic.NullUtil
 
 -module('DiagonalDownLeftTouchInputToGameKeyEventAction').
+-allbinary_package('org.allbinary.input.motion.touch.action').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['GameKeyCompleteMotionGestureInputEvent']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GameKeyCompleteMotionGestureInputEvent', Function, Arguments).
@@ -33,14 +34,15 @@ init_fields(This) ->
 
 
 getInstance() ->
-        case (get({'DiagonalDownLeftTouchInputToGameKeyEventAction', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('DiagonalDownLeftTouchInputToGameKeyEventAction', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'DiagonalDownLeftTouchInputToGameKeyEventAction', instance}, 'DiagonalDownLeftTouchInputToGameKeyEventAction':new());
+            put(allbinary_java:static_key('DiagonalDownLeftTouchInputToGameKeyEventAction', instance), 'DiagonalDownLeftTouchInputToGameKeyEventAction':new());
             false -> ok
         end,
-        get({'DiagonalDownLeftTouchInputToGameKeyEventAction', instance}).
+        get(allbinary_java:static_key('DiagonalDownLeftTouchInputToGameKeyEventAction', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -15,17 +15,20 @@
 % import org.allbinary.logic.math.BasicDecimal
 
 -module('MathVector').
+-allbinary_package('org.allbinary.logic.math.vector').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements MathVectorInterface
+-allbinary_implements(['MathVectorInterface']).
 
 init_fields(This) ->
-    put({This, magnitudeBasicDecimal}, undefined),
-    put({This, direction}, 0),
-    put({This, resultBasicDecimal}, undefined),
+    allbinary_java:init_field(This, magnitudeBasicDecimal, undefined),
+    allbinary_java:init_field(This, direction, 0),
+    allbinary_java:init_field(This, resultBasicDecimal, undefined),
     ok.
 
 
 new(MagnitudeBasicDecimal, Direction) when is_integer(Direction) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MagnitudeBasicDecimal, Direction),

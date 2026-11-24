@@ -27,10 +27,11 @@
 % import org.eclipse.swt.graphics.Transform
 % import org.eclipse.swt.widgets.Display
 % import org.microemu.app.BareMain
+% import org.eclipse.swt.graphics.Image
 
 -module('ImageUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImageUtil':new()),
@@ -46,9 +47,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'ImageUtil', instance}).
+        get(allbinary_java:static_key('ImageUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -63,7 +65,7 @@ new() ->
         end.
 
 create(This, Width, Height) when is_integer(Width), is_integer(Height) ->
-        Display = (get({get({'BareMain', shell}), '$class'})):getDisplay(get({'BareMain', shell})),
+        Display = (fun(Target_N66609) -> (get({Target_N66609, '$class'})):getDisplay(Target_N66609) end)(get(allbinary_java:static_key('BareMain', shell))),
         'Image':new(Display, Width, Height).
 
 % throws Exception
@@ -130,30 +132,30 @@ createBufferedImage6(This, BufferedImage, NewWidth, NewHeight, Scale, AllowTrans
             put({local, ratioY}, HeightRatio);
             false -> ok
         end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69918) -> (get({Target_N69918, '$class'})):toString(Target_N69918) end)((fun(Target_N69925) -> (get({Target_N69925, '$class'})):appendfloat(Target_N69925, HeightRatio) end)((fun(Target_N69932) -> (get({Target_N69932, '$class'})):append(Target_N69932, get({get({This, commonSeps}), 'FORWARD_SLASH'})) end)((fun(Target_N69939) -> (get({Target_N69939, '$class'})):appendfloat(Target_N69939, WidthRatio) end)((fun(Target_N69946) -> (get({Target_N69946, '$class'})):append(Target_N69946, get({get({This, commonSeps}), 'COLON'})) end)((fun(Target_N69953) -> (get({Target_N69953, '$class'})):appendint(Target_N69953, NewHeight) end)((fun(Target_N69960) -> (get({Target_N69960, '$class'})):append(Target_N69960, get({get({This, commonSeps}), 'FORWARD_SLASH'})) end)((fun(Target_N69967) -> (get({Target_N69967, '$class'})):appendint(Target_N69967, NewWidth) end)((fun(Target_N69974) -> (get({Target_N69974, '$class'})):append(Target_N69974, get({get({This, commonSeps}), 'COLON'})) end)((fun(Target_N69981) -> (get({Target_N69981, '$class'})):appendfloat(Target_N69981, Height) end)((fun(Target_N69988) -> (get({Target_N69988, '$class'})):append(Target_N69988, get({get({This, commonSeps}), 'FORWARD_SLASH'})) end)((fun(Target_N69995) -> (get({Target_N69995, '$class'})):appendfloat(Target_N69995, Width) end)('StringMaker':new())))))))))))), This, get({This, 'CREATE_BUFFERED_IMAGE'})),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69308) -> (get({Target_N69308, '$class'})):toString(Target_N69308) end)((fun(Target_N69315) -> (get({Target_N69315, '$class'})):appendfloat(Target_N69315, HeightRatio) end)((fun(Target_N69322) -> (get({Target_N69322, '$class'})):append(Target_N69322, get({get({This, commonSeps}), 'FORWARD_SLASH'})) end)((fun(Target_N69329) -> (get({Target_N69329, '$class'})):appendfloat(Target_N69329, WidthRatio) end)((fun(Target_N69336) -> (get({Target_N69336, '$class'})):append(Target_N69336, get({get({This, commonSeps}), 'COLON'})) end)((fun(Target_N69343) -> (get({Target_N69343, '$class'})):appendint(Target_N69343, NewHeight) end)((fun(Target_N69350) -> (get({Target_N69350, '$class'})):append(Target_N69350, get({get({This, commonSeps}), 'FORWARD_SLASH'})) end)((fun(Target_N69357) -> (get({Target_N69357, '$class'})):appendint(Target_N69357, NewWidth) end)((fun(Target_N69364) -> (get({Target_N69364, '$class'})):append(Target_N69364, get({get({This, commonSeps}), 'COLON'})) end)((fun(Target_N69371) -> (get({Target_N69371, '$class'})):appendfloat(Target_N69371, Height) end)((fun(Target_N69378) -> (get({Target_N69378, '$class'})):append(Target_N69378, get({get({This, commonSeps}), 'FORWARD_SLASH'})) end)((fun(Target_N69385) -> (get({Target_N69385, '$class'})):appendfloat(Target_N69385, Width) end)('StringMaker':new())))))))))))), This, get({This, 'CREATE_BUFFERED_IMAGE'})),
         put({local, dx}, 0.0),
         put({local, dy}, 0.0),
         case ((not Scale) andalso AllowTranslate) of
             true ->
             put({local, dx}, (((float(NewWidth) - Width)) / 2.0)),
             put({local, dy}, (((float(NewHeight) - Height)) / 2.0)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N70432) -> (get({Target_N70432, '$class'})):toString(Target_N70432) end)((fun(Target_N70439) -> (get({Target_N70439, '$class'})):appendfloat(Target_N70439, get({local, dy})) end)((fun(Target_N70446) -> (get({Target_N70446, '$class'})):append(Target_N70446, " dy: ") end)((fun(Target_N70453) -> (get({Target_N70453, '$class'})):appendfloat(Target_N70453, get({local, dx})) end)((fun(Target_N70460) -> (get({Target_N70460, '$class'})):append(Target_N70460, "Translate dx: ") end)('StringMaker':new()))))), This, get({This, 'CREATE_BUFFERED_IMAGE'}));
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69822) -> (get({Target_N69822, '$class'})):toString(Target_N69822) end)((fun(Target_N69829) -> (get({Target_N69829, '$class'})):appendfloat(Target_N69829, get({local, dy})) end)((fun(Target_N69836) -> (get({Target_N69836, '$class'})):append(Target_N69836, " dy: ") end)((fun(Target_N69843) -> (get({Target_N69843, '$class'})):appendfloat(Target_N69843, get({local, dx})) end)((fun(Target_N69850) -> (get({Target_N69850, '$class'})):append(Target_N69850, "Translate dx: ") end)('StringMaker':new()))))), This, get({This, 'CREATE_BUFFERED_IMAGE'}));
             false -> ok
         end,
-        NewBufferedImage = 'Image':new((get({get({'BareMain', shell}), '$class'})):getDisplay(get({'BareMain', shell})), NewWidth, NewHeight),
+        NewBufferedImage = 'Image':new((fun(Target_N69961) -> (get({Target_N69961, '$class'})):getDisplay(Target_N69961) end)(get(allbinary_java:static_key('BareMain', shell))), NewWidth, NewHeight),
         Gc = 'GC':new(NewBufferedImage),
         AffineTransform = 'Transform':new((get({Gc, '$class'})):getDevice(Gc)),
         (get({AffineTransform, '$class'})):scale(AffineTransform, get({local, ratioX}), get({local, ratioY})),
         (get({AffineTransform, '$class'})):translate(AffineTransform, get({local, dx}), get({local, dy})),
         (get({Gc, '$class'})):setTransform(Gc, AffineTransform),
-        (get({Gc, '$class'})):setAntialias(Gc, get({'SWT', 'ON'})),
-        (get({Gc, '$class'})):setInterpolation(Gc, get({'SWT', 'HIGH'})),
+        (get({Gc, '$class'})):setAntialias(Gc, get(allbinary_java:static_key('SWT', 'ON'))),
+        (get({Gc, '$class'})):setInterpolation(Gc, get(allbinary_java:static_key('SWT', 'HIGH'))),
         (get({Gc, '$class'})):drawImage(Gc, BufferedImage, 0, 0, get({(get({BufferedImage, '$class'})):getBounds(BufferedImage), width}), get({(get({BufferedImage, '$class'})):getBounds(BufferedImage), height}), 0, 0, NewWidth, NewHeight),
         (get({Gc, '$class'})):dispose(Gc),
         NewBufferedImage.
 
 drawTransformedImage(This, Image, Parent, Dx, Dy, Width, Height) when is_integer(Dx), is_integer(Dy), is_integer(Width), is_integer(Height) ->
-        ImageCanvas = 'Canvas':new(Parent, get({'SWT', 'NONE'})),
+        ImageCanvas = 'Canvas':new(Parent, get(allbinary_java:static_key('SWT', 'NONE'))),
         (get({ImageCanvas, '$class'})):addPaintListener(ImageCanvas, 'PaintListener':new() % Java anonymous class body: implement it as a module
 %             ok % paintControl
 ),

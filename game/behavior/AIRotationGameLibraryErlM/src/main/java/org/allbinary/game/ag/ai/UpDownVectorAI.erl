@@ -21,18 +21,21 @@
 % import org.allbinary.logic.math.BasicDecimal
 
 -module('UpDownVectorAI').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicAI']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicAI', Function, Arguments).
 
 init_fields(This) ->
-    put({This, velocityInterface}, undefined),
+    allbinary_java:init_field(This, velocityInterface, undefined),
     put({This, index}, 0),
     ok.
 
 
 new(OwnerLayerInterface, GameInput) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayerInterface, GameInput),

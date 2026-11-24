@@ -20,7 +20,9 @@
 % import org.allbinary.graphics.form.ScrollCurrentSelectionForm
 
 -module('PreGameScrollSelectionForm').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ScrollCurrentSelectionForm']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ScrollCurrentSelectionForm', Function, Arguments).
@@ -30,6 +32,7 @@ init_fields(This) ->
 
 
 new(Title, Items, FormPaintableFactory, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined), (is_tuple(Items) orelse Items =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Title, Items, FormPaintableFactory, BackgroundBasicColor, ForegroundBasicColor),

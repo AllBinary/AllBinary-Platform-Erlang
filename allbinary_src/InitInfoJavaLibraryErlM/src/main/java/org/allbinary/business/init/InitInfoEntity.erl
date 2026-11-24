@@ -24,7 +24,9 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('InitInfoEntity').
+-allbinary_package('org.allbinary.business.init').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['InitSql']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('InitSql', Function, Arguments).
@@ -33,7 +35,7 @@ init_fields(This) ->
     put({This, 'NAME'}, "InitInfoEntity"),
     put({This, 'NOTHING'}, "NOTHING"),
     put({This, tableName}, "initdata"),
-    put({This, tableData}, undefined),
+    allbinary_java:init_field(This, tableData, undefined),
     put({This, 'NOT_IN_DB'}, "Not In DB"),
     put({This, 'METHOD_GET'}, "get()"),
     put({This, 'METHOD_IS'}, "is()"),
@@ -44,6 +46,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -81,7 +84,7 @@ get(This) ->
                 (fun(Target_N67345) -> (get({Target_N67345, '$class'})):set(Target_N67345, HashMap) end)('InitInfo':getInstance()),
                 throw({'$return', true});
                 false ->
-                case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) of
+                case (fun(Target_N67215) -> (get({Target_N67215, '$class'})):contains(Target_N67215, get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     'PreLogUtil':put(get({This, 'NOT_IN_DB'}), get({This, 'NAME'}), get({This, 'METHOD_GET'}));
                     false -> ok
@@ -89,12 +92,12 @@ get(This) ->
                 throw({'$return', false})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
+            case (fun(Target_N67407) -> (get({Target_N67407, '$class'})):contains(Target_N67407, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE(get({get({This, commonStrings}), 'EXCEPTION'}), get({This, 'NAME'}), get({This, 'METHOD_GET'}), E);
                 false -> ok
             end,
-            false
+            throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -108,7 +111,7 @@ is(This) ->
                 true ->
                 throw({'$return', true});
                 false ->
-                case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) of
+                case (fun(Target_N67771) -> (get({Target_N67771, '$class'})):contains(Target_N67771, get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     'PreLogUtil':put(get({This, 'NOT_IN_DB'}), get({This, 'NAME'}), get({This, 'METHOD_IS'}));
                     false -> ok
@@ -116,12 +119,12 @@ is(This) ->
                 throw({'$return', false})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
+            case (fun(Target_N67927) -> (get({Target_N67927, '$class'})):contains(Target_N67927, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE(get({get({This, commonStrings}), 'EXCEPTION'}), get({This, 'NAME'}), get({This, 'METHOD_IS'}), E);
                 false -> ok
             end,
-            false
+            throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -137,7 +140,7 @@ add(This) ->
             (get({Values, '$class'})):add(Values, (fun(Target_N68389) -> (get({Target_N68389, '$class'})):getMainPath(Target_N68389) end)('InitInfo':getInstance())),
             (get({This, '$class'})):insert(This, Values)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
+            case (fun(Target_N68454) -> (get({Target_N68454, '$class'})):contains(Target_N68454, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE(get({get({This, commonStrings}), 'EXCEPTION'}), get({This, 'NAME'}), get({This, 'METHOD_ADD'}), E);
                 false -> ok
@@ -148,7 +151,7 @@ createTable(This) ->
         try
         case 'InitSql':createTable(This, get({This, tableData})) of
             true ->
-            throw({'$return', lists:concat([get({This, tableName}), get({This, 'CREATED_SUCCESS'})])});
+            throw({'$return', allbinary_java:string_concat([get({This, tableName}), get({This, 'CREATED_SUCCESS'})])});
             false ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'FAILED_TO_CREATE'})),

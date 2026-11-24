@@ -21,16 +21,19 @@
 % import org.allbinary.logic.util.event.EventStrings
 
 -module('LayerBounds').
+-allbinary_package('org.allbinary.bounds').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements BoundsChangeEventListener
+-allbinary_implements(['BoundsChangeEventListener']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, rectangle}, undefined),
+    allbinary_java:init_field(This, rectangle, undefined),
     ok.
 
 
 new(Rectangle) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Rectangle),

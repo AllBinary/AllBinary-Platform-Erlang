@@ -8,8 +8,11 @@
 % import org.allbinary.logic.system.os.OperatingSystemFactory
 % import org.allbinary.logic.system.os.OperatingSystems
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('RuntimeEnvironmentVariables').
+-allbinary_package('org.allbinary.logic.system.os.env').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -19,6 +22,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,9 +41,10 @@ getVariable(This, Var) when (is_list(Var) orelse Var =:= undefined) ->
 
 get(This) ->
         try
+        try
             put({local, process}, undefined),
             EnvironmentVariables = 'Properties':new(),
-            OperatingSystemInterface = (fun(Target_N66214) -> (get({Target_N66214, '$class'})):getOperatingSystemInstance(Target_N66214) end)('OperatingSystemFactory':getInstance()),
+            OperatingSystemInterface = (fun(Target_N66304) -> (get({Target_N66304, '$class'})):getOperatingSystemInstance(Target_N66304) end)('OperatingSystemFactory':getInstance()),
             OsName = (get({OperatingSystemInterface, '$class'})):getName(OperatingSystemInterface),
             LinuxCommand = "env",
             WindowsCommand = "cmd.exe /c set",
@@ -47,15 +52,15 @@ get(This) ->
             OperatingSystems = 'OperatingSystems':getInstance(),
             case ((get({OsName, '$class'})):compareTo(OsName, get({OperatingSystems, 'LINUX'})) =:= 0) of
                 true ->
-                put({local, process}, (fun(Target_N66741) -> (get({Target_N66741, '$class'})):exec(Target_N66741, LinuxCommand) end)('Runtime':getRuntime()));
+                put({local, process}, (fun(Target_N66831) -> (get({Target_N66831, '$class'})):exec(Target_N66831, LinuxCommand) end)('Runtime':getRuntime()));
                 false ->
                 case (allbinary_java:index_of(OsName, get({OperatingSystems, 'WINDOWS'})) >= 0) of
                 true ->
-                put({local, process}, (fun(Target_N66681) -> (get({Target_N66681, '$class'})):exec(Target_N66681, WindowsCommand) end)('Runtime':getRuntime()));
+                put({local, process}, (fun(Target_N66771) -> (get({Target_N66771, '$class'})):exec(Target_N66771, WindowsCommand) end)('Runtime':getRuntime()));
                 false ->
                 case ((get({OsName, '$class'})):compareTo(OsName, get({OperatingSystems, 'SOLARIS'})) =:= 0) of
                 true ->
-                put({local, process}, (fun(Target_N66621) -> (get({Target_N66621, '$class'})):exec(Target_N66621, SolarisCommand) end)('Runtime':getRuntime()));
+                put({local, process}, (fun(Target_N66711) -> (get({Target_N66711, '$class'})):exec(Target_N66711, SolarisCommand) end)('Runtime':getRuntime()));
                 false ->
                 erlang:error({'Exception'})
             end
@@ -71,58 +76,65 @@ get(This) ->
                 (get({EnvironmentVariables, '$class'})):put(EnvironmentVariables, Key, Value),
                 Loop();
             false -> ok end end)(),
-            EnvironmentVariables
+            throw({'$return', EnvironmentVariables})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
+            case (fun(Target_N67291) -> (get({Target_N67291, '$class'})):contains(Target_N67291, get({'LogConfigTypeFactory':getInstance(), 'OSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "get()", E);
                 false -> ok
             end,
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getTempDir(This) ->
         try
-            'System':getProperty("java.io.tmpdir")
+        try
+            throw({'$return', 'System':getProperty("java.io.tmpdir")})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
+            case (fun(Target_N67528) -> (get({Target_N67528, '$class'})):contains(Target_N67528, get({'LogConfigTypeFactory':getInstance(), 'OSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getTempDir()", E);
                 false -> ok
             end,
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getLibraryPath(This) ->
         try
-            'System':getProperty("java.library.path")
+        try
+            throw({'$return', 'System':getProperty("java.library.path")})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
+            case (fun(Target_N67765) -> (get({Target_N67765, '$class'})):contains(Target_N67765, get({'LogConfigTypeFactory':getInstance(), 'OSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getLibraryPath()", E);
                 false -> ok
             end,
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getClassPath(This) ->
         try
-            'System':getProperty("java.class.path")
+        try
+            throw({'$return', 'System':getProperty("java.class.path")})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
+            case (fun(Target_N68002) -> (get({Target_N68002, '$class'})):contains(Target_N68002, get({'LogConfigTypeFactory':getInstance(), 'OSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getClassPath()", E);
                 false -> ok
             end,
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 updateLibraryPath(This, LibPath) when (is_list(LibPath) orelse LibPath =:= undefined) ->
         try
             ExistingPath = (get({This, '$class'})):getLibraryPath(This),
-            'System':setProperty("java.library.path", lists:concat([lists:concat([LibPath, ":"]), ExistingPath]))
+            'System':setProperty("java.library.path", allbinary_java:string_concat([allbinary_java:string_concat([LibPath, ":"]), ExistingPath]))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
+            case (fun(Target_N68307) -> (get({Target_N68307, '$class'})):contains(Target_N68307, get({'LogConfigTypeFactory':getInstance(), 'OSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "updateLibraryPath()", E);
                 false -> ok
@@ -131,33 +143,37 @@ updateLibraryPath(This, LibPath) when (is_list(LibPath) orelse LibPath =:= undef
 
 getUserHome(This) ->
         try
-            'System':getProperty("user.home")
+        try
+            throw({'$return', 'System':getProperty("user.home")})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
+            case (fun(Target_N68557) -> (get({Target_N68557, '$class'})):contains(Target_N68557, get({'LogConfigTypeFactory':getInstance(), 'OSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getUserHome()", E);
                 false -> ok
             end,
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getUserDir(This) ->
         try
-            'System':getProperty("user.dir")
+        try
+            throw({'$return', 'System':getProperty("user.dir")})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
+            case (fun(Target_N68794) -> (get({Target_N68794, '$class'})):contains(Target_N68794, get({'LogConfigTypeFactory':getInstance(), 'OSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getUserDir()", E);
                 false -> ok
             end,
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 set(This) ->
         try
             ok
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
+            case (fun(Target_N69000) -> (get({Target_N69000, '$class'})):contains(Target_N69000, get({'LogConfigTypeFactory':getInstance(), 'OSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "get()", E);
                 false -> ok
@@ -167,17 +183,17 @@ set(This) ->
 setVariable(This, Var, Val) when (is_list(Var) orelse Var =:= undefined), (is_list(Val) orelse Val =:= undefined) ->
         try
             put({local, process}, undefined),
-            OperatingSystemInterface = (fun(Target_N70028) -> (get({Target_N70028, '$class'})):getOperatingSystemInstance(Target_N70028) end)('OperatingSystemFactory':getInstance()),
+            OperatingSystemInterface = (fun(Target_N69222) -> (get({Target_N69222, '$class'})):getOperatingSystemInstance(Target_N69222) end)('OperatingSystemFactory':getInstance()),
             OperatingSystems = 'OperatingSystems':getInstance(),
             OsName = (get({OperatingSystemInterface, '$class'})):getName(OperatingSystemInterface),
-            WindowsCommand = lists:concat([lists:concat([lists:concat(["cmd.exe /c set", Var]), "="]), Val]),
+            WindowsCommand = allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["cmd.exe /c set", Var]), "="]), Val]),
             case ((get({OsName, '$class'})):compareTo(OsName, get({OperatingSystems, 'LINUX'})) =:= 0) of
                 true ->
                 erlang:error({'Exception'});
                 false ->
                 case (allbinary_java:index_of(OsName, get({OperatingSystems, 'WINDOWS'})) >= 0) of
                 true ->
-                put({local, process}, (fun(Target_N70432) -> (get({Target_N70432, '$class'})):exec(Target_N70432, WindowsCommand) end)('Runtime':getRuntime()));
+                put({local, process}, (fun(Target_N69626) -> (get({Target_N69626, '$class'})):exec(Target_N69626, WindowsCommand) end)('Runtime':getRuntime()));
                 false ->
                 case ((get({OsName, '$class'})):compareTo(OsName, get({OperatingSystems, 'SOLARIS'})) =:= 0) of
                 true ->
@@ -188,7 +204,7 @@ setVariable(This, Var, Val) when (is_list(Var) orelse Var =:= undefined), (is_li
             end
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
+            case (fun(Target_N69709) -> (get({Target_N69709, '$class'})):contains(Target_N69709, get({'LogConfigTypeFactory':getInstance(), 'OSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setVariable()", E);
                 false -> ok

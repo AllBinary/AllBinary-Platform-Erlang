@@ -12,7 +12,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('AbDatabaseManagement').
+-allbinary_package('org.allbinary.logic.communication.sql').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AbSqlBean']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbSqlBean', Function, Arguments).
@@ -42,6 +44,7 @@ init_fields(This) ->
 
 
 new(DatabaseConnectionInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, DatabaseConnectionInfoInterface),
@@ -56,12 +59,14 @@ new(DatabaseConnectionInfoInterface) ->
 
 getHostName(This) ->
         try
+        try
             Addr = 'InetAddress':getLocalHost(),
-            (get({Addr, '$class'})):getHostName(Addr)
+            throw({'$return', (get({Addr, '$class'})):getHostName(Addr)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({This, 'FAILED'}), This, get({This, 'GET_HOST_NAME'}), E),
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 addDbUser(This, HostName, Db, UserName, Password) when (is_list(HostName) orelse HostName =:= undefined), (is_list(Db) orelse Db =:= undefined), (is_list(UserName) orelse UserName =:= undefined), (is_list(Password) orelse Password =:= undefined) ->
@@ -79,9 +84,12 @@ addDbUser(This, HostName, Db, UserName, Password) when (is_list(HostName) orelse
         (get({get({This, sqlCommandLog}), '$class'})):append(get({This, sqlCommandLog}), SqlStatement),
         (get({get({This, sqlCommandLog}), '$class'})):append(get({This, sqlCommandLog}), get({get({This, commonSeps}), 'NEW_LINE'})),
         'AbSqlBean':executeSQLStatement(This, SqlStatement),
-        true.
+        true;
+addDbUser(This, Argument1, Argument2, Argument3, Argument4) ->
+    'AbSqlBean':addDbUser(This, Argument1, Argument2, Argument3, Argument4).
 
 addDbUser(This, Db, UserName, Password) when (is_list(Db) orelse Db =:= undefined), (is_list(UserName) orelse UserName =:= undefined), (is_list(Password) orelse Password =:= undefined) ->
+        try
         try
             (get({This, '$class'})):addDbUser(This, get({This, 'AT_LOCALHOST'}), Db, UserName, Password),
             HostName = (get({This, '$class'})):getHostName(This),
@@ -90,21 +98,28 @@ addDbUser(This, Db, UserName, Password) when (is_list(Db) orelse Db =:= undefine
                 (get({This, '$class'})):addDbUser(This, HostName, Db, UserName, Password);
                 false -> ok
             end,
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([get({This, 'UNABLE_TO_CREATE_USER'}), UserName]), This, get({This, 'METHOD_ADD_USER'}), E),
-            false
-        end.
+            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat([get({This, 'UNABLE_TO_CREATE_USER'}), UserName]), This, get({This, 'METHOD_ADD_USER'}), E),
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+addDbUser(This, Argument1, Argument2, Argument3) ->
+    'AbSqlBean':addDbUser(This, Argument1, Argument2, Argument3).
 
 addDb(This, Db) when (is_list(Db) orelse Db =:= undefined) ->
         try
-            SqlStatement = lists:concat([get({get({This, sqlStrings}), 'CREATE_DATABASE'}), Db]),
+        try
+            SqlStatement = allbinary_java:string_concat([get({get({This, sqlStrings}), 'CREATE_DATABASE'}), Db]),
             (get({get({This, sqlCommandLog}), '$class'})):append(get({This, sqlCommandLog}), SqlStatement),
             (get({get({This, sqlCommandLog}), '$class'})):append(get({This, sqlCommandLog}), get({get({This, commonSeps}), 'NEW_LINE'})),
             'AbSqlBean':executeSQLStatement(This, SqlStatement),
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([get({This, 'UNABLE_TO_CREATE_DATABASE'}), Db]), This, get({This, 'METHOD_ADD_DB'}), E),
-            false
-        end.
+            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat([get({This, 'UNABLE_TO_CREATE_DATABASE'}), Db]), This, get({This, 'METHOD_ADD_DB'}), E),
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+addDb(This, Argument1) ->
+    'AbSqlBean':addDb(This, Argument1).
 

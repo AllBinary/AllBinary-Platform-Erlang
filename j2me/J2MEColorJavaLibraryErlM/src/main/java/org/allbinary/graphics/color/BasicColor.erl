@@ -19,23 +19,25 @@
 % import jsinterop.annotations.JsProperty
 
 -module('BasicColor').
+-allbinary_package('org.allbinary.graphics.color').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, value}, 0),
-    put({This, redComponent}, 0.0),
-    put({This, greenComponent}, 0.0),
-    put({This, blueComponent}, 0.0),
-    put({This, alphaComponent}, 0.0),
-    put({This, red}, 0),
-    put({This, green}, 0),
-    put({This, blue}, 0),
-    put({This, alpha}, 0),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, value, 0),
+    allbinary_java:init_field(This, redComponent, 0.0),
+    allbinary_java:init_field(This, greenComponent, 0.0),
+    allbinary_java:init_field(This, blueComponent, 0.0),
+    allbinary_java:init_field(This, alphaComponent, 0.0),
+    allbinary_java:init_field(This, red, 0),
+    allbinary_java:init_field(This, green, 0),
+    allbinary_java:init_field(This, blue, 0),
+    allbinary_java:init_field(This, alpha, 0),
     ok.
 
 
 new(AlphaValue, Value, Name) when is_integer(AlphaValue), is_integer(Value), (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AlphaValue, Value, Name),

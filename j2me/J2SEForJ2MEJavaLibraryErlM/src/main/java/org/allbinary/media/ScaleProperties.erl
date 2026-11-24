@@ -16,22 +16,23 @@
 % import org.allbinary.string.CommonLabels
 
 -module('ScaleProperties').
+-allbinary_package('org.allbinary.media').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ScaleProperties':new()),
     ok.
 
 init_fields(This) ->
-    put({This, scaleX}, 0.0),
-    put({This, scaleY}, 0.0),
-    put({This, scaleWidth}, 0),
-    put({This, scaleHeight}, 0),
-    put({This, shouldScale}, false),
+    allbinary_java:init_field(This, scaleX, 0.0),
+    allbinary_java:init_field(This, scaleY, 0.0),
+    allbinary_java:init_field(This, scaleWidth, 0),
+    allbinary_java:init_field(This, scaleHeight, 0),
+    allbinary_java:init_field(This, shouldScale, false),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

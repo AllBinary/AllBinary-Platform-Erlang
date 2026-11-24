@@ -16,18 +16,21 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellType
 
 -module('RaceTrackGeographicMapCellType').
+-allbinary_package('org.allbinary.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GeographicMapCellType']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GeographicMapCellType', Function, Arguments).
 
 init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, travelCost}, 0),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, travelCost, 0),
     ok.
 
 
 new(Name, Type, TravelCost, Reset) when (is_list(Name) orelse Name =:= undefined), is_integer(Type), is_integer(TravelCost), is_integer(Reset) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Type, TravelCost, Reset),

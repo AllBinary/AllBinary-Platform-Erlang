@@ -20,9 +20,12 @@
 % import org.allbinary.logic.NullUtil
 
 -module('LineAnimation').
+-allbinary_package('org.allbinary.animation.vector').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ColorCompositeInterface
 % implements PositionInterface
+-allbinary_super(['Animation']).
+-allbinary_implements(['ColorCompositeInterface', 'PositionInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Animation', Function, Arguments).
@@ -35,6 +38,7 @@ init_fields(This) ->
 
 
 new(BasicColor) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasicColor),
@@ -52,7 +56,9 @@ init(This, X, Y) when is_integer(X), is_integer(Y) ->
         put({This, newLine}, array:set(1, array:set(1, Y, array:get(1, get({This, newLine}))), get({This, newLine}))),
         put({This, tempLine}, get({This, line})),
         put({This, line}, get({This, newLine})),
-        put({This, newLine}, get({This, tempLine})).
+        put({This, newLine}, get({This, tempLine}));
+init(This, Argument1, Argument2) ->
+    'Animation':init(This, Argument1, Argument2).
 
 setPosition(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         put({This, newLine}, array:set(0, array:set(0, array:get(0, array:get(1, get({This, line}))), array:get(0, get({This, newLine}))), get({This, newLine}))),
@@ -61,12 +67,16 @@ setPosition(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         put({This, newLine}, array:set(1, array:set(1, Y, array:get(1, get({This, newLine}))), get({This, newLine}))),
         put({This, tempLine}, get({This, line})),
         put({This, line}, get({This, newLine})),
-        put({This, newLine}, get({This, tempLine})).
+        put({This, newLine}, get({This, tempLine}));
+setPosition(This, Argument1, Argument2, Argument3) ->
+    'Animation':setPosition(This, Argument1, Argument2, Argument3).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         CurrentLine = get({This, line}),
         (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP3(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This), (get({This, '$class'})):getColor(This)),
-        (get({Graphics, '$class'})):drawLine(Graphics, array:get(0, array:get(0, CurrentLine)), array:get(1, array:get(0, CurrentLine)), array:get(0, array:get(1, CurrentLine)), array:get(1, array:get(1, CurrentLine))).
+        (get({Graphics, '$class'})):drawLine(Graphics, array:get(0, array:get(0, CurrentLine)), array:get(1, array:get(0, CurrentLine)), array:get(0, array:get(1, CurrentLine)), array:get(1, array:get(1, CurrentLine)));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'Animation':paintXY(This, Argument1, Argument2, Argument3).
 
 nextFrame(This) ->
         ok.

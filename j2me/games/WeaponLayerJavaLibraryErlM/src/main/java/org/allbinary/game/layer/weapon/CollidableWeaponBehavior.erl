@@ -24,8 +24,9 @@
 % import org.allbinary.logic.NullUtil
 
 -module('CollidableWeaponBehavior').
+-allbinary_package('org.allbinary.game.layer.weapon').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['CollidableDestroyableDamageableBehavior']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CollidableDestroyableDamageableBehavior', Function, Arguments).
@@ -35,20 +36,21 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, collided}, false),
-    put({This, collisionHelper}, undefined),
+    allbinary_java:init_field(This, collided, false),
+    allbinary_java:init_field(This, collisionHelper, undefined),
     ok.
 
 
 getNullInstance() ->
-        case (get({'CollidableWeaponBehavior', 'NULL_COLLIDABLE_WEAPON_BEHAVIOR'}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('CollidableWeaponBehavior', 'NULL_COLLIDABLE_WEAPON_BEHAVIOR')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'CollidableWeaponBehavior', 'NULL_COLLIDABLE_WEAPON_BEHAVIOR'}, 'CollidableWeaponBehavior':new(false));
+            put(allbinary_java:static_key('CollidableWeaponBehavior', 'NULL_COLLIDABLE_WEAPON_BEHAVIOR'), 'CollidableWeaponBehavior':new(false));
             false -> ok
         end,
-        get({'CollidableWeaponBehavior', 'NULL_COLLIDABLE_WEAPON_BEHAVIOR'}).
+        get(allbinary_java:static_key('CollidableWeaponBehavior', 'NULL_COLLIDABLE_WEAPON_BEHAVIOR')).
 
 new(Collidable) when is_boolean(Collidable) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Collidable),
@@ -117,5 +119,7 @@ isCollided(This) ->
         get({This, collided}).
 
 setCollided(This, Collided) when is_boolean(Collided) ->
-        put({This, collided}, Collided).
+        put({This, collided}, Collided);
+setCollided(This, Argument1) ->
+    'CollidableDestroyableDamageableBehavior':setCollided(This, Argument1).
 

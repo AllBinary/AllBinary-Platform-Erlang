@@ -14,8 +14,8 @@
 % package org.allbinary.vector
 
 -module('PointsUtil').
+-allbinary_package('org.allbinary.vector').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PointsUtil':new()),
@@ -25,6 +25,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -35,7 +36,7 @@ new() ->
 
 
 getInstance() ->
-        get({'PointsUtil', instance}).
+        get(allbinary_java:static_key('PointsUtil', instance)).
 
 adjustXY(This, Points, X, Y) when (is_tuple(Points) orelse Points =:= undefined), is_integer(X), is_integer(Y) ->
         Size = array:size(Points),

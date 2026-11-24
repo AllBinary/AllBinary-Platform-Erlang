@@ -22,10 +22,11 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('BasicPlayer').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements Player
 % implements Controllable2
+-allbinary_implements(['Player', 'Controllable2']).
 
 static_init() ->
     put({?MODULE, 'CONTROL_TYPE'}, "ToneControl"),
@@ -34,12 +35,13 @@ static_init() ->
 init_fields(This) ->
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, listenersList}, 'BasicArrayListD':new()),
-    put({This, stateP}, 0),
-    put({This, loopCountP}, 0),
+    allbinary_java:init_field(This, stateP, 0),
+    allbinary_java:init_field(This, loopCountP, 0),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,7 +50,7 @@ new() ->
 '$init'(This) ->
     init_fields(This),
         (get({This, '$class'})):setLoopCount(This, 0),
-        (get({This, '$class'})):setState(This, get({'Player', 'UNREALIZED'})).
+        (get({This, '$class'})):setState(This, get(allbinary_java:static_key('Player', 'UNREALIZED'))).
 
 getContentType(This) ->
         get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
@@ -107,11 +109,11 @@ setMediaTime(This, Now) when is_integer(Now) ->
 
 % throws MediaException
 start(This) ->
-        (get({This, '$class'})):setState(This, get({'Player', 'STARTED'})).
+        (get({This, '$class'})):setState(This, get(allbinary_java:static_key('Player', 'STARTED'))).
 
 % throws MediaException
 stop(This) ->
-        (get({This, '$class'})):setState(This, get({'Player', 'PREFETCHED'})).
+        (get({This, '$class'})):setState(This, get(allbinary_java:static_key('Player', 'PREFETCHED'))).
 
 setVolume(This, LeftVolume, RightVolume) when is_integer(LeftVolume), is_integer(RightVolume) ->
         ok.

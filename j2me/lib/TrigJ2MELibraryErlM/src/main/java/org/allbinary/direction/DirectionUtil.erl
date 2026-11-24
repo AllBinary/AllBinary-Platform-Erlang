@@ -16,8 +16,8 @@
 % import org.allbinary.math.AngleFactory
 
 -module('DirectionUtil').
+-allbinary_package('org.allbinary.direction').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'DirectionUtil':new()),
@@ -30,9 +30,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'DirectionUtil', instance}).
+        get(allbinary_java:static_key('DirectionUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

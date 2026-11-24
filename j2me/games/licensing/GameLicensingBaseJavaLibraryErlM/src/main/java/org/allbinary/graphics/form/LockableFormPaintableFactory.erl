@@ -14,17 +14,20 @@
 % package org.allbinary.graphics.form
 
 -module('LockableFormPaintableFactory').
+-allbinary_package('org.allbinary.graphics.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ItemPaintableFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ItemPaintableFactory', Function, Arguments).
 
 init_fields(This) ->
-    put({This, lockedIndex}, 0),
+    allbinary_java:init_field(This, lockedIndex, 0),
     ok.
 
 
 new(LockedIndex) when is_integer(LockedIndex) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, LockedIndex),

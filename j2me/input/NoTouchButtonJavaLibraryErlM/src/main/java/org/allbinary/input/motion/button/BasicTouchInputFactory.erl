@@ -22,8 +22,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('BasicTouchInputFactory').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -47,6 +47,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -57,12 +58,12 @@ new() ->
 
 
 getInstance() ->
-        case (get({'BasicTouchInputFactory', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('BasicTouchInputFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'BasicTouchInputFactory', instance}, 'BasicTouchInputFactory':new());
+            put(allbinary_java:static_key('BasicTouchInputFactory', instance), 'BasicTouchInputFactory':new());
             false -> ok
         end,
-        get({'BasicTouchInputFactory', instance}).
+        get(allbinary_java:static_key('BasicTouchInputFactory', instance)).
 
 init(This, InputToGameKeyMapping) ->
         case (not get({This, initialized})) of

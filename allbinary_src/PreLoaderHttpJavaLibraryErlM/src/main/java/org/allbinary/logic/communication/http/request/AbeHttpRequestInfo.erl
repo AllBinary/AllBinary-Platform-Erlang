@@ -23,22 +23,24 @@
 % import org.allbinary.string.CommonSeps
 
 -module('AbeHttpRequestInfo').
+-allbinary_package('org.allbinary.logic.communication.http.request').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, 'NAME'}, "AbeHttpRequestInfo"),
     put({This, abeHttpRequestInfoData}, 'AbeHttpRequestInfoData':getInstance()),
     put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, httpUserAgent}, undefined),
-    put({This, remoteAddress}, undefined),
-    put({This, remoteHost}, undefined),
-    put({This, remoteHostByAddr}, undefined),
-    put({This, remotePort}, undefined),
-    put({This, requestedFilePath}, undefined),
+    allbinary_java:init_field(This, httpUserAgent, undefined),
+    allbinary_java:init_field(This, remoteAddress, undefined),
+    allbinary_java:init_field(This, remoteHost, undefined),
+    allbinary_java:init_field(This, remoteHostByAddr, undefined),
+    allbinary_java:init_field(This, remotePort, undefined),
+    allbinary_java:init_field(This, requestedFilePath, undefined),
     ok.
 
 
 new(HashMap) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),

@@ -21,20 +21,25 @@
 % import org.allbinary.logic.control.search.SearchData
 % import org.allbinary.logic.system.security.licensing.LicensingException
 % import org.allbinary.logic.visual.transform.info.TransformInfoData
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('StaticPagesTag').
+-allbinary_package('admin.tags').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TableTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TableTag', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, xslFile}, undefined),
+    allbinary_java:init_field(This, xslFile, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -47,31 +52,37 @@ new() ->
         (get({This, '$class'})):setTagRequestHelperFactory(This, 'StaticPagesRequestHelperFactory':new()).
 
 setXsl(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, xslFile}, Value).
+        put({This, xslFile}, Value);
+setXsl(This, Argument1) ->
+    'TableTag':setXsl(This, Argument1).
 
 % throws LicensingException
 generateStaticPages(This) ->
         try
-            AnyType = (fun(Target_N66126) -> (get({Target_N66126, '$class'})):getInstance(Target_N66126, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('StaticPagesRequestHelperFactory':new()),
+        try
+            AnyType = (fun(Target_N66216) -> (get({Target_N66216, '$class'})):getInstance(Target_N66216, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('StaticPagesRequestHelperFactory':new()),
             HelperClass = get({AnyType, '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, "generateStaticPages", undefined),
+            Method = 'Class':getMethod(HelperClass, "generateStaticPages", undefined),
             Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws LicensingException
 makePublic(This) ->
         try
-            AnyType = (fun(Target_N66779) -> (get({Target_N66779, '$class'})):getInstance(Target_N66779, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('StaticPagesRequestHelperFactory':new()),
+        try
+            AnyType = (fun(Target_N66757) -> (get({Target_N66757, '$class'})):getInstance(Target_N66757, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('StaticPagesRequestHelperFactory':new()),
             HelperClass = get({AnyType, '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, "makePublic", undefined),
+            Method = 'Class':getMethod(HelperClass, "makePublic", undefined),
             Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws JspTagException
 doStartTag(This) ->
@@ -81,22 +92,22 @@ doStartTag(This) ->
                 true ->
                 case ((get({This, '$class'})):getCommand(This) =/= undefined) of
                     true ->
-                    case ((fun(Target_N67470) -> (get({Target_N67470, '$class'})):compareTo(Target_N67470, get({'SearchData', 'GENERATESTATICPAGES'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N67336) -> (get({Target_N67336, '$class'})):compareTo(Target_N67336, get(allbinary_java:static_key('SearchData', 'GENERATESTATICPAGES'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                         true ->
-                        (fun(Target_N67862) -> (get({Target_N67862, '$class'})):put(Target_N67862, get({'TransformInfoData':getInstance(), 'TEMPLATEFILENAME'}), get({This, xslFile})) end)((get({This, '$class'})):getPropertiesHashMap(This)),
+                        (fun(Target_N67616) -> (get({Target_N67616, '$class'})):put(Target_N67616, get({'TransformInfoData':getInstance(), 'TEMPLATEFILENAME'}), get({This, xslFile})) end)((get({This, '$class'})):getPropertiesHashMap(This)),
                         put({local, output}, (get({This, '$class'})):generateStaticPages(This)),
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGEXTRAOUTPUT'})) of
+                        case (fun(Target_N67722) -> (get({Target_N67722, '$class'})):contains(Target_N67722, get({'LogConfigTypeFactory':getInstance(), 'JSPTAGEXTRAOUTPUT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                             true ->
-                            (fun(Target_N68139) -> (get({Target_N68139, '$class'})):print(Target_N68139, get({local, output})) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
+                            (fun(Target_N67781) -> (get({Target_N67781, '$class'})):print(Target_N67781, get({local, output})) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
                             false -> ok
                         end;
                         false ->
-                        case ((fun(Target_N67520) -> (get({Target_N67520, '$class'})):compareTo(Target_N67520, get({'SearchData', 'MAKEPUBLIC'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                        case ((fun(Target_N67386) -> (get({Target_N67386, '$class'})):compareTo(Target_N67386, get(allbinary_java:static_key('SearchData', 'MAKEPUBLIC'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                         true ->
                         put({local, output}, (get({This, '$class'})):makePublic(This)),
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGEXTRAOUTPUT'})) of
+                        case (fun(Target_N67504) -> (get({Target_N67504, '$class'})):contains(Target_N67504, get({'LogConfigTypeFactory':getInstance(), 'JSPTAGEXTRAOUTPUT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                             true ->
-                            (fun(Target_N67809) -> (get({Target_N67809, '$class'})):print(Target_N67809, get({local, output})) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
+                            (fun(Target_N67563) -> (get({Target_N67563, '$class'})):print(Target_N67563, get({local, output})) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
                             false -> ok
                         end;
                         false ->
@@ -107,10 +118,10 @@ doStartTag(This) ->
                 end;
                 false -> ok
             end,
-            get({'StaticPagesTag', 'SKIP_BODY'})
+            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'StaticPagesTag', 'SKIP_BODY'})
+            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

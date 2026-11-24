@@ -18,6 +18,7 @@
 % import org.allbinary.business.user.commerce.money.MoneyException
 
 -module('BasketInterface').
+-allbinary_package('org.allbinary.business.user.commerce.inventory.basket').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

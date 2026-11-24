@@ -16,8 +16,8 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('MediaPlayerUtil').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'MediaPlayerUtil':new()),
@@ -28,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,7 +39,7 @@ new() ->
 
 
 getInstance() ->
-        get({'MediaPlayerUtil', instance}).
+        get(allbinary_java:static_key('MediaPlayerUtil', instance)).
 
 % throws Exception
 waitForMediaPlayer(This, MediaPlayer) ->

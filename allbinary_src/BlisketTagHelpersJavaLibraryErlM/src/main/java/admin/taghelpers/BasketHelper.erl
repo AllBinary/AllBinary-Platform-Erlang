@@ -20,24 +20,29 @@
 % import org.allbinary.business.user.commerce.inventory.basket.BasketInterface
 % import org.allbinary.logic.communication.http.request.session.WeblisketSession
 % import org.allbinary.logic.communication.log.LogUtil
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('BasketHelper').
+-allbinary_package('admin.taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TagHelper']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TagHelper', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, weblisketSession}, undefined),
-    put({This, storeFrontInterface}, undefined),
-    put({This, propertiesHashMap}, undefined),
-    put({This, pageContext}, undefined),
+    allbinary_java:init_field(This, weblisketSession, undefined),
+    allbinary_java:init_field(This, storeFrontInterface, undefined),
+    allbinary_java:init_field(This, propertiesHashMap, undefined),
+    allbinary_java:init_field(This, pageContext, undefined),
     put({This, 'MAX'}, 200),
     ok.
 
 
 new(HashMap, PageContext) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
@@ -59,20 +64,20 @@ new(HashMap, PageContext) ->
 isBasketEmpty(This) ->
         try
         try
-            Basket = (fun(Target_N66430) -> (get({Target_N66430, '$class'})):getBasket(Target_N66430) end)((get({get({This, weblisketSession}), '$class'})):getOrder(get({This, weblisketSession}))),
-            case ((fun(Target_N66480) -> (get({Target_N66480, '$class'})):intValue(Target_N66480) end)((get({Basket, '$class'})):getNumberOfItems(Basket)) =< 0) of
+            Basket = (fun(Target_N66520) -> (get({Target_N66520, '$class'})):getBasket(Target_N66520) end)((get({get({This, weblisketSession}), '$class'})):getOrder(get({This, weblisketSession}))),
+            case ((fun(Target_N66570) -> (get({Target_N66570, '$class'})):intValue(Target_N66570) end)((get({Basket, '$class'})):getNumberOfItems(Basket)) =< 0) of
                 true ->
                 throw({'$return', true});
                 false ->
                 throw({'$return', false})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N66669) -> (get({Target_N66669, '$class'})):contains(Target_N66669, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "isBasketEmpty()", E);
                 false -> ok
             end,
-            true
+            throw({'$return', true})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

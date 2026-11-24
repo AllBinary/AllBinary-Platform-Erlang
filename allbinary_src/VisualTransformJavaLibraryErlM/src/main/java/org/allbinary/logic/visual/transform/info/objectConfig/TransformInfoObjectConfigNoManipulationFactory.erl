@@ -18,10 +18,12 @@
 % import org.allbinary.logic.io.path.AbPath
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('TransformInfoObjectConfigNoManipulationFactory').
+-allbinary_package('org.allbinary.logic.visual.transform.info.objectConfig').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'TransformInfoObjectConfigNoManipulationFactory':new()),
@@ -33,9 +35,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'TransformInfoObjectConfigNoManipulationFactory', instance}).
+        get(allbinary_java:static_key('TransformInfoObjectConfigNoManipulationFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,16 +51,18 @@ new() ->
 % throws Exception
 getInstance(This, TransformInfoInterface, ObjectConfigFileAbPath) ->
         try
+        try
             TransformInfoObjectConfigData = 'TransformInfoObjectConfigData':getInstance(),
-            Data = (fun(Target_N66062) -> (get({Target_N66062, '$class'})):get(Target_N66062, ObjectConfigFileAbPath) end)('CryptFileReader':new(get({TransformInfoObjectConfigData, 'UNCRYPTED_EXTENSION'}), get({(get({TransformInfoObjectConfigData, '$class'})):getInstance(TransformInfoObjectConfigData), 'ENCRYPTED_EXTENSION'}))),
-            'TransformInfoObjectConfig':new(TransformInfoInterface, 'DomDocumentHelper':create(Data))
+            Data = (fun(Target_N66152) -> (get({Target_N66152, '$class'})):get(Target_N66152, ObjectConfigFileAbPath) end)('CryptFileReader':new(get({TransformInfoObjectConfigData, 'UNCRYPTED_EXTENSION'}), get({(get({TransformInfoObjectConfigData, '$class'})):getInstance(TransformInfoObjectConfigData), 'ENCRYPTED_EXTENSION'}))),
+            throw({'$return', 'TransformInfoObjectConfig':new(TransformInfoInterface, 'DomDocumentHelper':create(Data))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N66361) -> (get({Target_N66361, '$class'})):contains(Target_N66361, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Could Not Load Object Config", This, get({CommonStrings, 'GET_INSTANCE'}), E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

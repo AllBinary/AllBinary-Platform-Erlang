@@ -16,15 +16,18 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('Points').
+-allbinary_package('org.allbinary.graphics.j2me.workarea.tools').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements PointsInterface
+-allbinary_implements(['PointsInterface']).
 
 init_fields(This) ->
-    put({This, pointVector}, undefined),
+    allbinary_java:init_field(This, pointVector, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

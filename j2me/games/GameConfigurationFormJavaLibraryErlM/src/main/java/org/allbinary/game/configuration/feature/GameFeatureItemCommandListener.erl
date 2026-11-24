@@ -25,16 +25,19 @@
 % import org.allbinary.string.CommonStrings
 
 -module('GameFeatureItemCommandListener').
+-allbinary_package('org.allbinary.game.configuration.feature').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ItemCommandListener
+-allbinary_implements(['ItemCommandListener']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, gameOptionsForm}, undefined),
+    allbinary_java:init_field(This, gameOptionsForm, undefined),
     ok.
 
 
 new(GameOptionsForm) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameOptionsForm),

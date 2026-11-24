@@ -26,21 +26,25 @@
 % import org.allbinary.view.ViewPositionBase
 
 -module('PickupLayer').
+-allbinary_package('org.allbinary.game.layer.pickup').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements PickedUpLayerInterface
 % implements PickupableInterface
+-allbinary_super(['MultiPlayerGameLayer']).
+-allbinary_implements(['PickedUpLayerInterface', 'PickupableInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MultiPlayerGameLayer', Function, Arguments).
 
 init_fields(This) ->
-    put({This, pickedUpLayerInterfaceFactoryInterface}, get({'CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'})),
-    put({This, destroyed}, false),
+    put({This, pickedUpLayerInterfaceFactoryInterface}, get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'))),
+    allbinary_java:init_field(This, destroyed, false),
     put({This, animationInterface}, (fun(Target_N66055) -> (get({Target_N66055, '$class'})):getInstance(Target_N66055, 0) end)('NullAnimationFactory':getFactoryInstance())),
     ok.
 
 
 new(Name, RemoteInfo, Total, PickedUpLayerInterfaceFactoryInterface, AnimationInterface, Rectangle, ViewPosition) when (is_list(Name) orelse Name =:= undefined), is_integer(Total) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, RemoteInfo, Total, PickedUpLayerInterfaceFactoryInterface, AnimationInterface, Rectangle, ViewPosition),
@@ -60,7 +64,9 @@ init(This, PickedUpLayerInterfaceFactoryInterface, AnimationInterface) ->
         (get({This, '$class'})):setDestroyed(This, false).
 
 initXYZ(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        (get({This, '$class'})):setPosition(This, X, Y, Z).
+        (get({This, '$class'})):setPosition(This, X, Y, Z);
+initXYZ(This, Argument1, Argument2, Argument3) ->
+    'MultiPlayerGameLayer':initXYZ(This, Argument1, Argument2, Argument3).
 
 paint(This, Graphics) ->
         ViewPosition = (get({This, '$class'})):getViewPosition(This),
@@ -89,13 +95,19 @@ setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
             true ->
             (fun(Target_N67466) -> (get({Target_N67466, '$class'})):add(Target_N67466, This) end)('DestroyedLayerProcessor':getInstance());
             false -> ok
-        end.
+        end;
+setDestroyed(This, Argument1) ->
+    'MultiPlayerGameLayer':setDestroyed(This, Argument1).
 
 damage(This, Damage, DamageType) when is_integer(Damage), is_integer(DamageType) ->
-        ok.
+        ok;
+damage(This, Argument1, Argument2) ->
+    'MultiPlayerGameLayer':damage(This, Argument1, Argument2).
 
 getDamage(This, DamageType) when is_integer(DamageType) ->
-        0.
+        0;
+getDamage(This, Argument1) ->
+    'MultiPlayerGameLayer':getDamage(This, Argument1).
 
 % throws Exception
 set(This, Gl) ->

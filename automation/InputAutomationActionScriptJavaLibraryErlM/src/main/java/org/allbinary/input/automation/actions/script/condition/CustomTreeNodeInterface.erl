@@ -12,11 +12,13 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.input.automation.actions.script.condition
-% import javax.swing
+% import javax.swing.JPopupMenu
 % import javax.swing.tree.MutableTreeNode
 
 -module('CustomTreeNodeInterface').
+-allbinary_package('org.allbinary.input.automation.actions.script.condition').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['MutableTreeNode']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

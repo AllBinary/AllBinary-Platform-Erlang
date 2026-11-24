@@ -15,14 +15,16 @@
 % import org.allbinary.input.automation.robot.InputRobotInterface
 
 -module('InputAutomationRobotInterfaceWrapper').
+-allbinary_package('org.allbinary.input.automation.robot.osgi').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, inputRobotInterface}, undefined),
+    allbinary_java:init_field(This, inputRobotInterface, undefined),
     ok.
 
 
 new(InputRobotInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, InputRobotInterface),

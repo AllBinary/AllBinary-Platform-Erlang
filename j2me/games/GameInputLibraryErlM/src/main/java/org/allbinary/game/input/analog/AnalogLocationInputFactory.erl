@@ -4,8 +4,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('AnalogLocationInputFactory').
+-allbinary_package('org.allbinary.game.input.analog').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AnalogLocationInputFactory':new()),
@@ -17,9 +17,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'AnalogLocationInputFactory', instance}).
+        get(allbinary_java:static_key('AnalogLocationInputFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -30,13 +31,13 @@ new() ->
         ok.
 
 addPlayer(This, PlayerInputId) when is_integer(PlayerInputId) ->
-        put({local, analogLocationInput}, get({'AnalogLocationInput', 'NULL_ANALOG_LOCATION_INPUT'})),
+        put({local, analogLocationInput}, get(allbinary_java:static_key('AnalogLocationInput', 'NULL_ANALOG_LOCATION_INPUT'))),
         case (PlayerInputId < (get({get({This, list}), '$class'})):size(get({This, list}))) of
             true ->
             put({local, analogLocationInput}, (get({get({This, list}), '$class'})):get(get({This, list}), PlayerInputId));
             false -> ok
         end,
-        case (get({local, analogLocationInput}) =:= get({'AnalogLocationInput', 'NULL_ANALOG_LOCATION_INPUT'})) of
+        case (get({local, analogLocationInput}) =:= get(allbinary_java:static_key('AnalogLocationInput', 'NULL_ANALOG_LOCATION_INPUT'))) of
             true ->
             put({local, analogLocationInput}, 'AnalogLocationInput':new(PlayerInputId)),
             (get({get({This, list}), '$class'})):add(get({This, list}), get({local, analogLocationInput}));

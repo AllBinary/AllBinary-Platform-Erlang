@@ -19,15 +19,16 @@
 % import org.allbinary.util.ABHashtable
 
 -module('MobileClientInformation').
+-allbinary_package('org.allbinary.logic.system.security.licensing').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['AbeClientInformation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbeClientInformation', Function, Arguments).
 
 static_init() ->
     put({?MODULE, 'DESC'}, "Mobile"),
-    put({?MODULE, 'ANDROID_DESC'}, lists:concat(["Android", get({'MobileClientInformation', 'DESC'})])),
+    put({?MODULE, 'ANDROID_DESC'}, allbinary_java:string_concat(["Android", get(allbinary_java:static_key('MobileClientInformation', 'DESC'))])),
     ok.
 
 init_fields(This) ->
@@ -35,6 +36,7 @@ init_fields(This) ->
 
 
 new(Name, Version, SpecialName, ShortName) when (is_list(Name) orelse Name =:= undefined), (is_list(Version) orelse Version =:= undefined), (is_list(SpecialName) orelse SpecialName =:= undefined), (is_list(ShortName) orelse ShortName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Version, SpecialName, ShortName),

@@ -26,21 +26,26 @@
 % import org.apache.commons.fileupload.FileItem
 % import org.apache.commons.fileupload.FileItemHeaders
 % import org.apache.commons.fileupload.FileItemUtil
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('AbFileItem').
+-allbinary_package('org.allbinary.logic.communication.http.file.upload').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements FileItem
+-allbinary_implements(['FileItem']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, name}, undefined),
-    put({This, fieldName}, undefined),
-    put({This, byteArray}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, fieldName, undefined),
+    allbinary_java:init_field(This, byteArray, undefined),
     ok.
 
 
 new(Name, FieldName, ByteArray) when (is_list(Name) orelse Name =:= undefined), (is_list(FieldName) orelse FieldName =:= undefined), (is_tuple(ByteArray) orelse ByteArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, FieldName, ByteArray),
@@ -77,21 +82,31 @@ getString(This, Encoding) when (is_list(Encoding) orelse Encoding =:= undefined)
 
 getString(This) ->
         try
-            (fun(Target_N66761) -> (get({Target_N66761, '$class'})):getString(Target_N66761, get({This, byteArray})) end)('FileItemUtil':getInstance())
+        try
+            throw({'$return', (fun(Target_N66851) -> (get({Target_N66851, '$class'})):getString(Target_N66851, get({This, byteArray})) end)('FileItemUtil':getInstance())})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPERROR'})) of
+            case (fun(Target_N66905) -> (get({Target_N66905, '$class'})):contains(Target_N66905, get({'LogConfigTypeFactory':getInstance(), 'HTTPERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getString", E);
                 false -> ok
             end,
-            get({'StringUtil':getInstance(), 'EMPTY_STRING'})
-        end.
+            throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 write(This, File) ->
         erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})})
 % unreachable Java overload write(AbFile file) has the same guards as an earlier clause
 .
+
+% throws Exception
+write__LFile_2(This, File) ->
+        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+
+% throws Exception
+write__LAbFile_2(This, File) ->
+        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 
 delete(This) ->
@@ -105,7 +120,7 @@ setFieldName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
 
 isFormField(This) ->
         try
-        case (fun(Target_N67506) -> (get({Target_N67506, '$class'})):isEmpty(Target_N67506, get({This, fieldName})) end)('StringValidationUtil':getInstance()) of
+        case (fun(Target_N67484) -> (get({Target_N67484, '$class'})):isEmpty(Target_N67484, get({This, fieldName})) end)('StringValidationUtil':getInstance()) of
             true ->
             throw({'$return', false});
             false ->

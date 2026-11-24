@@ -17,7 +17,9 @@
 % import org.allbinary.data.tables.BasicDataTableInterface
 
 -module('LogTableEntityInterface').
+-allbinary_package('org.allbinary.data.tables.log').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicDataTableInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

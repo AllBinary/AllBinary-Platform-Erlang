@@ -18,14 +18,16 @@
 % import org.allbinary.logic.io.file.AbFileNativeUtil
 
 -module('BufferedLineReader').
+-allbinary_package('org.allbinary.logic.io').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, tmpIn}, undefined),
+    allbinary_java:init_field(This, tmpIn, undefined),
     ok.
 
 
 new(File) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, File),
@@ -41,6 +43,10 @@ readUpToLines(This, ReadAheadIndex) when is_integer(ReadAheadIndex) ->
 % throws Exception
 readLine(This) ->
         (get({get({This, tmpIn}), '$class'})):readLine(get({This, tmpIn})).
+
+% throws Exception
+ready(This) ->
+        (get({get({This, tmpIn}), '$class'})):ready(get({This, tmpIn})).
 
 getSize(This) ->
         0.

@@ -16,20 +16,25 @@
 % import org.allbinary.business.context.modules.storefront.StoreFrontData
 % import org.allbinary.logic.communication.http.request.AbResponseHandler
 % import org.allbinary.logic.communication.log.LogUtil
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('StoreValidationTransformTag').
+-allbinary_package('tags').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ValidationTransformTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ValidationTransformTag', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, storeName}, undefined),
+    allbinary_java:init_field(This, storeName, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,19 +46,23 @@ new() ->
 
 setStoreName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         put({This, storeName}, Value),
-        (fun(Target_N65864) -> (get({Target_N65864, '$class'})):put(Target_N65864, get({'StoreFrontData':getInstance(), 'NAME'}), get({This, storeName})) end)((get({This, '$class'})):getPropertiesHashMap(This)).
+        (fun(Target_N65954) -> (get({Target_N65954, '$class'})):put(Target_N65954, get({'StoreFrontData':getInstance(), 'NAME'}), get({This, storeName})) end)((get({This, '$class'})):getPropertiesHashMap(This));
+setStoreName(This, Argument1) ->
+    'ValidationTransformTag':setStoreName(This, Argument1).
 
 % throws JspTagException
 doStartTag(This) ->
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
+        try
+            case (fun(Target_N66068) -> (get({Target_N66068, '$class'})):contains(Target_N66068, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Tag Start", This, get({get({This, tagStrings}), 'DO_START_TAG'}));
                 false -> ok
             end,
-            'ValidationTransformTag':doStartTag(This)
+            throw({'$return', 'ValidationTransformTag':doStartTag(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            get({'StoreValidationTransformTag', 'SKIP_BODY'})
-        end.
+            throw({'$return', get(allbinary_java:static_key('ValidationTransformTag', 'SKIP_BODY'))})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

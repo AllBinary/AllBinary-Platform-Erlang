@@ -20,15 +20,18 @@
 % import org.w3c.dom.Node
 
 -module('BasicEmail').
+-allbinary_package('org.allbinary.logic.communication.smtp').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements EmailInterface
+-allbinary_implements(['EmailInterface']).
 
 init_fields(This) ->
-    put({This, email}, undefined),
+    allbinary_java:init_field(This, email, undefined),
     ok.
 
 
 new(EmailInfo, To) when (is_list(To) orelse To =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, EmailInfo, To),

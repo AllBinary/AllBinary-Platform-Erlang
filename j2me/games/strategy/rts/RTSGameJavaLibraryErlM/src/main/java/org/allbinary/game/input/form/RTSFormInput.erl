@@ -19,7 +19,7 @@
 % import org.allbinary.graphics.form.item.ABCustomItem
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.direction.DirectionFactory
-% import org.allbinary.game.identification.Group
+% import org.allbinary.game.identification.JGroup
 % import org.allbinary.game.layer.AllBinaryGameLayerManager
 % import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
 % import org.allbinary.graphics.GPoint
@@ -34,22 +34,24 @@
 % import org.allbinary.util.ABHashtable
 
 -module('RTSFormInput').
+-allbinary_package('org.allbinary.game.input.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, groupCommonFactory}, 'GroupCommonFactory':getInstance()),
-    put({This, hashtable}, (fun(Target_N66321) -> (get({Target_N66321, '$class'})):createHashtable(Target_N66321) end)('StdUtil':getInstance())),
+    put({This, hashtable}, (fun(Target_N66322) -> (get({Target_N66322, '$class'})):createHashtable(Target_N66322) end)('StdUtil':getInstance())),
     put({This, newUnconstructedRTSLayerInterfaceArray}, array:new(7, {default, undefined})),
-    put({This, groupInterfaceArray}, undefined),
-    put({This, selectedGeographicCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    put({This, stickyItemSelected}, false),
-    put({This, selectedStickyItemIndex}, 0),
+    allbinary_java:init_field(This, groupInterfaceArray, undefined),
+    put({This, selectedGeographicCellPosition}, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+    allbinary_java:init_field(This, stickyItemSelected, false),
+    allbinary_java:init_field(This, selectedStickyItemIndex, 0),
     put({This, selectedStickyItem}, 'ABCustomItem':getNullInstance()),
     ok.
 
 
 new(GroupInterfaceArray) when (is_tuple(GroupInterfaceArray) orelse GroupInterfaceArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GroupInterfaceArray),
@@ -126,13 +128,13 @@ processStickyGameSpecific(This, AssociatedRtsLayer, RtsPlayerLayerInterface, Lay
 
 % throws Exception
 getItemAt(This, RtsPlayerLayerInterface, Point) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68367) -> (get({Target_N68367, '$class'})):toString(Target_N68367) end)((fun(Target_N68374) -> (get({Target_N68374, '$class'})):append(Target_N68374, (fun(Target_N68410) -> (get({Target_N68410, '$class'})):toString(Target_N68410, Point) end)('StringUtil':getInstance())) end)((fun(Target_N68381) -> (get({Target_N68381, '$class'})):append(Target_N68381, "Point: ") end)('StringMaker':new()))), This, "getItemAt"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68370) -> (get({Target_N68370, '$class'})):toString(Target_N68370) end)((fun(Target_N68377) -> (get({Target_N68377, '$class'})):append(Target_N68377, (fun(Target_N68413) -> (get({Target_N68413, '$class'})):toString(Target_N68413, Point) end)('StringUtil':getInstance())) end)((fun(Target_N68384) -> (get({Target_N68384, '$class'})):append(Target_N68384, "Point: ") end)('StringMaker':new()))), This, "getItemAt"),
         ScrollSelectionForm = (get({RtsPlayerLayerInterface, '$class'})):getCurrentScrollSelectionForm(RtsPlayerLayerInterface),
         (get({ScrollSelectionForm, '$class'})):getSelectedItem(ScrollSelectionForm, Point).
 
 % throws Exception
 getIndexAt(This, RtsPlayerLayerInterface, Point) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68654) -> (get({Target_N68654, '$class'})):toString(Target_N68654) end)((fun(Target_N68661) -> (get({Target_N68661, '$class'})):append(Target_N68661, (fun(Target_N68697) -> (get({Target_N68697, '$class'})):toString(Target_N68697, Point) end)('StringUtil':getInstance())) end)((fun(Target_N68668) -> (get({Target_N68668, '$class'})):append(Target_N68668, "Point: ") end)('StringMaker':new()))), This, "getItemAt"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68657) -> (get({Target_N68657, '$class'})):toString(Target_N68657) end)((fun(Target_N68664) -> (get({Target_N68664, '$class'})):append(Target_N68664, (fun(Target_N68700) -> (get({Target_N68700, '$class'})):toString(Target_N68700, Point) end)('StringUtil':getInstance())) end)((fun(Target_N68671) -> (get({Target_N68671, '$class'})):append(Target_N68671, "Point: ") end)('StringMaker':new()))), This, "getItemAt"),
         ScrollSelectionForm = (get({RtsPlayerLayerInterface, '$class'})):getCurrentScrollSelectionForm(RtsPlayerLayerInterface),
         (get({ScrollSelectionForm, '$class'})):getSelectedIndexForPoint(ScrollSelectionForm, Point).
 
@@ -144,7 +146,7 @@ getInstance(This, LayerManager, AItem, GeographicMapCellPosition) ->
         CellPoint = (get({GeographicMapCellPosition, '$class'})):getPoint(GeographicMapCellPosition),
         case (LayerInterfaceFactoryInterface =/= undefined) of
             true ->
-            (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), get({'AllBinaryGameLayerManager', 'ID'}), LayerManager),
+            (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), get(allbinary_java:static_key('AllBinaryGameLayerManager', 'ID')), LayerManager),
             throw({'$return', (get({LayerInterfaceFactoryInterface, '$class'})):getNextInstance(LayerInterfaceFactoryInterface, (get({This, '$class'})):getHashtable(This), (get({CellPoint, '$class'})):getX(CellPoint), (get({CellPoint, '$class'})):getY(CellPoint), (get({CellPoint, '$class'})):getZ(CellPoint))});
             false -> ok
         end,
@@ -155,7 +157,7 @@ getSelectedGeographicCellPosition(This) ->
         get({This, selectedGeographicCellPosition}).
 
 setSelectedGeographicCellPosition(This, SelectedGeographicCellPosition) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69451) -> (get({Target_N69451, '$class'})):toString(Target_N69451) end)((fun(Target_N69458) -> (get({Target_N69458, '$class'})):append(Target_N69458, (get({SelectedGeographicCellPosition, '$class'})):toString(SelectedGeographicCellPosition)) end)((fun(Target_N69465) -> (get({Target_N69465, '$class'})):append(Target_N69465, "Selected GeographicMapCellPosition: ") end)('StringMaker':new()))), This, "setSelectedGeographicCellPosition"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69454) -> (get({Target_N69454, '$class'})):toString(Target_N69454) end)((fun(Target_N69461) -> (get({Target_N69461, '$class'})):append(Target_N69461, (get({SelectedGeographicCellPosition, '$class'})):toString(SelectedGeographicCellPosition)) end)((fun(Target_N69468) -> (get({Target_N69468, '$class'})):append(Target_N69468, "Selected GeographicMapCellPosition: ") end)('StringMaker':new()))), This, "setSelectedGeographicCellPosition"),
         put({This, selectedGeographicCellPosition}, SelectedGeographicCellPosition).
 
 isStickyItemSelected(This) ->

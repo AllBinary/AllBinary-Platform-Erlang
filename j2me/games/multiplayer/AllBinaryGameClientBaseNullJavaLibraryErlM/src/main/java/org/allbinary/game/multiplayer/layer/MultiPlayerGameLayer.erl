@@ -12,14 +12,17 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.multiplayer.layer
-% import org.allbinary.game.identification.Group
+% import org.allbinary.game.identification.JGroup
 % import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
 % import org.allbinary.graphics.Rectangle
 % import org.allbinary.view.ViewPositionBase
 
 -module('MultiPlayerGameLayer').
+-allbinary_package('org.allbinary.game.multiplayer.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements MultiPlayerGameLayerInterface
+-allbinary_super(['CollidableDestroyableDamageableLayer']).
+-allbinary_implements(['MultiPlayerGameLayerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CollidableDestroyableDamageableLayer', Function, Arguments).
@@ -29,6 +32,7 @@ init_fields(This) ->
 
 
 new(RemoteInfo, GroupInterface, Name, LayerInfo, ViewPosition) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RemoteInfo, GroupInterface, Name, LayerInfo, ViewPosition),
@@ -38,13 +42,17 @@ new(RemoteInfo, GroupInterface, Name, LayerInfo, ViewPosition) when (is_tuple(Gr
         'CollidableDestroyableDamageableLayer':'$init'(This, GroupInterface, Name, LayerInfo, ViewPosition).
 
 getMultiplayerBehavior(This) ->
-        get({'MultiplayerBehavior', 'NULL_MULTIPLAYER_BEHAVIOR'}).
+        get(allbinary_java:static_key('MultiplayerBehavior', 'NULL_MULTIPLAYER_BEHAVIOR')).
 
 setPingInfo(This, Show) when is_boolean(Show) ->
-        ok.
+        ok;
+setPingInfo(This, Argument1) ->
+    'CollidableDestroyableDamageableLayer':setPingInfo(This, Argument1).
 
 setFiring(This, Firing) when is_integer(Firing) ->
-        ok.
+        ok;
+setFiring(This, Argument1) ->
+    'CollidableDestroyableDamageableLayer':setFiring(This, Argument1).
 
 getFiring(This) ->
         0.

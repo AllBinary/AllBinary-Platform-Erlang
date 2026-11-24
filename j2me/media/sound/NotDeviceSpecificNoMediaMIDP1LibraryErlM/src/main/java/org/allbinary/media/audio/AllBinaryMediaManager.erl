@@ -21,8 +21,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('AllBinaryMediaManager').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'THIS'}, "AllBinaryMediaManagerNoMediaMIDP1"),
@@ -33,6 +33,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -55,7 +56,7 @@ update() ->
 init(SoundsFactoryInterface) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonString = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get({'AllBinaryMediaManager', 'THIS'}), get({CommonString, 'INIT'})),
+        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), get({CommonString, 'INIT'})),
         (fun(Target_N66153) -> (get({Target_N66153, '$class'})):addNormalPortion(Target_N66153, 50, "Media Manager") end)('ProgressCanvasFactory':getInstance()),
         (fun(Target_N66192) -> (get({Target_N66192, '$class'})):init(Target_N66192) end)('Sounds':new(SoundsFactoryInterface)).
 
@@ -68,14 +69,14 @@ shutdown(SoundsFactoryInterface) ->
 createPlayerFromInputStream(Stream, Type) when (is_list(Type) orelse Type =:= undefined) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonString = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get({'AllBinaryMediaManager', 'THIS'}), "creatPlayer(InputStream)"),
-        get({'NoPlayer', 'NO_PLAYER'}).
+        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), "creatPlayer(InputStream)"),
+        get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER')).
 
 createPlayer(Locator) when (is_list(Locator) orelse Locator =:= undefined) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonString = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get({'AllBinaryMediaManager', 'THIS'}), "creatPlayer(locator)"),
-        get({'NoPlayer', 'NO_PLAYER'}).
+        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), "creatPlayer(locator)"),
+        get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER')).
 
 playTone(Frequency, Time, Volume) when is_integer(Frequency), is_integer(Time), is_integer(Volume) ->
         ok.

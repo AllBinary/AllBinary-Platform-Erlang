@@ -18,7 +18,9 @@
 % import org.allbinary.layer.AllBinaryLayerManager
 
 -module('ComboSequenceAI').
+-allbinary_package('org.allbinary.game.ag.ai.sequence').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['SequenceAI']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('SequenceAI', Function, Arguments).
@@ -28,6 +30,7 @@ init_fields(This) ->
 
 
 new(ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput) when (is_tuple(ArtificialIntelligenceInterface) orelse ArtificialIntelligenceInterface =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput),

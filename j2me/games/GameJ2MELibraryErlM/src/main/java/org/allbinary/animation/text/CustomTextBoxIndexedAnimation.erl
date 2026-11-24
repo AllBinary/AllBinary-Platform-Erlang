@@ -23,16 +23,19 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('CustomTextBoxIndexedAnimation').
+-allbinary_package('org.allbinary.animation.text').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements RawKeyEventListener
 % implements UpdateMyFontInterface
 % implements TextInterface
+-allbinary_super(['IndexedAnimation']).
+-allbinary_implements(['RawKeyEventListener', 'UpdateMyFontInterface', 'TextInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('IndexedAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, customTextBox}, undefined),
+    allbinary_java:init_field(This, customTextBox, undefined),
     put({This, lastText}, get({'StringUtil':getInstance(), 'INIT_STRING'})),
     put({This, hasChanged}, true),
     put({This, textChangeListener}, 'TextChangeListener':getInstance()),
@@ -40,6 +43,7 @@ init_fields(This) ->
 
 
 new(CustomTextBox) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CustomTextBox),
@@ -58,7 +62,9 @@ setBackgroundBasicColorP(This, BasicColor) ->
 
 setTextWithOnMeasure(This, Text, TextChangeListener) when (is_list(Text) orelse Text =:= undefined) ->
         (get({This, '$class'})):setText(This, Text),
-        put({This, textChangeListener}, TextChangeListener).
+        put({This, textChangeListener}, TextChangeListener);
+setTextWithOnMeasure(This, Argument1, Argument2) ->
+    'IndexedAnimation':setTextWithOnMeasure(This, Argument1, Argument2).
 
 updateMeasurement(This, Graphics) ->
         Font = (get({Graphics, '$class'})):getFont(Graphics),
@@ -72,22 +78,30 @@ setText(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
             put({This, lastText}, Text),
             (fun(Target_N66780) -> (get({Target_N66780, '$class'})):setString(Target_N66780, Text) end)((get({get({This, customTextBox}), '$class'})):getTextFieldItem(get({This, customTextBox})));
             false -> ok
-        end.
+        end;
+setText(This, Argument1) ->
+    'IndexedAnimation':setText(This, Argument1).
 
 getText(This) ->
         (fun(Target_N66892) -> (get({Target_N66892, '$class'})):getString(Target_N66892) end)((get({get({This, customTextBox}), '$class'})):getTextFieldItem(get({This, customTextBox}))).
 
 onEventRaw(This, KeyCode, DeviceId, Repeated) when is_integer(KeyCode), is_integer(DeviceId), is_boolean(Repeated) ->
-        (get({get({This, customTextBox}), '$class'})):onEventRaw(get({This, customTextBox}), KeyCode, DeviceId, Repeated).
+        (get({get({This, customTextBox}), '$class'})):onEventRaw(get({This, customTextBox}), KeyCode, DeviceId, Repeated);
+onEventRaw(This, Argument1, Argument2, Argument3) ->
+    'IndexedAnimation':onEventRaw(This, Argument1, Argument2, Argument3).
 
 getFontHeight(This) ->
         (fun(Target_N67113) -> (get({Target_N67113, '$class'})):getFontHeight(Target_N67113) end)((get({get({This, customTextBox}), '$class'})):getTextFieldItem(get({This, customTextBox}))).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, customTextBox}), '$class'})):paintXY(get({This, customTextBox}), Graphics, X, Y).
+        (get({get({This, customTextBox}), '$class'})):paintXY(get({This, customTextBox}), Graphics, X, Y);
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'IndexedAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 paintThreedXYZ(This, Graphics, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        ok.
+        ok;
+paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4) ->
+    'IndexedAnimation':paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4).
 
 getWidth(This) ->
         'IndexedAnimation':getWidth(This).

@@ -17,19 +17,22 @@
 % import org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorBase
 
 -module('PathFinderGraphHackVisitorFactory').
+-allbinary_package('org.allbinary.game.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['PathFinderGraphVisitorFactoryBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PathFinderGraphVisitorFactoryBase', Function, Arguments).
 
 init_fields(This) ->
-    put({This, edgeMinimum}, 0),
-    put({This, minPathWeight}, 0),
-    put({This, maxPathWeight}, 0),
+    allbinary_java:init_field(This, edgeMinimum, 0),
+    allbinary_java:init_field(This, minPathWeight, 0),
+    allbinary_java:init_field(This, maxPathWeight, 0),
     ok.
 
 
 new(EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, EdgeMinimum, MinPathWeight, MaxPathWeight),

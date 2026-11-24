@@ -20,8 +20,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('NumberStringHudFactory').
+-allbinary_package('org.allbinary.game.ag.layer.hud.basic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'NullUtil':getInstance()),
@@ -32,6 +32,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,20 +43,22 @@ new() ->
 
 
 getInstance() ->
-        case (get({'NumberStringHudFactory', instance}) =:= 'NullUtil':getInstance()) of
+        case (get(allbinary_java:static_key('NumberStringHudFactory', instance)) =:= 'NullUtil':getInstance()) of
             true ->
-            put({'NumberStringHudFactory', instance}, 'NumberStringHudFactory':new());
+            put(allbinary_java:static_key('NumberStringHudFactory', instance), 'NumberStringHudFactory':new());
             false -> ok
         end,
-        get({'NumberStringHudFactory', instance}).
+        get(allbinary_java:static_key('NumberStringHudFactory', instance)).
 
 createHud(This) ->
         try
-            'NumberStringHud':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 9, get({'BasicHudFactory':getInstance(), 'ABSOLUTE'}), 1, 0, get({'BasicColorFactory':getInstance(), 'NULL_COLOR'}))
+        try
+            throw({'$return', 'NumberStringHud':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 9, get({'BasicHudFactory':getInstance(), 'ABSOLUTE'}), 1, 0, get({'BasicColorFactory':getInstance(), 'NULL_COLOR'}))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             LogUtil = 'LogUtil':getInstance(),
             CommonStrings = 'CommonStrings':getInstance(),
             (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'CONSTRUCTOR'}), E),
             erlang:error({'RuntimeException'})
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

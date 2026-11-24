@@ -29,8 +29,11 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('StartIntermissionPaintable').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['InitUpdatePaintable']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('InitUpdatePaintable', Function, Arguments).
@@ -38,25 +41,26 @@
 init_fields(This) ->
     put({This, fontDebugFactory}, 'FontDebugFactory':getInstance()),
     put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
-    put({This, gameCanvas}, undefined),
-    put({This, stringArray}, undefined),
-    put({This, fontSize}, 0),
-    put({This, font}, undefined),
-    put({This, lastWidth}, undefined),
+    allbinary_java:init_field(This, gameCanvas, undefined),
+    allbinary_java:init_field(This, stringArray, undefined),
+    allbinary_java:init_field(This, fontSize, 0),
+    allbinary_java:init_field(This, font, undefined),
+    allbinary_java:init_field(This, lastWidth, undefined),
     put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
     put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'BLACK'})),
-    put({This, color}, 0),
+    allbinary_java:init_field(This, color, 0),
     put({This, lineYOffsetArray}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
     put({This, hasChanged}, true),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
-    put({This, fontHeightP}, 0),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    allbinary_java:init_field(This, fontHeightP, 0),
     put({This, 'BEGIN_LEVEL'}, "Begin Level "),
     put({This, 'EMPTY_STRING'}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 
 new(GameCanvas, StringArray, BasicColor, Font) when (is_tuple(StringArray) orelse StringArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameCanvas, StringArray, BasicColor, Font),

@@ -22,8 +22,11 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('IdGeneratorEntity').
+-allbinary_package('org.allbinary.data.tables.generator').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements IdGeneratorEntityInterface
+-allbinary_super(['AbSqlBean']).
+-allbinary_implements(['IdGeneratorEntityInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbSqlBean', Function, Arguments).
@@ -31,13 +34,14 @@
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, tableName}, "idgenerator"),
-    put({This, tableData}, undefined),
+    allbinary_java:init_field(This, tableData, undefined),
     put({This, 'NAME'}, "NAME"),
     put({This, 'VALUE'}, "VALUE"),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -60,14 +64,16 @@ get(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
             false -> ok
         end,
         Value = (get({HashMap, '$class'})):get(HashMap, get({This, 'VALUE'})),
-        list_to_integer(Value).
+        list_to_integer(Value);
+get(This, Argument1) ->
+    'AbSqlBean':get(This, Argument1).
 
 insert(This, Values) ->
         try
             'AbSqlBean':insert(This, Values),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({'IdGeneratorEntity', 'INSERT'}))
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({'IdGeneratorEntity', 'INSERT'}), E)
+            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')), E)
         end.
 
 delete(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
@@ -76,13 +82,17 @@ delete(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({get({This, commonStrings}), delete}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), delete}), E)
-        end.
+        end;
+delete(This, Argument1) ->
+    'AbSqlBean':delete(This, Argument1).
 
 update(This, Name, Value) when (is_list(Name) orelse Name =:= undefined) ->
         Map = (fun(Target_N67342) -> (get({Target_N67342, '$class'})):createHashMap(Target_N67342) end)('StdUtil':getInstance()),
         (get({Map, '$class'})):put(Map, get({This, 'NAME'}), Name),
         (get({Map, '$class'})):put(Map, get({This, 'VALUE'}), Value),
-        (get({This, '$class'})):update(This, Map).
+        (get({This, '$class'})):update(This, Map);
+update(This, Argument1, Argument2) ->
+    'AbSqlBean':update(This, Argument1, Argument2).
 
 update(This, HashMap) ->
         'AbSqlBean':updateWhere(This, get({This, 'NAME'}), (get({HashMap, '$class'})):get(HashMap, get({This, 'NAME'})), HashMap).
@@ -95,5 +105,7 @@ dropTable(This) ->
         'AbSqlBean':dropTable(This).
 
 deleteWhere(This, Key, Value) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
-        'AbSqlBean':deleteWhere(This, Key, Value).
+        'AbSqlBean':deleteWhere(This, Key, Value);
+deleteWhere(This, Argument1, Argument2) ->
+    'AbSqlBean':deleteWhere(This, Argument1, Argument2).
 

@@ -22,8 +22,11 @@
 % import org.allbinary.view.ViewPosition
 
 -module('LifeLayer').
+-allbinary_package('org.allbinary.game.ag.layer.pickup.life').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements LifeVisitorInterface
+-allbinary_super(['AllBinaryLayer']).
+-allbinary_implements(['LifeVisitorInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryLayer', Function, Arguments).
@@ -33,6 +36,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

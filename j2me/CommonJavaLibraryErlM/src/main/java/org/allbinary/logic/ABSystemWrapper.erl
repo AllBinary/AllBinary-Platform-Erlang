@@ -15,8 +15,8 @@
 % import jsinterop.annotations.JsType
 
 -module('ABSystemWrapper').
+-allbinary_package('org.allbinary.logic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ABSystemWrapper':new()),
@@ -26,6 +26,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -36,10 +37,10 @@ new() ->
 
 
 getInstance() ->
-        get({'ABSystemWrapper', instance}).
+        get(allbinary_java:static_key('ABSystemWrapper', instance)).
 
 arraycopy(This, Src, SrcPos, Dest, DestPos, Length) when is_integer(SrcPos), is_integer(DestPos), is_integer(Length) ->
-        allbinary_java:array_copy(Src, SrcPos, Dest, DestPos, Length).
+        put({local, dest}, allbinary_java:array_copy(Src, SrcPos, get({local, dest}), DestPos, Length)).
 
 currentTimeMillis(This) ->
         erlang:system_time(millisecond).

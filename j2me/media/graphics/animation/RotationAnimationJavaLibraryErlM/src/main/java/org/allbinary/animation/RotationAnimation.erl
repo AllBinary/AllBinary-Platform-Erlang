@@ -21,8 +21,11 @@
 % import org.allbinary.util.CircularIndexUtil
 
 -module('RotationAnimation').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements RotationAnimationInterface
+-allbinary_super(['IndexedAnimation']).
+-allbinary_implements(['RotationAnimationInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('IndexedAnimation', Function, Arguments).
@@ -30,12 +33,13 @@
 init_fields(This) ->
     put({This, frameUtil}, 'FrameUtil':getInstance()),
     put({This, directionUtil}, 'DirectionUtil':getInstance()),
-    put({This, angleInfo}, undefined),
-    put({This, circularIndexUtil}, undefined),
+    allbinary_java:init_field(This, angleInfo, undefined),
+    allbinary_java:init_field(This, circularIndexUtil, undefined),
     ok.
 
 
 new(AngleInfo, CircularIndexUtil, AnimationBehavior) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AngleInfo, CircularIndexUtil, AnimationBehavior),
@@ -68,7 +72,9 @@ previousRotationZ(This) ->
 setFrame(This, Index) when is_integer(Index) ->
         (get({get({This, circularIndexUtil}), '$class'})):setIndex(get({This, circularIndexUtil}), Index),
         NewFrame = (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})),
-        (get({get({This, angleInfo}), '$class'})):adjustAngle(get({This, angleInfo}), NewFrame).
+        (get({get({This, angleInfo}), '$class'})):adjustAngle(get({This, angleInfo}), NewFrame);
+setFrame(This, Argument1) ->
+    'IndexedAnimation':setFrame(This, Argument1).
 
 setFrameByDirection(This, Direction) ->
         Angle = (get({get({This, directionUtil}), '$class'})):getFrameAngle(get({This, directionUtil}), Direction),
@@ -81,7 +87,9 @@ adjustFrameToAngle(This, Angle) ->
         (get({This, '$class'})):adjustFrame(This, (get({Angle, '$class'})):getValue(Angle)).
 
 adjustFrame(This, Angle) when is_integer(Angle) ->
-        (get({This, '$class'})):setFrame(This, (get({get({This, frameUtil}), '$class'})):getFrameForAngle(get({This, frameUtil}), Angle, trunc((fun(Target_N66952) -> (get({Target_N66952, '$class'})):getAngleIncrement(Target_N66952) end)((get({get({This, angleInfo}), '$class'})):getAngleIncrementInfo(get({This, angleInfo})))))).
+        (get({This, '$class'})):setFrame(This, (get({get({This, frameUtil}), '$class'})):getFrameForAngle(get({This, frameUtil}), Angle, trunc((fun(Target_N66952) -> (get({Target_N66952, '$class'})):getAngleIncrement(Target_N66952) end)((get({get({This, angleInfo}), '$class'})):getAngleIncrementInfo(get({This, angleInfo}))))));
+adjustFrame(This, Argument1) ->
+    'IndexedAnimation':adjustFrame(This, Argument1).
 
 getFrame(This) ->
         (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})).

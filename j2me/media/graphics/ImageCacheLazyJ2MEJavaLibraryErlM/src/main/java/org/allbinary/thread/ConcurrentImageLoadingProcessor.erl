@@ -19,18 +19,21 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ConcurrentImageLoadingProcessor').
+-allbinary_package('org.allbinary.thread').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BaseImageLoadingProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseImageLoadingProcessor', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, runnable}, undefined),
+    allbinary_java:init_field(This, runnable, undefined),
     ok.
 
 
 new(ImageCache) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ImageCache),

@@ -28,8 +28,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('PCComponentFactory').
+-allbinary_package('org.allbinary.logic.system.hardware.linux').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PCComponentFactory':new()),
@@ -42,9 +42,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'PCComponentFactory', instance}).
+        get(allbinary_java:static_key('PCComponentFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -101,15 +102,15 @@ getInstance(This, Component, ComponentData) when (is_list(Component) orelse Comp
                 end;
                 false -> ok
             end,
-            'Unknown':new(ComponentData)
+            throw({'$return', 'Unknown':new(ComponentData)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'FACTORYERROR'})) of
+            case (fun(Target_N67405) -> (get({Target_N67405, '$class'})):contains(Target_N67405, get({'LogConfigTypeFactory':getInstance(), 'FACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E);
                 false -> ok
             end,
-            'Unknown':new(get({CommonStrings, 'EXCEPTION'}))
+            throw({'$return', 'Unknown':new(get({CommonStrings, 'EXCEPTION'}))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

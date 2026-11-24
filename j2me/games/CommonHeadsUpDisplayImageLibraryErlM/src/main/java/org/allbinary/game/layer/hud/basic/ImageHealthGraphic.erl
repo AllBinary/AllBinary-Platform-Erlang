@@ -20,17 +20,20 @@
 % import org.allbinary.image.ImageCacheFactory
 
 -module('ImageHealthGraphic').
+-allbinary_package('org.allbinary.game.layer.hud.basic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['HealthGraphic']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HealthGraphic', Function, Arguments).
 
 init_fields(This) ->
-    put({This, image}, undefined),
+    allbinary_java:init_field(This, image, undefined),
     ok.
 
 
 new(AnimationInterface, HealthInterface, Location, Direction) when is_integer(Location), is_integer(Direction) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterface, HealthInterface, Location, Direction),
@@ -51,5 +54,5 @@ new(AnimationInterface, HealthInterface, Location, Direction) when is_integer(Lo
         end, lists:seq(0, get({This, max}))).
 
 paint(This, Graphics) ->
-        (get({Graphics, '$class'})):drawImage(Graphics, array:get(get({This, max}), get({This, image})), get({This, x}), get({This, y}), get({'Anchor', 'TOP_LEFT'})).
+        (get({Graphics, '$class'})):drawImage(Graphics, array:get(get({This, max}), get({This, image})), get({This, x}), get({This, y}), get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))).
 

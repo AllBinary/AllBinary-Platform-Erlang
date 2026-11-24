@@ -28,19 +28,22 @@
 % import org.allbinary.util.ABHashtable
 
 -module('TestInputForMotionRectanglesResultsWorker').
+-allbinary_package('org.allbinary.media.image.comparison.motion').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements MotionRectanglesResultsListener
+-allbinary_implements(['MotionRectanglesResultsListener']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, index}, 0),
-    put({This, running}, false),
-    put({This, motionRectanglesVector}, undefined),
+    allbinary_java:init_field(This, index, 0),
+    allbinary_java:init_field(This, running, false),
+    allbinary_java:init_field(This, motionRectanglesVector, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -84,32 +87,32 @@ run(This) ->
                     InputTypeNameString = array:get(Index, InputTypeNameArray),
                     InputRobotInterface = (get({RobotHashtable, '$class'})):get(RobotHashtable, InputTypeNameString),
                     (get({InputRobotInterface, '$class'})):mouseMoveToTarget(InputRobotInterface, Rectangle),
-                    case ((fun(Target_N67332) -> (get({Target_N67332, '$class'})):compareTo(Target_N67332, get({'TempInputRobotNames', 'DX_NAME'})) end)((get({InputRobotInterface, '$class'})):getName(InputRobotInterface)) =:= 0) of
+                    case ((fun(Target_N67332) -> (get({Target_N67332, '$class'})):compareTo(Target_N67332, get(allbinary_java:static_key('TempInputRobotNames', 'DX_NAME'))) end)((get({InputRobotInterface, '$class'})):getName(InputRobotInterface)) =:= 0) of
                         true ->
-                        (get({InputRobotInterface, '$class'})):mousePress(InputRobotInterface, get({'InputEvent', 'BUTTON1_MASK'})),
+                        (get({InputRobotInterface, '$class'})):mousePress(InputRobotInterface, get(allbinary_java:static_key('InputEvent', 'BUTTON1_MASK'))),
                         timer:sleep(300),
-                        (get({InputRobotInterface, '$class'})):mouseRelease(InputRobotInterface, get({'InputEvent', 'BUTTON1_MASK'})),
-                        (get({InputRobotInterface, '$class'})):mousePress(InputRobotInterface, get({'InputEvent', 'BUTTON2_MASK'})),
+                        (get({InputRobotInterface, '$class'})):mouseRelease(InputRobotInterface, get(allbinary_java:static_key('InputEvent', 'BUTTON1_MASK'))),
+                        (get({InputRobotInterface, '$class'})):mousePress(InputRobotInterface, get(allbinary_java:static_key('InputEvent', 'BUTTON2_MASK'))),
                         timer:sleep(300),
-                        (get({InputRobotInterface, '$class'})):mouseRelease(InputRobotInterface, get({'InputEvent', 'BUTTON2_MASK'})),
-                        (get({InputRobotInterface, '$class'})):mousePress(InputRobotInterface, get({'InputEvent', 'BUTTON3_MASK'})),
+                        (get({InputRobotInterface, '$class'})):mouseRelease(InputRobotInterface, get(allbinary_java:static_key('InputEvent', 'BUTTON2_MASK'))),
+                        (get({InputRobotInterface, '$class'})):mousePress(InputRobotInterface, get(allbinary_java:static_key('InputEvent', 'BUTTON3_MASK'))),
                         timer:sleep(300),
-                        (get({InputRobotInterface, '$class'})):mouseRelease(InputRobotInterface, get({'InputEvent', 'BUTTON3_MASK'})),
-                        (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, get({'KeyEvent', 'VK_1'})),
+                        (get({InputRobotInterface, '$class'})):mouseRelease(InputRobotInterface, get(allbinary_java:static_key('InputEvent', 'BUTTON3_MASK'))),
+                        (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, get(allbinary_java:static_key('KeyEvent', 'VK_1'))),
                         timer:sleep(300),
-                        (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, get({'KeyEvent', 'VK_1'})),
-                        (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, get({'KeyEvent', 'VK_2'})),
+                        (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, get(allbinary_java:static_key('KeyEvent', 'VK_1'))),
+                        (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, get(allbinary_java:static_key('KeyEvent', 'VK_2'))),
                         timer:sleep(300),
-                        (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, get({'KeyEvent', 'VK_2'})),
-                        (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, get({'KeyEvent', 'VK_3'})),
+                        (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, get(allbinary_java:static_key('KeyEvent', 'VK_2'))),
+                        (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, get(allbinary_java:static_key('KeyEvent', 'VK_3'))),
                         timer:sleep(300),
-                        (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, get({'KeyEvent', 'VK_3'})),
-                        (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, get({'KeyEvent', 'VK_4'})),
+                        (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, get(allbinary_java:static_key('KeyEvent', 'VK_3'))),
+                        (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, get(allbinary_java:static_key('KeyEvent', 'VK_4'))),
                         timer:sleep(300),
-                        (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, get({'KeyEvent', 'VK_4'})),
-                        (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, get({'KeyEvent', 'VK_F1'})),
+                        (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, get(allbinary_java:static_key('KeyEvent', 'VK_4'))),
+                        (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, get(allbinary_java:static_key('KeyEvent', 'VK_F1'))),
                         timer:sleep(300),
-                        (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, get({'KeyEvent', 'VK_F1'}));
+                        (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, get(allbinary_java:static_key('KeyEvent', 'VK_F1')));
                         false -> ok
                     end
                 end, lists:seq(0, Size - 1));

@@ -18,21 +18,25 @@
 % import org.w3c.dom.Node
 
 -module('CssPropertyView').
+-allbinary_package('org.allbinary.logic.visual.dhtml.style.css.property').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, cssProperty}, undefined),
+    allbinary_java:init_field(This, cssProperty, undefined),
     ok.
 
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This;
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
@@ -43,7 +47,10 @@ new(Node) ->
         put({This, cssProperty}, 'CssProperty':new(Name));
 '$init'(This, Node) ->
     init_fields(This),
-        put({This, cssProperty}, 'CssProperty':new(Node)).
+        put({This, cssProperty}, 'CssProperty':new(Node))
+% unreachable Java constructor overload with the same guards as an earlier clause
+.
+
 
 
 getProperty(This) ->

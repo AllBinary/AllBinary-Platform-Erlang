@@ -16,8 +16,8 @@
 % import org.allbinary.logic.io.path.AbPath
 
 -module('InitInfo2').
+-allbinary_package('org.allbinary.business.init').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'InitInfo2':new()),
@@ -28,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,7 +39,7 @@ new() ->
 
 
 getInstance() ->
-        get({'InitInfo2', instance}).
+        get(allbinary_java:static_key('InitInfo2', instance)).
 
 isTestHtmlPathValid(This, Value) ->
         (get({get({This, directory}), '$class'})):create(get({This, directory}), Value).

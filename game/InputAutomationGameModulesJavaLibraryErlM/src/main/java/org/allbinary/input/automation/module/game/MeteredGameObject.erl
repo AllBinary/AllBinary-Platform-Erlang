@@ -17,17 +17,19 @@
 % import org.allbinary.string.CommonSeps
 
 -module('MeteredGameObject').
+-allbinary_package('org.allbinary.input.automation.module.game').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements MeteredGameObjectInterface
+-allbinary_implements(['MeteredGameObjectInterface']).
 
 init_fields(This) ->
-    put({This, ratios}, undefined),
+    allbinary_java:init_field(This, ratios, undefined),
     put({This, good}, false),
     put({This, dropping}, false),
-    put({This, minX}, undefined),
-    put({This, maxX}, undefined),
-    put({This, y}, undefined),
-    put({This, size}, undefined),
+    allbinary_java:init_field(This, minX, undefined),
+    allbinary_java:init_field(This, maxX, undefined),
+    allbinary_java:init_field(This, y, undefined),
+    allbinary_java:init_field(This, size, undefined),
     put({This, 'RATIOS_LABEL'}, "Ratios: "),
     put({This, 'IS_GOOD_LABEL'}, "isGood: "),
     put({This, 'IS_DROPPPING_LABEL'}, "isDropping: "),
@@ -35,6 +37,7 @@ init_fields(This) ->
 
 
 new(BufferedImage, MinX, MaxX, Y) when (is_tuple(BufferedImage) orelse BufferedImage =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BufferedImage, MinX, MaxX, Y),

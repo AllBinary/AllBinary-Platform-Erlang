@@ -15,6 +15,7 @@
 % import org.w3c.dom.Node
 
 -module('GraphicItemBuilder').
+-allbinary_package('org.allbinary.graphics.j2me.workarea.tools').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -22,6 +23,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,7 +41,7 @@ getInstance(Node) ->
             true ->
             throw({'$return', 'LinesGraphicItem':new(Node)});
             false ->
-            erlang:error({'Exception', lists:concat(["Graphic Item Does Not Exist: ", GraphicItemName])})
+            erlang:error({'Exception', allbinary_java:string_concat(["Graphic Item Does Not Exist: ", GraphicItemName])})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

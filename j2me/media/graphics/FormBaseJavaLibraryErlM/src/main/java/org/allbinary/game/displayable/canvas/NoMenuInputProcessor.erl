@@ -18,8 +18,9 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('NoMenuInputProcessor').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BasicMenuInputProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicMenuInputProcessor', Function, Arguments).
@@ -33,16 +34,17 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'NoMenuInputProcessor', 'SINGLETON'}).
+        get(allbinary_java:static_key('NoMenuInputProcessor', 'SINGLETON')).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'BasicMenuInputProcessor':'$init'(This, (fun(Target_N65846) -> (get({Target_N65846, '$class'})):getImmutableInstance(Target_N65846) end)('BasicArrayListUtil':getInstance()), (-1), get({'NullCanvas', 'NULL_CANVAS'})).
+        'BasicMenuInputProcessor':'$init'(This, (fun(Target_N65846) -> (get({Target_N65846, '$class'})):getImmutableInstance(Target_N65846) end)('BasicArrayListUtil':getInstance()), (-1), get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))).
 
 onDownGameKeyEvent(This, GameKeyEvent) ->
         ok.

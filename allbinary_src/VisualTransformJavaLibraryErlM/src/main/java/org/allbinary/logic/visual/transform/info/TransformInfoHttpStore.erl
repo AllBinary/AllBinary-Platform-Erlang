@@ -22,10 +22,15 @@
 % import org.allbinary.logic.io.path.AbPath
 % import org.allbinary.logic.io.path.AbPathData
 % import org.allbinary.logic.string.StringMaker
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('TransformInfoHttpStore').
+-allbinary_package('org.allbinary.logic.visual.transform.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TransformInfoHttpStoreInterface
+-allbinary_super(['TransformInfoHttp']).
+-allbinary_implements(['TransformInfoHttpStoreInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TransformInfoHttp', Function, Arguments).
@@ -36,6 +41,7 @@ init_fields(This) ->
 
 
 new(PropertiesHashMap, PageContext) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext),
@@ -44,13 +50,14 @@ new(PropertiesHashMap, PageContext) ->
 '$init'(This, PropertiesHashMap, PageContext) ->
         'TransformInfoHttp':'$init'(This, PropertiesHashMap, PageContext, true),
         init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N66104) -> (get({Target_N66104, '$class'})):contains(Target_N66104, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Properties HashMap: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Properties HashMap: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
             false -> ok
         end.
 
 new(DatabaseHashMap, PropertiesHashMap, PageContext) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, DatabaseHashMap, PropertiesHashMap, PageContext),
@@ -59,7 +66,7 @@ new(DatabaseHashMap, PropertiesHashMap, PageContext) ->
 '$init'(This, DatabaseHashMap, PropertiesHashMap, PageContext) ->
         'TransformInfoHttp':'$init'(This, DatabaseHashMap, PropertiesHashMap, PageContext),
         init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N66345) -> (get({Target_N66345, '$class'})):contains(Target_N66345, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, "Database HashMap: "),
@@ -77,8 +84,8 @@ new(DatabaseHashMap, PropertiesHashMap, PageContext) ->
 % throws Exception
 getPath(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'TransformInfoHttpStore', 'URLGLOBALS'}), '$class'})):getMainPath(get({'TransformInfoHttpStore', 'URLGLOBALS'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'TransformInfoHttpStore', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'TransformInfoHttpStore', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getStoreName(This)),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
         (get({StringBuffer, '$class'})):toString(StringBuffer).
@@ -96,7 +103,9 @@ getDataFilePath(This) ->
         'AbPath':new((get({This, '$class'})):getPath(This), (get({This, '$class'})):getDataFile(This)).
 
 setStoreName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        'TransformInfoHttp':setStoreName(This, Value).
+        'TransformInfoHttp':setStoreName(This, Value);
+setStoreName(This, Argument1) ->
+    'TransformInfoHttp':setStoreName(This, Argument1).
 
 getStoreName(This) ->
         'TransformInfoHttp':getStoreName(This).

@@ -20,7 +20,9 @@
 % import org.allbinary.graphics.color.BasicColor
 
 -module('LapWidget').
+-allbinary_package('org.allbinary.game.layer.hud.basic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicHud']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicHud', Function, Arguments).
@@ -33,6 +35,7 @@ init_fields(This) ->
 
 
 new(Location, Direction, BasicColor) when is_integer(Location), is_integer(Direction) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Location, Direction, BasicColor),

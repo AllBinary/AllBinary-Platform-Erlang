@@ -19,15 +19,18 @@
 % import org.w3c.dom.Node
 
 -module('UserConfigurationDomDocumentMapping').
+-allbinary_package('org.allbinary.business.user.modules.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomDocumentMappingInterface
+-allbinary_implements(['DomDocumentMappingInterface']).
 
 init_fields(This) ->
-    put({This, userConfigurationInterface}, undefined),
+    allbinary_java:init_field(This, userConfigurationInterface, undefined),
     ok.
 
 
 new(UserConfigurationInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, UserConfigurationInterface),

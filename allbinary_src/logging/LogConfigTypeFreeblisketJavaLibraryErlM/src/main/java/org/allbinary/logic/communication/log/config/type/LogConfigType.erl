@@ -17,8 +17,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('LogConfigType').
+-allbinary_package('org.allbinary.logic.communication.log.config.type').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, availableLogConfigTypes}, 'BasicArrayListD':new()),
@@ -26,12 +26,13 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, name}, undefined),
-    put({This, description}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, description, undefined),
     ok.
 
 
 new(Name, Description) when (is_list(Name) orelse Name =:= undefined), (is_list(Description) orelse Description =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Description),
@@ -41,7 +42,7 @@ new(Name, Description) when (is_list(Name) orelse Name =:= undefined), (is_list(
     init_fields(This),
         put({This, name}, Name),
         put({This, description}, Description),
-        (get({get({'LogConfigType', availableLogConfigTypes}), '$class'})):add(get({'LogConfigType', availableLogConfigTypes}), This).
+        (fun(Target_N65910) -> (get({Target_N65910, '$class'})):add(Target_N65910, This) end)(get(allbinary_java:static_key('LogConfigType', availableLogConfigTypes))).
 
 getName(This) ->
         get({This, name}).

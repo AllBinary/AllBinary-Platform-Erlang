@@ -19,8 +19,11 @@
 % import org.w3c.dom.Document
 
 -module('CategoryComponent').
+-allbinary_package('org.allbinary.business.category').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TransformInterface
+-allbinary_super(['CategoryView']).
+-allbinary_implements(['TransformInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CategoryView', Function, Arguments).
@@ -31,6 +34,7 @@ init_fields(This) ->
 
 
 new(CategoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryInterface),

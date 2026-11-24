@@ -21,18 +21,21 @@
 % import org.allbinary.util.ABHashtable
 
 -module('TestInputAutomationActionWorker').
+-allbinary_package('org.allbinary.input.automation.module').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AbstractInputAutomationWorker']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbstractInputAutomationWorker', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, sleep}, 0),
+    allbinary_java:init_field(This, sleep, 0),
     ok.
 
 
 new(Sleep, InputAutomationActionInterface, ImageComparatorConstraintsInterface, MotionRectangleConstraintsInterface) when is_integer(Sleep) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Sleep, InputAutomationActionInterface, ImageComparatorConstraintsInterface, MotionRectangleConstraintsInterface),

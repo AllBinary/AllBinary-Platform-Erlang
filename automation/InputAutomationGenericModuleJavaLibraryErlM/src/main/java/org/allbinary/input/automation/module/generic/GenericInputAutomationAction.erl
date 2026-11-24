@@ -16,14 +16,17 @@
 % import org.allbinary.input.automation.robot.InputRobotInterface
 
 -module('GenericInputAutomationAction').
+-allbinary_package('org.allbinary.input.automation.module.generic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements InputAutomationActionInterface
+-allbinary_implements(['InputAutomationActionInterface']).
 
 init_fields(This) ->
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

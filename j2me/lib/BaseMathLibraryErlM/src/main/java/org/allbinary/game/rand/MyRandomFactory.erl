@@ -21,8 +21,8 @@
 % import org.allbinary.string.CommonSeps
 
 -module('MyRandomFactory').
+-allbinary_package('org.allbinary.game.rand').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'MyRandomFactory':new()),
@@ -30,14 +30,15 @@ static_init() ->
 
 init_fields(This) ->
     put({This, mathUtil}, 'MathUtil':getInstance()),
-    put({This, rand}, undefined),
+    allbinary_java:init_field(This, rand, undefined),
     ok.
 
 
 getInstance() ->
-        get({'MyRandomFactory', instance}).
+        get(allbinary_java:static_key('MyRandomFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,13 +46,13 @@ new() ->
 
 '$init'(This) ->
     init_fields(This),
-        put({This, rand}, 'Random':new(erlang:system_time(millisecond))).
+        put({This, rand}, 'JavaRandom':new(erlang:system_time(millisecond))).
 
 setSeed(This, Seed) when is_integer(Seed) ->
-        put({This, rand}, 'Random':new(Seed)).
+        put({This, rand}, 'JavaRandom':new(Seed)).
 
 getNextInt(This, Range) when is_integer(Range) ->
-        Div = (((get({'Integer', 'MAX_VALUE'}) / Range)) + 1),
+        Div = ((('Integer':'MAX_VALUE'() / Range)) + 1),
         trunc((((get({get({This, rand}), '$class'})):nextInt(get({This, rand})) / Div))).
 
 getAbsoluteNextInt(This, Range) when is_integer(Range) ->

@@ -19,18 +19,21 @@
 % import org.allbinary.string.CommonStrings
 
 -module('CommandRunnable').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements Runnable
+-allbinary_implements(['Runnable']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, commandFormInputProcessor}, undefined),
-    put({This, command}, undefined),
+    allbinary_java:init_field(This, commandFormInputProcessor, undefined),
+    allbinary_java:init_field(This, command, undefined),
     ok.
 
 
 new(CommandFormInputProcessor, Command) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CommandFormInputProcessor, Command),

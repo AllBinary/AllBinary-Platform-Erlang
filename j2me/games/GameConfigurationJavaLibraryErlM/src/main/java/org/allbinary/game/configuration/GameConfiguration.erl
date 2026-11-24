@@ -20,17 +20,17 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('GameConfiguration').
+-allbinary_package('org.allbinary.game.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
-    put({?MODULE, 'MIN_VALUE'}, get({'Integer', 'MIN_VALUE'})),
+    put({?MODULE, 'MIN_VALUE'}, 'Integer':'MIN_VALUE'()),
     ok.
 
 init_fields(This) ->
     put({This, name}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     put({This, defaultValue}, (fun(Target_N65916) -> (get({Target_N65916, '$class'})):getAt(Target_N65916, 0) end)('SmallIntegerSingletonFactory':getInstance())),
-    put({This, value}, get({'GameConfiguration', 'MIN_VALUE'})),
+    put({This, value}, get(allbinary_java:static_key('GameConfiguration', 'MIN_VALUE'))),
     put({This, minValue}, get({This, defaultValue})),
     put({This, maxValue}, get({This, defaultValue})),
     put({This, modifiable}, get({'BooleanFactory':getInstance(), 'TRUE'})),
@@ -38,6 +38,7 @@ init_fields(This) ->
 
 
 new(Name, DefaultValue, MinValue, MaxValue) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, DefaultValue, MinValue, MaxValue),

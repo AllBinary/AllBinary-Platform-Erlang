@@ -20,15 +20,17 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('Tokenizer').
+-allbinary_package('org.allbinary.logic.string.tokens').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, sep}, undefined),
+    allbinary_java:init_field(This, sep, undefined),
     put({This, endSep}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 
 new(Sep) when (is_list(Sep) orelse Sep =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Sep),
@@ -36,7 +38,7 @@ new(Sep) when (is_list(Sep) orelse Sep =:= undefined) ->
 
 '$init'(This, Sep) when (is_list(Sep) orelse Sep =:= undefined) ->
     init_fields(This),
-        case ((Sep =:= undefined) orelse ((fun(Target_N65857) -> (get({Target_N65857, '$class'})):compareTo(Target_N65857, Sep, get({'StringUtil':getInstance(), 'EMPTY_STRING'})) end)('TsUtil':getInstance()) =:= 0)) of
+        case ((fun(Target_N65837) -> (get({Target_N65837, '$class'})):compareTo(Target_N65837, Sep, get({'StringUtil':getInstance(), 'EMPTY_STRING'})) end)('TsUtil':getInstance()) =:= 0) of
             true ->
             erlang:error({'Exception', "Sep provided is not valid"});
             false -> ok
@@ -53,7 +55,7 @@ getInsideSep(This, String) when (is_list(String) orelse String =:= undefined) ->
         TokenList = 'BasicArrayListD':new(),
         put({local, index}, 0),
         Size = string:length(String),
-        (fun Loop() -> case (get({local, index}) < Size) of true ->
+        try (fun Loop() -> case (get({local, index}) < Size) of true ->
             put({local, index}, (get({String, '$class'})):indexOf(String, get({This, sep}), get({local, index}))),
             case (get({local, index}) =/= (-1)) of
                 true ->
@@ -69,13 +71,13 @@ getInsideSep(This, String) when (is_list(String) orelse String =:= undefined) ->
                 throw('$break')
             end,
             Loop();
-        false -> ok end end)(),
+        false -> ok end end)() catch throw:'$break' -> ok end,
         TokenList.
 
 getTokensFromString(This, String, TokenVector) when (is_list(String) orelse String =:= undefined) ->
         put({local, index}, 0),
         put({local, 'end'}, 0),
-        (fun Loop() -> case (get({local, index}) < string:length(String)) of true ->
+        try (fun Loop() -> case (get({local, index}) < string:length(String)) of true ->
             put({local, 'end'}, (get({String, '$class'})):indexOf(String, get({This, sep}), get({local, index}))),
             case (get({local, 'end'}) =/= (-1)) of
                 true ->
@@ -86,11 +88,11 @@ getTokensFromString(This, String, TokenVector) when (is_list(String) orelse Stri
                 throw('$break')
             end,
             Loop();
-        false -> ok end end)(),
+        false -> ok end end)() catch throw:'$break' -> ok end,
         TokenVector.
 
 getTokens(This, StringVector) ->
-        TokenHashtable = (fun(Target_N67245) -> (get({Target_N67245, '$class'})):createHashtable(Target_N67245) end)('StdUtil':getInstance()),
+        TokenHashtable = (fun(Target_N67228) -> (get({Target_N67228, '$class'})):createHashtable(Target_N67228) end)('StdUtil':getInstance()),
         put({local, string}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         put({local, 'end'}, 0),
         Size = (get({StringVector, '$class'})):size(StringVector),

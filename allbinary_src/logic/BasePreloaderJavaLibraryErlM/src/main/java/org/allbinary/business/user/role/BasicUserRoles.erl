@@ -16,8 +16,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('BasicUserRoles').
+-allbinary_package('org.allbinary.business.user.role').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'BasicUserRoles':new()),
@@ -28,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,7 +39,7 @@ new() ->
 
 
 getInstance() ->
-        get({'BasicUserRoles', instance}).
+        get(allbinary_java:static_key('BasicUserRoles', instance)).
 
 % throws Exception
 getRole(This, Role) when (is_list(Role) orelse Role =:= undefined) ->

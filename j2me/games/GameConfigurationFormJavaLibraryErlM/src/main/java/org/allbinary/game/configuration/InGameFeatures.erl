@@ -17,39 +17,42 @@
 % import org.allbinary.game.configuration.feature.InGameFeatureChoiceGroups
 % import org.allbinary.game.configuration.feature.SensorFeatureFactory
 % import org.allbinary.game.configuration.feature.TouchFeatureFactory
-% import org.allbinary.init.Init
+% import org.allbinary.init.JInit
 % import org.allbinary.input.gyro.OrientationData
 % import org.allbinary.util.BasicArrayList
 % import org.allbinary.util.BasicArrayListD
 
 -module('InGameFeatures').
+-allbinary_package('org.allbinary.game.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['JInit']).
 
 '$handle_undefined_function'(Function, Arguments) ->
-    apply('Init', Function, Arguments).
+    apply('JInit', Function, Arguments).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-    'Init':'$init'(This),
+    'JInit':'$init'(This),
     init_fields(This).
 
 
 init(This) ->
         LABEL = "Screen Buttons",
         OrientationData = 'OrientationData':getInstance(),
-        ExclusiveOrientationSensorVector = (fun(Target_N65991) -> (get({Target_N65991, '$class'})):get(Target_N65991, get({OrientationData, 'ORIENTATION_SENSOR_INPUT'})) end)((fun(Target_N65998) -> (get({Target_N65998, '$class'})):get(Target_N65998) end)('GameFeatureChoiceGroups':getExclusiveInstance())),
+        ExclusiveOrientationSensorVector = (fun(Target_N65993) -> (get({Target_N65993, '$class'})):get(Target_N65993, get({OrientationData, 'ORIENTATION_SENSOR_INPUT'})) end)((fun(Target_N66000) -> (get({Target_N66000, '$class'})):get(Target_N66000) end)('GameFeatureChoiceGroups':getExclusiveInstance())),
         InGameFeatureChoiceGroups = 'InGameFeatureChoiceGroups':getExclusiveInstance(),
         case (ExclusiveOrientationSensorVector =/= undefined) of
             true ->
-            InGameExclusiveOrientationSensorVectorCanBeNull = (fun(Target_N66171) -> (get({Target_N66171, '$class'})):get(Target_N66171, get({OrientationData, 'ORIENTATION_SENSOR_INPUT'})) end)((get({InGameFeatureChoiceGroups, '$class'})):get(InGameFeatureChoiceGroups)),
+            InGameExclusiveOrientationSensorVectorCanBeNull = (fun(Target_N66173) -> (get({Target_N66173, '$class'})):get(Target_N66173, get({OrientationData, 'ORIENTATION_SENSOR_INPUT'})) end)((get({InGameFeatureChoiceGroups, '$class'})):get(InGameFeatureChoiceGroups)),
             case (InGameExclusiveOrientationSensorVectorCanBeNull =:= undefined) of
                 true ->
                 (get({This, '$class'})):addToInGameMenu(This);
@@ -80,7 +83,7 @@ addToInGameMenu(This) ->
         InGameExclusiveOrientationSensorVector = 'BasicArrayListD':new(),
         (get({InGameExclusiveOrientationSensorVector, '$class'})):add(InGameExclusiveOrientationSensorVector, get({'SensorFeatureFactory':getInstance(), 'ORIENTATION_SENSORS'})),
         (get({InGameExclusiveOrientationSensorVector, '$class'})):add(InGameExclusiveOrientationSensorVector, get({'SensorFeatureFactory':getInstance(), 'NO_ORIENTATION'})),
-        (fun(Target_N67080) -> (get({Target_N67080, '$class'})):add(Target_N67080, get({OrientationData, 'ORIENTATION_SENSOR_INPUT'}), InGameExclusiveOrientationSensorVector) end)('InGameFeatureChoiceGroups':getExclusiveInstance()).
+        (fun(Target_N67082) -> (get({Target_N67082, '$class'})):add(Target_N67082, get({OrientationData, 'ORIENTATION_SENSOR_INPUT'}), InGameExclusiveOrientationSensorVector) end)('InGameFeatureChoiceGroups':getExclusiveInstance()).
 
 isAny(This) ->
         try
@@ -91,7 +94,7 @@ isAny(This) ->
             throw({'$return', true});
             false -> ok
         end,
-        ExclusiveOrientationSensorVector = (fun(Target_N67412) -> (get({Target_N67412, '$class'})):get(Target_N67412, get({'OrientationData':getInstance(), 'ORIENTATION_SENSOR_INPUT'})) end)((fun(Target_N67419) -> (get({Target_N67419, '$class'})):get(Target_N67419) end)('GameFeatureChoiceGroups':getExclusiveInstance())),
+        ExclusiveOrientationSensorVector = (fun(Target_N67414) -> (get({Target_N67414, '$class'})):get(Target_N67414, get({'OrientationData':getInstance(), 'ORIENTATION_SENSOR_INPUT'})) end)((fun(Target_N67421) -> (get({Target_N67421, '$class'})):get(Target_N67421) end)('GameFeatureChoiceGroups':getExclusiveInstance())),
         case (ExclusiveOrientationSensorVector =/= undefined) of
             true ->
             throw({'$return', true});

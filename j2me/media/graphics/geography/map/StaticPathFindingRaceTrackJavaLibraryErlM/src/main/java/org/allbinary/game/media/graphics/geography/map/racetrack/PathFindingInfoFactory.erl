@@ -22,8 +22,9 @@
 % import org.allbinary.util.BasicArrayListS
 
 -module('PathFindingInfoFactory').
+-allbinary_package('org.allbinary.game.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BasePathFindingInfoFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasePathFindingInfoFactory', Function, Arguments).
@@ -37,9 +38,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'PathFindingInfoFactory', instance}).
+        get(allbinary_java:static_key('PathFindingInfoFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -57,5 +59,7 @@ getInstancePathFindingInfo(This, GeographicMapInterface, GraphArray) when (is_tu
         PathFindingInfo = 'PathFindingInfo':new('PathFindingNodeCostInfoFactoryBase':new(), 'BasicArrayListS':new(1), 'BasicArrayListS':new(1)),
         (fun(Target_N66261) -> (get({Target_N66261, '$class'})):init(Target_N66261) end)('RaceTrackRoadsGeographicMapCellHistoryFactory':getInstance()),
         (get({This, '$class'})):init(This, GeographicMapInterface, PathFindingInfo, GraphArray),
-        PathFindingInfo.
+        PathFindingInfo;
+getInstancePathFindingInfo(This, Argument1, Argument2) ->
+    'BasePathFindingInfoFactory':getInstancePathFindingInfo(This, Argument1, Argument2).
 

@@ -23,6 +23,7 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('BasicPersitance').
+-allbinary_package('org.allbinary.game.configuration.persistance').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -30,13 +31,14 @@ init_fields(This) ->
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, persistanceStrings}, 'PersistanceStrings':getInstance()),
     put({This, platformRecordIdUtil}, 'PlatformRecordIdUtil':getInstance()),
-    put({This, recordId}, undefined),
+    allbinary_java:init_field(This, recordId, undefined),
     put({This, valueList}, 'BasicArrayListD':new()),
     put({This, idList}, 'BasicArrayListD':new()),
     ok.
 
 
 new(RecordId) when (is_list(RecordId) orelse RecordId =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RecordId),
@@ -61,7 +63,7 @@ deleteAll(This, AbeClientInformation) ->
 
 % throws Exception
 delete(This, AbeClientInformation, DeleteId) when is_integer(DeleteId) ->
-        put({local, recordStore}, get({'NullRecordStore', 'NULL_RECORD_STORE'})),
+        put({local, recordStore}, get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
         try
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66874) -> (get({Target_N66874, '$class'})):toString(Target_N66874) end)((fun(Target_N66881) -> (get({Target_N66881, '$class'})):appendint(Target_N66881, DeleteId) end)((fun(Target_N66888) -> (get({Target_N66888, '$class'})):append(Target_N66888, get({get({This, persistanceStrings}), 'DELETING_WITH_ID'})) end)('StringMaker':new()))), This, get({get({This, commonStrings}), delete})),
             put({local, recordStore}, 'RecordStore':openRecordStore((get({This, '$class'})):getRecordId(This, AbeClientInformation), true)),

@@ -15,8 +15,8 @@
 % import org.allbinary.string.CommonSeps
 
 -module('FileUnamedUtil').
+-allbinary_package('org.allbinary.logic.io.file').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'FileUnamedUtil':new()),
@@ -27,6 +27,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,7 +38,7 @@ new() ->
 
 
 getInstance() ->
-        get({'FileUnamedUtil', instance}).
+        get(allbinary_java:static_key('FileUnamedUtil', instance)).
 
 process(This, String) when (is_list(String) orelse String =:= undefined) ->
         put({local, simplifiedString}, string:lowercase(String)),

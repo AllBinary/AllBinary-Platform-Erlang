@@ -13,10 +13,11 @@
 % Generated Code Do Not Modify
 % package org.allbinary.input.automation.actions.script.condition.processors.input
 % import java.util.Set
-% import javax.swing
+% import javax.swing.DefaultComboBoxModel
 % import org.allbinary.input.automation.robot.InputRobotFactory
 
 -module('InputAutomationTypeDefaultComboBoxModelFactory').
+-allbinary_package('org.allbinary.input.automation.actions.script.condition.processors.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -24,6 +25,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -36,7 +38,7 @@ new() ->
 % throws Exception
 getInstance() ->
         DefaultComboBoxModel = 'DefaultComboBoxModel':new(),
-        Set = (fun(Target_N65754) -> (get({Target_N65754, '$class'})):keySet(Target_N65754) end)((fun(Target_N65761) -> (get({Target_N65761, '$class'})):get(Target_N65761) end)('InputRobotFactory':getInstance())),
+        Set = (fun(Target_N65755) -> (get({Target_N65755, '$class'})):keySet(Target_N65755) end)((fun(Target_N65762) -> (get({Target_N65762, '$class'})):get(Target_N65762) end)('InputRobotFactory':getInstance())),
         NameArray = (get({Set, '$class'})):toArray(Set),
         Size = array:size(NameArray),
         lists:foreach(fun(Index) ->

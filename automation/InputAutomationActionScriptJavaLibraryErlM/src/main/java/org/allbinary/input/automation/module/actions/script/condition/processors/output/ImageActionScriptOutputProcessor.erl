@@ -21,6 +21,7 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ImageActionScriptOutputProcessor').
+-allbinary_package('org.allbinary.input.automation.module.actions.script.condition.processors.output').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -29,6 +30,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,7 +44,7 @@ new() ->
 process(ImageActionScriptOutputInterface, Frame) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonStrings = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, lists:concat(["Start - Processing at: ", (get({ImageActionScriptOutputInterface, '$class'})):toString(ImageActionScriptOutputInterface)]), "ImageActionScriptOutputProcessor", get({CommonStrings, 'PROCESS'})),
+        (get({LogUtil, '$class'})):putF(LogUtil, allbinary_java:string_concat(["Start - Processing at: ", (get({ImageActionScriptOutputInterface, '$class'})):toString(ImageActionScriptOutputInterface)]), "ImageActionScriptOutputProcessor", get({CommonStrings, 'PROCESS'})),
         ImageTypes = (get({ImageActionScriptOutputInterface, '$class'})):getImageTypes(ImageActionScriptOutputInterface),
         Vector = (get({ImageTypes, '$class'})):getVector(ImageTypes),
         Size = (get({Vector, '$class'})):size(Vector),

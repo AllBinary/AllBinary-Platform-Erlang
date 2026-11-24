@@ -12,40 +12,42 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.input.automation.module.game.test
-% import javax.swing
+% import javax.swing.JPanel
 % import org.allbinary.input.automation.module.AbstractInputAutomationFactory
 % import org.allbinary.input.automation.module.InputAutomationModuleData
 % import org.allbinary.input.automation.module.configuration.BlankModuleConfigurationJPanel
 % import org.allbinary.thread.RunnableInterface
 
 -module('TestModuleFactory').
+-allbinary_package('org.allbinary.input.automation.module.game.test').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['AbstractInputAutomationFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbstractInputAutomationFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, lists:concat(["Test New Game", get({'InputAutomationModuleData', 'MODULE_NAME_END'})])),
+    put({?MODULE, 'NAME'}, allbinary_java:string_concat(["Test New Game", get(allbinary_java:static_key('InputAutomationModuleData', 'MODULE_NAME_END'))])),
     ok.
 
 init_fields(This) ->
-    put({This, blankModuleConfigurationJPanel}, undefined),
+    allbinary_java:init_field(This, blankModuleConfigurationJPanel, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'AbstractInputAutomationFactory':'$init'(This, get({'TestModuleFactory', 'NAME'}), 'BlankModuleConfigurationJPanel':new()),
+        'AbstractInputAutomationFactory':'$init'(This, get(allbinary_java:static_key('TestModuleFactory', 'NAME')), 'BlankModuleConfigurationJPanel':new()),
         init_fields(This).
 
 getName(This) ->
-        get({'TestModuleFactory', 'NAME'}).
+        get(allbinary_java:static_key('TestModuleFactory', 'NAME')).
 
 getConfigurationJPanel(This) ->
         get({This, blankModuleConfigurationJPanel}).

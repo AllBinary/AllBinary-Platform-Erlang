@@ -18,8 +18,8 @@
 % import org.allbinary.logic.communication.log.PreLogUtil
 
 -module('TouchScreenTypeFactory').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'TouchScreenTypeFactory':new()),
@@ -29,6 +29,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,7 +40,7 @@ new() ->
 
 
 getInstance() ->
-        get({'TouchScreenTypeFactory', instance}).
+        get(allbinary_java:static_key('TouchScreenTypeFactory', instance)).
 
 update(This, Activity) ->
         CommonStrings = 'CommonStrings':getInstance(),
@@ -47,7 +48,7 @@ update(This, Activity) ->
         TouchScreenTypesFactory = 'TouchScreenTypesFactory':getInstance(),
         Configuration = (fun(Target_N65970) -> (get({Target_N65970, '$class'})):getConfiguration(Target_N65970) end)((get({Activity, '$class'})):getResources(Activity)),
         TouchScreen = get({Configuration, touchscreen}),
-        case (TouchScreen =:= get({'Configuration', 'TOUCHSCREEN_FINGER'})) of
+        case (TouchScreen =:= get(allbinary_java:static_key('Configuration', 'TOUCHSCREEN_FINGER'))) of
             true ->
             (get({TouchScreenFactory, '$class'})):setTouchScreenType(TouchScreenFactory, get({TouchScreenTypesFactory, 'FINGER'})),
             case (not (get({TouchScreenFactory, '$class'})):isTouch(TouchScreenFactory)) of
@@ -57,7 +58,7 @@ update(This, Activity) ->
                 false -> ok
             end;
             false ->
-            case (TouchScreen =:= get({'Configuration', 'TOUCHSCREEN_STYLUS'})) of
+            case (TouchScreen =:= get(allbinary_java:static_key('Configuration', 'TOUCHSCREEN_STYLUS'))) of
             true ->
             (get({TouchScreenFactory, '$class'})):setTouchScreenType(TouchScreenFactory, get({TouchScreenTypesFactory, 'STYLUS'})),
             case (not (get({TouchScreenFactory, '$class'})):isTouch(TouchScreenFactory)) of
@@ -67,11 +68,11 @@ update(This, Activity) ->
                 false -> ok
             end;
             false ->
-            case (TouchScreen =:= get({'Configuration', 'TOUCHSCREEN_NOTOUCH'})) of
+            case (TouchScreen =:= get(allbinary_java:static_key('Configuration', 'TOUCHSCREEN_NOTOUCH'))) of
             true ->
             (get({TouchScreenFactory, '$class'})):setTouchScreenType(TouchScreenFactory, get({TouchScreenTypesFactory, 'NOTOUCH'}));
             false ->
-            case (TouchScreen =:= get({'Configuration', 'TOUCHSCREEN_UNDEFINED'})) of
+            case (TouchScreen =:= get(allbinary_java:static_key('Configuration', 'TOUCHSCREEN_UNDEFINED'))) of
             true ->
             (get({TouchScreenFactory, '$class'})):setTouchScreenType(TouchScreenFactory, get({TouchScreenTypesFactory, 'UNDEFINED'}));
             false -> ok

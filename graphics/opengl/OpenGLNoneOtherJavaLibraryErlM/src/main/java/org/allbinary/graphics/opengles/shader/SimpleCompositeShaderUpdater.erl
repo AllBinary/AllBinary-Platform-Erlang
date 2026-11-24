@@ -14,7 +14,9 @@
 % package org.allbinary.graphics.opengles.shader
 
 -module('SimpleCompositeShaderUpdater').
+-allbinary_package('org.allbinary.graphics.opengles.shader').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CompositeShaderUpdater']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CompositeShaderUpdater', Function, Arguments).
@@ -24,6 +26,7 @@ init_fields(This) ->
 
 
 new(UniformBlockArray, UniformArray, AttributeArray, AttributeHandleArray) when (is_tuple(UniformBlockArray) orelse UniformBlockArray =:= undefined), (is_tuple(UniformArray) orelse UniformArray =:= undefined), (is_tuple(AttributeArray) orelse AttributeArray =:= undefined), (is_tuple(AttributeHandleArray) orelse AttributeHandleArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, UniformBlockArray, UniformArray, AttributeArray, AttributeHandleArray),

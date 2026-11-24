@@ -16,7 +16,9 @@
 % import org.allbinary.layer.AllBinaryLayerManager
 
 -module('SpecialAnalogLeftGameInputProcessor').
+-allbinary_package('org.allbinary.game.layer.special').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['SpecialGameInputProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('SpecialGameInputProcessor', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new(CollidableDestroyableDamageableLayer) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CollidableDestroyableDamageableLayer),
@@ -36,5 +39,7 @@ new(CollidableDestroyableDamageableLayer) ->
 
 % throws Exception
 processAnalog(This, AllbinaryLayerManager, GameKeyEvent, XAnalogValue) when is_integer(XAnalogValue) ->
-        (get({get({This, collidableDestroyableDamageableLayer}), '$class'})):leftAnalog(get({This, collidableDestroyableDamageableLayer}), XAnalogValue).
+        (get({get({This, collidableDestroyableDamageableLayer}), '$class'})):leftAnalog(get({This, collidableDestroyableDamageableLayer}), XAnalogValue);
+processAnalog(This, Argument1, Argument2, Argument3) ->
+    'SpecialGameInputProcessor':processAnalog(This, Argument1, Argument2, Argument3).
 

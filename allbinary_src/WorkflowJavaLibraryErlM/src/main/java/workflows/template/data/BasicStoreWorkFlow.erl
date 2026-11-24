@@ -18,8 +18,11 @@
 % import org.allbinary.logic.control.workflow.StoreWorkFlowInterface
 
 -module('BasicStoreWorkFlow').
+-allbinary_package('workflows.template.data').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements StoreWorkFlowInterface
+-allbinary_super(['BasicWorkFlow']).
+-allbinary_implements(['StoreWorkFlowInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicWorkFlow', Function, Arguments).
@@ -29,6 +32,7 @@ init_fields(This) ->
 
 
 new(PropertiesHashMap, PageContext) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext),

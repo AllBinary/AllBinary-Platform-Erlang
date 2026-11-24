@@ -25,7 +25,7 @@
 % import org.allbinary.game.combat.destroy.event.DestroyedEventHandler
 % import org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface
 % import org.allbinary.game.health.Health
-% import org.allbinary.game.identification.Group
+% import org.allbinary.game.identification.JGroup
 % import org.allbinary.game.identification.GroupFactory
 % import org.allbinary.game.input.event.GameKeyEventFactory
 % import org.allbinary.game.input.form.NullRTSFormInputFactory
@@ -57,17 +57,20 @@
 % import org.allbinary.view.ViewPositionBase
 
 -module('AdvancedRTSGameLayer').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DestroyedEventListenerInterface
+-allbinary_super(['RTSLayer']).
+-allbinary_implements(['DestroyedEventListenerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RTSLayer', Function, Arguments).
 
 init_fields(This) ->
-    put({This, shakeListener}, undefined),
-    put({This, vibration}, undefined),
-    put({This, duration}, 0),
-    put({This, parentLayer}, get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'})),
+    allbinary_java:init_field(This, shakeListener, undefined),
+    allbinary_java:init_field(This, vibration, undefined),
+    allbinary_java:init_field(This, duration, 0),
+    put({This, parentLayer}, get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
     put({This, waypointBehaviorBase}, 'NullTickable':getInstance()),
     ok.
 
@@ -76,9 +79,10 @@ init_fields(This) ->
 createSimulated() ->
         NullAnimationInterfaceFactoryInterface = 'NullAnimationFactory':getFactoryInstance(),
         NullIndexedAnimationInterfaceFactoryInterface = 'NullIndexedAnimationFactory':getFactoryInstance(),
-        'AdvancedRTSGameLayer':new(get({'RemoteInfo', 'REMOTE_INFO'}), get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'}), 'AdvancedRTSProperties':createPropertiesSimulated(), get({'GroupFactory':getInstance(), 'NULL_GROUP_ARRAY'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Health', 'NULL_HEALTH'}), 'NullRTSFormInputFactory':getInstance(), NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, 'NullIndexedAnimationFactory':getFactoryInstance(), get({'RectangleFactory', 'SINGLETON'}), 0, 0, 'TileLayerPositionIntoViewPosition':new()).
+        'AdvancedRTSGameLayer':new(get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO')), get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER')), 'AdvancedRTSProperties':createPropertiesSimulated(), get({'GroupFactory':getInstance(), 'NULL_GROUP_ARRAY'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Health', 'NULL_HEALTH')), 'NullRTSFormInputFactory':getInstance(), NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, 'NullIndexedAnimationFactory':getFactoryInstance(), get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), 0, 0, 'TileLayerPositionIntoViewPosition':new()).
 
 new(RemoteInfo, ParentLayer, AdvancedRTSProperties, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, ViewPosition) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RemoteInfo, ParentLayer, AdvancedRTSProperties, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, ViewPosition),
@@ -97,7 +101,7 @@ new(RemoteInfo, ParentLayer, AdvancedRTSProperties, GroupInterface, RootName, Na
 % throws Exception
 updateWaypointBehavior(This, GeographicMapInterface) ->
         'RTSLayer':updateWaypointBehavior(This, GeographicMapInterface),
-        (fun(Target_N68393) -> (get({Target_N68393, '$class'})):setAllBinaryGameLayerManager(Target_N68393, get({This, allBinaryGameLayerManagerP})) end)((fun(Target_N68400) -> (get({Target_N68400, '$class'})):getWaypoint(Target_N68400) end)((get({This, '$class'})):getWaypointBehavior(This))).
+        (fun(Target_N68395) -> (get({Target_N68395, '$class'})):setAllBinaryGameLayerManager(Target_N68395, get({This, allBinaryGameLayerManagerP})) end)((fun(Target_N68402) -> (get({Target_N68402, '$class'})):getWaypoint(Target_N68402) end)((get({This, '$class'})):getWaypointBehavior(This))).
 
 initVisibility(This, RtsPlayerLayerInterface) ->
         AdvancedRTSPlayerLayerInterface = RtsPlayerLayerInterface,
@@ -112,19 +116,21 @@ initVisibility(This, RtsPlayerLayerInterface) ->
 construct(This, RtsPlayerLayerInterface) ->
         'RTSLayer':construct(This, RtsPlayerLayerInterface),
         (get({This, '$class'})):initVisibility(This, RtsPlayerLayerInterface),
-        (fun(Target_N68788) -> (get({Target_N68788, '$class'})):addListenerInterface(Target_N68788, (fun(Target_N68813) -> (get({Target_N68813, '$class'})):getWaypoint(Target_N68813) end)((get({This, '$class'})):getWaypointBehavior(This))) end)('BuildingEventHandler':getInstance()).
+        (fun(Target_N68790) -> (get({Target_N68790, '$class'})):addListenerInterface(Target_N68790, (fun(Target_N68815) -> (get({Target_N68815, '$class'})):getWaypoint(Target_N68815) end)((get({This, '$class'})):getWaypointBehavior(This))) end)('BuildingEventHandler':getInstance()).
 
 % throws Exception
 setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
         'RTSLayer':setDestroyed(This, Destroyed),
         case (get({This, '$class'})):isDestroyed(This) of
             true ->
-            (fun(Target_N68950) -> (get({Target_N68950, '$class'})):removeListener(Target_N68950, (fun(Target_N68975) -> (get({Target_N68975, '$class'})):getWaypoint(Target_N68975) end)((get({This, '$class'})):getWaypointBehavior(This))) end)('BuildingEventHandler':getInstance()),
-            (fun(Target_N69000) -> (get({Target_N69000, '$class'})):removeListener(Target_N69000, This) end)('BuildingEventHandler':getInstance()),
-            (fun(Target_N69034) -> (get({Target_N69034, '$class'})):addListener(Target_N69034, This) end)('DestroyedEventHandler':getInstance()),
-            (fun(Target_N69068) -> (get({Target_N69068, '$class'})):destroyAndClear(Target_N69068, (fun(Target_N69093) -> (get({Target_N69093, '$class'})):getOwnedWaypointList(Target_N69093) end)((get({This, '$class'})):getWaypointBehavior(This))) end)('RTSLayerUtil':getInstance());
+            (fun(Target_N68952) -> (get({Target_N68952, '$class'})):removeListener(Target_N68952, (fun(Target_N68977) -> (get({Target_N68977, '$class'})):getWaypoint(Target_N68977) end)((get({This, '$class'})):getWaypointBehavior(This))) end)('BuildingEventHandler':getInstance()),
+            (fun(Target_N69002) -> (get({Target_N69002, '$class'})):removeListener(Target_N69002, This) end)('BuildingEventHandler':getInstance()),
+            (fun(Target_N69036) -> (get({Target_N69036, '$class'})):addListener(Target_N69036, This) end)('DestroyedEventHandler':getInstance()),
+            (fun(Target_N69070) -> (get({Target_N69070, '$class'})):destroyAndClear(Target_N69070, (fun(Target_N69095) -> (get({Target_N69095, '$class'})):getOwnedWaypointList(Target_N69095) end)((get({This, '$class'})):getWaypointBehavior(This))) end)('RTSLayerUtil':getInstance());
             false -> ok
-        end.
+        end;
+setDestroyed(This, Argument1) ->
+    'RTSLayer':setDestroyed(This, Argument1).
 
 getParentLayer(This) ->
         get({This, parentLayer}).
@@ -149,7 +155,7 @@ getWaypointRunnableLogHelper(This) ->
 
 shouldAddWaypointFromBuilding(This) ->
         try
-        case (get({This, parentLayer}) =/= get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'})) of
+        case (get({This, parentLayer}) =/= get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))) of
             true ->
             ParentAdvancedRTSGameLayer = get({This, parentLayer}),
             case ((get({ParentAdvancedRTSGameLayer, '$class'})):getType(ParentAdvancedRTSGameLayer) =/= 1) of
@@ -176,9 +182,9 @@ isWaypointListEmptyOrOnlyTargets(This) ->
 buildingChase(This, AllbinaryLayer, CellPosition) ->
         try
         GeographicMapCellPosition = (get({This, '$class'})):getCurrentGeographicMapCellPosition(This),
-        BuildingDirection = (fun(Target_N69963) -> (get({Target_N69963, '$class'})):getDirectionFromCellPositionToAdjacentCellPosition(Target_N69963, GeographicMapCellPosition, CellPosition) end)('GeographicMapDirectionUtil':getInstance()),
-        AngleInfo = (fun(Target_N70044) -> (get({Target_N70044, '$class'})):getAngleInfoP(Target_N70044) end)((get({This, '$class'})):getRotationAnimationInterface(This)),
-        Angle = (fun(Target_N70097) -> (get({Target_N70097, '$class'})):adjustAngleToFrameAngle(Target_N70097, ((get({AngleInfo, '$class'})):getAngle(AngleInfo) + 90)) end)('FrameUtil':getInstance()),
+        BuildingDirection = (fun(Target_N69965) -> (get({Target_N69965, '$class'})):getDirectionFromCellPositionToAdjacentCellPosition(Target_N69965, GeographicMapCellPosition, CellPosition) end)('GeographicMapDirectionUtil':getInstance()),
+        AngleInfo = (fun(Target_N70046) -> (get({Target_N70046, '$class'})):getAngleInfoP(Target_N70046) end)((get({This, '$class'})):getRotationAnimationInterface(This)),
+        Angle = (fun(Target_N70099) -> (get({Target_N70099, '$class'})):adjustAngleToFrameAngle(Target_N70099, ((get({AngleInfo, '$class'})):getAngle(AngleInfo) + 90)) end)('FrameUtil':getInstance()),
         GameKeyEventFactory = 'GameKeyEventFactory':getInstance(),
         case (BuildingDirection =:= get({'DirectionFactory':getInstance(), 'UP'})) of
             true ->
@@ -186,7 +192,7 @@ buildingChase(This, AllbinaryLayer, CellPosition) ->
             case ((Angle > 180) andalso (Angle < 360)) of
                 true ->
                 (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingChaseLeft(get({This, rtsLayer2LogHelper}), This, Angle),
-                (fun(Target_N71817) -> (get({Target_N71817, '$class'})):add(Target_N71817, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get({'Canvas', 'LEFT'}))) end)((get({This, '$class'})):getGameKeyEventList(This)),
+                (fun(Target_N71819) -> (get({Target_N71819, '$class'})):add(Target_N71819, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get(allbinary_java:static_key('Canvas', 'LEFT')))) end)((get({This, '$class'})):getGameKeyEventList(This)),
                 case (Angle =< 190) of
                     true ->
                     throw({'$return', true});
@@ -194,7 +200,7 @@ buildingChase(This, AllbinaryLayer, CellPosition) ->
                 end;
                 false ->
                 (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingChaseRight(get({This, rtsLayer2LogHelper}), This, Angle),
-                (fun(Target_N71669) -> (get({Target_N71669, '$class'})):add(Target_N71669, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get({'Canvas', 'RIGHT'}))) end)((get({This, '$class'})):getGameKeyEventList(This)),
+                (fun(Target_N71671) -> (get({Target_N71671, '$class'})):add(Target_N71671, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get(allbinary_java:static_key('Canvas', 'RIGHT')))) end)((get({This, '$class'})):getGameKeyEventList(This)),
                 case (Angle >= 170) of
                     true ->
                     throw({'$return', true});
@@ -208,7 +214,7 @@ buildingChase(This, AllbinaryLayer, CellPosition) ->
             case ((Angle > 180) andalso (Angle < 360)) of
                 true ->
                 (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingChaseLeft(get({This, rtsLayer2LogHelper}), This, Angle),
-                (fun(Target_N71433) -> (get({Target_N71433, '$class'})):add(Target_N71433, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get({'Canvas', 'RIGHT'}))) end)((get({This, '$class'})):getGameKeyEventList(This)),
+                (fun(Target_N71435) -> (get({Target_N71435, '$class'})):add(Target_N71435, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get(allbinary_java:static_key('Canvas', 'RIGHT')))) end)((get({This, '$class'})):getGameKeyEventList(This)),
                 case (Angle > 315) of
                     true ->
                     throw({'$return', true});
@@ -216,7 +222,7 @@ buildingChase(This, AllbinaryLayer, CellPosition) ->
                 end;
                 false ->
                 (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingChaseRight(get({This, rtsLayer2LogHelper}), This, Angle),
-                (fun(Target_N71285) -> (get({Target_N71285, '$class'})):add(Target_N71285, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get({'Canvas', 'LEFT'}))) end)((get({This, '$class'})):getGameKeyEventList(This)),
+                (fun(Target_N71287) -> (get({Target_N71287, '$class'})):add(Target_N71287, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get(allbinary_java:static_key('Canvas', 'LEFT')))) end)((get({This, '$class'})):getGameKeyEventList(This)),
                 case (Angle < 45) of
                     true ->
                     throw({'$return', true});
@@ -230,7 +236,7 @@ buildingChase(This, AllbinaryLayer, CellPosition) ->
             case ((Angle > 90) andalso (Angle < 270)) of
                 true ->
                 (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingChaseDown(get({This, rtsLayer2LogHelper}), This, Angle),
-                (fun(Target_N71053) -> (get({Target_N71053, '$class'})):add(Target_N71053, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get({'Canvas', 'LEFT'}))) end)((get({This, '$class'})):getGameKeyEventList(This)),
+                (fun(Target_N71055) -> (get({Target_N71055, '$class'})):add(Target_N71055, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get(allbinary_java:static_key('Canvas', 'LEFT')))) end)((get({This, '$class'})):getGameKeyEventList(This)),
                 case (Angle < 135) of
                     true ->
                     throw({'$return', true});
@@ -238,7 +244,7 @@ buildingChase(This, AllbinaryLayer, CellPosition) ->
                 end;
                 false ->
                 (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingChaseUp(get({This, rtsLayer2LogHelper}), This, Angle),
-                (fun(Target_N70905) -> (get({Target_N70905, '$class'})):add(Target_N70905, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get({'Canvas', 'RIGHT'}))) end)((get({This, '$class'})):getGameKeyEventList(This)),
+                (fun(Target_N70907) -> (get({Target_N70907, '$class'})):add(Target_N70907, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get(allbinary_java:static_key('Canvas', 'RIGHT')))) end)((get({This, '$class'})):getGameKeyEventList(This)),
                 case (Angle > 45) of
                     true ->
                     throw({'$return', true});
@@ -252,7 +258,7 @@ buildingChase(This, AllbinaryLayer, CellPosition) ->
             case ((Angle > 90) andalso (Angle < 270)) of
                 true ->
                 (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingChaseDown(get({This, rtsLayer2LogHelper}), This, Angle),
-                (fun(Target_N70675) -> (get({Target_N70675, '$class'})):add(Target_N70675, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get({'Canvas', 'RIGHT'}))) end)((get({This, '$class'})):getGameKeyEventList(This)),
+                (fun(Target_N70677) -> (get({Target_N70677, '$class'})):add(Target_N70677, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get(allbinary_java:static_key('Canvas', 'RIGHT')))) end)((get({This, '$class'})):getGameKeyEventList(This)),
                 case (Angle > 225) of
                     true ->
                     throw({'$return', true});
@@ -260,7 +266,7 @@ buildingChase(This, AllbinaryLayer, CellPosition) ->
                 end;
                 false ->
                 (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingChaseUp(get({This, rtsLayer2LogHelper}), This, Angle),
-                (fun(Target_N70505) -> (get({Target_N70505, '$class'})):add(Target_N70505, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get({'Canvas', 'LEFT'}))) end)((get({This, '$class'})):getGameKeyEventList(This)),
+                (fun(Target_N70507) -> (get({Target_N70507, '$class'})):add(Target_N70507, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get(allbinary_java:static_key('Canvas', 'LEFT')))) end)((get({This, '$class'})):getGameKeyEventList(This)),
                 case ((Angle < 315) andalso (Angle > 180)) of
                     true ->
                     throw({'$return', true});
@@ -298,15 +304,17 @@ setSelected(This, Selected) when is_boolean(Selected) ->
                 put({This, waypointRunnableLogHelperP}, 'WaypointRunnableLogHelper':getInstance())
             end;
             false -> ok
-        end.
+        end;
+setSelected(This, Argument1) ->
+    'RTSLayer':setSelected(This, Argument1).
 
 onDestroyed(This, DestroyedEvent) ->
         try
             LayerInterface = (get({DestroyedEvent, '$class'})):getLayerInterface(DestroyedEvent),
             case (LayerInterface =:= This) of
                 true ->
-                (fun(Target_N72679) -> (get({Target_N72679, '$class'})):removeListener(Target_N72679, This) end)('DestroyedEventHandler':getInstance()),
-                Waypoint = (fun(Target_N72724) -> (get({Target_N72724, '$class'})):getWaypoint(Target_N72724) end)((get({This, '$class'})):getWaypointBehavior(This)),
+                (fun(Target_N72681) -> (get({Target_N72681, '$class'})):removeListener(Target_N72681, This) end)('DestroyedEventHandler':getInstance()),
+                Waypoint = (fun(Target_N72726) -> (get({Target_N72726, '$class'})):getWaypoint(Target_N72726) end)((get({This, '$class'})):getWaypointBehavior(This)),
                 (get({Waypoint, '$class'})):reset(Waypoint);
                 false -> ok
             end

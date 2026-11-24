@@ -15,14 +15,16 @@
 % import org.allbinary.data.tree.dom.document.DomDocumentQueueInterface
 
 -module('FileEmailQueue').
+-allbinary_package('org.allbinary.logic.communication.smtp.queue').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, domDocumentQueueInterface}, undefined),
+    allbinary_java:init_field(This, domDocumentQueueInterface, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

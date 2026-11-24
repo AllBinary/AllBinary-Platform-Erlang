@@ -37,10 +37,13 @@
 % import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.globals.GLOBALS2
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('PaymentTransactionInterfaceRequestFactory').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.gateway.transaction').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PaymentTransactionInterfaceRequestFactory':new()),
@@ -53,9 +56,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'PaymentTransactionInterfaceRequestFactory', instance}).
+        get(allbinary_java:static_key('PaymentTransactionInterfaceRequestFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -72,8 +76,8 @@ getInstance(This, TransformInfoInterface) ->
             HttpTransformInfoInterface = TransformInfoInterface,
             PageContext = (get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface),
             HttpServletRequest = (get({PageContext, '$class'})):getRequest(PageContext),
-            Command = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'ADMINCOMMAND'})),
-            case ((Command =/= undefined) andalso ((get({Command, '$class'})):compareTo(Command, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'AUTHORIZEFORMEVALBODYONERROR'})) =:= 0)) of
+            Command = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, get(allbinary_java:static_key('GLOBALS2', 'ADMINCOMMAND'))),
+            case ((Command =/= undefined) andalso ((get({Command, '$class'})):compareTo(Command, get(allbinary_java:static_key('GLOBALS2', 'AUTHORIZEFORMEVALBODYONERROR'))) =:= 0)) of
                 true ->
                 throw({'$return', (get({This, '$class'})):generateFromTestData(This, TransformInfoInterface)});
                 false ->
@@ -85,19 +89,19 @@ getInstance(This, TransformInfoInterface) ->
                 OrderHistoryEntityInterface = 'OrderHistoryEntityFactory':getInstance(),
                 OrderReview = (get({OrderHistoryEntityInterface, '$class'})):getOrder(OrderHistoryEntityInterface, OrderId),
                 OrderPaymentInfo = (get({OrderReview, '$class'})):getPaymentInfo(OrderReview),
-                (get({OrderPaymentInfo, '$class'})):setTransactionType(OrderPaymentInfo, (fun(Target_N67558) -> (get({Target_N67558, '$class'})):toString(Target_N67558) end)(get({'TransactionTypeFactory':getInstance(), 'SALE'}))),
-                (get({OrderPaymentInfo, '$class'})):setTenderType(OrderPaymentInfo, (fun(Target_N67613) -> (get({Target_N67613, '$class'})):toString(Target_N67613) end)(get({'TenderTypeFactory':getInstance(), 'CREDITCARD'}))),
+                (get({OrderPaymentInfo, '$class'})):setTransactionType(OrderPaymentInfo, (fun(Target_N67625) -> (get({Target_N67625, '$class'})):toString(Target_N67625) end)(get({'TransactionTypeFactory':getInstance(), 'SALE'}))),
+                (get({OrderPaymentInfo, '$class'})):setTenderType(OrderPaymentInfo, (fun(Target_N67680) -> (get({Target_N67680, '$class'})):toString(Target_N67680) end)(get({'TenderTypeFactory':getInstance(), 'CREDITCARD'}))),
                 (get({OrderReview, '$class'})):setPaymentInfo(OrderReview, OrderPaymentInfo),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENT'})) of
+                case (fun(Target_N67749) -> (get({Target_N67749, '$class'})):contains(Target_N67749, get({'LogConfigTypeFactory':getInstance(), 'PAYMENT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({OrderReview, '$class'})):getId(OrderReview), This, "getPaymentTransactionInterface()");
                     false -> ok
                 end,
-                PaymentTransactionInterface = (fun(Target_N67913) -> (get({Target_N67913, '$class'})):getInstance(Target_N67913, OrderReview) end)('PaymentTransactionInterfaceFactory':getInstance()),
+                PaymentTransactionInterface = (fun(Target_N67868) -> (get({Target_N67868, '$class'})):getInstance(Target_N67868, OrderReview) end)('PaymentTransactionInterfaceFactory':getInstance()),
                 throw({'$return', PaymentTransactionInterface})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENTERROR'})) of
+            case (fun(Target_N67990) -> (get({Target_N67990, '$class'})):contains(Target_N67990, get({'LogConfigTypeFactory':getInstance(), 'PAYMENTERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getPaymentTransactionInterface()", E);
                 false -> ok
@@ -109,6 +113,7 @@ getInstance(This, TransformInfoInterface) ->
 % throws Exception
 generateFromTestData(This, TransformInfoInterface) ->
         try
+        try
             HttpTransformInfoInterface = TransformInfoInterface,
             PropertiesHashMap = (get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface),
             PageContext = (get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface),
@@ -116,13 +121,13 @@ generateFromTestData(This, TransformInfoInterface) ->
             StoreFrontInterface = 'StoreFrontFactory':getInstance((get({WeblisketSession, '$class'})):getStoreName(WeblisketSession)),
             HttpServletRequest = (get({PageContext, '$class'})):getRequest(PageContext),
             put({local, gatewayName}, (get({WeblisketSession, '$class'})):getPaymentMethod(WeblisketSession)),
-            case (fun(Target_N68735) -> (get({Target_N68735, '$class'})):isEmpty(Target_N68735, get({local, gatewayName})) end)('StringValidationUtil':getInstance()) of
+            case (fun(Target_N68578) -> (get({Target_N68578, '$class'})):isEmpty(Target_N68578, get({local, gatewayName})) end)('StringValidationUtil':getInstance()) of
                 true ->
-                put({local, gatewayName}, (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'}))));
+                put({local, gatewayName}, (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, (fun(Target_N68650) -> (get({Target_N68650, '$class'})):toString(Target_N68650) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME')))));
                 false -> ok
             end,
-            TransactionType = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, get({'PaymentData', 'TRANSACTIONTYPE'})),
-            TenderType = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, get({'PaymentData', 'TENDERTYPE'})),
+            TransactionType = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, get(allbinary_java:static_key('PaymentData', 'TRANSACTIONTYPE'))),
+            TenderType = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, get(allbinary_java:static_key('PaymentData', 'TENDERTYPE'))),
             Payment = 'Payment':new(),
             (get({Payment, '$class'})):setTransactionType(Payment, TransactionType),
             (get({Payment, '$class'})):setTenderType(Payment, TenderType),
@@ -133,7 +138,7 @@ generateFromTestData(This, TransformInfoInterface) ->
             put({local, orderId}, (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "orderNumber")),
             case ((get({local, orderId}) =:= undefined) orelse ((get({get({local, orderId}), '$class'})):compareTo(get({local, orderId}), get({'StringUtil':getInstance(), 'EMPTY_STRING'})) =:= 0)) of
                 true ->
-                put({local, orderId}, (fun(Target_N69398) -> (get({Target_N69398, '$class'})):getNext(Target_N69398) end)('OrderIdGenerator':new())),
+                put({local, orderId}, (fun(Target_N69241) -> (get({Target_N69241, '$class'})):getNext(Target_N69241) end)('OrderIdGenerator':new())),
                 (get({OrderReview, '$class'})):setId(OrderReview, get({local, orderId})),
                 Account = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "account"),
                 ExpirationDate = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "expirationDate"),
@@ -169,14 +174,15 @@ generateFromTestData(This, TransformInfoInterface) ->
                 (get({OrderReview, '$class'})):setId(OrderReview, get({local, orderId}))
             end,
             (get({OrderReview, '$class'})):setPaymentInfo(OrderReview, Payment),
-            PaymentTransactionInterface = (fun(Target_N70723) -> (get({Target_N70723, '$class'})):getInstance(Target_N70723, OrderReview) end)('PaymentTransactionInterfaceFactory':getInstance()),
-            PaymentTransactionInterface
+            PaymentTransactionInterface = (fun(Target_N70566) -> (get({Target_N70566, '$class'})):getInstance(Target_N70566, OrderReview) end)('PaymentTransactionInterfaceFactory':getInstance()),
+            throw({'$return', PaymentTransactionInterface})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENTERROR'})) of
+            case (fun(Target_N70644) -> (get({Target_N70644, '$class'})):contains(Target_N70644, get({'LogConfigTypeFactory':getInstance(), 'PAYMENTERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "generatePaymentTransactionInterfaceFromTestData()", E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

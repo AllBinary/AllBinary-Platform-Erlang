@@ -21,8 +21,8 @@
 % import org.allbinary.util.BasicArrayListS
 
 -module('VectorMirrorGenerator').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'VectorMirrorGenerator':new()),
@@ -35,9 +35,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'VectorMirrorGenerator', instance}).
+        get(allbinary_java:static_key('VectorMirrorGenerator', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,6 +49,7 @@ new() ->
         ok.
 
 getInstance(This, Points, Width) when (is_tuple(Points) orelse Points =:= undefined), is_integer(Width) ->
+        try
         try
             PointFactory = 'PointFactory':getInstance(),
             put({local, pointBasicArrayList}, undefined),
@@ -68,12 +70,13 @@ getInstance(This, Points, Width) when (is_tuple(Points) orelse Points =:= undefi
                 (get({PointsBasicArrayList, '$class'})):add(PointsBasicArrayList, (get({This, '$class'})):getInstance(This, array:get(Index, get({PointsBasicArrayList, objectArray})), Width))
             end, lists:seq(0, array:size(Points) - 1)),
             NewPoints = (get({get({This, vectorAnimationUtil}), '$class'})):toAnimationArrayFromListOfPointList(get({This, vectorAnimationUtil}), PointsBasicArrayList),
-            NewPoints
+            throw({'$return', NewPoints})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E),
-            get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY_ARRAY'})
-        end;
+            throw({'$return', get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY_ARRAY'})})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
 % throws Exception
 getInstance(This, PointBasicArrayList, Width) when is_integer(Width) ->
         GraphicsPipe = 'BasicGraphicsPipeline':new(PointBasicArrayList),

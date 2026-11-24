@@ -19,19 +19,22 @@
 % import org.w3c.dom.Document
 
 -module('AdvertisementArea').
+-allbinary_package('org.allbinary.business.advertisement.area').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AdvertisementAreaInterface
+-allbinary_implements(['AdvertisementAreaInterface']).
 
 init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, storeName}, undefined),
-    put({This, description}, undefined),
-    put({This, advertisementAreaConstraintsInterface}, undefined),
-    put({This, campaign}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, storeName, undefined),
+    allbinary_java:init_field(This, description, undefined),
+    allbinary_java:init_field(This, advertisementAreaConstraintsInterface, undefined),
+    allbinary_java:init_field(This, campaign, undefined),
     ok.
 
 
 new(HashMap) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),

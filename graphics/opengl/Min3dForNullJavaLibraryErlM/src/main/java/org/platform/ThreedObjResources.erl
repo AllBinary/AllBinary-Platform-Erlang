@@ -16,8 +16,8 @@
 % import org.allbinary.util.ABHashtable
 
 -module('ThreedObjResources').
+-allbinary_package('org.platform').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ThreedObjResources':new()),
@@ -28,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,7 +39,7 @@ new() ->
 
 
 getInstance() ->
-        get({'ThreedObjResources', instance}).
+        get(allbinary_java:static_key('ThreedObjResources', instance)).
 
 get(This, ResourceName) when (is_list(ResourceName) orelse ResourceName =:= undefined) ->
         try

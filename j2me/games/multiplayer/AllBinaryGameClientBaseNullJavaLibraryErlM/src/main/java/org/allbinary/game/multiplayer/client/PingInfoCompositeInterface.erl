@@ -14,6 +14,7 @@
 % package org.allbinary.game.multiplayer.client
 
 -module('PingInfoCompositeInterface').
+-allbinary_package('org.allbinary.game.multiplayer.client').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

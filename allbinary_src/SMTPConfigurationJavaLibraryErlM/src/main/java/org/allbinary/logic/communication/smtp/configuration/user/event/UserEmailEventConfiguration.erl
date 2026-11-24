@@ -15,19 +15,24 @@
 % import java.util.HashMap
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.string.StringUtil
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('UserEmailEventConfiguration').
+-allbinary_package('org.allbinary.logic.communication.smtp.configuration.user.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UserEmailEventConfigurationInterface
+-allbinary_implements(['UserEmailEventConfigurationInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, name}, undefined),
-    put({This, eventListenerClassPath}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, eventListenerClassPath, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,13 +42,14 @@ new() ->
     init_fields(This),
         (get({This, '$class'})):setName(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         (get({This, '$class'})):setEventListenerClassPath(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
+        case (fun(Target_N65998) -> (get({Target_N65998, '$class'})):contains(Target_N65998, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "New", This, " Constructor");
             false -> ok
         end.
 
 new(HashMap) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),
@@ -51,11 +57,11 @@ new(HashMap) ->
 
 '$init'(This, HashMap) ->
     init_fields(This),
-        (get({This, '$class'})):setName(This, (get({HashMap, '$class'})):get(HashMap, get({'UserEmailEventConfigurationData', 'NAME'}))),
-        (get({This, '$class'})):setEventListenerClassPath(This, (get({HashMap, '$class'})):get(HashMap, get({'UserEmailEventConfigurationData', 'LISTENER_CLASSPATH'}))),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
+        (get({This, '$class'})):setName(This, (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('UserEmailEventConfigurationData', 'NAME')))),
+        (get({This, '$class'})):setEventListenerClassPath(This, (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')))),
+        case (fun(Target_N66249) -> (get({Target_N66249, '$class'})):contains(Target_N66249, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Log: ", (get({This, '$class'})):log(This)]), This, " Constructor");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Log: ", (get({This, '$class'})):log(This)]), This, " Constructor");
             false -> ok
         end.
 
@@ -72,5 +78,5 @@ setEventListenerClassPath(This, EventListenerClassPath) when (is_list(EventListe
         put({This, eventListenerClassPath}, EventListenerClassPath).
 
 log(This) ->
-        lists:concat([lists:concat([lists:concat([lists:concat(["\nUser Email Event Log Info:", "\nName: "]), (get({This, '$class'})):getName(This)]), "\nEventListenerClassPath: "]), (get({This, '$class'})):getEventListenerClassPath(This)]).
+        allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["\nUser Email Event Log Info:", "\nName: "]), (get({This, '$class'})):getName(This)]), "\nEventListenerClassPath: "]), (get({This, '$class'})):getEventListenerClassPath(This)]).
 

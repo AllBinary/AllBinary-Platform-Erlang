@@ -23,8 +23,11 @@
 % import org.allbinary.string.CommonStrings
 
 -module('TouchButtonInput').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements GameKeyEventSourceInterface
+-allbinary_super(['Input']).
+-allbinary_implements(['GameKeyEventSourceInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Input', Function, Arguments).
@@ -33,11 +36,12 @@ init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, gameKeyEventFactory}, 'GameKeyEventFactory':getInstance()),
     put({This, 'TOUCH_BUTTON_SOURCE_ID'}, get({get({This, gameKeyEventFactory}), 'TOUCH_BUTTON_SOURCE_ID'})),
-    put({This, gameKeyEvent}, get({'GameKeyEvent', 'NONE'})),
+    put({This, gameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
     ok.
 
 
 new(Id, Name) when is_integer(Id), (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Id, Name),

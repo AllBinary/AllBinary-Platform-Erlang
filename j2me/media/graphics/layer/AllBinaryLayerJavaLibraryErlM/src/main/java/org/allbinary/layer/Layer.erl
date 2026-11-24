@@ -20,8 +20,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('Layer').
+-allbinary_package('org.allbinary.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'ID'}, (fun(Target_N65830) -> (get({Target_N65830, '$class'})):getAt(Target_N65830, 0) end)('SmallIntegerSingletonFactory':getInstance())),
@@ -29,16 +29,17 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, x}, 0),
-    put({This, y}, 0),
+    allbinary_java:init_field(This, x, 0),
+    allbinary_java:init_field(This, y, 0),
     put({This, z}, 3),
-    put({This, width}, 0),
-    put({This, height}, 0),
+    allbinary_java:init_field(This, width, 0),
+    allbinary_java:init_field(This, height, 0),
     put({This, visible}, true),
     ok.
 
 
 new(Width, Height) when is_integer(Width), is_integer(Height) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Width, Height),

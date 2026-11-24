@@ -15,8 +15,8 @@
 % import org.allbinary.logic.io.path.AbPathData
 
 -module('HttpRequestUtil').
+-allbinary_package('org.allbinary.logic.communication.http.request').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'HttpRequestUtil':new()),
@@ -27,9 +27,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'HttpRequestUtil', instance}).
+        get(allbinary_java:static_key('HttpRequestUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,10 +41,10 @@ new() ->
         ok.
 
 getLastSeparatorIndex(This, RequestPath) when (is_list(RequestPath) orelse RequestPath =:= undefined) ->
-        put({local, beginIndex}, (get({RequestPath, '$class'})):lastIndexOf(RequestPath, get({'AbPathData':getInstance(), 'SEPARATOR'}))),
+        put({local, beginIndex}, allbinary_java:last_index_of(RequestPath, get({'AbPathData':getInstance(), 'SEPARATOR'}))),
         case (get({local, beginIndex}) < 0) of
             true ->
-            put({local, beginIndex}, (get({RequestPath, '$class'})):lastIndexOf(RequestPath, "\\"));
+            put({local, beginIndex}, allbinary_java:last_index_of(RequestPath, "\\"));
             false -> ok
         end,
         get({local, beginIndex}).

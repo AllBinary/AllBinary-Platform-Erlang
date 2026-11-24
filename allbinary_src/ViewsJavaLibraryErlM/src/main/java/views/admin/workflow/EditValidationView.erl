@@ -21,21 +21,27 @@
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('EditValidationView').
+-allbinary_package('views.admin.workflow').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ValidationComponentInterface
+-allbinary_super(['WorkFlowView']).
+-allbinary_implements(['ValidationComponentInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('WorkFlowView', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, workFlowName}, undefined),
+    allbinary_java:init_field(This, workFlowName, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -45,7 +51,7 @@ new(TransformInfoInterface) ->
         'WorkFlowView':'$init'(This, TransformInfoInterface),
         init_fields(This),
         HttpTransformInfoInterface = (get({This, '$class'})):getTransformInfoInterface(This),
-        put({This, workFlowName}, (fun(Target_N66072) -> (get({Target_N66072, '$class'})):getParameter(Target_N66072, get({'WorkFlowData':getInstance(), 'NAME'})) end)((fun(Target_N66079) -> (get({Target_N66079, '$class'})):getRequest(Target_N66079) end)((get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface)))).
+        put({This, workFlowName}, (fun(Target_N66162) -> (get({Target_N66162, '$class'})):getParameter(Target_N66162, get({'WorkFlowData':getInstance(), 'NAME'})) end)((fun(Target_N66169) -> (get({Target_N66169, '$class'})):getRequest(Target_N66169) end)((get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface)))).
 
 isValid(This) ->
         try
@@ -55,9 +61,9 @@ isValid(This) ->
                 throw({'$return', false});
                 false -> ok
             end,
-            case ((fun(Target_N66251) -> (get({Target_N66251, '$class'})):get(Target_N66251, get({This, workFlowName}), (fun(Target_N66295) -> (get({Target_N66295, '$class'})):getStoreName(Target_N66295) end)((get({This, '$class'})):getTransformInfoInterface(This))) end)((fun(Target_N66258) -> (get({Target_N66258, '$class'})):create2(Target_N66258) end)('WorkFlowEntityFactory':getInstance())) =:= undefined) of
+            case ((fun(Target_N66341) -> (get({Target_N66341, '$class'})):get(Target_N66341, get({This, workFlowName}), (fun(Target_N66385) -> (get({Target_N66385, '$class'})):getStoreName(Target_N66385) end)((get({This, '$class'})):getTransformInfoInterface(This))) end)((fun(Target_N66348) -> (get({Target_N66348, '$class'})):create2(Target_N66348) end)('WorkFlowEntityFactory':getInstance())) =:= undefined) of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+                case (fun(Target_N66418) -> (get({Target_N66418, '$class'})):contains(Target_N66418, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "WorkFlow does not exist.", This, get({get({This, commonStrings}), 'IS_VALID'}));
                     false -> ok
@@ -65,18 +71,19 @@ isValid(This) ->
                 throw({'$return', false});
                 false -> ok
             end,
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N66587) -> (get({Target_N66587, '$class'})):contains(Target_N66587, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
                 false -> ok
             end,
-            false
+            throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 validationInfo(This) ->
+        try
         try
             StringBuffer = 'StringMaker':new(),
             case (get({This, workFlowName}) =:= undefined) of
@@ -84,9 +91,9 @@ validationInfo(This) ->
                 (get({StringBuffer, '$class'})):append(StringBuffer, "WorkFlow name is invalid<br />");
                 false -> ok
             end,
-            case ((fun(Target_N67023) -> (get({Target_N67023, '$class'})):get(Target_N67023, get({This, workFlowName}), (fun(Target_N67067) -> (get({Target_N67067, '$class'})):getStoreName(Target_N67067) end)((get({This, '$class'})):getTransformInfoInterface(This))) end)((fun(Target_N67030) -> (get({Target_N67030, '$class'})):create2(Target_N67030) end)('WorkFlowEntityFactory':getInstance())) =:= undefined) of
+            case ((fun(Target_N66889) -> (get({Target_N66889, '$class'})):get(Target_N66889, get({This, workFlowName}), (fun(Target_N66933) -> (get({Target_N66933, '$class'})):getStoreName(Target_N66933) end)((get({This, '$class'})):getTransformInfoInterface(This))) end)((fun(Target_N66896) -> (get({Target_N66896, '$class'})):create2(Target_N66896) end)('WorkFlowEntityFactory':getInstance())) =:= undefined) of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+                case (fun(Target_N66966) -> (get({Target_N66966, '$class'})):contains(Target_N66966, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "WorkFlow does not exist.", This, "validationInfo()");
                     false -> ok
@@ -94,15 +101,16 @@ validationInfo(This) ->
                 (get({StringBuffer, '$class'})):append(StringBuffer, "WorkFlow does not exist<br />");
                 false -> ok
             end,
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
+            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N67127) -> (get({Target_N67127, '$class'})):contains(Target_N67127, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
                 false -> ok
             end,
-            "Error Validating Form"
-        end.
+            throw({'$return', "Error Validating Form"})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toValidationInfoDoc(This) ->
         undefined.

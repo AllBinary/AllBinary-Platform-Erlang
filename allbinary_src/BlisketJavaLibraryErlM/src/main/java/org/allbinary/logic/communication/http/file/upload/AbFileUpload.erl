@@ -21,7 +21,9 @@
 % import org.apache.commons.fileupload.servlet.ServletRequestContext
 
 -module('AbFileUpload').
+-allbinary_package('org.allbinary.logic.communication.http.file.upload').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['FileUpload']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('FileUpload', Function, Arguments).
@@ -31,6 +33,7 @@ init_fields(This) ->
 
 
 new(FileItemFactory) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, FileItemFactory),

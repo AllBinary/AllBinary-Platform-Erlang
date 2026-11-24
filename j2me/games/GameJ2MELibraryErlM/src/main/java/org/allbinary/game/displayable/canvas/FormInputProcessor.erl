@@ -31,7 +31,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('FormInputProcessor').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['InputProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('InputProcessor', Function, Arguments).
@@ -44,11 +46,12 @@ init_fields(This) ->
     put({This, upGameKeyEventHandler}, 'UpGameKeyEventHandler':getInstance()),
     put({This, inputFactory}, 'InputFactory':getInstance()),
     put({This, platformKeyFactory}, 'PlatformKeyFactory':getInstance()),
-    put({This, allBinaryGameCanvas}, undefined),
+    allbinary_java:init_field(This, allBinaryGameCanvas, undefined),
     ok.
 
 
 new(AllBinaryGameCanvas) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AllBinaryGameCanvas),
@@ -67,7 +70,9 @@ keyPressedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer
             (get({get({This, downKeyEventHandler}), '$class'})):fireEventForGameKeyEvent(get({This, downKeyEventHandler}), GameKeyEvent)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, gameInputStrings}), 'ADD_KEY_EVENT'}), E)
-        end.
+        end;
+keyPressedByDevice(This, Argument1, Argument2) ->
+    'InputProcessor':keyPressedByDevice(This, Argument1, Argument2).
 
 keyReleasedByDevice(This, Canvas, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
         try
@@ -84,5 +89,7 @@ keyReleasedByDevice(This, Canvas, KeyCode, DeviceId) when is_integer(KeyCode), i
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, gameInputStrings}), 'ADD_KEY_EVENT'}), E)
-        end.
+        end;
+keyReleasedByDevice(This, Argument1, Argument2, Argument3) ->
+    'InputProcessor':keyReleasedByDevice(This, Argument1, Argument2, Argument3).
 

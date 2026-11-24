@@ -16,6 +16,7 @@
 % import org.w3c.dom.Node
 
 -module('DomNodeInterface').
+-allbinary_package('org.allbinary.data.tree.dom').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

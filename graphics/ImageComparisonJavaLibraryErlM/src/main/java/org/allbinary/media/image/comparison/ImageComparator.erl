@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.media.image.comparison
-% import java.awt
+% import java.awt.Color
 % import java.awt.image.BufferedImage
 % import org.allbinary.graphics.GPoint
 % import org.allbinary.graphics.PointFactory
@@ -23,14 +23,16 @@
 % import org.allbinary.media.image.comparison.pixel.PixelDeltaFactory
 
 -module('ImageComparator').
+-allbinary_package('org.allbinary.media.image.comparison').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, imageComparatorConstraintsInterface}, undefined),
+    allbinary_java:init_field(This, imageComparatorConstraintsInterface, undefined),
     ok.
 
 
 new(ImageComparatorConstraintsInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ImageComparatorConstraintsInterface),
@@ -45,8 +47,8 @@ process(This, ImageComparisonInfo, Point) ->
         IsCollsionWithAvoidRectangles = (get({get({This, imageComparatorConstraintsInterface}), '$class'})):isCollisionWithAvoidRectangles(get({This, imageComparatorConstraintsInterface}), Point),
         case (not IsCollsionWithAvoidRectangles) of
             true ->
-            Rgb1 = (fun(Target_N66093) -> (get({Target_N66093, '$class'})):getRGB(Target_N66093, (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point)) end)(array:get(0, (get({ImageComparisonInfo, '$class'})):getBufferedImages(ImageComparisonInfo))),
-            Rgb2 = (fun(Target_N66190) -> (get({Target_N66190, '$class'})):getRGB(Target_N66190, (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point)) end)(array:get(1, (get({ImageComparisonInfo, '$class'})):getBufferedImages(ImageComparisonInfo))),
+            Rgb1 = (fun(Target_N66094) -> (get({Target_N66094, '$class'})):getRGB(Target_N66094, (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point)) end)(array:get(0, (get({ImageComparisonInfo, '$class'})):getBufferedImages(ImageComparisonInfo))),
+            Rgb2 = (fun(Target_N66191) -> (get({Target_N66191, '$class'})):getRGB(Target_N66191, (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point)) end)(array:get(1, (get({ImageComparisonInfo, '$class'})):getBufferedImages(ImageComparisonInfo))),
             AutomaticCacheInterface = 'ColorCacheFactory':getInstance(),
             ColorInteger = allbinary_java:to_string(Rgb1),
             ColorCacheable = (get({AutomaticCacheInterface, '$class'})):get(AutomaticCacheInterface, ColorInteger),
@@ -81,14 +83,14 @@ compare(This, BufferedImage1, BufferedImage2, FrameOne, FrameTwo, Tolerance, Nam
         end,
         ImageComparisonInfo = 'ImageComparisonResult':new(Name, BufferedImage1, BufferedImage2, FrameOne, FrameTwo, Tolerance),
         lists:foreach(fun(IndexY) ->
-            lists:foreach(fun(IndexX) ->
-                (get({This, '$class'})):process(This, ImageComparisonInfo, (fun(Target_N67536) -> (get({Target_N67536, '$class'})):createXY(Target_N67536, IndexX, IndexY) end)('PointFactory':getInstance())),
-                case ((fun(Target_N67589) -> (get({Target_N67589, '$class'})):size(Target_N67589) end)((get({ImageComparisonInfo, '$class'})):getNonMatchingPixelVector(ImageComparisonInfo)) > (get({get({This, imageComparatorConstraintsInterface}), '$class'})):getMaxNonMatchingPixelDeltas(get({This, imageComparatorConstraintsInterface}))) of
+            try lists:foreach(fun(IndexX) ->
+                (get({This, '$class'})):process(This, ImageComparisonInfo, (fun(Target_N67537) -> (get({Target_N67537, '$class'})):createXY(Target_N67537, IndexX, IndexY) end)('PointFactory':getInstance())),
+                case ((fun(Target_N67590) -> (get({Target_N67590, '$class'})):size(Target_N67590) end)((get({ImageComparisonInfo, '$class'})):getNonMatchingPixelVector(ImageComparisonInfo)) > (get({get({This, imageComparatorConstraintsInterface}), '$class'})):getMaxNonMatchingPixelDeltas(get({This, imageComparatorConstraintsInterface}))) of
                     true ->
                     throw('$break');
                     false -> ok
                 end
-            end, lists:seq(0, get({ImageComparisonInfo, imageWidth}) - 1))
+            end, lists:seq(0, get({ImageComparisonInfo, imageWidth}) - 1)) catch throw:'$break' -> ok end
         end, lists:seq(0, get({ImageComparisonInfo, imageHeight}) - 1)),
         ImageComparisonInfo.
 

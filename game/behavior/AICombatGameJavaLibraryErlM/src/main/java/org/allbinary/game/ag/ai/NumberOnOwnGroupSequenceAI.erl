@@ -20,17 +20,20 @@
 % import org.allbinary.layer.AllBinaryLayerManager
 
 -module('NumberOnOwnGroupSequenceAI').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['SequenceAI']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('SequenceAI', Function, Arguments).
 
 init_fields(This) ->
-    put({This, numberOnSameTeam}, undefined),
+    allbinary_java:init_field(This, numberOnSameTeam, undefined),
     ok.
 
 
 new(NumberOnSameTeam, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput) when (is_tuple(NumberOnSameTeam) orelse NumberOnSameTeam =:= undefined), (is_tuple(ArtificialIntelligenceInterface) orelse ArtificialIntelligenceInterface =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, NumberOnSameTeam, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput),

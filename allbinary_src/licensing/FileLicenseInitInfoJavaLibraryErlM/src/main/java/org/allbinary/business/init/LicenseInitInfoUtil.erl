@@ -28,8 +28,8 @@
 % import org.allbinary.string.CommonLabels
 
 -module('LicenseInitInfoUtil').
+-allbinary_package('org.allbinary.business.init').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'LicenseInitInfoUtil':new()),
@@ -45,6 +45,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -55,7 +56,7 @@ new() ->
 
 
 getInstance() ->
-        get({'LicenseInitInfoUtil', instance}).
+        get(allbinary_java:static_key('LicenseInitInfoUtil', instance)).
 
 setFilePath(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
         put({This, filePath}, FilePath).
@@ -64,7 +65,7 @@ setFilePath(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefine
 write(This, InitData) ->
         case (get({This, filePath}) =:= get({get({This, stringUtil}), 'EMPTY_STRING'})) of
             true ->
-            put({This, filePath}, ((get({get({'LicenseInitInfoUtil', 'URLGLOBALS'}), '$class'})):getMainPath(get({'LicenseInitInfoUtil', 'URLGLOBALS'})) + get({(get({get({'LicenseInitInfoUtil', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'LicenseInitInfoUtil', 'PATH_GLOBALS'})), 'INIT_PATH'})));
+            put({This, filePath}, ('URLGLOBALS':getMainPath() + get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'})));
             false -> ok
         end,
         try
@@ -80,7 +81,7 @@ write(This, InitData) ->
                 (get({DataOutputStream, '$class'})):writeUTF(DataOutputStream, 'DatabaseEncoder':encode(get({local, licenseServerCrypted})))
             end, lists:seq(0, NumberOfLicenseServers - 1))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["Command Failed: ", get({This, 'INITFILENAME'})]), This, "write", E),
+            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat(["Command Failed: ", get({This, 'INITFILENAME'})]), This, "write", E),
             (fun(Target_N67259) -> (get({Target_N67259, '$class'})):delete(Target_N67259, get({This, filePath}), get({This, 'INITFILENAME'})) end)('FileStreamFactory':getInstance()),
             erlang:error(E)
         end.
@@ -95,11 +96,11 @@ readAgain(This, InitializeCounter) when is_integer(InitializeCounter) ->
         METHOD_NAME = "readAgain",
         case (get({This, filePath}) =:= get({get({This, stringUtil}), 'EMPTY_STRING'})) of
             true ->
-            put({This, filePath}, ((get({get({'LicenseInitInfoUtil', 'URLGLOBALS'}), '$class'})):getMainPath(get({'LicenseInitInfoUtil', 'URLGLOBALS'})) + get({(get({get({'LicenseInitInfoUtil', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'LicenseInitInfoUtil', 'PATH_GLOBALS'})), 'INIT_PATH'})));
+            put({This, filePath}, ('URLGLOBALS':getMainPath() + get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'})));
             false -> ok
         end,
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["LicenseInitInfo File: ", get({This, 'INITFILENAME'})]), This, METHOD_NAME),
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["LicenseInitInfo File: ", get({This, 'INITFILENAME'})]), This, METHOD_NAME),
             FileStreamFactory = 'FileStreamFactory':getInstance(),
             IFile = (get({FileStreamFactory, '$class'})):getFileInputStreamInstance(FileStreamFactory, get({This, filePath}), get({This, 'INITFILENAME'})),
             case (IFile =/= undefined) of
@@ -116,19 +117,19 @@ readAgain(This, InitializeCounter) when is_integer(InitializeCounter) ->
                     put({local, decodedByteArray}, 'DatabaseEncoder':decode((get({IData, '$class'})):readUTF(IData))),
                     put({local, licenseServerDecoded}, allbinary_java:to_string(get({local, decodedByteArray}))),
                     (get({InitInfo, '$class'})):setServer(InitInfo, (fun(Target_N68465) -> (get({Target_N68465, '$class'})):decrypt(Target_N68465, get({local, licenseServerDecoded})) end)('WeakCrypt':new(3)), Index),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([NEXT_FILE, (get({InitInfo, '$class'})):getServer(InitInfo, Index)]), This, METHOD_NAME)
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([NEXT_FILE, (get({InitInfo, '$class'})):getServer(InitInfo, Index)]), This, METHOD_NAME)
                 end, lists:seq(0, NumberOfLicenseServers - 1)),
                 throw({'$return', InitInfo});
                 false ->
-                erlang:error({'Exception', lists:concat(["Could Not Load License InitInfo: ", get({This, 'INITFILENAME'})])})
+                erlang:error({'Exception', allbinary_java:string_concat(["Could Not Load License InitInfo: ", get({This, 'INITFILENAME'})])})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             try
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["Command Failed: ", get({This, 'INITFILENAME'})]), This, METHOD_NAME, E)
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat(["Command Failed: ", get({This, 'INITFILENAME'})]), This, METHOD_NAME, E)
             catch _:E2 when E2 =/= '$break', E2 =/= '$continue', (not is_tuple(E2) orelse element(1, E2) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["LicenseInitInfo Read Retry: ", get({This, 'INITFILENAME'})]), This, "readAgain()", E2)
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat(["LicenseInitInfo Read Retry: ", get({This, 'INITFILENAME'})]), This, "readAgain()", E2)
             end,
-            erlang:error({'Exception', lists:concat(["LicenseInitInfo Read Error: ", get({This, 'INITFILENAME'})])})
+            erlang:error({'Exception', allbinary_java:string_concat(["LicenseInitInfo Read Error: ", get({This, 'INITFILENAME'})])})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

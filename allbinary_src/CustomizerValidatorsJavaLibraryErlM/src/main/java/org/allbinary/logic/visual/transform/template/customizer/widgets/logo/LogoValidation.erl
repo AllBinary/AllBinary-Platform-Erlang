@@ -28,24 +28,30 @@
 % import org.apache.commons.fileupload.FileItem
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('LogoValidation').
+-allbinary_package('org.allbinary.logic.visual.transform.template.customizer.widgets.logo').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_super(['Validation']).
+-allbinary_implements(['DomNodeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Validation', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, logoFileItem}, undefined),
-    put({This, logoAbPath}, undefined),
-    put({This, logoFile}, undefined),
-    put({This, isFile}, false),
+    allbinary_java:init_field(This, logoFileItem, undefined),
+    allbinary_java:init_field(This, logoAbPath, undefined),
+    allbinary_java:init_field(This, logoFile, undefined),
+    allbinary_java:init_field(This, isFile, false),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -59,6 +65,7 @@ new() ->
         put({This, logoFile}, undefined).
 
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
@@ -68,8 +75,8 @@ new(Node) ->
     'Validation':'$init'(This),
     init_fields(This),
         put({This, isFile}, false),
-        put({This, logoAbPath}, 'AbPath':new((fun(Target_N66451) -> (get({Target_N66451, '$class'})):getNodeValue(Target_N66451) end)('DomSearchHelper':getNode(get({'LogoData':getInstance(), 'IMAGEPATH'}), (get({Node, '$class'})):getChildNodes(Node))), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-        put({This, logoFile}, (fun(Target_N66564) -> (get({Target_N66564, '$class'})):getNodeValue(Target_N66564) end)('DomSearchHelper':getNode(get({'LogoData':getInstance(), 'IMAGEFILENAME'}), (get({Node, '$class'})):getChildNodes(Node))))
+        put({This, logoAbPath}, 'AbPath':new((fun(Target_N66541) -> (get({Target_N66541, '$class'})):getNodeValue(Target_N66541) end)('DomSearchHelper':getNode(get({'LogoData':getInstance(), 'IMAGEPATH'}), (get({Node, '$class'})):getChildNodes(Node))), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
+        put({This, logoFile}, (fun(Target_N66654) -> (get({Target_N66654, '$class'})):getNodeValue(Target_N66654) end)('DomSearchHelper':getNode(get({'LogoData':getInstance(), 'IMAGEFILENAME'}), (get({Node, '$class'})):getChildNodes(Node))))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
@@ -80,10 +87,10 @@ getFormData(This, HashMap) ->
         put({This, logoAbPath}, 'AbPath':new((get({HashMap, '$class'})):get(HashMap, get({'LogoData':getInstance(), 'IMAGEPATH'})), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
         case (get({This, logoFileItem}) =/= undefined) of
             true ->
-            put({This, logoFile}, (fun(Target_N67023) -> (get({Target_N67023, '$class'})):generateFileName(Target_N67023, (get({get({This, logoFileItem}), '$class'})):getName(get({This, logoFileItem}))) end)('HttpRequestUtil':getInstance()));
+            put({This, logoFile}, (fun(Target_N67113) -> (get({Target_N67113, '$class'})):generateFileName(Target_N67113, (get({get({This, logoFileItem}), '$class'})):getName(get({This, logoFileItem}))) end)('HttpRequestUtil':getInstance()));
             false -> ok
         end,
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N67167) -> (get({Target_N67167, '$class'})):contains(Target_N67167, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, "HashMap: "),
@@ -99,26 +106,26 @@ isValid(This) ->
         try
             Valid = true,
             FileData = 'FileData':getInstance(),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+            case (fun(Target_N67594) -> (get({Target_N67594, '$class'})):contains(Target_N67594, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "LogoValidation", This, get({get({This, commonStrings}), 'IS_VALID'}));
                 false -> ok
             end,
-            case (not (fun(Target_N67846) -> (get({Target_N67846, '$class'})):isValidRequired(Target_N67846, (get({get({This, logoAbPath}), '$class'})):toString(get({This, logoAbPath})), 0, 512) end)('StringValidationUtil':getInstance())) of
+            case (not (fun(Target_N67712) -> (get({Target_N67712, '$class'})):isValidRequired(Target_N67712, (get({get({This, logoAbPath}), '$class'})):toString(get({This, logoAbPath})), 0, 512) end)('StringValidationUtil':getInstance())) of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+                case (fun(Target_N67775) -> (get({Target_N67775, '$class'})):contains(Target_N67775, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["logoPath is invalid: ", (get({get({This, logoAbPath}), '$class'})):toString(get({This, logoAbPath}))]), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["logoPath is invalid: ", (get({get({This, logoAbPath}), '$class'})):toString(get({This, logoAbPath}))]), This, get({get({This, commonStrings}), 'IS_VALID'}));
                     false -> ok
                 end,
                 throw({'$return', false});
                 false -> ok
             end,
-            case (not (fun(Target_N68186) -> (get({Target_N68186, '$class'})):isValidRequired(Target_N68186, get({This, logoFile}), get({FileData, 'MINLEN'}), get({FileData, 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
+            case (not (fun(Target_N67940) -> (get({Target_N67940, '$class'})):isValidRequired(Target_N67940, get({This, logoFile}), get({FileData, 'MINLEN'}), get({FileData, 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+                case (fun(Target_N68019) -> (get({Target_N68019, '$class'})):contains(Target_N68019, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["logoFile is invalid: ", get({This, logoFile})]), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["logoFile is invalid: ", get({This, logoFile})]), This, get({get({This, commonStrings}), 'IS_VALID'}));
                     false -> ok
                 end,
                 throw({'$return', false});
@@ -133,9 +140,9 @@ isValid(This) ->
                 end,
                 case (((get({get({This, logoFileItem}), '$class'})):getSize(get({This, logoFileItem})) > get({FileData, 'MAXIMAGEFILESIZE'})) orelse ((get({get({This, logoFileItem}), '$class'})):getSize(get({This, logoFileItem})) < get({FileData, 'MINIMAGEFILESIZE'}))) of
                     true ->
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+                    case (fun(Target_N68334) -> (get({Target_N68334, '$class'})):contains(Target_N68334, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                         true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Image File Is Not The Right Size. ", get({FileData, 'MINIMAGEFILESIZE'})]), "< > "]), get({FileData, 'MAXIMAGEFILESIZE'})]), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Image File Is Not The Right Size. ", get({FileData, 'MINIMAGEFILESIZE'})]), "< > "]), get({FileData, 'MAXIMAGEFILESIZE'})]), This, get({get({This, commonStrings}), 'IS_VALID'}));
                         false -> ok
                     end,
                     throw({'$return', false});
@@ -143,35 +150,37 @@ isValid(This) ->
                 end;
                 false -> ok
             end,
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+            case (fun(Target_N68529) -> (get({Target_N68529, '$class'})):contains(Target_N68529, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Logo Validation: ", Valid]), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Logo Validation: ", Valid]), This, get({get({This, commonStrings}), 'IS_VALID'}));
                 false -> ok
             end,
-            Valid
+            throw({'$return', Valid})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N68680) -> (get({Target_N68680, '$class'})):contains(Target_N68680, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
                 false -> ok
             end,
-            false
+            throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 validationInfo(This) ->
         try
+        try
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, "Logo is not valid."),
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
+            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N68980) -> (get({Target_N68980, '$class'})):contains(Target_N68980, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
                 false -> ok
             end,
-            "Error Validating Form"
-        end.
+            throw({'$return', "Error Validating Form"})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toValidationInfoDoc(This) ->
         undefined.
@@ -181,7 +190,7 @@ toValidationInfoNode(This, Document) ->
 
 toHashMap(This) ->
         StringUtil = 'StringUtil':getInstance(),
-        HashMap = (fun(Target_N70112) -> (get({Target_N70112, '$class'})):createHashMap(Target_N70112) end)('StdUtil':getInstance()),
+        HashMap = (fun(Target_N69306) -> (get({Target_N69306, '$class'})):createHashMap(Target_N69306) end)('StdUtil':getInstance()),
         (get({HashMap, '$class'})):put(HashMap, get({'LogoData':getInstance(), 'IMAGE'}), get({StringUtil, 'EMPTY_STRING'})),
         case (get({This, logoFile}) =/= undefined) of
             true ->
@@ -200,7 +209,7 @@ toXmlNode(This, Document) ->
 
 % throws Exception
 processLogoFile(This) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N69885) -> (get({Target_N69885, '$class'})):contains(Target_N69885, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, "Processing logoFile: "),
@@ -209,5 +218,5 @@ processLogoFile(This) ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "processLogoFile()");
             false -> ok
         end,
-        (fun(Target_N71056) -> (get({Target_N71056, '$class'})):saveFiles(Target_N71056, get({This, logoFileItem})) end)('LogoImageFileUtil':new(get({This, logoAbPath}), get({This, logoFile}))).
+        (fun(Target_N70138) -> (get({Target_N70138, '$class'})):saveFiles(Target_N70138, get({This, logoFileItem})) end)('LogoImageFileUtil':new(get({This, logoAbPath}), get({This, logoFile}))).
 

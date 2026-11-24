@@ -2,8 +2,8 @@
 % package org.allbinary.animation
 
 -module('FixedPoint').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'FixedPoint':new()),
@@ -14,6 +14,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -24,12 +25,18 @@ new() ->
 
 
 getInstance() ->
-        get({'FixedPoint', instance}).
+        get(allbinary_java:static_key('FixedPoint', instance)).
 
 toFixed(This, Val) when is_number(Val) ->
         trunc(((Val * 65536.0)))
 % unreachable Java overload toFixed(FLOAT val) has the same guards as an earlier clause
 .
+
+toFixed__D(This, Val) when is_number(Val) ->
+        trunc(((Val * 65536.0))).
+
+toFixed__F(This, Val) when is_number(Val) ->
+        trunc(((Val * 65536.0))).
 
 
 mul(This, A, B) when is_integer(A), is_integer(B) ->

@@ -30,8 +30,11 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('RunnableCanvas').
+-allbinary_package('org.allbinary.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements RunnableInterface
+-allbinary_super(['MyCanvas']).
+-allbinary_implements(['RunnableInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MyCanvas', Function, Arguments).
@@ -41,9 +44,9 @@ init_fields(This) ->
     put({This, stdUtil}, 'StdUtil':getInstance()),
     put({This, systemWrapper}, 'ABSystemWrapper':getInstance()),
     put({This, tsUtil}, 'TsUtil':getInstance()),
-    put({This, thread}, get({'NullThread', 'NULL_THREAD'})),
-    put({This, currentThread}, get({'NullThread', 'NULL_THREAD'})),
-    put({This, running}, false),
+    put({This, thread}, get(allbinary_java:static_key('NullThread', 'NULL_THREAD'))),
+    put({This, currentThread}, get(allbinary_java:static_key('NullThread', 'NULL_THREAD'))),
+    allbinary_java:init_field(This, running, false),
     put({This, loopTimeHelper}, 'TimeDelayHelper':new(get({'NullWaitGameRunnable':getInstance(), 'WAIT'}))),
     put({This, runnableCanvasRefreshHelper}, 'Processor':getInstance()),
     put({This, commonLabels}, 'CommonLabels':getInstance()),
@@ -62,6 +65,7 @@ init_fields(This) ->
 
 
 new(CommandListener, ChildNameList, HasParam) when is_boolean(HasParam) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CommandListener, ChildNameList, HasParam),
@@ -103,13 +107,15 @@ setRunning(This, Running) when is_boolean(Running) ->
         put({This, running}, Running),
         case (not get({This, running})) of
             true ->
-            put({This, thread}, get({'NullThread', 'NULL_THREAD'})),
+            put({This, thread}, get(allbinary_java:static_key('NullThread', 'NULL_THREAD'))),
             begin % synchronized
                 (get({get({This, threadObjectUtil}), '$class'})):notifyObject(get({This, threadObjectUtil}), This)
             end;
             false -> ok
         end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67707) -> (get({Target_N67707, '$class'})):toString(Target_N67707) end)((fun(Target_N67714) -> (get({Target_N67714, '$class'})):appendboolean(Target_N67714, get({This, running})) end)((fun(Target_N67721) -> (get({Target_N67721, '$class'})):append(Target_N67721, get({This, 'IS_RUNNING'})) end)('StringMaker':new()))), This, get({This, 'SET_RUNNING'})).
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67707) -> (get({Target_N67707, '$class'})):toString(Target_N67707) end)((fun(Target_N67714) -> (get({Target_N67714, '$class'})):appendboolean(Target_N67714, get({This, running})) end)((fun(Target_N67721) -> (get({Target_N67721, '$class'})):append(Target_N67721, get({This, 'IS_RUNNING'})) end)('StringMaker':new()))), This, get({This, 'SET_RUNNING'}));
+setRunning(This, Argument1) ->
+    'MyCanvas':setRunning(This, Argument1).
 
 isRunning(This) ->
         try
@@ -141,7 +147,9 @@ getLoopTimeHelperP(This) ->
 setWait(This, Wait) when is_integer(Wait) ->
         put({get({This, loopTimeHelper}), delay}, Wait),
         put({This, pauseWait}, (Wait * 3)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68469) -> (get({Target_N68469, '$class'})):toString(Target_N68469) end)((fun(Target_N68476) -> (get({Target_N68476, '$class'})):appendint(Target_N68476, trunc(get({get({This, loopTimeHelper}), delay}))) end)((fun(Target_N68483) -> (get({Target_N68483, '$class'})):append(Target_N68483, "setWait - delay: ") end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68469) -> (get({Target_N68469, '$class'})):toString(Target_N68469) end)((fun(Target_N68476) -> (get({Target_N68476, '$class'})):appendint(Target_N68476, trunc(get({get({This, loopTimeHelper}), delay}))) end)((fun(Target_N68483) -> (get({Target_N68483, '$class'})):append(Target_N68483, "setWait - delay: ") end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+setWait(This, Argument1) ->
+    'MyCanvas':setWait(This, Argument1).
 
 getWait(This) ->
         get({get({This, loopTimeHelper}), delay}).
@@ -178,7 +186,9 @@ waitOnNotify(This, Wait) when is_integer(Wait) ->
                 (get({get({This, threadObjectUtil}), '$class'})):waitObject(get({This, threadObjectUtil}), This)
             end;
             false -> ok
-        end.
+        end;
+waitOnNotify(This, Argument1) ->
+    'MyCanvas':waitOnNotify(This, Argument1).
 
 % throws Exception
 processSleep(This) ->
@@ -189,7 +199,9 @@ isPausable(This) ->
 
 % throws Exception
 processGameSleep(This, Sleep) when is_integer(Sleep) ->
-        timer:sleep(Sleep).
+        timer:sleep(Sleep);
+processGameSleep(This, Argument1) ->
+    'MyCanvas':processGameSleep(This, Argument1).
 
 % throws Exception
 processLoopSleep(This) ->

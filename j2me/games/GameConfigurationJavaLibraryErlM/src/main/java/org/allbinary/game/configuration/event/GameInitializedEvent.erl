@@ -17,18 +17,21 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('GameInitializedEvent').
+-allbinary_package('org.allbinary.game.configuration.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryEventObject']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
     put({This, resourceLoadingLevel}, get({'ResourceLoadingLevelFactory':getInstance(), 'LEVEL'})),
-    put({This, level}, 0),
+    allbinary_java:init_field(This, level, 0),
     ok.
 
 
 new(AnyType) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType),
@@ -40,7 +43,9 @@ new(AnyType) ->
 
 setLevel(This, Level) when is_integer(Level) ->
         put({This, level}, Level),
-        put({This, resourceLoadingLevel}, get({'ResourceLoadingLevelFactory':getInstance(), 'LEVEL'})).
+        put({This, resourceLoadingLevel}, get({'ResourceLoadingLevelFactory':getInstance(), 'LEVEL'}));
+setLevel(This, Argument1) ->
+    'AllBinaryEventObject':setLevel(This, Argument1).
 
 getLevel(This) ->
         get({This, level}).

@@ -29,7 +29,9 @@
 % import org.allbinary.util.HashtableUtil
 
 -module('KeyValuePersistance').
+-allbinary_package('org.allbinary.game.configuration.persistance').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicPersitance']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicPersitance', Function, Arguments).
@@ -40,6 +42,7 @@ init_fields(This) ->
 
 
 new(RecordId) when (is_list(RecordId) orelse RecordId =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RecordId),
@@ -55,10 +58,10 @@ loadAll(This, AbeClientInformation) ->
 
 % throws Exception
 loadAllSize(This, AbeClientInformation, Size) when is_integer(Size) ->
-        put({local, recordStore}, get({'NullRecordStore', 'NULL_RECORD_STORE'})),
+        put({local, recordStore}, get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
         try
             put({local, recordStore}, 'RecordStore':openRecordStore((get({This, '$class'})):getRecordId(This, AbeClientInformation), true)),
-            RecordEnum = (get({get({local, recordStore}), '$class'})):enumerateRecords(get({local, recordStore}), get({'NullRecordFilter', 'NULL_RECORD_FILTER'}), get({'NullRecordComparator', 'NULL_RECORD_COMPARATOR'}), true),
+            RecordEnum = (get({get({local, recordStore}), '$class'})):enumerateRecords(get({local, recordStore}), get(allbinary_java:static_key('NullRecordFilter', 'NULL_RECORD_FILTER')), get(allbinary_java:static_key('NullRecordComparator', 'NULL_RECORD_COMPARATOR')), true),
             put({local, hashtable}, undefined),
             put({local, name}, undefined),
             put({local, value}, undefined),
@@ -98,11 +101,13 @@ loadAllSize(This, AbeClientInformation, Size) when is_integer(Size) ->
                 (get({get({local, recordStore}), '$class'})):closeRecordStore(get({local, recordStore}));
                 false -> ok
             end
-        end.
+        end;
+loadAllSize(This, Argument1, Argument2) ->
+    'BasicPersitance':loadAllSize(This, Argument1, Argument2).
 
 % throws Exception
 save(This, AbeClientInformation, Hashtable) ->
-        put({local, recordStore}, get({'NullRecordStore', 'NULL_RECORD_STORE'})),
+        put({local, recordStore}, get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
         try
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67842) -> (get({Target_N67842, '$class'})):toString(Target_N67842) end)((fun(Target_N67849) -> (get({Target_N67849, '$class'})):append(Target_N67849, (fun(Target_N67900) -> (get({Target_N67900, '$class'})):toString(Target_N67900, Hashtable) end)('StringUtil':getInstance())) end)((fun(Target_N67856) -> (get({Target_N67856, '$class'})):append(Target_N67856, get({get({This, persistanceStrings}), 'SAVING'})) end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'SAVE'})),
             put({local, recordStore}, 'RecordStore':openRecordStore((get({This, '$class'})):getRecordId(This, AbeClientInformation), true)),
@@ -136,5 +141,7 @@ save(This, AbeClientInformation, Hashtable) ->
 
 get(This, Index) when is_integer(Index) ->
         Hashtable = array:get(Index, get({get({This, valueList}), objectArray})),
-        Hashtable.
+        Hashtable;
+get(This, Argument1) ->
+    'BasicPersitance':get(This, Argument1).
 

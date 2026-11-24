@@ -19,8 +19,10 @@
 % import org.allbinary.string.CommonStrings
 
 -module('CryptServiceFactory').
+-allbinary_package('org.allbinary.bundle.logic.system.loader').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ServiceFactory
+-allbinary_implements(['ServiceFactory']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
@@ -30,6 +32,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

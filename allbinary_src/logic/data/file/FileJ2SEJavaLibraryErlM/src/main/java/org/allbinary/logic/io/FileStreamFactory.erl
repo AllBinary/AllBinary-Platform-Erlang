@@ -17,8 +17,8 @@
 % import org.allbinary.logic.io.path.AbPath
 
 -module('FileStreamFactory').
+-allbinary_package('org.allbinary.logic.io').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -29,14 +29,15 @@ init_fields(This) ->
 
 
 getInstance() ->
-        case (get({'FileStreamFactory', 'SINGLETON'}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('FileStreamFactory', 'SINGLETON')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'FileStreamFactory', 'SINGLETON'}, 'FileStreamFactory':new());
+            put(allbinary_java:static_key('FileStreamFactory', 'SINGLETON'), 'FileStreamFactory':new());
             false -> ok
         end,
-        get({'FileStreamFactory', 'SINGLETON'}).
+        get(allbinary_java:static_key('FileStreamFactory', 'SINGLETON')).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -50,7 +51,7 @@ new() ->
 getFileInputStreamInstance(This, Path, FileName) when (is_list(Path) orelse Path =:= undefined), (is_list(FileName) orelse FileName =:= undefined) ->
         FILEABPATH = 'AbPath':new(Path, FileName),
         File = 'AbFile':createAbFileFromAbPath(FILEABPATH),
-        'AbFileInputStream':new(File).
+        'AbFileInputStream':createFromAbFile(File).
 
 % throws Exception
 getFileOutputStreamInstance(This, Path, FileName) when (is_list(Path) orelse Path =:= undefined), (is_list(FileName) orelse FileName =:= undefined) ->

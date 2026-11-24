@@ -18,8 +18,9 @@
 % import org.allbinary.image.opengles.OpenGLESImage
 
 -module('TrueTypeFontUtil').
+-allbinary_package('org.allbinary.emulator.device').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['TrueTypeFontUtilBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TrueTypeFontUtilBase', Function, Arguments).
@@ -29,14 +30,15 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, fontImage}, get({'OpenGLESImage', 'NULL_OPENGL_IMAGE'})),
+    put({This, fontImage}, get(allbinary_java:static_key('OpenGLESImage', 'NULL_OPENGL_IMAGE'))),
     ok.
 
 
 getInstance() ->
-        get({'TrueTypeFontUtil', instance}).
+        get(allbinary_java:static_key('TrueTypeFontUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -47,20 +49,30 @@ new() ->
         init_fields(This).
 
 getAsTextureSize(This, TextureSize) when is_integer(TextureSize) ->
-        erlang:error({'RuntimeException'}).
+        erlang:error({'RuntimeException'});
+getAsTextureSize(This, Argument1) ->
+    'TrueTypeFontUtilBase':getAsTextureSize(This, Argument1).
 
 getCellSize(This, CellSize) when is_integer(CellSize) ->
-        erlang:error({'RuntimeException'}).
+        erlang:error({'RuntimeException'});
+getCellSize(This, Argument1) ->
+    'TrueTypeFontUtilBase':getCellSize(This, Argument1).
 
 getFontBitmap(This, Filename, FontSize, CellSize, BasicColor) when (is_list(Filename) orelse Filename =:= undefined), is_integer(FontSize), is_integer(CellSize) ->
-        erlang:error({'RuntimeException'}).
+        erlang:error({'RuntimeException'});
+getFontBitmap(This, Argument1, Argument2, Argument3, Argument4) ->
+    'TrueTypeFontUtilBase':getFontBitmap(This, Argument1, Argument2, Argument3, Argument4).
 
 saveFontAtlasAsFile(This) ->
         ok.
 
 getFontBitmapGL(This, Gl, Filename, CellSize, BasicColor) when (is_list(Filename) orelse Filename =:= undefined), is_integer(CellSize) ->
-        erlang:error({'RuntimeException'}).
+        erlang:error({'RuntimeException'});
+getFontBitmapGL(This, Argument1, Argument2, Argument3, Argument4) ->
+    'TrueTypeFontUtilBase':getFontBitmapGL(This, Argument1, Argument2, Argument3, Argument4).
 
 getFontWidths(This, Filename, FontSize) when (is_list(Filename) orelse Filename =:= undefined), is_integer(FontSize) ->
-        erlang:error({'RuntimeException'}).
+        erlang:error({'RuntimeException'});
+getFontWidths(This, Argument1, Argument2) ->
+    'TrueTypeFontUtilBase':getFontWidths(This, Argument1, Argument2).
 

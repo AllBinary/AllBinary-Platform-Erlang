@@ -14,15 +14,17 @@
 % package org.allbinary.logic.visual.dhtml.html.head.meta
 
 -module('HtmlMetaAttributeData').
+-allbinary_package('org.allbinary.logic.visual.dhtml.html.head.meta').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, id}, 0),
-    put({This, name}, undefined),
+    allbinary_java:init_field(This, id, 0),
+    allbinary_java:init_field(This, name, undefined),
     ok.
 
 
 new(Id, Value) when is_integer(Id), (is_list(Value) orelse Value =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Id, Value),

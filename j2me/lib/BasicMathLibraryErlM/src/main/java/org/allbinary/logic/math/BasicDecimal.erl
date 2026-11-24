@@ -14,16 +14,16 @@
 % package org.allbinary.logic.math
 
 -module('BasicDecimal').
+-allbinary_package('org.allbinary.logic.math').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'ZERO_BIGDECIMAL'}, 'BasicDecimal':new(0)),
     ok.
 
 init_fields(This) ->
-    put({This, units}, 0),
-    put({This, scaled}, 0),
+    allbinary_java:init_field(This, units, 0),
+    allbinary_java:init_field(This, scaled, 0),
     put({This, factor}, get({'ScaleFactorFactory':getInstance(), 'DEFAULT_SCALE_FACTOR'})),
     put({This, factorValue}, get({'ScaleFactorFactory':getInstance(), 'DEFAULT_SCALE_VALUE'})),
     ok.
@@ -33,6 +33,7 @@ createBigDecimal(BigDecimal) ->
         'BasicDecimal':new((get({BigDecimal, '$class'})):getUnscaled(BigDecimal)).
 
 new(Units) when is_integer(Units) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Units),

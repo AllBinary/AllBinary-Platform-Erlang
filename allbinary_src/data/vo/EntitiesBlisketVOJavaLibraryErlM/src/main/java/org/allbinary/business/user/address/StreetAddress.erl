@@ -26,24 +26,28 @@
 % import org.allbinary.string.CommonStrings
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('StreetAddress').
+-allbinary_package('org.allbinary.business.user.address').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, id}, undefined),
-    put({This, name}, undefined),
-    put({This, street}, undefined),
-    put({This, city}, undefined),
-    put({This, state}, undefined),
-    put({This, code}, undefined),
-    put({This, country}, undefined),
+    allbinary_java:init_field(This, id, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, street, undefined),
+    allbinary_java:init_field(This, city, undefined),
+    allbinary_java:init_field(This, state, undefined),
+    allbinary_java:init_field(This, code, undefined),
+    allbinary_java:init_field(This, country, undefined),
     put({This, isDefault}, false),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -54,6 +58,7 @@ new() ->
         ok.
 
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
@@ -61,17 +66,17 @@ new(Node) ->
 
 '$init'(This, Node) ->
     init_fields(This),
-        NameNode = 'DomSearchHelper':getNode(get({'StreetAddressData', 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)),
+        NameNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('StreetAddressData', 'NAME')), (get({Node, '$class'})):getChildNodes(Node)),
         put({This, name}, 'DomNodeHelper':getTextNodeValue(NameNode)),
-        StreetNode = 'DomSearchHelper':getNode(get({'StreetAddressData', 'STREET'}), (get({Node, '$class'})):getChildNodes(Node)),
+        StreetNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('StreetAddressData', 'STREET')), (get({Node, '$class'})):getChildNodes(Node)),
         put({This, street}, 'DomNodeHelper':getTextNodeValue(StreetNode)),
-        CityNode = 'DomSearchHelper':getNode(get({'StreetAddressData', 'CITY'}), (get({Node, '$class'})):getChildNodes(Node)),
+        CityNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('StreetAddressData', 'CITY')), (get({Node, '$class'})):getChildNodes(Node)),
         put({This, city}, 'DomNodeHelper':getTextNodeValue(CityNode)),
-        StateNode = 'DomSearchHelper':getNode(get({'StreetAddressData', 'STATE'}), (get({Node, '$class'})):getChildNodes(Node)),
+        StateNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('StreetAddressData', 'STATE')), (get({Node, '$class'})):getChildNodes(Node)),
         put({This, state}, 'DomNodeHelper':getTextNodeValue(StateNode)),
-        CodeNode = 'DomSearchHelper':getNode(get({'StreetAddressData', 'CODE'}), (get({Node, '$class'})):getChildNodes(Node)),
+        CodeNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('StreetAddressData', 'CODE')), (get({Node, '$class'})):getChildNodes(Node)),
         put({This, code}, 'DomNodeHelper':getTextNodeValue(CodeNode)),
-        CountryNode = 'DomSearchHelper':getNode(get({'StreetAddressData', 'COUNTRY'}), (get({Node, '$class'})):getChildNodes(Node)),
+        CountryNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('StreetAddressData', 'COUNTRY')), (get({Node, '$class'})):getChildNodes(Node)),
         put({This, country}, 'DomNodeHelper':getTextNodeValue(CountryNode)),
         (get({This, '$class'})):log(This)
 % unreachable Java constructor overload with the same guards as an earlier clause
@@ -84,6 +89,7 @@ new(Node) ->
 
 
 new(Name, Street, City, State, Code, Country) when (is_list(Name) orelse Name =:= undefined), (is_list(Street) orelse Street =:= undefined), (is_list(City) orelse City =:= undefined), (is_list(State) orelse State =:= undefined), (is_list(Code) orelse Code =:= undefined), (is_list(Country) orelse Country =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Street, City, State, Code, Country),
@@ -101,9 +107,9 @@ new(Name, Street, City, State, Code, Country) when (is_list(Name) orelse Name =:
 
 
 log(This) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+        case (fun(Target_N69129) -> (get({Target_N69129, '$class'})):contains(Target_N69129, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Created Address: \n", (get({This, '$class'})):toHashMap(This)]), This, "log");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Created Address: \n", (get({This, '$class'})):toHashMap(This)]), This, "log");
             false -> ok
         end.
 
@@ -155,7 +161,7 @@ isDefault(This) ->
 isEmpty(This) ->
         try
         EMPTY_STRING = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-        case (((((((((((((get({This, '$class'})):getName(This) =:= undefined) andalso ((fun(Target_N70294) -> (get({Target_N70294, '$class'})):compareTo(Target_N70294, EMPTY_STRING) end)((get({This, '$class'})):getName(This)) =:= 0)) andalso ((get({This, '$class'})):getStreet(This) =:= undefined)) andalso ((fun(Target_N70354) -> (get({Target_N70354, '$class'})):compareTo(Target_N70354, EMPTY_STRING) end)((get({This, '$class'})):getStreet(This)) =:= 0)) andalso ((get({This, '$class'})):getCity(This) =:= undefined)) andalso ((fun(Target_N70414) -> (get({Target_N70414, '$class'})):compareTo(Target_N70414, EMPTY_STRING) end)((get({This, '$class'})):getCity(This)) =:= 0)) andalso ((get({This, '$class'})):getState(This) =:= undefined)) andalso ((fun(Target_N70474) -> (get({Target_N70474, '$class'})):compareTo(Target_N70474, EMPTY_STRING) end)((get({This, '$class'})):getState(This)) =:= 0)) andalso ((get({This, '$class'})):getCode(This) =:= undefined)) andalso ((fun(Target_N70534) -> (get({Target_N70534, '$class'})):compareTo(Target_N70534, EMPTY_STRING) end)((get({This, '$class'})):getCode(This)) =:= 0)) andalso ((get({This, '$class'})):getCountry(This) =:= undefined)) andalso ((fun(Target_N70594) -> (get({Target_N70594, '$class'})):compareTo(Target_N70594, EMPTY_STRING) end)((get({This, '$class'})):getCountry(This)) =:= 0)) of
+        case (((((((((((((get({This, '$class'})):getName(This) =:= undefined) andalso ((fun(Target_N70272) -> (get({Target_N70272, '$class'})):compareTo(Target_N70272, EMPTY_STRING) end)((get({This, '$class'})):getName(This)) =:= 0)) andalso ((get({This, '$class'})):getStreet(This) =:= undefined)) andalso ((fun(Target_N70332) -> (get({Target_N70332, '$class'})):compareTo(Target_N70332, EMPTY_STRING) end)((get({This, '$class'})):getStreet(This)) =:= 0)) andalso ((get({This, '$class'})):getCity(This) =:= undefined)) andalso ((fun(Target_N70392) -> (get({Target_N70392, '$class'})):compareTo(Target_N70392, EMPTY_STRING) end)((get({This, '$class'})):getCity(This)) =:= 0)) andalso ((get({This, '$class'})):getState(This) =:= undefined)) andalso ((fun(Target_N70452) -> (get({Target_N70452, '$class'})):compareTo(Target_N70452, EMPTY_STRING) end)((get({This, '$class'})):getState(This)) =:= 0)) andalso ((get({This, '$class'})):getCode(This) =:= undefined)) andalso ((fun(Target_N70512) -> (get({Target_N70512, '$class'})):compareTo(Target_N70512, EMPTY_STRING) end)((get({This, '$class'})):getCode(This)) =:= 0)) andalso ((get({This, '$class'})):getCountry(This) =:= undefined)) andalso ((fun(Target_N70572) -> (get({Target_N70572, '$class'})):compareTo(Target_N70572, EMPTY_STRING) end)((get({This, '$class'})):getCountry(This)) =:= 0)) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -166,7 +172,7 @@ isEmpty(This) ->
 isValid(This) ->
         try
         EMPTY_STRING = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-        case (((((((((((((get({This, '$class'})):getName(This) =:= undefined) orelse ((fun(Target_N70836) -> (get({Target_N70836, '$class'})):compareTo(Target_N70836, EMPTY_STRING) end)((get({This, '$class'})):getName(This)) =:= 0)) orelse ((get({This, '$class'})):getStreet(This) =:= undefined)) orelse ((fun(Target_N70896) -> (get({Target_N70896, '$class'})):compareTo(Target_N70896, EMPTY_STRING) end)((get({This, '$class'})):getStreet(This)) =:= 0)) orelse ((get({This, '$class'})):getCity(This) =:= undefined)) orelse ((fun(Target_N70956) -> (get({Target_N70956, '$class'})):compareTo(Target_N70956, EMPTY_STRING) end)((get({This, '$class'})):getCity(This)) =:= 0)) orelse ((get({This, '$class'})):getState(This) =:= undefined)) orelse ((fun(Target_N71016) -> (get({Target_N71016, '$class'})):compareTo(Target_N71016, EMPTY_STRING) end)((get({This, '$class'})):getState(This)) =:= 0)) orelse ((get({This, '$class'})):getCode(This) =:= undefined)) orelse ((fun(Target_N71076) -> (get({Target_N71076, '$class'})):compareTo(Target_N71076, EMPTY_STRING) end)((get({This, '$class'})):getCode(This)) =:= 0)) orelse ((get({This, '$class'})):getCountry(This) =:= undefined)) orelse ((fun(Target_N71136) -> (get({Target_N71136, '$class'})):compareTo(Target_N71136, EMPTY_STRING) end)((get({This, '$class'})):getCountry(This)) =:= 0)) of
+        case (((((((((((((get({This, '$class'})):getName(This) =:= undefined) orelse ((fun(Target_N70814) -> (get({Target_N70814, '$class'})):compareTo(Target_N70814, EMPTY_STRING) end)((get({This, '$class'})):getName(This)) =:= 0)) orelse ((get({This, '$class'})):getStreet(This) =:= undefined)) orelse ((fun(Target_N70874) -> (get({Target_N70874, '$class'})):compareTo(Target_N70874, EMPTY_STRING) end)((get({This, '$class'})):getStreet(This)) =:= 0)) orelse ((get({This, '$class'})):getCity(This) =:= undefined)) orelse ((fun(Target_N70934) -> (get({Target_N70934, '$class'})):compareTo(Target_N70934, EMPTY_STRING) end)((get({This, '$class'})):getCity(This)) =:= 0)) orelse ((get({This, '$class'})):getState(This) =:= undefined)) orelse ((fun(Target_N70994) -> (get({Target_N70994, '$class'})):compareTo(Target_N70994, EMPTY_STRING) end)((get({This, '$class'})):getState(This)) =:= 0)) orelse ((get({This, '$class'})):getCode(This) =:= undefined)) orelse ((fun(Target_N71054) -> (get({Target_N71054, '$class'})):compareTo(Target_N71054, EMPTY_STRING) end)((get({This, '$class'})):getCode(This)) =:= 0)) orelse ((get({This, '$class'})):getCountry(This) =:= undefined)) orelse ((fun(Target_N71114) -> (get({Target_N71114, '$class'})):compareTo(Target_N71114, EMPTY_STRING) end)((get({This, '$class'})):getCountry(This)) =:= 0)) of
             true ->
             throw({'$return', false});
             false -> ok
@@ -178,37 +184,37 @@ validationInfo(This) ->
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, "Address Failed To Validate - All fields must contain data.<br></br>"),
         StringValidationUtil = 'StringValidationUtil':getInstance(),
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getName(This), get({'StreetAddressData', 'MIN'}), get({'StreetAddressData', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getName(This), get(allbinary_java:static_key('StreetAddressData', 'MIN')), get(allbinary_java:static_key('StreetAddressData', 'MAX')))) of
             true ->
             (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid name"),
             (get({StringBuffer, '$class'})):append(StringBuffer, "<br></br>");
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getStreet(This), get({'StreetAddressData', 'MIN'}), get({'StreetAddressData', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getStreet(This), get(allbinary_java:static_key('StreetAddressData', 'MIN')), get(allbinary_java:static_key('StreetAddressData', 'MAX')))) of
             true ->
             (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid street"),
             (get({StringBuffer, '$class'})):append(StringBuffer, "<br></br>");
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getCity(This), get({'StreetAddressData', 'MIN'}), get({'StreetAddressData', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getCity(This), get(allbinary_java:static_key('StreetAddressData', 'MIN')), get(allbinary_java:static_key('StreetAddressData', 'MAX')))) of
             true ->
             (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid city"),
             (get({StringBuffer, '$class'})):append(StringBuffer, "<br></br>");
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getState(This), get({'StreetAddressData', 'MIN'}), get({'StreetAddressData', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getState(This), get(allbinary_java:static_key('StreetAddressData', 'MIN')), get(allbinary_java:static_key('StreetAddressData', 'MAX')))) of
             true ->
             (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid state"),
             (get({StringBuffer, '$class'})):append(StringBuffer, "<br></br>");
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getCode(This), get({'StreetAddressData', 'MIN'}), get({'StreetAddressData', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getCode(This), get(allbinary_java:static_key('StreetAddressData', 'MIN')), get(allbinary_java:static_key('StreetAddressData', 'MAX')))) of
             true ->
             (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid zipcode"),
             (get({StringBuffer, '$class'})):append(StringBuffer, "<br></br>");
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getCountry(This), get({'StreetAddressData', 'MIN'}), get({'StreetAddressData', 'MAX'}))) of
+        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getCountry(This), get(allbinary_java:static_key('StreetAddressData', 'MIN')), get(allbinary_java:static_key('StreetAddressData', 'MAX')))) of
             true ->
             (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid country"),
             (get({StringBuffer, '$class'})):append(StringBuffer, "<br></br>");
@@ -221,28 +227,30 @@ toValidationInfoDoc(This) ->
 
 toValidationInfoNode(This, Document) ->
         try
-            Node = (get({Document, '$class'})):createElement(Document, get({'StreetAddressData', 'FORM'})),
+        try
+            Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('StreetAddressData', 'FORM'))),
             (get({Node, '$class'})):appendChild(Node, (get({This, '$class'})):toXmlNode(This, Document)),
-            Node
+            throw({'$return', Node})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
+            case (fun(Target_N72365) -> (get({Target_N72365, '$class'})):contains(Target_N72365, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "toValidationInfoNode", E);
                 false -> ok
             end,
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N72759) -> (get({Target_N72759, '$class'})):createHashMap(Target_N72759) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'StreetAddressData', 'ID'}), get({This, id})),
-        (get({HashMap, '$class'})):put(HashMap, get({'StreetAddressData', 'NAME'}), get({This, name})),
-        (get({HashMap, '$class'})):put(HashMap, get({'StreetAddressData', 'STREET'}), get({This, street})),
-        (get({HashMap, '$class'})):put(HashMap, get({'StreetAddressData', 'CITY'}), get({This, city})),
-        (get({HashMap, '$class'})):put(HashMap, get({'StreetAddressData', 'STATE'}), get({This, state})),
-        (get({HashMap, '$class'})):put(HashMap, get({'StreetAddressData', 'CODE'}), get({This, code})),
-        (get({HashMap, '$class'})):put(HashMap, get({'StreetAddressData', 'COUNTRY'}), get({This, country})),
+        HashMap = (fun(Target_N72625) -> (get({Target_N72625, '$class'})):createHashMap(Target_N72625) end)('StdUtil':getInstance()),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('StreetAddressData', 'ID')), get({This, id})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('StreetAddressData', 'NAME')), get({This, name})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('StreetAddressData', 'STREET')), get({This, street})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('StreetAddressData', 'CITY')), get({This, city})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('StreetAddressData', 'STATE')), get({This, state})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('StreetAddressData', 'CODE')), get({This, code})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('StreetAddressData', 'COUNTRY')), get({This, country})),
         HashMap.
 
 % throws Exception
@@ -252,7 +260,7 @@ toXmlNode(This, Document) ->
         KeySet = (get({HashMap, '$class'})):keySet(HashMap),
         KeyArray = (get({KeySet, '$class'})):toArray(KeySet),
         Size = array:size(KeyArray),
-        Node = (get({Document, '$class'})):createElement(Document, get({'StreetAddressData', 'ADDRESS'})),
+        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('StreetAddressData', 'ADDRESS'))),
         lists:foreach(fun(I) ->
             Name = array:get(I, KeyArray),
             Value = (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, Name)),

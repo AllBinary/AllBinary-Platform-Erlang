@@ -28,7 +28,9 @@
 % import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory
 
 -module('NonPlayerTopViewCharacterBehavior').
+-allbinary_package('org.allbinary.game.behavior.topview').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TopViewCharacterBehavior']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TopViewCharacterBehavior', Function, Arguments).
@@ -39,6 +41,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -54,7 +57,7 @@ terrainEvent(This, Layer, Direction, X, Y, GeographicMapInterfaceArray, Geograph
         MaxColumns = (fun(Target_N66212) -> (get({Target_N66212, '$class'})):getColumns(Target_N66212) end)((fun(Target_N66219) -> (get({Target_N66219, '$class'})):getAllBinaryTiledLayer(Target_N66219) end)(array:get(0, GeographicMapInterfaceArray))),
         case (((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) > 0) andalso ((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) < MaxColumns)) of
             true ->
-            put({local, nextTerrainGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
+            put({local, nextTerrainGeographicMapCellPosition}, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
             GeographicMapCellPositionFactory = (fun(Target_N66384) -> (get({Target_N66384, '$class'})):getGeographicMapCellPositionFactory(Target_N66384) end)(array:get(0, GeographicMapInterfaceArray)),
             case (Direction =:= get({'DirectionFactory':getInstance(), 'LEFT'})) of
                 true ->
@@ -75,8 +78,12 @@ terrainEvent(This, Layer, Direction, X, Y, GeographicMapInterfaceArray, Geograph
                 false -> ok
             end;
             false -> ok
-        end.
+        end;
+terrainEvent(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7) ->
+    'TopViewCharacterBehavior':terrainEvent(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7).
 
 terrainMove(This, Layer, GeographicMapInterfaceArray, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), is_integer(X), is_integer(Y) ->
-        (get({Layer, '$class'})):moveDXY(Layer, X, Y).
+        (get({Layer, '$class'})):moveDXY(Layer, X, Y);
+terrainMove(This, Argument1, Argument2, Argument3, Argument4) ->
+    'TopViewCharacterBehavior':terrainMove(This, Argument1, Argument2, Argument3, Argument4).
 

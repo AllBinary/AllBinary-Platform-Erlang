@@ -17,19 +17,22 @@
 % import org.allbinary.string.CommonSeps
 
 -module('CellPosition').
+-allbinary_package('org.allbinary.graphics').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['V']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('V', Function, Arguments).
 
 init_fields(This) ->
-    put({This, id}, 0),
-    put({This, column}, 0),
-    put({This, row}, 0),
+    allbinary_java:init_field(This, id, 0),
+    allbinary_java:init_field(This, column, 0),
+    allbinary_java:init_field(This, row, 0),
     ok.
 
 
 new(Column, Row, Columns, Rows) when is_integer(Column), is_integer(Row), is_integer(Columns), is_integer(Rows) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Column, Row, Columns, Rows),
@@ -62,7 +65,9 @@ toStringColRow(I_column, I_row) when is_integer(I_column), is_integer(I_row) ->
         (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'COMMA'})),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, I_row),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'PARENTHESIS_CLOSE'})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (get({StringBuffer, '$class'})):toString(StringBuffer);
+toStringColRow(Argument1, Argument2) ->
+    'V':toStringColRow(Argument1, Argument2).
 
 getId(This) ->
         get({This, id}).

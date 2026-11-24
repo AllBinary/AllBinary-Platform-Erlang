@@ -19,8 +19,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('AndroidSystemProperties').
+-allbinary_package('org.allbinary.logic.system.os.android').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'AndroidSystemProperties':new((fun(Target_N65762) -> (get({Target_N65762, '$class'})):getContext(Target_N65762) end)('ResourceUtil':getInstance()))),
@@ -32,9 +32,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'AndroidSystemProperties', 'SINGLETON'}).
+        get(allbinary_java:static_key('AndroidSystemProperties', 'SINGLETON')).
 
 new(Context) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Context),
@@ -90,38 +91,38 @@ getPhoneType(This) ->
         (-1).
 
 getBoard(This) ->
-        get({'Build', 'BOARD'}).
+        get(allbinary_java:static_key('Build', 'BOARD')).
 
 getBrand(This) ->
-        get({'Build', 'BRAND'}).
+        get(allbinary_java:static_key('Build', 'BRAND')).
 
 getDevice(This) ->
-        get({'Build', 'DEVICE'}).
+        get(allbinary_java:static_key('Build', 'DEVICE')).
 
 getFingerprint(This) ->
-        get({'Build', 'FINGERPRINT'}).
+        get(allbinary_java:static_key('Build', 'FINGERPRINT')).
 
 getHost(This) ->
-        get({'Build', 'HOST'}).
+        get(allbinary_java:static_key('Build', 'HOST')).
 
 getId(This) ->
-        get({'Build', 'ID'}).
+        get(allbinary_java:static_key('Build', 'ID')).
 
 getModel(This) ->
-        get({'Build', 'MODEL'}).
+        get(allbinary_java:static_key('Build', 'MODEL')).
 
 getProduct(This) ->
-        get({'Build', 'PRODUCT'}).
+        get(allbinary_java:static_key('Build', 'PRODUCT')).
 
 getTags(This) ->
-        get({'Build', 'TAGS'}).
+        get(allbinary_java:static_key('Build', 'TAGS')).
 
 getTime(This) ->
-        get({'Build', 'TIME'}).
+        get(allbinary_java:static_key('Build', 'TIME')).
 
 getType(This) ->
-        get({'Build', 'TYPE'}).
+        get(allbinary_java:static_key('Build', 'TYPE')).
 
 getUser(This) ->
-        get({'Build', 'USER'}).
+        get(allbinary_java:static_key('Build', 'USER')).
 

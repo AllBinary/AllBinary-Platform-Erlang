@@ -26,10 +26,18 @@
 % import org.allbinary.string.CommonStrings
 % import org.allbinary.util.BasicArrayList
 % import org.allbinary.util.BasicArrayListD
+% import java.awt.event.ActionEvent
+% import java.awt.event.ActionListener
+% import javax.swing.GroupLayout
+% import javax.swing.JButton
+% import javax.swing.JPanel
 
 -module('CreateIconImagesJPanel').
+-allbinary_package('org.allbinary.image.gui').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ImageProcessorInputCompositeInterface
+-allbinary_super(['JPanel']).
+-allbinary_implements(['ImageProcessorInputCompositeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('JPanel', Function, Arguments).
@@ -37,12 +45,13 @@
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, imageProcessorInput}, undefined),
-    put({This, aboveJButton}, undefined),
+    allbinary_java:init_field(This, imageProcessorInput, undefined),
+    allbinary_java:init_field(This, aboveJButton, undefined),
     ok.
 
 
 new(ImageProcessorInput) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ImageProcessorInput),
@@ -58,7 +67,7 @@ new(ImageProcessorInput) ->
         lists:foreach(fun(Index) ->
             array:set(Index, allbinary_java:to_string(Index), NumberStringArray)
         end, lists:seq(1, 100 - 1)),
-        Araster = (fun(Target_N66454) -> (get({Target_N66454, '$class'})):getAlphaRaster(Target_N66454) end)(array:get(0, (get({get({This, imageProcessorInput}), '$class'})):getBufferedImageArray(get({This, imageProcessorInput})))),
+        Araster = (fun(Target_N66548) -> (get({Target_N66548, '$class'})):getAlphaRaster(Target_N66548) end)(array:get(0, (get({get({This, imageProcessorInput}), '$class'})):getBufferedImageArray(get({This, imageProcessorInput})))),
         case (Araster =:= undefined) of
             true ->
             io:format("~ts~n", [allbinary_java:to_string("there is no Alpha channel!!!!!!!!!")]);
@@ -67,7 +76,7 @@ new(ImageProcessorInput) ->
         end.
 
 process(This) ->
-        (fun(Target_N66672) -> (get({Target_N66672, '$class'})):start(Target_N66672) end)('Thread':new() % Java anonymous class body: implement it as a module
+        (fun(Target_N66766) -> (get({Target_N66766, '$class'})):start(Target_N66766) end)('Thread':new() % Java anonymous class body: implement it as a module
 %             ok % run
 ).
 
@@ -85,8 +94,8 @@ initComponents(This) ->
 ),
         Layout = 'GroupLayout':new(This),
         (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N69078) -> (get({Target_N69078, '$class'})):addGroup(Target_N69078, (fun(Target_N69146) -> (get({Target_N69146, '$class'})):addGap(Target_N69146, 0, 335, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N69153) -> (get({Target_N69153, '$class'})):addComponent(Target_N69153, get({This, aboveJButton})) end)((get({Layout, '$class'})):createSequentialGroup(Layout)))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N69241) -> (get({Target_N69241, '$class'})):addGroup(Target_N69241, (fun(Target_N69309) -> (get({Target_N69309, '$class'})):addContainerGap(Target_N69309, 286, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N69316) -> (get({Target_N69316, '$class'})):addComponent(Target_N69316, get({This, aboveJButton})) end)((fun(Target_N69323) -> (get({Target_N69323, '$class'})):addContainerGap(Target_N69323) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))).
+        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N69076) -> (get({Target_N69076, '$class'})):addGroup(Target_N69076, (fun(Target_N69128) -> (get({Target_N69128, '$class'})):addGap(Target_N69128, 0, 335, 'Short':'MAX_VALUE'()) end)((fun(Target_N69135) -> (get({Target_N69135, '$class'})):addComponent(Target_N69135, get({This, aboveJButton})) end)((get({Layout, '$class'})):createSequentialGroup(Layout)))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N69223) -> (get({Target_N69223, '$class'})):addGroup(Target_N69223, (fun(Target_N69275) -> (get({Target_N69275, '$class'})):addContainerGap(Target_N69275, 286, 'Short':'MAX_VALUE'()) end)((fun(Target_N69282) -> (get({Target_N69282, '$class'})):addComponent(Target_N69282, get({This, aboveJButton})) end)((fun(Target_N69289) -> (get({Target_N69289, '$class'})):addContainerGap(Target_N69289) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))).
 
 aboveJButtonActionPerformed(This, Evt) ->
         (get({This, '$class'})):process(This).

@@ -17,15 +17,18 @@
 % import org.w3c.dom.Node
 
 -module('CategoriesView').
+-allbinary_package('org.allbinary.business.category').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, categoryInterface}, undefined),
+    allbinary_java:init_field(This, categoryInterface, undefined),
     ok.
 
 
 new(CategoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryInterface),

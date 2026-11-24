@@ -23,8 +23,9 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('GameInputMotionEventProcessorAPI5').
+-allbinary_package('org.allbinary.android.input.motion.api5').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BaseGameInputMotionEventProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseGameInputMotionEventProcessor', Function, Arguments).
@@ -36,20 +37,21 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
-    put({This, motionRecognizerArray}, undefined),
-    put({This, 'TOTAL_MINUS_ONE'}, 0),
+    allbinary_java:init_field(This, motionRecognizerArray, undefined),
+    allbinary_java:init_field(This, 'TOTAL_MINUS_ONE', 0),
     ok.
 
 
 getInstance() ->
-        case (get({'GameInputMotionEventProcessorAPI5', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('GameInputMotionEventProcessorAPI5', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'GameInputMotionEventProcessorAPI5', instance}, 'GameInputMotionEventProcessorAPI5':new());
+            put(allbinary_java:static_key('GameInputMotionEventProcessorAPI5', instance), 'GameInputMotionEventProcessorAPI5':new());
             false -> ok
         end,
-        get({'GameInputMotionEventProcessorAPI5', instance}).
+        get(allbinary_java:static_key('GameInputMotionEventProcessorAPI5', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -70,12 +72,14 @@ isValid(This, PointerId) when is_integer(PointerId) ->
         case (PointerId > get({This, 'TOTAL_MINUS_ONE'})) of
             true ->
             Message = "Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: ",
-            'ForcedLogUtil':log(lists:concat([Message, PointerId]), This),
+            'ForcedLogUtil':log(allbinary_java:string_concat([Message, PointerId]), This),
             throw({'$return', false});
             false ->
             throw({'$return', true})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+isValid(This, Argument1) ->
+    'BaseGameInputMotionEventProcessor':isValid(This, Argument1).
 
 process(This, MotionEvent) ->
         try
@@ -86,10 +90,10 @@ process(This, MotionEvent) ->
                 put({local, total}, (get({MotionEvent, '$class'})):getPointerCount(MotionEvent));
                 false ->
                 Message = "Log that Android has more pointers than I have expected so increase it motionEvent.getPointerCount(): ",
-                'ForcedLogUtil':log(lists:concat([Message, (get({MotionEvent, '$class'})):getPointerCount(MotionEvent)]), This)
+                'ForcedLogUtil':log(allbinary_java:string_concat([Message, (get({MotionEvent, '$class'})):getPointerCount(MotionEvent)]), This)
             end,
             TotalMinusOne = (get({local, total}) - 1),
-            case (Action =:= get({'MotionEvent', 'ACTION_DOWN'})) of
+            case (Action =:= get(allbinary_java:static_key('MotionEvent', 'ACTION_DOWN'))) of
                 true ->
                 lists:foreach(fun(PointerIndex) ->
                     put({local, pointerId}, (get({MotionEvent, '$class'})):getPointerId(MotionEvent, PointerIndex)),
@@ -103,7 +107,7 @@ process(This, MotionEvent) ->
                     end
                 end, lists:seq(TotalMinusOne, 0, -1));
                 false ->
-                case ((Action =:= get({'MotionEvent', 'ACTION_UP'})) orelse (Action =:= get({'MotionEvent', 'ACTION_CANCEL'}))) of
+                case ((Action =:= get(allbinary_java:static_key('MotionEvent', 'ACTION_UP'))) orelse (Action =:= get(allbinary_java:static_key('MotionEvent', 'ACTION_CANCEL')))) of
                 true ->
                 lists:foreach(fun(PointerIndex) ->
                     put({local, pointerId}, (get({MotionEvent, '$class'})):getPointerId(MotionEvent, PointerIndex)),
@@ -117,7 +121,7 @@ process(This, MotionEvent) ->
                     end
                 end, lists:seq(TotalMinusOne, 0, -1));
                 false ->
-                case (Action =:= get({'MotionEvent', 'ACTION_MOVE'})) of
+                case (Action =:= get(allbinary_java:static_key('MotionEvent', 'ACTION_MOVE'))) of
                 true ->
                 lists:foreach(fun(PointerIndex) ->
                     put({local, pointerId}, (get({MotionEvent, '$class'})):getPointerId(MotionEvent, PointerIndex)),

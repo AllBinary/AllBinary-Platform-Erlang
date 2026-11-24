@@ -24,7 +24,7 @@
 % import org.allbinary.game.layer.waypoint.WorkWaypoint
 % import org.allbinary.media.audio.BuildingSound
 % import org.allbinary.logic.java.bool.BooleanFactory
-% import org.allbinary.game.identification.Group
+% import org.allbinary.game.identification.JGroup
 % import org.allbinary.game.layer.AllBinaryGameLayerManager
 % import org.allbinary.game.layer.GeographicMapCellPositionAreaBase
 % import org.allbinary.game.layer.hud.event.GameNotificationEvent
@@ -41,23 +41,25 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface
 
 -module('UnitRTSFormInput').
+-allbinary_package('org.allbinary.game.input.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['RTSFormInput']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RTSFormInput', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'DECAL_ID'}, (fun(Target_N66531) -> (get({Target_N66531, '$class'})):getAt(Target_N66531, 23) end)('SmallIntegerSingletonFactory':getInstance())),
+    put({?MODULE, 'DECAL_ID'}, (fun(Target_N66532) -> (get({Target_N66532, '$class'})):getAt(Target_N66532, 23) end)('SmallIntegerSingletonFactory':getInstance())),
     ok.
 
 init_fields(This) ->
-    put({This, noMoneyGameNotificationEvent}, undefined),
-    put({This, newUnitGameNotificationEvent}, undefined),
+    allbinary_java:init_field(This, noMoneyGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, newUnitGameNotificationEvent, undefined),
     ok.
 
 
 new(GroupInterface) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GroupInterface),
@@ -70,7 +72,7 @@ new(GroupInterface) when (is_tuple(GroupInterface) orelse GroupInterface =:= und
         BasicColorFactory = 'BasicColorFactory':getInstance(),
         put({This, noMoneyGameNotificationEvent}, 'GameNotificationEvent':new(This, get({'RTSGameStrings':getInstance(), 'NO_MONEY'}), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), get({BasicColorFactory, 'WHITE'}), get({'BooleanFactory':getInstance(), 'FALSE'}))),
         put({This, newUnitGameNotificationEvent}, 'GameNotificationEvent':new(This, get({'RTSGameStrings':getInstance(), 'NEW_UNIT'}), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), get({BasicColorFactory, 'WHITE'}), get({'BooleanFactory':getInstance(), 'FALSE'}))),
-        (fun(Target_N67022) -> (get({Target_N67022, '$class'})):put(Target_N67022, get({'WorkWaypoint', 'ID'}), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 50)) end)((get({This, '$class'})):getHashtable(This)).
+        (fun(Target_N67023) -> (get({Target_N67023, '$class'})):put(Target_N67023, get(allbinary_java:static_key('WorkWaypoint', 'ID')), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 50)) end)((get({This, '$class'})):getHashtable(This)).
 
 % throws Exception
 setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager) ->
@@ -86,23 +88,25 @@ processGameSpecific(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerMana
         AssociatedRtsLayer2 = AssociatedRtsLayer,
         GeographicMapCellPositionArea = get({AssociatedRtsLayer2, geographicMapCellPositionAreaBase}),
         GeographicMapCellPosition = (get({GeographicMapCellPositionArea, '$class'})):getNextSurroundingGeographicMapCellPosition(GeographicMapCellPositionArea),
-        (fun(Target_N67621) -> (get({Target_N67621, '$class'})):put(Target_N67621, get({'Layer', 'ID'}), AssociatedRtsLayer) end)((get({This, '$class'})):getHashtable(This)),
-        (fun(Target_N67671) -> (get({Target_N67671, '$class'})):put(Target_N67671, get({'UnitRTSFormInput', 'DECAL_ID'}), (get({(RtsPlayerLayerInterface), '$class'})):getDecalBasicColor((RtsPlayerLayerInterface))) end)((get({This, '$class'})):getHashtable(This)),
+        (fun(Target_N67623) -> (get({Target_N67623, '$class'})):put(Target_N67623, get(allbinary_java:static_key('Layer', 'ID')), AssociatedRtsLayer) end)((get({This, '$class'})):getHashtable(This)),
+        (fun(Target_N67673) -> (get({Target_N67673, '$class'})):put(Target_N67673, get(allbinary_java:static_key('UnitRTSFormInput', 'DECAL_ID')), (get({(RtsPlayerLayerInterface), '$class'})):getDecalBasicColor((RtsPlayerLayerInterface))) end)((get({This, '$class'})):getHashtable(This)),
         case (array:get(ItemIndex, get({This, newUnconstructedRTSLayerInterfaceArray})) =:= 'CollidableDestroyableDamageableLayer':getNullInstance()) of
             true ->
             put({This, newUnconstructedRTSLayerInterfaceArray}, array:set(ItemIndex, (get({This, '$class'})):getInstance(This, LayerManager, Item, GeographicMapCellPosition), get({This, newUnconstructedRTSLayerInterfaceArray})));
             false ->
-            put({local, cellPoint}, (get({GeographicMapCellPosition, '$class'})):getPoint(GeographicMapCellPosition)),
-            put({local, rtsLayer}, array:get(ItemIndex, get({This, newUnconstructedRTSLayerInterfaceArray}))),
-            (get({get({local, rtsLayer}), '$class'})):setPosition(get({local, rtsLayer}), (get({get({local, cellPoint}), '$class'})):getX(get({local, cellPoint})), (get({get({local, cellPoint}), '$class'})):getY(get({local, cellPoint})), (get({get({local, rtsLayer}), '$class'})):getZP(get({local, rtsLayer}))),
-            GeographicMapCompositeInterface = get({get({local, rtsLayer}), allBinaryGameLayerManagerP}),
+            SelectedCellPoint = (get({GeographicMapCellPosition, '$class'})):getPoint(GeographicMapCellPosition),
+            PositionedLayer = array:get(ItemIndex, get({This, newUnconstructedRTSLayerInterfaceArray})),
+            (get({PositionedLayer, '$class'})):setPosition(PositionedLayer, (get({SelectedCellPoint, '$class'})):getX(SelectedCellPoint), (get({SelectedCellPoint, '$class'})):getY(SelectedCellPoint), (get({PositionedLayer, '$class'})):getZP(PositionedLayer)),
+            GeographicMapCompositeInterface = get({PositionedLayer, allBinaryGameLayerManagerP}),
             GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-            (get({get({get({local, rtsLayer}), geographicMapCellPositionAreaBase}), '$class'})):update(get({get({local, rtsLayer}), geographicMapCellPositionAreaBase}), GeographicMapInterface)
+            (get({get({PositionedLayer, geographicMapCellPositionAreaBase}), '$class'})):update(get({PositionedLayer, geographicMapCellPositionAreaBase}), GeographicMapInterface)
         end,
-        put({local, cellPoint}, (get({GeographicMapCellPosition, '$class'})):getMidPoint(GeographicMapCellPosition)),
-        put({local, rtsLayer}, array:get(ItemIndex, get({This, newUnconstructedRTSLayerInterfaceArray}))),
-        (get({get({local, rtsLayer}), '$class'})):setPosition(get({local, rtsLayer}), ((get({get({local, cellPoint}), '$class'})):getX(get({local, cellPoint})) - (get({get({local, rtsLayer}), '$class'})):getHalfWidth(get({local, rtsLayer}))), ((get({get({local, cellPoint}), '$class'})):getY(get({local, cellPoint})) - (get({get({local, rtsLayer}), '$class'})):getHalfHeight(get({local, rtsLayer}))), (get({get({local, rtsLayer}), '$class'})):getZP(get({local, rtsLayer}))),
-        (get({This, '$class'})):attemptBuild(This, AssociatedRtsLayer2, RtsPlayerLayerInterface, LayerManager, get({local, rtsLayer}), ItemIndex).
+        CellPoint = (get({GeographicMapCellPosition, '$class'})):getMidPoint(GeographicMapCellPosition),
+        RtsLayer = array:get(ItemIndex, get({This, newUnconstructedRTSLayerInterfaceArray})),
+        (get({RtsLayer, '$class'})):setPosition(RtsLayer, ((get({CellPoint, '$class'})):getX(CellPoint) - (get({RtsLayer, '$class'})):getHalfWidth(RtsLayer)), ((get({CellPoint, '$class'})):getY(CellPoint) - (get({RtsLayer, '$class'})):getHalfHeight(RtsLayer)), (get({RtsLayer, '$class'})):getZP(RtsLayer)),
+        (get({This, '$class'})):attemptBuild(This, AssociatedRtsLayer2, RtsPlayerLayerInterface, LayerManager, RtsLayer, ItemIndex);
+processGameSpecific(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'RTSFormInput':processGameSpecific(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 % throws Exception
 attemptBuild(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, LayerInterface, ItemIndex) when is_integer(ItemIndex) ->
@@ -122,22 +126,24 @@ attemptBuild(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, La
             put({This, newUnconstructedRTSLayerInterfaceArray}, array:set(ItemIndex, 'CollidableDestroyableDamageableLayer':getNullInstance(), get({This, newUnconstructedRTSLayerInterfaceArray}))),
             (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'BuildingSound':getInstance()),
             (get({Capital, '$class'})):removeMoney(Capital, Cost),
-            (fun(Target_N69390) -> (get({Target_N69390, '$class'})):set(Target_N69390, LayerInterface, AssociatedRtsLayer) end)('AssignWaypointsUtil':getInstance()),
-            (get({LayerManager, '$class'})):appendAt(LayerManager, LayerInterface, get({'PlayersSingletonFactory', total})),
+            (fun(Target_N69392) -> (get({Target_N69392, '$class'})):set(Target_N69392, LayerInterface, AssociatedRtsLayer) end)('AssignWaypointsUtil':getInstance()),
+            (get({LayerManager, '$class'})):appendAt(LayerManager, LayerInterface, get(allbinary_java:static_key('PlayersSingletonFactory', total))),
             AdvancedRTSPlayerLayerInterface = RtsPlayerLayerInterface,
             AdvancedPlayerOwnedRTSLayers = (get({AdvancedRTSPlayerLayerInterface, '$class'})):getAdvancedPlayerOwnedRTSLayers(AdvancedRTSPlayerLayerInterface),
             (get({AdvancedPlayerOwnedRTSLayers, '$class'})):addUnit(AdvancedPlayerOwnedRTSLayers, LayerInterface),
             case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                 true ->
-                (fun(Target_N69680) -> (get({Target_N69680, '$class'})):fireEvent(Target_N69680, get({This, newUnitGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                (fun(Target_N69682) -> (get({Target_N69682, '$class'})):fireEvent(Target_N69682, get({This, newUnitGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                 false -> ok
             end;
             false ->
             (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
             case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                 true ->
-                (fun(Target_N69189) -> (get({Target_N69189, '$class'})):fireEvent(Target_N69189, get({This, noMoneyGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                (fun(Target_N69191) -> (get({Target_N69191, '$class'})):fireEvent(Target_N69191, get({This, noMoneyGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                 false -> ok
             end
-        end.
+        end;
+attemptBuild(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'RTSFormInput':attemptBuild(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 

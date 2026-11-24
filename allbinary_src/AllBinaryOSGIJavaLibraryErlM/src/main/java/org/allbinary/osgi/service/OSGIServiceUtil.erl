@@ -21,8 +21,8 @@
 % import org.allbinary.osgi.OSGIServiceInterface
 
 -module('OSGIServiceUtil').
+-allbinary_package('org.allbinary.osgi.service').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'OSGIServiceUtil':new()),
@@ -34,9 +34,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'OSGIServiceUtil', instance}).
+        get(allbinary_java:static_key('OSGIServiceUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -52,7 +53,7 @@ getServicesObjectVector(This, BundleContext, ServiceReferences) when (is_tuple(S
         case (ServiceReferences =/= undefined) of
             true ->
             Size = array:size(ServiceReferences),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Service References: ", Size]), This, "getServicesObjectVector"),
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Service References: ", Size]), This, "getServicesObjectVector"),
             lists:foreach(fun(Index) ->
                 ServiceReference = array:get(Index, ServiceReferences),
                 case (ServiceReference =/= undefined) of

@@ -14,8 +14,8 @@
 % package org.allbinary.business.advertisement.area
 
 -module('AdvertisementAreaData').
+-allbinary_package('org.allbinary.business.advertisement.area').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AdvertisementAreaData':new()),
@@ -29,9 +29,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'AdvertisementAreaData', instance}).
+        get(allbinary_java:static_key('AdvertisementAreaData', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

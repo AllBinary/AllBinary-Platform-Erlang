@@ -21,16 +21,18 @@
 % import org.allbinary.logic.StdUtil
 
 -module('PaymentType').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.types').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, basicPaymentType}, undefined),
-    put({This, paymentTransactionInterfaceFactoryInterface}, undefined),
-    put({This, paymentProcessorInterfaceFactoryInterface}, undefined),
+    allbinary_java:init_field(This, basicPaymentType, undefined),
+    allbinary_java:init_field(This, paymentTransactionInterfaceFactoryInterface, undefined),
+    allbinary_java:init_field(This, paymentProcessorInterfaceFactoryInterface, undefined),
     ok.
 
 
 new(BasicPaymentType) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasicPaymentType),
@@ -44,6 +46,7 @@ new(BasicPaymentType) ->
         (fun(Target_N66050) -> (get({Target_N66050, '$class'})):add(Target_N66050, This) end)('PaymentTypeUtil':getInstance()).
 
 new(BasicPaymentType, PaymentTransactionInterfaceFactoryInterface, PaymentProcessorInterfaceFactoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasicPaymentType, PaymentTransactionInterfaceFactoryInterface, PaymentProcessorInterfaceFactoryInterface),
@@ -94,12 +97,12 @@ toHashMap(This) ->
         (get({HashMap, '$class'})):putAll(HashMap, (fun(Target_N66889) -> (get({Target_N66889, '$class'})):toHashMap(Target_N66889) end)((get({This, '$class'})):getBasicPaymentType(This))),
         case (get({This, paymentTransactionInterfaceFactoryInterface}) =/= undefined) of
             true ->
-            (get({HashMap, '$class'})):put(HashMap, (get({get({'PaymentGatewayData', 'PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE'}), '$class'})):toString(get({'PaymentGatewayData', 'PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE'})), atom_to_list(get({get({This, paymentTransactionInterfaceFactoryInterface}), '$class'})));
+            (get({HashMap, '$class'})):put(HashMap, (fun(Target_N66958) -> (get({Target_N66958, '$class'})):toString(Target_N66958) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE'))), atom_to_list(get({get({This, paymentTransactionInterfaceFactoryInterface}), '$class'})));
             false -> ok
         end,
         case (get({This, paymentProcessorInterfaceFactoryInterface}) =/= undefined) of
             true ->
-            (get({HashMap, '$class'})):put(HashMap, (get({get({'PaymentGatewayData', 'PAYMENTPROCESSORINTERFACEFACTORYINTERFACE'}), '$class'})):toString(get({'PaymentGatewayData', 'PAYMENTPROCESSORINTERFACEFACTORYINTERFACE'})), atom_to_list(get({get({This, paymentProcessorInterfaceFactoryInterface}), '$class'})));
+            (get({HashMap, '$class'})):put(HashMap, (fun(Target_N67062) -> (get({Target_N67062, '$class'})):toString(Target_N67062) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PAYMENTPROCESSORINTERFACEFACTORYINTERFACE'))), atom_to_list(get({get({This, paymentProcessorInterfaceFactoryInterface}), '$class'})));
             false -> ok
         end,
         HashMap.

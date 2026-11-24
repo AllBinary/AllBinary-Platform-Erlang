@@ -15,7 +15,9 @@
 % import org.allbinary.logic.control.contraints.MinMaxIntConstraintInterface
 
 -module('SizeConstraintInterface').
+-allbinary_package('org.allbinary.logic.control.contraints.size').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['MinMaxIntConstraintInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

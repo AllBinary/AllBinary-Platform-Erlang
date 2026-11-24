@@ -16,21 +16,22 @@
 % import org.allbinary.game.combat.destroy.DestroyableBaseBehavior
 
 -module('CombatBaseBehavior').
+-allbinary_package('org.allbinary.game.combat').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NULL_COMBAT_BEHAVIOR'}, 'CombatBaseBehavior':new('DamageableBaseBehavior':getInstance(), 'DestroyableBaseBehavior':getInstance())),
     ok.
 
 init_fields(This) ->
-    put({This, damageableBaseBehavior}, undefined),
-    put({This, destroyableBaseBehavior}, undefined),
-    put({This, readyForExplosion}, false),
+    allbinary_java:init_field(This, damageableBaseBehavior, undefined),
+    allbinary_java:init_field(This, destroyableBaseBehavior, undefined),
+    allbinary_java:init_field(This, readyForExplosion, false),
     ok.
 
 
 new(DamageableBaseBehavior, DestroyableBaseBehavior) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, DamageableBaseBehavior, DestroyableBaseBehavior),

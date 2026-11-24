@@ -14,8 +14,8 @@
 % package org.allbinary.logic.communication.log.config.type
 
 -module('LogConfigTypeFactory').
+-allbinary_package('org.allbinary.logic.communication.log.config.type').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'LogConfigTypeFactory':new()),
@@ -29,9 +29,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'LogConfigTypeFactory', instance}).
+        get(allbinary_java:static_key('LogConfigTypeFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,6 +40,6 @@ new() ->
 
 '$init'(This) ->
     init_fields(This),
-        (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):add(get({'LogConfigTypes', 'LOGGING'}), get({This, 'OS'})),
-        (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):add(get({'LogConfigTypes', 'LOGGING'}), get({This, 'FACTORYERROR'})).
+        (fun(Target_N65884) -> (get({Target_N65884, '$class'})):add(Target_N65884, get({This, 'OS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))),
+        (fun(Target_N65923) -> (get({Target_N65923, '$class'})):add(Target_N65923, get({This, 'FACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))).
 

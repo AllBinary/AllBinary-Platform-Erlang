@@ -13,31 +13,39 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.j2me.workarea.properties
 % import javax.swing
+% import java.awt.Font
+% import java.awt.GridLayout
+% import javax.swing.JButton
+% import javax.swing.JPanel
+% import javax.swing.JTextField
 
 -module('PropertiesJPanel').
+-allbinary_package('org.allbinary.graphics.j2me.workarea.properties').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['JPanel']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('JPanel', Function, Arguments).
 
 init_fields(This) ->
-    put({This, rotateJButton}, undefined),
-    put({This, copyVerticalJButton}, undefined),
-    put({This, leftJButton}, undefined),
-    put({This, rotateJPanel}, undefined),
-    put({This, angleJTextField}, undefined),
-    put({This, workAreaPropertiesJPanel}, undefined),
-    put({This, modifierJPanel}, undefined),
-    put({This, upJButton}, undefined),
-    put({This, jPanel8}, undefined),
-    put({This, downJButton}, undefined),
-    put({This, jPanel7}, undefined),
-    put({This, rightJButton}, undefined),
-    put({This, copyHorizontalJButton}, undefined),
+    allbinary_java:init_field(This, rotateJButton, undefined),
+    allbinary_java:init_field(This, copyVerticalJButton, undefined),
+    allbinary_java:init_field(This, leftJButton, undefined),
+    allbinary_java:init_field(This, rotateJPanel, undefined),
+    allbinary_java:init_field(This, angleJTextField, undefined),
+    allbinary_java:init_field(This, workAreaPropertiesJPanel, undefined),
+    allbinary_java:init_field(This, modifierJPanel, undefined),
+    allbinary_java:init_field(This, upJButton, undefined),
+    allbinary_java:init_field(This, jPanel8, undefined),
+    allbinary_java:init_field(This, downJButton, undefined),
+    allbinary_java:init_field(This, jPanel7, undefined),
+    allbinary_java:init_field(This, rightJButton, undefined),
+    allbinary_java:init_field(This, copyHorizontalJButton, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

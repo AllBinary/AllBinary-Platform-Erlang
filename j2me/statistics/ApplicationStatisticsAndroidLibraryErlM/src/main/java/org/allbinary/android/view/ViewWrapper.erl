@@ -15,17 +15,20 @@
 % import android.view.View
 
 -module('ViewWrapper').
+-allbinary_package('org.allbinary.android.view').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BaseViewWrapper']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseViewWrapper', Function, Arguments).
 
 init_fields(This) ->
-    put({This, view}, undefined),
+    allbinary_java:init_field(This, view, undefined),
     ok.
 
 
 new(View) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, View),

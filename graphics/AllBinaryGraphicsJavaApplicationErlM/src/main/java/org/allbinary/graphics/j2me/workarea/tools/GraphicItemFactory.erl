@@ -19,23 +19,24 @@
 % import org.w3c.dom.Node
 
 -module('GraphicItemFactory').
+-allbinary_package('org.allbinary.graphics.j2me.workarea.tools').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'GraphicItemFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, graphicItems}, undefined),
+    allbinary_java:init_field(This, graphicItems, undefined),
     put({This, 'DEFAULT'}, 'SelectionToolFactory':new()),
     ok.
 
 
 getInstance() ->
-        get({'GraphicItemFactory', instance}).
+        get(allbinary_java:static_key('GraphicItemFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -58,7 +59,7 @@ getInstance(This, ItemName) when (is_list(ItemName) orelse ItemName =:= undefine
 getInstance(This, GraphicItemNodeList) ->
         NumberOfItems = (get({GraphicItemNodeList, '$class'})):size(GraphicItemNodeList),
         GraphicItemHashMap = (fun(Target_N66262) -> (get({Target_N66262, '$class'})):createHashMap(Target_N66262) end)('StdUtil':getInstance()),
-        case (get({get({'GraphicItemFactory', 'LOGGING'}), '$class'})):contains(get({'GraphicItemFactory', 'LOGGING'}), get({get({'GraphicItemFactory', 'LOGGING'}), 'MENUEVENT'})) of
+        case 'LOGGING':contains(get(allbinary_java:static_key('LOGGING', 'MENUEVENT'))) of
             true ->
             ok;
             false -> ok

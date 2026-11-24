@@ -26,8 +26,11 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('MotionRectanglesWorker').
+-allbinary_package('org.allbinary.media.image.comparison.motion').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ImageComparisonResultsListener
+-allbinary_super(['BasicEventHandler']).
+-allbinary_implements(['ImageComparisonResultsListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicEventHandler', Function, Arguments).
@@ -36,13 +39,14 @@ init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, imageComparisonInfoVector}, 'BasicArrayListD':new()),
-    put({This, motionRectangleConstraintsInterface}, undefined),
-    put({This, index}, 0),
-    put({This, running}, false),
+    allbinary_java:init_field(This, motionRectangleConstraintsInterface, undefined),
+    allbinary_java:init_field(This, index, 0),
+    allbinary_java:init_field(This, running, false),
     ok.
 
 
 new(MotionRectangleConstraintsInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MotionRectangleConstraintsInterface),
@@ -64,7 +68,9 @@ isRunning(This) ->
         get({This, running}).
 
 setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running).
+        put({This, running}, Running);
+setRunning(This, Argument1) ->
+    'BasicEventHandler':setRunning(This, Argument1).
 
 run(This) ->
         try

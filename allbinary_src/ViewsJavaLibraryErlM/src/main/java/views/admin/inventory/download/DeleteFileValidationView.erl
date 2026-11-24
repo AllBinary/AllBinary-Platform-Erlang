@@ -31,18 +31,22 @@
 % import org.w3c.dom.Node
 
 -module('DeleteFileValidationView').
+-allbinary_package('views.admin.inventory.download').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ValidationComponentInterface
+-allbinary_super(['DownloadableInventoryItemView']).
+-allbinary_implements(['ValidationComponentInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('DownloadableInventoryItemView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, downloadItemId}, undefined),
+    allbinary_java:init_field(This, downloadItemId, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -62,7 +66,7 @@ getFormData(This) ->
             false -> ok
         end,
         put({This, id}, (get({HashMap, '$class'})):get(HashMap, get({get({This, basicItemData}), 'ID'}))),
-        put({This, downloadItemId}, (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'ID'}))).
+        put({This, downloadItemId}, (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('DownloadItemData', 'ID')))).
 
 isValid(This) ->
         try
@@ -86,9 +90,9 @@ isValid(This) ->
                 throw({'$return', false});
                 false -> ok
             end,
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            false
+            throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -99,6 +103,7 @@ toValidationInfoNode(This, Document) ->
         undefined.
 
 validationInfo(This) ->
+        try
         try
             StringBuffer = 'StringMaker':new(),
             case ((get({This, id}) =:= undefined) orelse (not (fun(Target_N67363) -> (get({Target_N67363, '$class'})):isNumber(Target_N67363, get({This, id})) end)('StringValidationUtil':getInstance()))) of
@@ -123,10 +128,11 @@ validationInfo(This) ->
                 (get({StringBuffer, '$class'})):append(StringBuffer, "To Many DownloadItems exist.<br />");
                 false -> ok
             end,
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
+            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            "Unkown Validation Error.<br />"
-        end.
+            throw({'$return', "Unkown Validation Error.<br />"})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 getTransformInfoInterface(This) ->

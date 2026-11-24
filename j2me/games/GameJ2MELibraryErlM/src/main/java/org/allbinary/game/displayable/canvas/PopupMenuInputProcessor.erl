@@ -29,7 +29,9 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('PopupMenuInputProcessor').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicMenuInputProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicMenuInputProcessor', Function, Arguments).
@@ -38,11 +40,12 @@ init_fields(This) ->
     put({This, rectangleCollisionUtil}, 'RectangleCollisionUtil':getInstance()),
     put({This, 'CLICK_DELAY'}, 120),
     put({This, clickTimeHelper}, 'TimeDelayHelper':new(get({This, 'CLICK_DELAY'}))),
-    put({This, rectangle}, undefined),
+    allbinary_java:init_field(This, rectangle, undefined),
     ok.
 
 
 new(GameKeyEventList, PlayerInputId, GameCanvas, Rectangle) when is_integer(PlayerInputId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameKeyEventList, PlayerInputId, GameCanvas, Rectangle),
@@ -59,7 +62,7 @@ init(This, Rectangle) ->
 % throws Exception
 processInput(This, Key) when is_integer(Key) ->
         try
-        case (Key =:= get({'Canvas', 'KEY_STAR'})) of
+        case (Key =:= get(allbinary_java:static_key('Canvas', 'KEY_STAR'))) of
             true ->
             GameCanvas = (get({This, '$class'})):getCanvas(This),
             (get({GameCanvas, '$class'})):toggleMenu(GameCanvas),
@@ -67,7 +70,9 @@ processInput(This, Key) when is_integer(Key) ->
             false -> ok
         end,
         0
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+processInput(This, Argument1) ->
+    'BasicMenuInputProcessor':processInput(This, Argument1).
 
 % throws Exception
 processInputList(This) ->
@@ -78,7 +83,7 @@ processInputList(This) ->
             Size = (get({List, '$class'})):size(List),
             put({local, key}, 0),
             put({local, gameKeyEvent}, undefined),
-            lists:foreach(fun(Index) ->
+            try lists:foreach(fun(Index) ->
                 put({local, gameKeyEvent}, array:get(Index, get({List, objectArray}))),
                 case (get({local, gameKeyEvent}) =/= undefined) of
                     true ->
@@ -90,7 +95,7 @@ processInputList(This) ->
                     end;
                     false -> ok
                 end
-            end, lists:seq(0, Size - 1)),
+            end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end,
             (get({This, '$class'})):clear(This),
             case ((Size > 0) orelse (MotionInputsIndex >= 0)) of
                 true ->
@@ -100,7 +105,7 @@ processInputList(This) ->
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({'GameInputStrings':getInstance(), 'PROCESS_INPUT'}), E),
-            (-1)
+            throw({'$return', (-1)})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

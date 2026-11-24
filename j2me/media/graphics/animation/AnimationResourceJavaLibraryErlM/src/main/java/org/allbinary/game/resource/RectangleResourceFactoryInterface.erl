@@ -15,6 +15,7 @@
 % import org.allbinary.graphics.Rectangle
 
 -module('RectangleResourceFactoryInterface').
+-allbinary_package('org.allbinary.game.resource').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

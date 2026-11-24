@@ -18,18 +18,21 @@
 % import org.allbinary.logic.math.BasicDecimal
 
 -module('CustomGravityConstantVelocityMovement').
+-allbinary_package('org.allbinary.physics.movement').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicConstantVelocityMovement']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicConstantVelocityMovement', Function, Arguments).
 
 init_fields(This) ->
-    put({This, customGravity}, 0),
+    allbinary_java:init_field(This, customGravity, 0),
     put({This, gravityUtil}, 'GravityUtil':getInstance()),
     ok.
 
 
 new(SpeedBasicDecimal, CustomGravity) when is_integer(CustomGravity) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, SpeedBasicDecimal, CustomGravity),

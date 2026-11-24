@@ -12,25 +12,28 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.media.image.analysis
-% import java.awt
+% import java.awt.Color
 % import org.allbinary.logic.string.StringMaker
 % import org.allbinary.string.CommonSeps
 
 -module('ColorRange').
+-allbinary_package('org.allbinary.media.image.analysis').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ColorRangeInterface
+-allbinary_implements(['ColorRangeInterface']).
 
 init_fields(This) ->
-    put({This, minRed}, 0),
-    put({This, maxRed}, 0),
-    put({This, minGreen}, 0),
-    put({This, maxGreen}, 0),
-    put({This, minBlue}, 0),
-    put({This, maxBlue}, 0),
+    allbinary_java:init_field(This, minRed, 0),
+    allbinary_java:init_field(This, maxRed, 0),
+    allbinary_java:init_field(This, minGreen, 0),
+    allbinary_java:init_field(This, maxGreen, 0),
+    allbinary_java:init_field(This, minBlue, 0),
+    allbinary_java:init_field(This, maxBlue, 0),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

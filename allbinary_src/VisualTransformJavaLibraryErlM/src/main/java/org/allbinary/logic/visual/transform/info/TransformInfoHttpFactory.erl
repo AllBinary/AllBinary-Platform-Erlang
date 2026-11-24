@@ -20,8 +20,11 @@
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.string.StringValidationUtil
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('TransformInfoHttpFactory').
+-allbinary_package('org.allbinary.logic.visual.transform.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -29,6 +32,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -44,20 +48,20 @@ getInstance(PropertiesHashMap, PageContext) ->
         LogUtil = 'LogUtil':getInstance(),
         try
             WeblisketSession = 'WeblisketSession':new(PropertiesHashMap, PageContext),
-            case (not (fun(Target_N66006) -> (get({Target_N66006, '$class'})):isEmpty(Target_N66006, (get({WeblisketSession, '$class'})):getStoreName(WeblisketSession)) end)('StringValidationUtil':getInstance())) of
+            case (not (fun(Target_N66096) -> (get({Target_N66096, '$class'})):isEmpty(Target_N66096, (get({WeblisketSession, '$class'})):getStoreName(WeblisketSession)) end)('StringValidationUtil':getInstance())) of
                 true ->
                 StoreFrontInterface = 'StoreFrontFactory':getInstance((get({WeblisketSession, '$class'})):getStoreName(WeblisketSession)),
                 case (StoreFrontInterface =/= undefined) of
                     true ->
                     throw({'$return', 'TransformInfoHttpStore':new(StoreFrontInterface, PropertiesHashMap, PageContext)});
                     false ->
-                    erlang:error({'Exception', lists:concat(["No StoreFront with: ", (get({WeblisketSession, '$class'})):getStoreName(WeblisketSession)])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["No StoreFront with: ", (get({WeblisketSession, '$class'})):getStoreName(WeblisketSession)])})
                 end;
                 false ->
                 throw({'$return', 'TransformInfoHttpContext':new(PropertiesHashMap, PageContext)})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORYERROR'})) of
+            case (fun(Target_N66412) -> (get({Target_N66412, '$class'})):contains(Target_N66412, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
                 (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), "TransformInfoFactory", get({CommonStrings, 'GET_INSTANCE'}), E);

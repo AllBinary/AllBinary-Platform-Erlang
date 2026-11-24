@@ -3,8 +3,9 @@
 % import java.security.Provider
 
 -module('BouncyCastleProvider').
+-allbinary_package('org.bouncycastle.jce.provider').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['Provider']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Provider', Function, Arguments).
@@ -19,14 +20,17 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'Provider':'$init'(This, get({'BouncyCastleProvider', 'PROVIDER_NAME'}), 1.41, get({'BouncyCastleProvider', info})).
+        'Provider':'$init'(This, get(allbinary_java:static_key('BouncyCastleProvider', 'PROVIDER_NAME')), 1.41, get(allbinary_java:static_key('BouncyCastleProvider', info))).
 
 setParameter(This, ParameterName, Parameter) when (is_list(ParameterName) orelse ParameterName =:= undefined) ->
-        ok.
+        ok;
+setParameter(This, Argument1, Argument2) ->
+    'Provider':setParameter(This, Argument1, Argument2).
 

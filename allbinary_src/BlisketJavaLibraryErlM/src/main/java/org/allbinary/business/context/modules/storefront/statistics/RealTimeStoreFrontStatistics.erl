@@ -23,18 +23,21 @@
 % import org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface
 
 -module('RealTimeStoreFrontStatistics').
+-allbinary_package('org.allbinary.business.context.modules.storefront.statistics').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements StoreFrontStatisticsInterface
+-allbinary_implements(['StoreFrontStatisticsInterface']).
 
 init_fields(This) ->
-    put({This, storeFrontAdvertisementsStatisticsInterface}, undefined),
-    put({This, storeFrontUsersStatisticsInterface}, undefined),
-    put({This, storeFrontInventoryStatisticsInterface}, undefined),
-    put({This, storeFrontOrderHistoryStatisticsInterface}, undefined),
+    allbinary_java:init_field(This, storeFrontAdvertisementsStatisticsInterface, undefined),
+    allbinary_java:init_field(This, storeFrontUsersStatisticsInterface, undefined),
+    allbinary_java:init_field(This, storeFrontInventoryStatisticsInterface, undefined),
+    allbinary_java:init_field(This, storeFrontOrderHistoryStatisticsInterface, undefined),
     ok.
 
 
 new(StoreFrontInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFrontInterface),

@@ -23,14 +23,16 @@
 % import org.allbinary.media.image.ImageToRotationImageArrayUtil
 
 -module('AllBinaryArrayImageRotationAnimationFactory').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BaseImageAnimationFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseImageAnimationFactory', Function, Arguments).
 
 init_fields(This) ->
-    put({This, imageArray}, get({'NullImage', 'NULL_IMAGE_ARRAY'})),
-    put({This, angleIncrement}, 0),
+    put({This, imageArray}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE_ARRAY'))),
+    allbinary_java:init_field(This, angleIncrement, 0),
     ok.
 
 
@@ -38,15 +40,20 @@ init_fields(This) ->
 createFactory(Image, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
         ArrayImageRotationAnimationFactory = 'AllBinaryArrayImageRotationAnimationFactory':new(Image, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), (get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}) / (fun(Target_N66018) -> (get({Target_N66018, '$class'})):getGameControlFidelity(Target_N66018) end)('GameConfigurationCentral':getInstance())), 'AnimationBehaviorFactory':getInstance()),
         (get({ArrayImageRotationAnimationFactory, '$class'})):initDXY(ArrayImageRotationAnimationFactory, Dx, Dy),
-        ArrayImageRotationAnimationFactory.
+        ArrayImageRotationAnimationFactory;
+createFactory(Argument1, Argument2, Argument3) ->
+    'BaseImageAnimationFactory':createFactory(Argument1, Argument2, Argument3).
 
 % throws Exception
 createFactoryA(Image, Dx, Dy, AngleIncrement) when is_integer(Dx), is_integer(Dy), is_integer(AngleIncrement) ->
         ArrayImageRotationAnimationFactory = 'AllBinaryArrayImageRotationAnimationFactory':new(Image, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), AngleIncrement, 'AnimationBehaviorFactory':getInstance()),
         (get({ArrayImageRotationAnimationFactory, '$class'})):initDXY(ArrayImageRotationAnimationFactory, Dx, Dy),
-        ArrayImageRotationAnimationFactory.
+        ArrayImageRotationAnimationFactory;
+createFactoryA(Argument1, Argument2, Argument3, Argument4) ->
+    'BaseImageAnimationFactory':createFactoryA(Argument1, Argument2, Argument3, Argument4).
 
 new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory),
@@ -66,7 +73,9 @@ initDXY(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
         put({get({This, animationFactoryInitializationVisitor}), dx}, Dx),
         put({get({This, animationFactoryInitializationVisitor}), dy}, Dy),
         put({get({This, animationFactoryInitializationVisitor}), originalDx}, Dx),
-        put({get({This, animationFactoryInitializationVisitor}), originalDy}, Dy).
+        put({get({This, animationFactoryInitializationVisitor}), originalDy}, Dy);
+initDXY(This, Argument1, Argument2) ->
+    'BaseImageAnimationFactory':initDXY(This, Argument1, Argument2).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
@@ -84,10 +93,14 @@ getInstance(This, InstanceId) when is_integer(InstanceId) ->
             false ->
             throw({'$return', 'ImageArrayRotationAnimation':new(ScaledImageArray, 'AngleInfo':getInstance((get({This, '$class'})):getAngleIncrement(This)), trunc(get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'})), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getInstance(This, Argument1) ->
+    'BaseImageAnimationFactory':getInstance(This, Argument1).
 
 setImageArray(This, ImageArray) when (is_tuple(ImageArray) orelse ImageArray =:= undefined) ->
-        put({This, imageArray}, ImageArray).
+        put({This, imageArray}, ImageArray);
+setImageArray(This, Argument1) ->
+    'BaseImageAnimationFactory':setImageArray(This, Argument1).
 
 getAngleIncrement(This) ->
         get({This, angleIncrement}).

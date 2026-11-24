@@ -17,8 +17,8 @@
 % import org.allbinary.logic.math.ScaleFactorFactory
 
 -module('AnalogControllerConfigurationFactory').
+-allbinary_package('org.allbinary.android.input.motion').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AnalogControllerConfigurationFactory':new()),
@@ -27,15 +27,16 @@ static_init() ->
 init_fields(This) ->
     put({This, 'SCALE_FACTOR'}, get({'ScaleFactorFactory':getInstance(), 'DEFAULT_SCALE_FACTOR'})),
     put({This, 'SCALE_VALUE'}, get({'ScaleFactorFactory':getInstance(), 'DEFAULT_SCALE_VALUE'})),
-    put({This, available}, false),
+    allbinary_java:init_field(This, available, false),
     put({This, analogControllerConfigurationEvent}, 'AnalogControllerConfigurationEvent':new(This)),
     ok.
 
 
 getInstance() ->
-        get({'AnalogControllerConfigurationFactory', instance}).
+        get(allbinary_java:static_key('AnalogControllerConfigurationFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

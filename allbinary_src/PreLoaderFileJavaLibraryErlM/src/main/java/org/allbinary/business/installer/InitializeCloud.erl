@@ -25,8 +25,8 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('InitializeCloud').
+-allbinary_package('org.allbinary.business.installer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'CLOUD'}, "cloud/"),
@@ -39,6 +39,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -50,15 +51,16 @@ new() ->
 
 initialize(This, Cloud, OverwriteNewer, OverwriteAll, Current, Total) when (is_list(Cloud) orelse Cloud =:= undefined), is_boolean(OverwriteNewer), is_boolean(OverwriteAll), is_integer(Current), is_integer(Total) ->
         try
+        try
             case (fun(Target_N66099) -> (get({Target_N66099, '$class'})):isType(Target_N66099, "com.vobject.appengine.java.io") end)('AbIOSystem':getInstance()) of
                 true ->
                 StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'InitializeCloud', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'InitializeCloud', 'URLGLOBALS'}))),
+                (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
                 (get({StringBuffer, '$class'})):append(StringBuffer, Cloud),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'InitializeCloud', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'InitializeCloud', 'PATH_GLOBALS'})), 'DATA_PATH'})),
+                (get({StringBuffer, '$class'})):append(StringBuffer, get({'PATH_GLOBALS':getInstance(), 'DATA_PATH'})),
                 Path = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
                 (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'InitializeCloud', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'InitializeCloud', 'URLGLOBALS'}))),
+                (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
                 RealPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
                 File = 'AbFile':createAbFileFromAbPath(Path),
                 FileBasicArrayList = (fun(Target_N66649) -> (get({Target_N66649, '$class'})):search(Target_N66649, File, true) end)('Directory':getInstance()),
@@ -94,9 +96,10 @@ initialize(This, Cloud, OverwriteNewer, OverwriteAll, Current, Total) when (is_l
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Copied Files To Cloud", This, "initialize()");
                 false -> ok
             end,
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Unable to copy installer files into cloud", This, "initialize()", E),
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

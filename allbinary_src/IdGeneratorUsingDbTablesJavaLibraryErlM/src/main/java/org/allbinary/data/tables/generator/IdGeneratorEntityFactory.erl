@@ -16,6 +16,7 @@
 % import org.allbinary.string.CommonStrings
 
 -module('IdGeneratorEntityFactory').
+-allbinary_package('org.allbinary.data.tables.generator').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -23,6 +24,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -34,11 +36,13 @@ new() ->
 
 getInstance() ->
         try
-            'IdGeneratorEntity':new()
+        try
+            throw({'$return', 'IdGeneratorEntity':new()})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             LogUtil = 'LogUtil':getInstance(),
             CommonStrings = 'CommonStrings':getInstance(),
             (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), "ServerLicenseRequestEntityFactory", get({CommonStrings, 'GET_INSTANCE'}), E),
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

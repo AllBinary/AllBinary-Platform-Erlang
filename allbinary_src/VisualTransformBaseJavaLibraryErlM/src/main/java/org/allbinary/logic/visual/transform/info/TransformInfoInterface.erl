@@ -19,7 +19,9 @@
 % import org.w3c.dom.Document
 
 -module('TransformInfoInterface').
+-allbinary_package('org.allbinary.logic.visual.transform.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TableMappingInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

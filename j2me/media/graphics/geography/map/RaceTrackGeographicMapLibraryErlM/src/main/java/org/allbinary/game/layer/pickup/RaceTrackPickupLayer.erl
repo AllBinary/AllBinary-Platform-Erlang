@@ -24,8 +24,9 @@
 % import org.allbinary.view.event.ViewPositionEventHandler
 
 -module('RaceTrackPickupLayer').
+-allbinary_package('org.allbinary.game.layer.pickup').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['PickupLayer']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PickupLayer', Function, Arguments).
@@ -40,13 +41,14 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'PickupLayer':'$init'(This, get({'RaceTrackPickupLayer', 'NAME'}), get({'RemoteInfo', 'REMOTE_INFO'}), 0, get({'CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'}), (fun(Target_N65979) -> (get({Target_N65979, '$class'})):getInstance(Target_N65979, 0) end)('NullAnimationFactory':getFactoryInstance()), 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'TileLayerPositionIntoViewPosition':new()),
+        'PickupLayer':'$init'(This, get(allbinary_java:static_key('RaceTrackPickupLayer', 'NAME')), get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO')), 0, get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')), (fun(Target_N65979) -> (get({Target_N65979, '$class'})):getInstance(Target_N65979, 0) end)('NullAnimationFactory':getFactoryInstance()), 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'TileLayerPositionIntoViewPosition':new()),
         init_fields(This).
 
 setTiledLayer(This, TiledLayer) ->
@@ -60,5 +62,7 @@ setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
             true ->
             (get({get({This, viewPositionEventHandler}), '$class'})):removeListener(get({This, viewPositionEventHandler}), This);
             false -> ok
-        end.
+        end;
+setDestroyed(This, Argument1) ->
+    'PickupLayer':setDestroyed(This, Argument1).
 

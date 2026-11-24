@@ -15,17 +15,20 @@
 % import org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface
 
 -module('AdvertisementThumbnail').
+-allbinary_package('org.allbinary.business.advertisement.thumbnail').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AdvertisementThumbnailInterface
+-allbinary_implements(['AdvertisementThumbnailInterface']).
 
 init_fields(This) ->
-    put({This, imageFileName}, undefined),
-    put({This, imageUrl}, undefined),
-    put({This, constraint}, undefined),
+    allbinary_java:init_field(This, imageFileName, undefined),
+    allbinary_java:init_field(This, imageUrl, undefined),
+    allbinary_java:init_field(This, constraint, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

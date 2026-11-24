@@ -14,15 +14,17 @@
 % package org.allbinary.game.combat.weapon
 
 -module('SimpleWeaponProperties').
+-allbinary_package('org.allbinary.game.combat.weapon').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, damage}, 0),
-    put({This, dissipation}, 0),
-    put({This, range}, 0),
+    allbinary_java:init_field(This, damage, 0),
+    allbinary_java:init_field(This, dissipation, 0),
+    allbinary_java:init_field(This, range, 0),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

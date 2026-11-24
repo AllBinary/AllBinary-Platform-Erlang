@@ -18,19 +18,23 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface
 
 -module('FakeLayerManager').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements GeographicMapCompositeInterface
+-allbinary_super(['AllBinaryGameLayerManager']).
+-allbinary_implements(['GeographicMapCompositeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryGameLayerManager', Function, Arguments).
 
 init_fields(This) ->
-    put({This, geographicMapInterfaceArray}, get({'BasicGeographicMap', 'NULL_BASIC_GEOGRAPHIC_MAP_ARRAY'})),
-    put({This, geographicMapCellTypeArray}, get({'GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY'})),
+    put({This, geographicMapInterfaceArray}, get(allbinary_java:static_key('BasicGeographicMap', 'NULL_BASIC_GEOGRAPHIC_MAP_ARRAY'))),
+    put({This, cachedGeographicMapCellTypes}, get(allbinary_java:static_key('GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY'))),
     ok.
 
 
 new(GameInfo) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameInfo),
@@ -45,8 +49,10 @@ getGeographicMapInterface(This) ->
 
 setGeographicMapInterface(This, GeographicMapInterfaceArray) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined) ->
         put({This, geographicMapInterfaceArray}, GeographicMapInterfaceArray),
-        put({This, geographicMapCellTypeArray}, array:new(array:size(get({This, geographicMapInterfaceArray})), {default, undefined})).
+        put({This, cachedGeographicMapCellTypes}, array:new(array:size(get({This, geographicMapInterfaceArray})), {default, undefined}));
+setGeographicMapInterface(This, Argument1) ->
+    'AllBinaryGameLayerManager':setGeographicMapInterface(This, Argument1).
 
 geographicMapCellTypeArray(This) ->
-        get({This, geographicMapCellTypeArray}).
+        get({This, cachedGeographicMapCellTypes}).
 

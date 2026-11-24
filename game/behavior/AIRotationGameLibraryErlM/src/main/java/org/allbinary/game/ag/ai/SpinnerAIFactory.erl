@@ -20,13 +20,16 @@
 % import org.allbinary.util.ABHashtable
 
 -module('SpinnerAIFactory').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ArtificialIntelligenceInterfaceFactoryInterface
+-allbinary_implements(['ArtificialIntelligenceInterfaceFactoryInterface']).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,6 +40,6 @@ new() ->
 
 
 getInstance(This, Hashtable, OwnerLayerInterface, GameInput) ->
-        Direction = array:from_list([get({'Canvas', 'LEFT'})]),
+        Direction = array:from_list([get(allbinary_java:static_key('Canvas', 'LEFT'))]),
         'SpinnerAI':new(Direction, OwnerLayerInterface, GameInput).
 

@@ -23,8 +23,11 @@
 % import org.allbinary.graphics.paint.Paintable
 
 -module('AboutPaintable').
+-allbinary_package('org.allbinary.game.paint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['Paintable']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Paintable', Function, Arguments).
@@ -32,22 +35,25 @@
 init_fields(This) ->
     put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
     put({This, 'ABOUT'}, get({'CanvasStrings':getInstance(), 'ABOUT'})),
-    put({This, info}, undefined),
-    put({This, developers}, undefined),
+    allbinary_java:init_field(This, info, undefined),
+    allbinary_java:init_field(This, developers, undefined),
     put({This, paintableArray}, array:from_list([This])),
     put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, charHeight}, 0),
-    put({This, aboutBeginWidth}, 0),
-    put({This, infoBeginWidth}, undefined),
-    put({This, developersBeginWidth}, undefined),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
+    allbinary_java:init_field(This, charHeight, 0),
+    allbinary_java:init_field(This, aboutBeginWidth, 0),
+    allbinary_java:init_field(This, infoBeginWidth, undefined),
+    allbinary_java:init_field(This, developersBeginWidth, undefined),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 getInstance(Info, Developers) when (is_tuple(Info) orelse Info =:= undefined), (is_tuple(Developers) orelse Developers =:= undefined) ->
-        'AboutPaintable':new(Info, Developers).
+        'AboutPaintable':new(Info, Developers);
+getInstance(Argument1, Argument2) ->
+    'Paintable':getInstance(Argument1, Argument2).
 
 new(Info, Developers) when (is_tuple(Info) orelse Info =:= undefined), (is_tuple(Developers) orelse Developers =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Info, Developers),

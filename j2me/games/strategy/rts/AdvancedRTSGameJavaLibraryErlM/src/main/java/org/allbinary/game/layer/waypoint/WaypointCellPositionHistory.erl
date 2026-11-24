@@ -18,8 +18,8 @@
 % import org.allbinary.layer.AllBinaryLayer
 
 -module('WaypointCellPositionHistory').
+-allbinary_package('org.allbinary.game.layer.waypoint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'WaypointCellPositionHistory':new()),
@@ -31,6 +31,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,7 +42,7 @@ new() ->
 
 
 getInstance() ->
-        get({'WaypointCellPositionHistory', 'SINGLETON'}).
+        get(allbinary_java:static_key('WaypointCellPositionHistory', 'SINGLETON')).
 
 add(This, CellPosition, LayerInterface) ->
         (get({get({This, positionList}), '$class'})):add(get({This, positionList}), CellPosition),
@@ -100,7 +101,7 @@ getLayerInterface(This, CellPosition) ->
             true ->
             throw({'$return', (get({get({This, layerList}), '$class'})):get(get({This, layerList}), Index)});
             false ->
-            throw({'$return', get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'})})
+            throw({'$return', get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

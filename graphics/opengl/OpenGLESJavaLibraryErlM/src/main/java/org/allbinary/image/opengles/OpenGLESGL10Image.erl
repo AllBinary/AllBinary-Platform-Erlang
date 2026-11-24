@@ -25,7 +25,9 @@
 % import org.allbinary.platform.opengles.PlatformTextureBaseFactory
 
 -module('OpenGLESGL10Image').
+-allbinary_package('org.allbinary.image.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['OpenGLESImage']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('OpenGLESImage', Function, Arguments).
@@ -49,6 +51,7 @@ init_fields(This) ->
 
 
 new(Image, BitmapFactory, TextureFactory) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, BitmapFactory, TextureFactory),
@@ -74,16 +77,20 @@ set(This, Gl) ->
         Gl10 = Gl,
         case 'OpenGLESImage':initTexture(This, Gl10) of
             true ->
-            (get({get({This, textureFactory}), '$class'})):load(get({This, textureFactory}), Gl10, get({get({'OpenGLESGL10Image', 'GL10'}), 'GL_TEXTURE_2D'}), 0, This, 0, true),
-            (get({Gl10, '$class'})):glDisable(Gl10, get({get({'OpenGLESGL10Image', 'GL10'}), 'GL_TEXTURE_2D'})),
+            (get({get({This, textureFactory}), '$class'})):load(get({This, textureFactory}), Gl10, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), 0, This, 0, true),
+            (get({Gl10, '$class'})):glDisable(Gl10, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D'))),
             put({This, openGLESImageDraw}, get({This, realOpenGLESImageDraw})),
             (fun(Target_N71584) -> (get({Target_N71584, '$class'})):logError(Target_N71584, Gl10, This) end)('OpenGLLogUtil':getInstance());
             false -> ok
         end.
 
 drawRegion(This, Gl, ViewHeight, X_src, Y_src, Width, Height, X, Y, Z) when is_integer(ViewHeight), is_number(X_src), is_number(Y_src), is_number(Width), is_number(Height), is_integer(X), is_integer(Y), is_integer(Z) ->
-        (get({get({This, openGLESImageDraw}), '$class'})):drawRegion(get({This, openGLESImageDraw}), Gl, ViewHeight, X_src, Y_src, Width, Height, X, Y, Z).
+        (get({get({This, openGLESImageDraw}), '$class'})):drawRegion(get({This, openGLESImageDraw}), Gl, ViewHeight, X_src, Y_src, Width, Height, X, Y, Z);
+drawRegion(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8, Argument9) ->
+    'OpenGLESImage':drawRegion(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8, Argument9).
 
 draw(This, Gl, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        (get({get({This, openGLESImageDraw}), '$class'})):draw(get({This, openGLESImageDraw}), Gl, X, Y, Z).
+        (get({get({This, openGLESImageDraw}), '$class'})):draw(get({This, openGLESImageDraw}), Gl, X, Y, Z);
+draw(This, Argument1, Argument2, Argument3, Argument4) ->
+    'OpenGLESImage':draw(This, Argument1, Argument2, Argument3, Argument4).
 

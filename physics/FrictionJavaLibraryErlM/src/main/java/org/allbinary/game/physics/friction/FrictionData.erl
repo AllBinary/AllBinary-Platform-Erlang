@@ -14,8 +14,8 @@
 % package org.allbinary.game.physics.friction
 
 -module('FrictionData').
+-allbinary_package('org.allbinary.game.physics.friction').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'FRICTION_DENOMINATOR'}, 100),
@@ -26,6 +26,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -36,5 +37,5 @@ new() ->
         ok.
 
 getFrictionDenominator() ->
-        get({'FrictionData', 'FRICTION_DENOMINATOR'}).
+        get(allbinary_java:static_key('FrictionData', 'FRICTION_DENOMINATOR')).
 

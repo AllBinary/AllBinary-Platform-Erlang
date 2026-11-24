@@ -16,15 +16,17 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('GameInputMapping').
+-allbinary_package('org.allbinary.game.input.mapping').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, name}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, gameKey}, get({'GameKey', 'NULL_GAME_KEY'})),
+    put({This, gameKey}, get(allbinary_java:static_key('GameKey', 'NULL_GAME_KEY'))),
     ok.
 
 
 new(Name, GameKey) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, GameKey),

@@ -15,8 +15,9 @@
 % import org.eclipse.swt.widgets.Display
 
 -module('SWTRunnableProcessor').
+-allbinary_package('org.allbinary.emulator.swt').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['SWTProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('SWTProcessor', Function, Arguments).
@@ -29,6 +30,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,7 +42,7 @@ new() ->
 
 
 getInstance() ->
-        get({'SWTRunnableProcessor', instanceR}).
+        get(allbinary_java:static_key('SWTRunnableProcessor', instanceR)).
 
 process(This, Display) ->
         ok.

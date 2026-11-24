@@ -15,6 +15,7 @@
 % import javax.microedition.lcdui.Graphics
 
 -module('UpdateMyFontInterface').
+-allbinary_package('org.allbinary.graphics.font').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

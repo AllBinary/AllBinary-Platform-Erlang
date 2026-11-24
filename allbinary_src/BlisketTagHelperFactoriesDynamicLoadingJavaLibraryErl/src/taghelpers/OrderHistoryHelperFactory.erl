@@ -18,8 +18,8 @@
 % import admin.taghelpers.HelperFactory
 
 -module('OrderHistoryHelperFactory').
+-allbinary_package('taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'CLASSNAME'}, "taghelpers.OrderHistoryHelper"),
@@ -31,6 +31,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,5 +43,5 @@ new() ->
 
 % throws LicensingException
 getInstance(HashMap, PageContext) ->
-        'HelperFactory':getInstance(get({'OrderHistoryHelperFactory', 'FACTORYNAME'}), get({'OrderHistoryHelperFactory', 'CLASSNAME'}), HashMap, PageContext).
+        'HelperFactory':getInstance(get(allbinary_java:static_key('OrderHistoryHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('OrderHistoryHelperFactory', 'CLASSNAME')), HashMap, PageContext).
 

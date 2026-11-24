@@ -19,10 +19,12 @@
 % import org.allbinary.logic.system.security.licensing.LicensingException
 % import org.allbinary.logic.visual.transform.TransformInterface
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('TransformInfoObjectFactory').
+-allbinary_package('org.allbinary.logic.visual.transform.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'TransformInfoObjectFactory':new()),
@@ -34,9 +36,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'TransformInfoObjectFactory', instance}).
+        get(allbinary_java:static_key('TransformInfoObjectFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -49,17 +52,18 @@ new() ->
 % throws Exception
 getInstance(This, AbeClientInformation, TransformInfoInterface) ->
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
+        try
+            case (fun(Target_N66114) -> (get({Target_N66114, '$class'})):contains(Target_N66114, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 put({local, commonStrings}, 'CommonStrings':getInstance()),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Creating View: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, get({get({local, commonStrings}), 'GET_INSTANCE'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Creating View: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, get({get({local, commonStrings}), 'GET_INSTANCE'}));
                 false -> ok
             end,
             Params = array:new(1, {default, undefined}),
             Classes = array:new(1, {default, undefined}),
             array:set(0, 'TransformInfoInterface', Classes),
             array:set(0, TransformInfoInterface, Params),
-            AnyType = (fun(Target_N66540) -> (get({Target_N66540, '$class'})):getInstance(Target_N66540, AbeClientInformation, (get({TransformInfoInterface, '$class'})):getObjectFile(TransformInfoInterface), Classes, Params) end)('AbeFactory':getInstance()),
+            AnyType = (fun(Target_N66518) -> (get({Target_N66518, '$class'})):getInstance(Target_N66518, AbeClientInformation, (get({TransformInfoInterface, '$class'})):getObjectFile(TransformInfoInterface), Classes, Params) end)('AbeFactory':getInstance()),
             case (AnyType =:= undefined) of
                 true ->
                 case (TransformInfoInterface =/= undefined) of
@@ -75,20 +79,21 @@ getInstance(This, AbeClientInformation, TransformInfoInterface) ->
                 end;
                 false -> ok
             end,
-            AnyType
+            throw({'$return', AnyType})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             put({local, error}, "Failed To Get Instance: "),
             case (TransformInfoInterface =/= undefined) of
                 true ->
-                put({local, error}, lists:concat([get({local, error}), (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]));
+                put({local, error}, allbinary_java:string_concat([get({local, error}), (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]));
                 false -> ok
             end,
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORYERROR'})) of
+            case (fun(Target_N67031) -> (get({Target_N67031, '$class'})):contains(Target_N67031, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 put({local, commonStrings}, 'CommonStrings':getInstance()),
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({local, error}), This, get({get({local, commonStrings}), 'GET_INSTANCE'}), E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

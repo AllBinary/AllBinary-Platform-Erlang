@@ -23,7 +23,9 @@
 % import org.allbinary.logic.math.PrimitiveLongUtil
 
 -module('VelocityWidget').
+-allbinary_package('org.allbinary.game.layer.hud.basic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicHud']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicHud', Function, Arguments).
@@ -31,18 +33,19 @@
 init_fields(This) ->
     put({This, 'KILOMETERS_PER_HOUR_STR'}, array:from_list([$\s, $k, $m, $/, $h])),
     put({This, totalChars}, array:size(get({This, 'KILOMETERS_PER_HOUR_STR'}))),
-    put({This, velocity}, 0),
-    put({This, maxVelocity}, 0),
+    allbinary_java:init_field(This, velocity, 0),
+    allbinary_java:init_field(This, maxVelocity, 0),
     put({This, string}, get({'PrimitiveLongSingleton':getInstance(), 'ZERO'})),
     put({This, totalDigits}, 1),
-    put({This, powerOfTenVelocity}, 0),
-    put({This, primitiveLongUtil}, undefined),
+    allbinary_java:init_field(This, powerOfTenVelocity, 0),
+    allbinary_java:init_field(This, primitiveLongUtil, undefined),
     put({This, offset}, 0),
     put({This, offset2}, 0),
     ok.
 
 
 new(PowerOfTenVelocity, Location, Direction, BasicColor) when is_integer(PowerOfTenVelocity), is_integer(Location), is_integer(Direction) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PowerOfTenVelocity, Location, Direction, BasicColor),
@@ -68,7 +71,9 @@ get(This) ->
         get({This, velocity}).
 
 add(This, Value) when is_integer(Value) ->
-        (get({This, '$class'})):set(This, (get({This, velocity}) + Value)).
+        (get({This, '$class'})):set(This, (get({This, velocity}) + Value));
+add(This, Argument1) ->
+    'BasicHud':add(This, Argument1).
 
 set(This, Value) when is_integer(Value) ->
         LastVelocity = get({This, velocity}),
@@ -89,10 +94,14 @@ set(This, Value) when is_integer(Value) ->
             end,
             put({This, myFontProcessor}, get({This, updateMyFontProcessor}));
             false -> ok
-        end.
+        end;
+set(This, Argument1) ->
+    'BasicHud':set(This, Argument1).
 
 reduce(This, Value) when is_integer(Value) ->
-        (get({This, '$class'})):set(This, (get({This, velocity}) - Value)).
+        (get({This, '$class'})):set(This, (get({This, velocity}) - Value));
+reduce(This, Argument1) ->
+    'BasicHud':reduce(This, Argument1).
 
 paint(This, Graphics) ->
         'BasicHud':paintDXY(This, Graphics, get({This, string}), 0, get({This, totalDigits}), get({This, 'KILOMETERS_PER_HOUR_STR'}), 0, get({This, totalChars}), get({This, offset2}), get({This, offset})).

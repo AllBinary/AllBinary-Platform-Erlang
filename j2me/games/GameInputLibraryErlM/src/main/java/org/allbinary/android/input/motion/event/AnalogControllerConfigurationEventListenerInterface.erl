@@ -15,7 +15,9 @@
 % import org.allbinary.logic.util.event.EventListenerInterface
 
 -module('AnalogControllerConfigurationEventListenerInterface').
+-allbinary_package('org.allbinary.android.input.motion.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['EventListenerInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

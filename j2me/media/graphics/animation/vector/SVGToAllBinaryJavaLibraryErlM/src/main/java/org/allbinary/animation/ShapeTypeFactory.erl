@@ -14,8 +14,8 @@
 % package org.allbinary.animation
 
 -module('ShapeTypeFactory').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ShapeTypeFactory':new()),
@@ -26,21 +26,25 @@ init_fields(This) ->
     put({This, 'KEY_CIRCLE'}, "circle"),
     put({This, 'KEY_RECTANGLE'}, "rectangle"),
     put({This, 'KEY_RECT'}, "rect"),
-    put({This, 'LINE'}, 'ShapeType':new(get({This, 'KEY_LINE'}))),
-    put({This, 'CIRCLE'}, 'ShapeType':new(get({This, 'KEY_CIRCLE'}))),
-    put({This, 'RECTANGLE'}, 'ShapeType':new(get({This, 'KEY_RECTANGLE'}))),
+    allbinary_java:init_field(This, 'LINE', undefined),
+    allbinary_java:init_field(This, 'CIRCLE', undefined),
+    allbinary_java:init_field(This, 'RECTANGLE', undefined),
     ok.
 
+
+getInstance() ->
+        get(allbinary_java:static_key('ShapeTypeFactory', instance)).
+
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-    init_fields(This).
-
-
-getInstance() ->
-        get({'ShapeTypeFactory', instance}).
+    init_fields(This),
+        put({This, 'LINE'}, 'ShapeType':new(get({This, 'KEY_LINE'}))),
+        put({This, 'CIRCLE'}, 'ShapeType':new(get({This, 'KEY_CIRCLE'}))),
+        put({This, 'RECTANGLE'}, 'ShapeType':new(get({This, 'KEY_RECTANGLE'}))).
 

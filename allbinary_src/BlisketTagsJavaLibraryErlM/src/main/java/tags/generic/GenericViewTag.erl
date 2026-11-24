@@ -15,21 +15,26 @@
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.io.InputOutputTypeData
 % import tags.TransformTag
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('GenericViewTag').
+-allbinary_package('tags.generic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TransformTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TransformTag', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, output}, undefined),
-    put({This, file}, undefined),
+    allbinary_java:init_field(This, output, undefined),
+    allbinary_java:init_field(This, file, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,7 +43,7 @@ new() ->
 '$init'(This) ->
     'TransformTag':'$init'(This),
     init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
+        case (fun(Target_N65879) -> (get({Target_N65879, '$class'})):contains(Target_N65879, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
             false -> ok
@@ -46,9 +51,13 @@ new() ->
 
 setOutput(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         put({This, output}, Value),
-        (fun(Target_N66080) -> (get({Target_N66080, '$class'})):put(Target_N66080, get({'InputOutputTypeData':getInstance(), 'NAME'}), get({This, output})) end)((get({This, '$class'})):getPropertiesHashMap(This)).
+        (fun(Target_N66058) -> (get({Target_N66058, '$class'})):put(Target_N66058, get({'InputOutputTypeData':getInstance(), 'NAME'}), get({This, output})) end)((get({This, '$class'})):getPropertiesHashMap(This));
+setOutput(This, Argument1) ->
+    'TransformTag':setOutput(This, Argument1).
 
 setFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         put({This, file}, Value),
-        (fun(Target_N66214) -> (get({Target_N66214, '$class'})):put(Target_N66214, get({'InputOutputTypeData':getInstance(), 'FILE'}), get({This, file})) end)((get({This, '$class'})):getPropertiesHashMap(This)).
+        (fun(Target_N66192) -> (get({Target_N66192, '$class'})):put(Target_N66192, get({'InputOutputTypeData':getInstance(), 'FILE'}), get({This, file})) end)((get({This, '$class'})):getPropertiesHashMap(This));
+setFile(This, Argument1) ->
+    'TransformTag':setFile(This, Argument1).
 

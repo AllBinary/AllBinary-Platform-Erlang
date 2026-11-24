@@ -14,8 +14,8 @@
 % package org.allbinary.graphics
 
 -module('RectangleFactory').
+-allbinary_package('org.allbinary.graphics').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0)),
@@ -26,6 +26,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

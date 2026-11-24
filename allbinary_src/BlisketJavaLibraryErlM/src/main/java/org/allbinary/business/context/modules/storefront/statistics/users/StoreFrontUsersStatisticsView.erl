@@ -19,15 +19,18 @@
 % import org.w3c.dom.Node
 
 -module('StoreFrontUsersStatisticsView').
+-allbinary_package('org.allbinary.business.context.modules.storefront.statistics.users').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, storeFrontUsersStatisticsInterface}, undefined),
+    allbinary_java:init_field(This, storeFrontUsersStatisticsInterface, undefined),
     ok.
 
 
 new(StoreFrontUsersStatisticsInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFrontUsersStatisticsInterface),

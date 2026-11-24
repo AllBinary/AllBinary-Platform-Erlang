@@ -18,8 +18,8 @@
 % import org.allbinary.graphics.CellPosition
 
 -module('GeographicMapDirectionUtil').
+-allbinary_package('org.allbinary.media.graphics.geography.map').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'GeographicMapDirectionUtil':new()),
@@ -33,9 +33,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'GeographicMapDirectionUtil', instance}).
+        get(allbinary_java:static_key('GeographicMapDirectionUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

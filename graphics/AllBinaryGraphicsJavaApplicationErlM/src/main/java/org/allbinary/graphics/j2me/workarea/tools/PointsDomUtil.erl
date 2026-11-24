@@ -19,10 +19,11 @@
 % import org.allbinary.math.PositionStrings
 % import org.allbinary.util.BasicArrayList
 % import org.w3c.dom.Node
+% import org.w3c.dom.Document
 
 -module('PointsDomUtil').
+-allbinary_package('org.allbinary.graphics.j2me.workarea.tools').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PointsDomUtil':new()),
@@ -38,6 +39,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,11 +50,11 @@ new() ->
 
 
 getInstance() ->
-        get({'PointsDomUtil', instance}).
+        get(allbinary_java:static_key('PointsDomUtil', instance)).
 
 % throws Exception
 toDom(This, CanvasDom, PointVector) ->
-        TempPointVector = (fun(Target_N66164) -> (get({Target_N66164, '$class'})):doTransforms(Target_N66164, PointVector, (get({CanvasDom, '$class'})):getAngle(CanvasDom), (fun(Target_N66228) -> (get({Target_N66228, '$class'})):createXY(Target_N66228, (fun(Target_N66253) -> (get({Target_N66253, '$class'})):getWidth(Target_N66253) end)((get({CanvasDom, '$class'})):getDimension(CanvasDom)), (fun(Target_N66277) -> (get({Target_N66277, '$class'})):getHeight(Target_N66277) end)((get({CanvasDom, '$class'})):getDimension(CanvasDom))) end)('PointFactory':getInstance())) end)('PointsUtil':getInstance()),
+        TempPointVector = (fun(Target_N66189) -> (get({Target_N66189, '$class'})):doTransforms(Target_N66189, PointVector, (get({CanvasDom, '$class'})):getAngle(CanvasDom), (fun(Target_N66253) -> (get({Target_N66253, '$class'})):createXY(Target_N66253, (fun(Target_N66278) -> (get({Target_N66278, '$class'})):getWidth(Target_N66278) end)((get({CanvasDom, '$class'})):getDimension(CanvasDom)), (fun(Target_N66302) -> (get({Target_N66302, '$class'})):getHeight(Target_N66302) end)((get({CanvasDom, '$class'})):getDimension(CanvasDom))) end)('PointFactory':getInstance())) end)('PointsUtil':getInstance()),
         Document = 'WorkAreaJPanel':getDocument(),
         LinesNode = (get({Document, '$class'})):createElement(Document, get({This, 'LINES'})),
         Size2 = (get({TempPointVector, '$class'})):size(TempPointVector),

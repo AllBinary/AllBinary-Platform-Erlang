@@ -15,8 +15,8 @@
 % import org.allbinary.TsUtil
 
 -module('StringValidationUtil').
+-allbinary_package('org.allbinary.logic.string').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'StringValidationUtil':new()),
@@ -29,9 +29,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'StringValidationUtil', instance}).
+        get(allbinary_java:static_key('StringValidationUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -87,7 +88,7 @@ isNumberFromChar(This, Digit) when is_integer(Digit) ->
 
 isValidRequired(This, Value, Min, Max) when (is_list(Value) orelse Value =:= undefined), is_integer(Min), is_integer(Max) ->
         try
-        case (((Value =:= undefined) orelse (string:length(Value) < Min)) orelse (string:length(Value) > Max)) of
+        case ((string:length(Value) < Min) orelse (string:length(Value) > Max)) of
             true ->
             throw({'$return', false});
             false -> ok
@@ -112,7 +113,7 @@ isValidRequiredNumber(This, Value, Min, Max) when (is_list(Value) orelse Value =
 
 isValidNotRequired(This, Value, Min, Max) when (is_list(Value) orelse Value =:= undefined), is_integer(Min), is_integer(Max) ->
         try
-        case (Value =/= undefined) of
+        case (string:length(Value) > 0) of
             true ->
             case ((string:length(Value) < Min) orelse (string:length(Value) > Max)) of
                 true ->
@@ -126,7 +127,7 @@ isValidNotRequired(This, Value, Min, Max) when (is_list(Value) orelse Value =:= 
 
 isValidNotRequiredNumber(This, Value, Min, Max) when (is_list(Value) orelse Value =:= undefined), is_integer(Min), is_integer(Max) ->
         try
-        case (Value =/= undefined) of
+        case (string:length(Value) > 0) of
             true ->
             case ((((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), Value, get({get({This, stringUtil}), 'NULL_STRING'})) =:= 0) orelse (string:length(Value) < Min)) orelse (string:length(Value) > Max)) of
                 true ->
@@ -145,7 +146,7 @@ isValidNotRequiredNumber(This, Value, Min, Max) when (is_list(Value) orelse Valu
 
 isEmpty(This, String) when (is_list(String) orelse String =:= undefined) ->
         try
-        case (((String =/= undefined) andalso ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), String, get({get({This, stringUtil}), 'NULL_STRING'})) =/= 0)) andalso ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), String, get({get({This, stringUtil}), 'EMPTY_STRING'})) =/= 0)) of
+        case (((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), String, get({get({This, stringUtil}), 'NULL_STRING'})) =/= 0) andalso ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), String, get({get({This, stringUtil}), 'EMPTY_STRING'})) =/= 0)) of
             true ->
             throw({'$return', false});
             false ->

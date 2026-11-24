@@ -14,16 +14,18 @@
 % package org.allbinary.media.image
 
 -module('ImageUnifierProperties').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, rows}, undefined),
-    put({This, columns}, undefined),
-    put({This, imageUnifierCell}, undefined),
+    allbinary_java:init_field(This, rows, undefined),
+    allbinary_java:init_field(This, columns, undefined),
+    allbinary_java:init_field(This, imageUnifierCell, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

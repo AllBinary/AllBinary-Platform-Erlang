@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer
 % import org.allbinary.animation.caption.CaptionAnimationHelperBase
-% import org.allbinary.game.identification.Group
+% import org.allbinary.game.identification.JGroup
 % import org.allbinary.game.layer.waypoint.Waypoint2LogHelper
 % import org.allbinary.game.layer.waypoint.WaypointLogHelper
 % import org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper
@@ -24,9 +24,10 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('NullPathFindingLayer').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements PathFindingLayerInterface
+-allbinary_implements(['PathFindingLayerInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_PATH_FINDING_LAYER'}, 'NullPathFindingLayer':new()),
@@ -36,6 +37,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

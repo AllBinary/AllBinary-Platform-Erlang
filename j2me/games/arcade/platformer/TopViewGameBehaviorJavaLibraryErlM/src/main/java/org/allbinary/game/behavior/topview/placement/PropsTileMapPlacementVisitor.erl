@@ -19,7 +19,9 @@
 % import org.mapeditor.core.TiledMap
 
 -module('PropsTileMapPlacementVisitor').
+-allbinary_package('org.allbinary.game.behavior.topview.placement').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TileMapPlacementVisitor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TileMapPlacementVisitor', Function, Arguments).
@@ -30,6 +32,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -128,7 +131,9 @@ visit(This, LastMap, MapData) when (is_tuple(MapData) orelse MapData =:= undefin
                     false -> ok
                 end
             end, lists:seq(0, Size2 - 1))
-        end, lists:seq(0, Size - 1)).
+        end, lists:seq(0, Size - 1));
+visit(This, Argument1, Argument2) ->
+    'TileMapPlacementVisitor':visit(This, Argument1, Argument2).
 
 visit2(This, MapArray, MapData, Index, Index2) when (is_tuple(MapArray) orelse MapArray =:= undefined), (is_tuple(MapData) orelse MapData =:= undefined), is_integer(Index), is_integer(Index2) ->
         try
@@ -171,5 +176,7 @@ visit2(This, MapArray, MapData, Index, Index2) when (is_tuple(MapArray) orelse M
             put({local, countY}, get({local, countY}) + 1),
             put({local, countX}, get({local, countX}) + 1)
         end, lists:seq((Index2 - 1), 0 + 1, -1))
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+visit2(This, Argument1, Argument2, Argument3, Argument4) ->
+    'TileMapPlacementVisitor':visit2(This, Argument1, Argument2, Argument3, Argument4).
 

@@ -16,17 +16,20 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
 
 -module('PathFindingNodeCostInfoFactory').
+-allbinary_package('org.allbinary.media.graphics.geography.pathfinding').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['PathFindingNodeCostInfoFactoryBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PathFindingNodeCostInfoFactoryBase', Function, Arguments).
 
 init_fields(This) ->
-    put({This, pathFindingNodeCostInfoAdjacencyList}, undefined),
+    allbinary_java:init_field(This, pathFindingNodeCostInfoAdjacencyList, undefined),
     ok.
 
 
 new(Max) when is_integer(Max) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Max),
@@ -39,7 +42,9 @@ new(Max) when is_integer(Max) ->
 
 % throws Exception
 create(This, GeographicMapInterface, GoingToGeographicMapCellPosition, GeographicMapCellPosition, CostFromStart, CostToEnd) when is_integer(CostFromStart), is_integer(CostToEnd) ->
-        (get({This, '$class'})):getInstance(This, GoingToGeographicMapCellPosition, GeographicMapCellPosition, CostFromStart, CostToEnd).
+        (get({This, '$class'})):getInstance(This, GoingToGeographicMapCellPosition, GeographicMapCellPosition, CostFromStart, CostToEnd);
+create(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'PathFindingNodeCostInfoFactoryBase':create(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 % throws Exception
 getInstance(This, GoingToGeographicMapCellPosition, GeographicMapCellPosition, CostFromStart, CostToEnd) when is_integer(CostFromStart), is_integer(CostToEnd) ->
@@ -54,7 +59,9 @@ getInstance(This, GoingToGeographicMapCellPosition, GeographicMapCellPosition, C
             (get({get({local, pathFindingNodeCostInfo}), '$class'})):setCostToEnd(get({local, pathFindingNodeCostInfo}), CostToEnd),
             (get({get({local, pathFindingNodeCostInfo}), '$class'})):setCalculatedTotalCost(get({local, pathFindingNodeCostInfo}))
         end,
-        get({local, pathFindingNodeCostInfo}).
+        get({local, pathFindingNodeCostInfo});
+getInstance(This, Argument1, Argument2, Argument3, Argument4) ->
+    'PathFindingNodeCostInfoFactoryBase':getInstance(This, Argument1, Argument2, Argument3, Argument4).
 
 getInstance(This, GoingToFromGeographicMapCellPosition, GeographicMapCellPosition) ->
         array:get((get({GoingToFromGeographicMapCellPosition, '$class'})):getId(GoingToFromGeographicMapCellPosition), array:get((get({GeographicMapCellPosition, '$class'})):getId(GeographicMapCellPosition), get({This, pathFindingNodeCostInfoAdjacencyList}))).

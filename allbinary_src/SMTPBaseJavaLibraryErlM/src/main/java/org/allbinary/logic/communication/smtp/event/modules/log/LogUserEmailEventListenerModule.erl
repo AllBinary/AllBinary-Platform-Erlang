@@ -15,10 +15,14 @@
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.communication.smtp.event.EmailEvent
 % import org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('LogUserEmailEventListenerModule').
+-allbinary_package('org.allbinary.logic.communication.smtp.event.modules.log').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UserEmailEventListenerInterface
+-allbinary_implements(['UserEmailEventListenerInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
@@ -26,6 +30,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,9 +42,9 @@ new() ->
 
 % throws Exception
 onEmailSendRequest(This, UserEmailInfoEvent) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
+        case (fun(Target_N65898) -> (get({Target_N65898, '$class'})):contains(Target_N65898, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            Message = lists:concat(["Logging EmailEvent - Temporary Listener for debugging.\n\n", (get({UserEmailInfoEvent, '$class'})):toString(UserEmailInfoEvent)]),
+            Message = allbinary_java:string_concat(["Logging EmailEvent - Temporary Listener for debugging.\n\n", (get({UserEmailInfoEvent, '$class'})):toString(UserEmailInfoEvent)]),
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Message, This, "onEmailSendRequest");
             false -> ok
         end.

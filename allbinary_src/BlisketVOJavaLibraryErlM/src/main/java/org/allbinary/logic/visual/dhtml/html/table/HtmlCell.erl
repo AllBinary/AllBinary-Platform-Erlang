@@ -16,7 +16,9 @@
 % import org.allbinary.logic.visual.dhtml.html.HtmlTag
 
 -module('HtmlCell').
+-allbinary_package('org.allbinary.logic.visual.dhtml.html.table').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['HtmlTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HtmlTag', Function, Arguments).
@@ -27,15 +29,16 @@ init_fields(This) ->
     put({This, 'ENDTAG'}, "</td>"),
     put({This, 'HEIGHT'}, "height"),
     put({This, 'WIDTH'}, "width"),
-    put({This, height}, undefined),
-    put({This, width}, undefined),
-    put({This, before}, undefined),
-    put({This, body}, undefined),
-    put({This, 'after'}, undefined),
+    allbinary_java:init_field(This, height, undefined),
+    allbinary_java:init_field(This, width, undefined),
+    allbinary_java:init_field(This, before, undefined),
+    allbinary_java:init_field(This, body, undefined),
+    allbinary_java:init_field(This, 'after', undefined),
     ok.
 
 
 new(Before, Width, Height, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Width) orelse Width =:= undefined), (is_list(Height) orelse Height =:= undefined), (is_list(After) orelse After =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Before, Width, Height, After),
@@ -52,7 +55,9 @@ new(Before, Width, Height, After) when (is_list(Before) orelse Before =:= undefi
         (get({This, '$class'})):addAttribute(This, get({This, 'WIDTH'}), get({This, width})).
 
 addText(This, Body) when (is_list(Body) orelse Body =:= undefined) ->
-        put({This, body}, Body).
+        put({This, body}, Body);
+addText(This, Argument1) ->
+    'HtmlTag':addText(This, Argument1).
 
 toString(This) ->
         StringUtil = 'StringUtil':getInstance(),
@@ -60,23 +65,23 @@ toString(This) ->
         AttributeKeys = (fun(Target_N66543) -> (get({Target_N66543, '$class'})):toArray(Target_N66543) end)((get({get({This, otherAttributes}), '$class'})):keySet(get({This, otherAttributes}))),
         AttributeSize = array:size(AttributeKeys),
         put({local, result}, get({This, before})),
-        put({local, result}, lists:concat([get({local, result}), get({This, 'START'})])),
-        put({local, result}, lists:concat([get({local, result}), " "])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'START'})])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), " "])),
         lists:foreach(fun(I) ->
             Key = array:get(I, AttributeKeys),
             Value = (get({get({This, otherAttributes}), '$class'})):get(get({This, otherAttributes}), Key),
             case ((Value =/= undefined) andalso ((get({Value, '$class'})):compareTo(Value, get({StringUtil, 'EMPTY_STRING'})) =/= 0)) of
                 true ->
-                put({local, result}, lists:concat([get({local, result}), Key])),
-                put({local, result}, lists:concat([get({local, result}), "=\""])),
-                put({local, result}, lists:concat([get({local, result}), Value])),
-                put({local, result}, lists:concat([get({local, result}), "\" "]));
+                put({local, result}, allbinary_java:string_concat([get({local, result}), Key])),
+                put({local, result}, allbinary_java:string_concat([get({local, result}), "=\""])),
+                put({local, result}, allbinary_java:string_concat([get({local, result}), Value])),
+                put({local, result}, allbinary_java:string_concat([get({local, result}), "\" "]));
                 false -> ok
             end
         end, lists:seq(0, AttributeSize - 1)),
-        put({local, result}, lists:concat([get({local, result}), get({This, 'END'})])),
-        put({local, result}, lists:concat([get({local, result}), get({This, body})])),
-        put({local, result}, lists:concat([get({local, result}), get({This, 'ENDTAG'})])),
-        put({local, result}, lists:concat([get({local, result}), get({This, 'after'})])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'END'})])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, body})])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'ENDTAG'})])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'after'})])),
         get({local, result}).
 

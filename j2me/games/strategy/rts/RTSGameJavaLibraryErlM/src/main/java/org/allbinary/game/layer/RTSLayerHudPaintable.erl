@@ -21,9 +21,11 @@
 % import org.allbinary.graphics.font.UpdateMyFontInterface
 
 -module('RTSLayerHudPaintable').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements UpdateMyFontInterface
+-allbinary_super(['SelectionHudPaintable']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('SelectionHudPaintable', Function, Arguments).
@@ -35,16 +37,17 @@ static_init() ->
 init_fields(This) ->
     put({This, weaponProperties}, (fun(Target_N65932) -> (get({Target_N65932, '$class'})):getArrayInstance(Target_N65932) end)('StringUtil':getInstance())),
     put({This, rtsLayer}, 'CollidableDestroyableDamageableLayer':getNullInstance()),
-    put({This, costY}, 0),
-    put({This, costY1}, 0),
-    put({This, fontHeight}, 0),
+    allbinary_java:init_field(This, costY, 0),
+    allbinary_java:init_field(This, costY1, 0),
+    allbinary_java:init_field(This, fontHeight, 0),
     ok.
 
 
 getInstance() ->
-        get({'RTSLayerHudPaintable', instance}).
+        get(allbinary_java:static_key('RTSLayerHudPaintable', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -3,8 +3,9 @@
 % import java.util.Stack
 
 -module('NullCanvas').
+-allbinary_package('javax.microedition.lcdui').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['Canvas']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Canvas', Function, Arguments).
@@ -18,6 +19,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -29,10 +31,14 @@ new() ->
         ok.
 
 setFullScreenMode(This, Mode) when is_boolean(Mode) ->
-        ok.
+        ok;
+setFullScreenMode(This, Argument1) ->
+    'Canvas':setFullScreenMode(This, Argument1).
 
 sizeChanged(This, W, H) when is_integer(W), is_integer(H) ->
-        ok.
+        ok;
+sizeChanged(This, Argument1, Argument2) ->
+    'Canvas':sizeChanged(This, Argument1, Argument2).
 
 getCommandStack(This) ->
         erlang:error({'RuntimeException'}).
@@ -78,14 +84,22 @@ destroy(This) ->
         ok.
 
 setPaused(This, IsPaused) when is_boolean(IsPaused) ->
-        erlang:error({'RuntimeException'}).
+        erlang:error({'RuntimeException'});
+setPaused(This, Argument1) ->
+    'Canvas':setPaused(This, Argument1).
 
 pointerDragged(This, X, Y) when is_integer(X), is_integer(Y) ->
-        ok.
+        ok;
+pointerDragged(This, Argument1, Argument2) ->
+    'Canvas':pointerDragged(This, Argument1, Argument2).
 
 pointerPressed(This, X, Y) when is_integer(X), is_integer(Y) ->
-        ok.
+        ok;
+pointerPressed(This, Argument1, Argument2) ->
+    'Canvas':pointerPressed(This, Argument1, Argument2).
 
 pointerReleased(This, X, Y) when is_integer(X), is_integer(Y) ->
-        ok.
+        ok;
+pointerReleased(This, Argument1, Argument2) ->
+    'Canvas':pointerReleased(This, Argument1, Argument2).
 

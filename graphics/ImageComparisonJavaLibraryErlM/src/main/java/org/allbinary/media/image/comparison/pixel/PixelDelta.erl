@@ -20,17 +20,20 @@
 % import org.allbinary.string.CommonSeps
 
 -module('PixelDelta').
+-allbinary_package('org.allbinary.media.image.comparison.pixel').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CacheableInterface
+-allbinary_implements(['CacheableInterface']).
 
 init_fields(This) ->
-    put({This, point}, undefined),
-    put({This, colorDelta}, undefined),
-    put({This, key}, undefined),
+    allbinary_java:init_field(This, point, undefined),
+    allbinary_java:init_field(This, colorDelta, undefined),
+    allbinary_java:init_field(This, key, undefined),
     ok.
 
 
 new(Point, ColorDelta) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Point, ColorDelta),

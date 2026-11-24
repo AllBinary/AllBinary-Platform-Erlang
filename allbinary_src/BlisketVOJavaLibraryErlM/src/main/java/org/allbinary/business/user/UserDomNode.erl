@@ -22,15 +22,18 @@
 % import org.w3c.dom.Node
 
 -module('UserDomNode').
+-allbinary_package('org.allbinary.business.user').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, dataMappingInterface}, undefined),
+    allbinary_java:init_field(This, dataMappingInterface, undefined),
     ok.
 
 
 new(DataMappingInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, DataMappingInterface),
@@ -46,8 +49,8 @@ toXmlNode(This, Document) ->
         HashMap = (get({get({This, dataMappingInterface}), '$class'})):toHashMap(get({This, dataMappingInterface})),
         (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'LASTMODIFIED'}), EMPTY_STRING),
         (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'ENCRYPTION'}), EMPTY_STRING),
-        (get({HashMap, '$class'})):put(HashMap, get({'UserData', 'PASSWORD'}), EMPTY_STRING),
-        'ModDomHelper':createNameValueNodes(Document, get({'UserData', 'NAME'}), HashMap).
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('UserData', 'PASSWORD')), EMPTY_STRING),
+        'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('UserData', 'NAME')), HashMap).
 
 % throws Exception
 toXmlDoc(This) ->

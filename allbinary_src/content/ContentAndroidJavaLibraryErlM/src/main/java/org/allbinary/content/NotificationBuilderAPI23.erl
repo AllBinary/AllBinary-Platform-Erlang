@@ -20,7 +20,9 @@
 % import android.os.Parcelable
 
 -module('NotificationBuilderAPI23').
+-allbinary_package('org.allbinary.content').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['NotificationBuilder']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('NotificationBuilder', Function, Arguments).
@@ -29,6 +31,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,5 +44,7 @@ new() ->
 
 build(This, Context, Command, Message, Integer, PendingIntent) when (is_list(Message) orelse Message =:= undefined) ->
         Notification = (fun(Target_N65749) -> (get({Target_N65749, '$class'})):build(Target_N65749) end)((fun(Target_N65756) -> (get({Target_N65756, '$class'})):setContentIntent(Target_N65756, PendingIntent) end)((fun(Target_N65763) -> (get({Target_N65763, '$class'})):setContentText(Target_N65763, Message) end)((fun(Target_N65770) -> (get({Target_N65770, '$class'})):setContentTitle(Target_N65770, (get({Command, '$class'})):getLabel(Command)) end)((fun(Target_N65777) -> (get({Target_N65777, '$class'})):setWhen(Target_N65777, erlang:system_time(millisecond)) end)((fun(Target_N65784) -> (get({Target_N65784, '$class'})):setTicker(Target_N65784, Message) end)((fun(Target_N65791) -> (get({Target_N65791, '$class'})):setSmallIcon(Target_N65791, (get({Integer, '$class'})):intValue(Integer)) end)('Builder':new(Context)))))))),
-        Notification.
+        Notification;
+build(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'NotificationBuilder':build(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 

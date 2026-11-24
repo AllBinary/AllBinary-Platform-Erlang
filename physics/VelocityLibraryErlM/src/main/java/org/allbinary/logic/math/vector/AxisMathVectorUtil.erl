@@ -15,8 +15,8 @@
 % import org.allbinary.math.NoDecimalTrigTable
 
 -module('AxisMathVectorUtil').
+-allbinary_package('org.allbinary.logic.math.vector').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AxisMathVectorUtil':new()),
@@ -27,6 +27,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,7 +38,7 @@ new() ->
 
 
 getInstance() ->
-        get({'AxisMathVectorUtil', instance}).
+        get(allbinary_java:static_key('AxisMathVectorUtil', instance)).
 
 calculateX(This, Magnitude, Angle) when is_integer(Magnitude), is_integer(Angle) ->
         ((Magnitude * (get({get({This, noDecimalTrigTable}), '$class'})):cos(get({This, noDecimalTrigTable}), Angle)) / 10).

@@ -14,8 +14,8 @@
 % package org.allbinary.game.ag.vector
 
 -module('MineVectorData').
+-allbinary_package('org.allbinary.game.ag.vector').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, points}, array:from_list([array:from_list([array:from_list([10, 5]), array:from_list([2, 6]), array:from_list([1000, 1000]), array:from_list([2, 2]), array:from_list([10, 9]), array:from_list([1000, 1000]), array:from_list([10, 2]), array:from_list([2, 9]), array:from_list([1000, 1000]), array:from_list([2, 5]), array:from_list([10, 6]), array:from_list([1000, 1000]), array:from_list([7, 9]), array:from_list([5, 2]), array:from_list([1000, 1000]), array:from_list([7, 2]), array:from_list([5, 9]), array:from_list([1000, 1000])])])),
@@ -26,6 +26,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

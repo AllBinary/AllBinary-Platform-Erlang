@@ -16,7 +16,9 @@
 % import org.allbinary.graphics.color.BasicColor
 
 -module('OverScanColorFillPaintable').
+-allbinary_package('org.allbinary.game.paint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ColorFillPaintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ColorFillPaintable', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new(BasicColor) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasicColor),

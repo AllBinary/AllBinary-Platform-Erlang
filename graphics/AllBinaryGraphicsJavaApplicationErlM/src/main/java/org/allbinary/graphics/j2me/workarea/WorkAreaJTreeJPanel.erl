@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.j2me.workarea
-% import javax.swing
+% import javax.swing.JTree
 % import javax.swing.tree.DefaultMutableTreeNode
 % import javax.swing.tree.MutableTreeNode
 % import javax.swing.tree.TreePath
@@ -27,9 +27,20 @@
 % import org.allbinary.string.CommonStrings
 % import org.allbinary.util.BasicArrayList
 % import org.allbinary.util.BasicArrayListD
+% import java.awt.GridLayout
+% import java.awt.event.MouseAdapter
+% import java.awt.event.MouseEvent
+% import javax.swing.JMenuItem
+% import javax.swing.JPanel
+% import javax.swing.JPopupMenu
+% import javax.swing.JScrollPane
+% import javax.swing.event.PopupMenuEvent
+% import javax.swing.event.PopupMenuListener
 
 -module('WorkAreaJTreeJPanel').
+-allbinary_package('org.allbinary.graphics.j2me.workarea').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['JPanel']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('JPanel', Function, Arguments).
@@ -37,19 +48,20 @@
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, rootTreeNode}, undefined),
-    put({This, workAreaJTree}, undefined),
-    put({This, highlightedBasicArrayList}, undefined),
-    put({This, copyJMenuItem}, undefined),
-    put({This, deleteJMenuItem}, undefined),
-    put({This, itemJPopupMenu}, undefined),
-    put({This, itemJScrollPane1}, undefined),
-    put({This, rotateJMenuItem}, undefined),
-    put({This, workAreaPropertiesJPanel}, undefined),
+    allbinary_java:init_field(This, rootTreeNode, undefined),
+    allbinary_java:init_field(This, workAreaJTree, undefined),
+    allbinary_java:init_field(This, highlightedBasicArrayList, undefined),
+    allbinary_java:init_field(This, copyJMenuItem, undefined),
+    allbinary_java:init_field(This, deleteJMenuItem, undefined),
+    allbinary_java:init_field(This, itemJPopupMenu, undefined),
+    allbinary_java:init_field(This, itemJScrollPane1, undefined),
+    allbinary_java:init_field(This, rotateJMenuItem, undefined),
+    allbinary_java:init_field(This, workAreaPropertiesJPanel, undefined),
     ok.
 
 
 new(WorkAreaName) when (is_list(WorkAreaName) orelse WorkAreaName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, WorkAreaName),
@@ -105,25 +117,25 @@ getNode(This, TreePath) ->
 % throws Exception
 deselectAll(This) ->
         Size = (get({get({This, highlightedBasicArrayList}), '$class'})):size(get({This, highlightedBasicArrayList})),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["size: ", Size]), This, "deselectAll"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["size: ", Size]), This, "deselectAll"),
         lists:foreach(fun(Index) ->
             Node = (get({get({This, highlightedBasicArrayList}), '$class'})):get(get({This, highlightedBasicArrayList}), Index),
-            'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(get({'MyGraphicItemEventService', 'DESELECT'}), Node)))
+            'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(get(allbinary_java:static_key('MyGraphicItemEventService', 'DESELECT')), Node)))
         end, lists:seq(0, Size - 1)),
         (get({get({This, highlightedBasicArrayList}), '$class'})):clear(get({This, highlightedBasicArrayList})).
 
 % throws Exception
 selectGraphicItem(This, Node) ->
         (get({get({This, highlightedBasicArrayList}), '$class'})):add(get({This, highlightedBasicArrayList}), Node),
-        'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(get({'MyGraphicItemEventService', 'SELECT'}), Node))).
+        'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(get(allbinary_java:static_key('MyGraphicItemEventService', 'SELECT')), Node))).
 
 % throws Exception
 removeGraphicItem(This, Node) ->
-        'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(get({'MyGraphicItemEventService', 'DELETE'}), Node))).
+        'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(get(allbinary_java:static_key('MyGraphicItemEventService', 'DELETE')), Node))).
 
 % throws Exception
 removeCanvas(This, Node) ->
-        'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get({'MyCanvasEventService', 'DELETE'}), Node))).
+        'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get(allbinary_java:static_key('MyCanvasEventService', 'DELETE')), Node))).
 
 % throws Exception
 remove(This, TreePath) ->
@@ -156,9 +168,9 @@ copy(This, TreePath) ->
             true ->
             case allbinary_java:instance_of((get({Node, '$class'})):getUserObject(Node), 'CanvasTreeLabel') of
                 true ->
-                'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get({'MyCanvasEventService', 'DUPLICATE'}), Node)));
+                'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get(allbinary_java:static_key('MyCanvasEventService', 'DUPLICATE')), Node)));
                 false ->
-                'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(get({'MyGraphicItemEventService', 'DUPLICATE'}), Node)))
+                'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(get(allbinary_java:static_key('MyGraphicItemEventService', 'DUPLICATE')), Node)))
             end;
             false -> ok
         end.
@@ -170,12 +182,14 @@ rotate(This, TreePath, Angle) when is_number(Angle) ->
             true ->
             case allbinary_java:instance_of((get({Node, '$class'})):getUserObject(Node), 'CanvasTreeLabel') of
                 true ->
-                'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get({'MyCanvasEventService', 'ROTATE'}), Angle, Node)));
+                'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get(allbinary_java:static_key('MyCanvasEventService', 'ROTATE')), Angle, Node)));
                 false ->
-                'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(get({'MyGraphicItemEventService', 'ROTATE'}), Angle, Node)))
+                'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(get(allbinary_java:static_key('MyGraphicItemEventService', 'ROTATE')), Angle, Node)))
             end;
             false -> ok
-        end.
+        end;
+rotate(This, Argument1, Argument2) ->
+    'JPanel':rotate(This, Argument1, Argument2).
 
 getRootTreeNode(This) ->
         get({This, rootTreeNode}).
@@ -259,7 +273,7 @@ workAreaJTreeMousePressed(This, Evt) ->
                         put({local, defaultMutableTreeNode}, (get({List, '$class'})):get(List, Index)),
                         case allbinary_java:instance_of((get({get({local, defaultMutableTreeNode}), '$class'})):getUserObject(get({local, defaultMutableTreeNode})), 'CanvasTreeLabel') of
                             true ->
-                            'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get({'MyCanvasEventService', 'SELECT'}), get({local, defaultMutableTreeNode}))));
+                            'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get(allbinary_java:static_key('MyCanvasEventService', 'SELECT')), get({local, defaultMutableTreeNode}))));
                             false ->
                             (get({This, '$class'})):selectGraphicItem(This, get({local, defaultMutableTreeNode}))
                         end

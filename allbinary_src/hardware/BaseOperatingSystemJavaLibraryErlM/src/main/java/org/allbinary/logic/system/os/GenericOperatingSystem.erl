@@ -19,19 +19,22 @@
 % import org.allbinary.string.CommonSeps
 
 -module('GenericOperatingSystem').
+-allbinary_package('org.allbinary.logic.system.os').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements OperatingSystemInterface
+-allbinary_implements(['OperatingSystemInterface']).
 
 init_fields(This) ->
-    put({This, osName}, undefined),
-    put({This, osArch}, undefined),
-    put({This, osVersion}, undefined),
+    allbinary_java:init_field(This, osName, undefined),
+    allbinary_java:init_field(This, osArch, undefined),
+    allbinary_java:init_field(This, osVersion, undefined),
     put({This, characterSet}, 'CharacterSet':new()),
     put({This, scalable}, false),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

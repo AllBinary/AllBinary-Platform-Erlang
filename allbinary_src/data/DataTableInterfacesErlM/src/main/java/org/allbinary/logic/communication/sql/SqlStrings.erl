@@ -3,8 +3,8 @@
 % import org.allbinary.string.CommonSeps
 
 -module('SqlStrings').
+-allbinary_package('org.allbinary.logic.communication.sql').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'SqlStrings':new()),
@@ -22,7 +22,7 @@ init_fields(This) ->
     put({This, 'AND'}, " AND "),
     put({This, 'UPDATE'}, "UPDATE "),
     put({This, 'SET'}, " SET "),
-    put({This, 'SELECT_ALL_FROM'}, lists:concat([get({This, 'SELECT_ALL'}), get({This, 'FROM'})])),
+    put({This, 'SELECT_ALL_FROM'}, allbinary_java:string_concat([get({This, 'SELECT_ALL'}), get({This, 'FROM'})])),
     put({This, 'DELETE'}, "DELETE"),
     put({This, 'LIKE_QUOTE'}, " LIKE \""),
     put({This, 'INSERT_INTO'}, "INSERT INTO "),
@@ -49,6 +49,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -59,5 +60,5 @@ new() ->
 
 
 getInstance() ->
-        get({'SqlStrings', instance}).
+        get(allbinary_java:static_key('SqlStrings', instance)).
 

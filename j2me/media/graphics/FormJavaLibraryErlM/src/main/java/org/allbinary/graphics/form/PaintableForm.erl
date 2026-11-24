@@ -11,8 +11,9 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('PaintableForm').
+-allbinary_package('org.allbinary.graphics.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['ABCustomForm']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ABCustomForm', Function, Arguments).
@@ -23,22 +24,23 @@ static_init() ->
 
 init_fields(This) ->
     put({This, canvasStrings}, 'CanvasStrings':getInstance()),
-    put({This, rectangle}, get({'RectangleFactory', 'SINGLETON'})),
-    put({This, x}, 0),
-    put({This, y}, 0),
+    put({This, rectangle}, get(allbinary_java:static_key('RectangleFactory', 'SINGLETON'))),
+    allbinary_java:init_field(This, x, 0),
+    allbinary_java:init_field(This, y, 0),
     put({This, formType}, get({'FormTypeFactory':getInstance(), 'NULL_FORM_TYPE'})),
     ok.
 
 
 getNullPaintableForm() ->
-        case (get({'PaintableForm', 'NULL_PAINTABLE_FORM'}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('PaintableForm', 'NULL_PAINTABLE_FORM')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'PaintableForm', 'NULL_PAINTABLE_FORM'}, 'PaintableForm':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), array:new(0, {default, undefined}), get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'})));
+            put(allbinary_java:static_key('PaintableForm', 'NULL_PAINTABLE_FORM'), 'PaintableForm':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), array:new(0, {default, undefined}), get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'})));
             false -> ok
         end,
-        get({'PaintableForm', 'NULL_PAINTABLE_FORM'}).
+        get(allbinary_java:static_key('PaintableForm', 'NULL_PAINTABLE_FORM')).
 
 new(Title, Items, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined), (is_tuple(Items) orelse Items =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Title, Items, BackgroundBasicColor, ForegroundBasicColor),

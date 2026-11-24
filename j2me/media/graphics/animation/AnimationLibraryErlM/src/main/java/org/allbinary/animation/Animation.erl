@@ -20,21 +20,24 @@
 % import org.allbinary.image.opengles.OpenGLSurfaceChangedInterface
 
 -module('Animation').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AnimationInterface
 % implements OpenGLSurfaceChangedInterface
+-allbinary_implements(['AnimationInterface', 'OpenGLSurfaceChangedInterface']).
 
 init_fields(This) ->
     put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
     put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'WHITE'})),
-    put({This, colorP}, 0),
+    allbinary_java:init_field(This, colorP, 0),
     put({This, changeBasicColorP}, get({'BasicColorFactory':getInstance(), 'NULL_COLOR'})),
-    put({This, changeColorP}, 0),
-    put({This, alphaP}, 0),
+    allbinary_java:init_field(This, changeColorP, 0),
+    allbinary_java:init_field(This, alphaP, 0),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

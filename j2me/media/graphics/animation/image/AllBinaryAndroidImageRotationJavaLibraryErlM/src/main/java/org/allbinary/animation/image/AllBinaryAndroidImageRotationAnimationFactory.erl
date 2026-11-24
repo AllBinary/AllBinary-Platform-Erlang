@@ -24,50 +24,63 @@
 % import org.allbinary.math.AngleInfo
 
 -module('AllBinaryAndroidImageRotationAnimationFactory').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BaseImageAnimationFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseImageAnimationFactory', Function, Arguments).
 
 init_fields(This) ->
-    put({This, angleIncrement}, 0),
-    put({This, resizeCanvasForRotation}, false),
+    allbinary_java:init_field(This, angleIncrement, 0),
+    allbinary_java:init_field(This, resizeCanvasForRotation, false),
     ok.
 
 
 % throws Exception
 createFactory(Image, Width, Height, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height) ->
-        'AllBinaryAndroidImageRotationAnimationFactory':new(Image, Width, Height, trunc(((get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}) / (fun(Target_N65956) -> (get({Target_N65956, '$class'})):getGameControlFidelity(Target_N65956) end)('GameConfigurationCentral':getInstance())))), AnimationBehaviorFactory, false).
+        'AllBinaryAndroidImageRotationAnimationFactory':new(Image, Width, Height, trunc(((get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}) / (fun(Target_N65956) -> (get({Target_N65956, '$class'})):getGameControlFidelity(Target_N65956) end)('GameConfigurationCentral':getInstance())))), AnimationBehaviorFactory, false);
+createFactory(Argument1, Argument2, Argument3, Argument4) ->
+    'BaseImageAnimationFactory':createFactory(Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 createFactoryA(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement) ->
-        'AllBinaryAndroidImageRotationAnimationFactory':new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, false).
+        'AllBinaryAndroidImageRotationAnimationFactory':new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, false);
+createFactoryA(Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'BaseImageAnimationFactory':createFactoryA(Argument1, Argument2, Argument3, Argument4, Argument5).
 
 % throws Exception
 createFactoryU(Image, AnimationBehaviorFactory) ->
         AndroidImageRotationAnimationFactory = 'AllBinaryAndroidImageRotationAnimationFactory':new(Image, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), trunc(((get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}) / (fun(Target_N66462) -> (get({Target_N66462, '$class'})):getGameControlFidelity(Target_N66462) end)('GameConfigurationCentral':getInstance())))), AnimationBehaviorFactory, false),
-        (get({AndroidImageRotationAnimationFactory, '$class'})):init(AndroidImageRotationAnimationFactory, (-(((get({Image, '$class'})):getWidth(Image) bsr 2))), (-(((get({Image, '$class'})):getHeight(Image) bsr 2)))),
+        (get({AndroidImageRotationAnimationFactory, '$class'})):init(AndroidImageRotationAnimationFactory, (-((get({Image, '$class'})):getWidth(Image) bsr 2)), (-((get({Image, '$class'})):getHeight(Image) bsr 2))),
         AndroidImageRotationAnimationFactory.
 
 % throws Exception
 createFactoryDXYU(Image, Dx, Dy, AnimationBehaviorFactory) when is_integer(Dx), is_integer(Dy) ->
         AndroidImageRotationAnimationFactory = 'AllBinaryAndroidImageRotationAnimationFactory':new(Image, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), trunc(((get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}) / (fun(Target_N66831) -> (get({Target_N66831, '$class'})):getGameControlFidelity(Target_N66831) end)('GameConfigurationCentral':getInstance())))), AnimationBehaviorFactory, false),
         (get({AndroidImageRotationAnimationFactory, '$class'})):init(AndroidImageRotationAnimationFactory, Dx, Dy),
-        AndroidImageRotationAnimationFactory.
+        AndroidImageRotationAnimationFactory;
+createFactoryDXYU(Argument1, Argument2, Argument3, Argument4) ->
+    'BaseImageAnimationFactory':createFactoryDXYU(Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 createFactoryADXY(Image, Width, Height, Dx, Dy, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation) when is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy), is_integer(AngleIncrement), is_boolean(ResizeCanvasForRotation) ->
         AndroidImageRotationAnimationFactory = 'AllBinaryAndroidImageRotationAnimationFactory':new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation),
         (get({AndroidImageRotationAnimationFactory, '$class'})):init(AndroidImageRotationAnimationFactory, Dx, Dy),
-        AndroidImageRotationAnimationFactory.
+        AndroidImageRotationAnimationFactory;
+createFactoryADXY(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8) ->
+    'BaseImageAnimationFactory':createFactoryADXY(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8).
 
 init(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
         put({get({This, animationFactoryInitializationVisitor}), dx}, Dx),
         put({get({This, animationFactoryInitializationVisitor}), dy}, Dy),
         put({get({This, animationFactoryInitializationVisitor}), originalDx}, Dx),
-        put({get({This, animationFactoryInitializationVisitor}), originalDy}, Dy).
+        put({get({This, animationFactoryInitializationVisitor}), originalDy}, Dy);
+init(This, Argument1, Argument2) ->
+    'BaseImageAnimationFactory':init(This, Argument1, Argument2).
 
 new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement), is_boolean(ResizeCanvasForRotation) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation),
@@ -104,5 +117,7 @@ getInstance(This, InstanceId) when is_integer(InstanceId) ->
             false ->
             throw({'$return', 'AllBinaryFlickerAndroidImageRotationAnimation':new(ScaledImage, CopyOfScaledImage, 'AngleInfo':getInstance(get({This, angleIncrement})), get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getInstance(This, Argument1) ->
+    'BaseImageAnimationFactory':getInstance(This, Argument1).
 

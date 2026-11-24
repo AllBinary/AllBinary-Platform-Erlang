@@ -26,8 +26,8 @@
 % import org.microemu.device.swt.SwtMutableImage
 
 -module('ImageModifierUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImageModifierUtil':new()),
@@ -40,6 +40,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -50,7 +51,7 @@ new() ->
 
 
 getInstanceOrCreate() ->
-        get({'ImageModifierUtil', instance}).
+        get(allbinary_java:static_key('ImageModifierUtil', instance)).
 
 setBasicColorP(This, BasicColor) ->
         ok.
@@ -99,9 +100,9 @@ changeColor(This, UnusedOriginalImage, Image, ImageIndex, BasicColor) when is_in
         try
         case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
             true ->
-            case ((get({Image, '$class'})):getType(Image) >= get({'OpenGLESImage', 'TYPE'})) of
+            case ((get({Image, '$class'})):getType(Image) >= get(allbinary_java:static_key('OpenGLESImage', 'TYPE'))) of
                 true ->
-                OpenGLESImage = (Image),
+                OpenGLESImage = 'SwtOpenGLESImageBridge':getOpenGLESImage(Image),
                 put({OpenGLESImage, imageProcessor}, 'ModifierOpenGLESImageProcessor':getInstance()),
                 put({get({OpenGLESImage, openGLESImageProperties}), redf}, (get({BasicColor, '$class'})):getRedComponent(BasicColor)),
                 put({get({OpenGLESImage, openGLESImageProperties}), greenf}, (get({BasicColor, '$class'})):getGreenComponent(BasicColor)),
@@ -150,9 +151,9 @@ setAlpha(This, UnusedOriginalImage, Image, ImageIndex, AlphaInt) when is_integer
         try
         case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
             true ->
-            case ((get({Image, '$class'})):getType(Image) >= get({'OpenGLESImage', 'TYPE'})) of
+            case ((get({Image, '$class'})):getType(Image) >= get(allbinary_java:static_key('OpenGLESImage', 'TYPE'))) of
                 true ->
-                OpenGLESImage = (Image),
+                OpenGLESImage = 'SwtOpenGLESImageBridge':getOpenGLESImage(Image),
                 put({OpenGLESImage, imageProcessor}, 'ModifierOpenGLESImageProcessor':getInstance()),
                 put({get({OpenGLESImage, openGLESImageProperties}), alphaf}, ((float(AlphaInt)) / 255.0)),
                 throw({'$return', ok});
@@ -178,6 +179,7 @@ setAlphaSWT(This, Image, AlphaInt) when is_integer(AlphaInt) ->
 
 getImageArray(This, OriginalImageArray) when (is_tuple(OriginalImageArray) orelse OriginalImageArray =:= undefined) ->
         try
+        try
             NewImageArray = array:new(array:size(OriginalImageArray), {default, undefined}),
             Size = array:size(NewImageArray),
             put({local, originalImage}, undefined),
@@ -186,12 +188,13 @@ getImageArray(This, OriginalImageArray) when (is_tuple(OriginalImageArray) orels
                 Image = (get({get({This, imageCopyUtil}), '$class'})):createImage(get({This, imageCopyUtil}), get({local, originalImage})),
                 array:set(Index, Image, NewImageArray)
             end, lists:seq(0, Size - 1)),
-            NewImageArray
+            throw({'$return', NewImageArray})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             'PreLogUtil':putOE(get({CommonStrings, 'EXCEPTION'}), This, "getImageArray", E),
-            OriginalImageArray
-        end.
+            throw({'$return', OriginalImageArray})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 handleImage(This, ImageArray, Index, Image) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(Index) ->
         ok.

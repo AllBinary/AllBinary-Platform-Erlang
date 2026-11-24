@@ -22,34 +22,38 @@
 % import org.allbinary.logic.string.StringUtil
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.business.user.commerce.money.payment.types.CreditCardType
 
 -module('Payment').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements PaymentInterface
 % implements DomNodeInterface
+-allbinary_implements(['PaymentInterface', 'DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, expiration}, undefined),
-    put({This, encryption}, undefined),
-    put({This, number}, undefined),
-    put({This, id}, undefined),
-    put({This, type}, undefined),
-    put({This, tenderType}, undefined),
-    put({This, transactionType}, undefined),
-    put({This, aba}, undefined),
-    put({This, account}, undefined),
-    put({This, accountType}, undefined),
-    put({This, authorizationCode}, undefined),
-    put({This, checkNumber}, undefined),
-    put({This, checkType}, undefined),
-    put({This, driversLicense}, undefined),
-    put({This, magneticInkCheckReader}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, expiration, undefined),
+    allbinary_java:init_field(This, encryption, undefined),
+    allbinary_java:init_field(This, number, undefined),
+    allbinary_java:init_field(This, id, undefined),
+    allbinary_java:init_field(This, type, undefined),
+    allbinary_java:init_field(This, tenderType, undefined),
+    allbinary_java:init_field(This, transactionType, undefined),
+    allbinary_java:init_field(This, aba, undefined),
+    allbinary_java:init_field(This, account, undefined),
+    allbinary_java:init_field(This, accountType, undefined),
+    allbinary_java:init_field(This, authorizationCode, undefined),
+    allbinary_java:init_field(This, checkNumber, undefined),
+    allbinary_java:init_field(This, checkType, undefined),
+    allbinary_java:init_field(This, driversLicense, undefined),
+    allbinary_java:init_field(This, magneticInkCheckReader, undefined),
     put({This, isDefault}, false),
     ok.
 
 
 new(Payment) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Payment),
@@ -57,12 +61,12 @@ new(Payment) ->
 
 '$init'(This, Payment) ->
     init_fields(This),
-        put({This, name}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'NAME'}))),
-        put({This, type}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'TYPE'}))),
-        put({This, expiration}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'EXPIRATION'}))),
+        put({This, name}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'NAME')))),
+        put({This, type}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'TYPE')))),
+        put({This, expiration}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'EXPIRATION')))),
         put({This, encryption}, (get({Payment, '$class'})):get(Payment, get({'EntryData':getInstance(), 'ENCRYPTION'}))),
-        put({This, number}, (fun(Target_N66712) -> (get({Target_N66712, '$class'})):decrypt(Target_N66712, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'NUMBER'}))) end)('SuperCrypt':new((get({get({This, encryption}), '$class'})):intValue(get({This, encryption}))))),
-        put({This, id}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'ID'}))),
+        put({This, number}, (fun(Target_N66762) -> (get({Target_N66762, '$class'})):decrypt(Target_N66762, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'NUMBER')))) end)('SuperCrypt':new((get({get({This, encryption}), '$class'})):intValue(get({This, encryption}))))),
+        put({This, id}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'ID')))),
         Def = (get({Payment, '$class'})):get(Payment, get({'EntryData':getInstance(), 'DEFAULT'})),
         case ((Def =/= undefined) andalso ((get({Def, '$class'})):compareTo(Def, get({'EntryData':getInstance(), 'DEFAULT'})) =:= 0)) of
             true ->
@@ -70,21 +74,22 @@ new(Payment) ->
             false ->
             put({This, isDefault}, false)
         end,
-        put({This, tenderType}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'TENDERTYPE'}))),
-        put({This, transactionType}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'TRANSACTIONTYPE'}))),
-        put({This, aba}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'ABA'}))),
-        put({This, account}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'ACCOUNT'}))),
-        put({This, accountType}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'ACCOUNTTYPE'}))),
-        put({This, authorizationCode}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'AUTHORIZATIONCODE'}))),
-        put({This, checkNumber}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'CHECKNUMBER'}))),
-        put({This, checkType}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'CHECKTYPE'}))),
-        put({This, driversLicense}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'DRIVERSLICENSE'}))),
-        put({This, magneticInkCheckReader}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'MAGNETICINKCHECKREADER'})))
+        put({This, tenderType}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'TENDERTYPE')))),
+        put({This, transactionType}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'TRANSACTIONTYPE')))),
+        put({This, aba}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'ABA')))),
+        put({This, account}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'ACCOUNT')))),
+        put({This, accountType}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'ACCOUNTTYPE')))),
+        put({This, authorizationCode}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'AUTHORIZATIONCODE')))),
+        put({This, checkNumber}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'CHECKNUMBER')))),
+        put({This, checkType}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'CHECKTYPE')))),
+        put({This, driversLicense}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'DRIVERSLICENSE')))),
+        put({This, magneticInkCheckReader}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'MAGNETICINKCHECKREADER'))))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -118,7 +123,7 @@ isValid(This) ->
             throw({'$return', AFalse});
             false -> ok
         end,
-        case (string:length(get({This, number})) > get({get({get({get({get({get({get({get({get({'org', allbinary}), business}), user}), commerce}), money}), payment}), types}), 'CreditCardType'}), 'MAXLEN'})) of
+        case (string:length(get({This, number})) > get(allbinary_java:static_key('CreditCardType', 'MAXLEN'))) of
             true ->
             throw({'$return', AFalse});
             false -> ok
@@ -215,7 +220,7 @@ getMagneticInkCheckReader(This) ->
 
 getLastFour(This) ->
         try
-        case ((string:length(get({This, number})) > get({'PaymentData', 'MIN'})) andalso (string:length(get({This, number})) =< get({'PaymentData', 'MAX'}))) of
+        case ((string:length(get({This, number})) > get(allbinary_java:static_key('PaymentData', 'MIN'))) andalso (string:length(get({This, number})) =< get(allbinary_java:static_key('PaymentData', 'MAX')))) of
             true ->
             throw({'$return', string:slice(get({This, number}), (string:length(get({This, number})) - 4))});
             false ->
@@ -227,20 +232,20 @@ isDefault(This) ->
         get({This, isDefault}).
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N71230) -> (get({Target_N71230, '$class'})):createHashMap(Target_N71230) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'NAME'}), get({This, name})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'TYPE'}), get({This, type})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'EXPIRATION'}), get({This, expiration})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'NUMBER'}), (get({This, '$class'})):getLastFour(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'TENDERTYPE'}), get({This, tenderType})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'TRANSACTIONTYPE'}), get({This, transactionType})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'ABA'}), get({This, aba})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'ACCOUNT'}), get({This, account})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'ACCOUNTTYPE'}), get({This, accountType})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'AUTHORIZATIONCODE'}), get({This, authorizationCode})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'CHECKNUMBER'}), get({This, checkNumber})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'DRIVERSLICENSE'}), get({This, driversLicense})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'MAGNETICINKCHECKREADER'}), get({This, magneticInkCheckReader})),
+        HashMap = (fun(Target_N71216) -> (get({Target_N71216, '$class'})):createHashMap(Target_N71216) end)('StdUtil':getInstance()),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'NAME')), get({This, name})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'TYPE')), get({This, type})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'EXPIRATION')), get({This, expiration})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'NUMBER')), (get({This, '$class'})):getLastFour(This)),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'TENDERTYPE')), get({This, tenderType})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'TRANSACTIONTYPE')), get({This, transactionType})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'ABA')), get({This, aba})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'ACCOUNT')), get({This, account})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'ACCOUNTTYPE')), get({This, accountType})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'AUTHORIZATIONCODE')), get({This, authorizationCode})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'CHECKNUMBER')), get({This, checkNumber})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'DRIVERSLICENSE')), get({This, driversLicense})),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'MAGNETICINKCHECKREADER')), get({This, magneticInkCheckReader})),
         case get({This, isDefault}) of
             true ->
             (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'DEFAULT'}), get({'EntryData':getInstance(), 'DEFAULT'}));
@@ -252,7 +257,7 @@ toHashMap(This) ->
 % throws Exception
 toXmlNode(This, Document) ->
         HashMap = (get({This, '$class'})):toHashMap(This),
-        Node = 'ModDomHelper':createNameValueNodes(Document, get({'PaymentData', 'PAYMENT'}), HashMap),
+        Node = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('PaymentData', 'PAYMENT')), HashMap),
         Node.
 
 toXmlDoc(This) ->

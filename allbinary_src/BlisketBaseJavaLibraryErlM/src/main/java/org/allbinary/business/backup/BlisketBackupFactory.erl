@@ -30,8 +30,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('BlisketBackupFactory').
+-allbinary_package('org.allbinary.business.backup').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'BlisketBackupFactory':new()),
@@ -45,6 +45,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -55,7 +56,7 @@ new() ->
 
 
 getInstance() ->
-        get({'BlisketBackupFactory', instance}).
+        get(allbinary_java:static_key('BlisketBackupFactory', instance)).
 
 % throws Exception
 getFileBasicArrayList(This, PathString) when (is_list(PathString) orelse PathString =:= undefined) ->
@@ -67,12 +68,12 @@ backup(This) ->
         try
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "backup()"),
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'BlisketBackupFactory', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'BlisketBackupFactory', 'URLGLOBALS'}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'BlisketBackupFactory', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'BlisketBackupFactory', 'PATH_GLOBALS'})), 'BACKUP_PATH'})),
+            (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
+            (get({StringBuffer, '$class'})):append(StringBuffer, get({'PATH_GLOBALS':getInstance(), 'BACKUP_PATH'})),
             BackupPath = (get({StringBuffer, '$class'})):toString(StringBuffer),
             Path = 'AbPath':new(BackupPath, get({get({This, stringUtil}), 'EMPTY_STRING'})),
             FileBasicArrayList = (get({This, '$class'})):getFileBasicArrayList(This, BackupPath),
-            (get({This, '$class'})):backup(This, FileBasicArrayList, lists:concat([(get({Path, '$class'})):toFileSystemString(Path), "backup.zip"]))
+            (get({This, '$class'})):backup(This, FileBasicArrayList, allbinary_java:string_concat([(get({Path, '$class'})):toFileSystemString(Path), "backup.zip"]))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "backup()", E)
         end.
@@ -81,8 +82,8 @@ backupViews(This) ->
         try
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "backupViews()"),
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'BlisketBackupFactory', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'BlisketBackupFactory', 'URLGLOBALS'}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'BlisketBackupFactory', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'BlisketBackupFactory', 'PATH_GLOBALS'})), 'BACKUP_PATH'})),
+            (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
+            (get({StringBuffer, '$class'})):append(StringBuffer, get({'PATH_GLOBALS':getInstance(), 'BACKUP_PATH'})),
             BackupPath = (get({StringBuffer, '$class'})):toString(StringBuffer),
             Path = 'AbPath':new(BackupPath, get({get({This, stringUtil}), 'EMPTY_STRING'})),
             FileBasicArrayList = 'BasicArrayListD':new(),
@@ -94,8 +95,8 @@ backupViews(This) ->
             lists:foreach(fun(Index) ->
                 put({local, nextStore}, (get({StoreFrontNamesBasicArrayList, '$class'})):get(StoreFrontNamesBasicArrayList, Index)),
                 (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'BlisketBackupFactory', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'BlisketBackupFactory', 'URLGLOBALS'}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'BlisketBackupFactory', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'BlisketBackupFactory', 'PATH_GLOBALS'})), 'VIEWS_PATH'})),
+                (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
+                (get({StringBuffer, '$class'})):append(StringBuffer, get({'PATH_GLOBALS':getInstance(), 'VIEWS_PATH'})),
                 (get({StringBuffer, '$class'})):append(StringBuffer, get({local, nextStore})),
                 put({local, viewsPath}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
                 (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
@@ -106,7 +107,7 @@ backupViews(This) ->
                 'PreLogUtil':put((get({StringBuffer, '$class'})):toString(StringBuffer), This, "backupViews()"),
                 (get({FileBasicArrayList, '$class'})):addAllList(FileBasicArrayList, (get({This, '$class'})):getFileBasicArrayList(This, get({local, viewsPath})))
             end, lists:seq(0, Size - 1)),
-            (get({This, '$class'})):backup(This, FileBasicArrayList, lists:concat([(get({Path, '$class'})):toFileSystemString(Path), "backupViews.zip"]))
+            (get({This, '$class'})):backup(This, FileBasicArrayList, allbinary_java:string_concat([(get({Path, '$class'})):toFileSystemString(Path), "backupViews.zip"]))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "backupViews()", E)
         end.
@@ -115,8 +116,8 @@ backupResources(This) ->
         try
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "backupResources()"),
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'BlisketBackupFactory', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'BlisketBackupFactory', 'URLGLOBALS'}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'BlisketBackupFactory', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'BlisketBackupFactory', 'PATH_GLOBALS'})), 'BACKUP_PATH'})),
+            (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
+            (get({StringBuffer, '$class'})):append(StringBuffer, get({'PATH_GLOBALS':getInstance(), 'BACKUP_PATH'})),
             BackupPath = (get({StringBuffer, '$class'})):toString(StringBuffer),
             Path = 'AbPath':new(BackupPath, get({get({This, stringUtil}), 'EMPTY_STRING'})),
             FileBasicArrayList = 'BasicArrayListD':new(),
@@ -130,7 +131,7 @@ backupResources(This) ->
                 put({local, nextStore}, (get({StoreFrontNamesBasicArrayList, '$class'})):get(StoreFrontNamesBasicArrayList, Index)),
                 put({local, storeFrontInterface}, (get({StoreFrontsEntity, '$class'})):getStoreFrontInterface(StoreFrontsEntity, get({local, nextStore}))),
                 (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'BlisketBackupFactory', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'BlisketBackupFactory', 'URLGLOBALS'}))),
+                (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
                 (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({local, storeFrontInterface}), '$class'})):getCurrentHostNamePath(get({local, storeFrontInterface}))),
                 (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({local, storeFrontInterface}), '$class'})):getCategoryPath(get({local, storeFrontInterface}))),
                 put({local, resourcesPath}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
@@ -142,7 +143,7 @@ backupResources(This) ->
                 'PreLogUtil':put((get({StringBuffer, '$class'})):toString(StringBuffer), This, "backupResources()"),
                 (get({FileBasicArrayList, '$class'})):addAllList(FileBasicArrayList, (get({This, '$class'})):getFileBasicArrayList(This, get({local, resourcesPath})))
             end, lists:seq(0, Size - 1)),
-            (get({This, '$class'})):backup(This, FileBasicArrayList, lists:concat([(get({Path, '$class'})):toFileSystemString(Path), "backupResources.zip"]))
+            (get({This, '$class'})):backup(This, FileBasicArrayList, allbinary_java:string_concat([(get({Path, '$class'})):toFileSystemString(Path), "backupResources.zip"]))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "backupResources()", E)
         end.
@@ -151,8 +152,8 @@ backupJsps(This) ->
         try
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "backupJsps()"),
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'BlisketBackupFactory', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'BlisketBackupFactory', 'URLGLOBALS'}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'BlisketBackupFactory', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'BlisketBackupFactory', 'PATH_GLOBALS'})), 'BACKUP_PATH'})),
+            (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
+            (get({StringBuffer, '$class'})):append(StringBuffer, get({'PATH_GLOBALS':getInstance(), 'BACKUP_PATH'})),
             BackupPath = (get({StringBuffer, '$class'})):toString(StringBuffer),
             Path = 'AbPath':new(BackupPath, get({get({This, stringUtil}), 'EMPTY_STRING'})),
             FileBasicArrayList = 'BasicArrayListD':new(),
@@ -162,13 +163,13 @@ backupJsps(This) ->
             put({local, nextStore}, undefined),
             lists:foreach(fun(Index) ->
                 put({local, nextStore}, (get({StoreFrontNamesBasicArrayList, '$class'})):get(StoreFrontNamesBasicArrayList, Index)),
-                'PreLogUtil':put(lists:concat(["Backup Store Jsps: ", get({local, nextStore})]), This, "backupJsps()"),
+                'PreLogUtil':put(allbinary_java:string_concat(["Backup Store Jsps: ", get({local, nextStore})]), This, "backupJsps()"),
                 (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'BlisketBackupFactory', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'BlisketBackupFactory', 'URLGLOBALS'}))),
+                (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
                 (get({StringBuffer, '$class'})):append(StringBuffer, get({local, nextStore})),
                 (get({FileBasicArrayList, '$class'})):addAllList(FileBasicArrayList, (get({This, '$class'})):getFileBasicArrayList(This, (get({StringBuffer, '$class'})):toString(StringBuffer)))
             end, lists:seq(0, Size - 1)),
-            (get({This, '$class'})):backup(This, FileBasicArrayList, lists:concat([(get({Path, '$class'})):toFileSystemString(Path), "backupJsps.zip"]))
+            (get({This, '$class'})):backup(This, FileBasicArrayList, allbinary_java:string_concat([(get({Path, '$class'})):toFileSystemString(Path), "backupJsps.zip"]))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "backupJsps()", E)
         end.
@@ -181,7 +182,7 @@ backup(This, FileBasicArrayList, ZipFile) when (is_list(ZipFile) orelse ZipFile 
             (get({StringBuffer, '$class'})):append(StringBuffer, ZipFile),
             (get({StringBuffer, '$class'})):append(StringBuffer, " BasicArrayList: "),
             (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({FileBasicArrayList, '$class'})):size(FileBasicArrayList)),
-            'PreLogUtil':put(lists:concat(["Creating Backup Zip File: ", (get({StringBuffer, '$class'})):toString(StringBuffer)]), This, "backup()"),
+            'PreLogUtil':put(allbinary_java:string_concat(["Creating Backup Zip File: ", (get({StringBuffer, '$class'})):toString(StringBuffer)]), This, "backup()"),
             (fun(Target_N71234) -> (get({Target_N71234, '$class'})):create(Target_N71234, ZipFile, FileBasicArrayList) end)('ZipFileUtil':getInstance()),
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Created Backup Zip File", This, "backup()")
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->

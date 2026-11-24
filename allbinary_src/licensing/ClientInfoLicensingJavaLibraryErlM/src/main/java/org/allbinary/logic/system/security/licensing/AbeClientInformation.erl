@@ -22,7 +22,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('AbeClientInformation').
+-allbinary_package('org.allbinary.logic.system.security.licensing').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ClientInformation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ClientInformation', Function, Arguments).
@@ -33,6 +35,7 @@ init_fields(This) ->
 
 
 new(Name, Version, SpecialName, ShortName) when (is_list(Name) orelse Name =:= undefined), (is_list(Version) orelse Version =:= undefined), (is_list(SpecialName) orelse SpecialName =:= undefined), (is_list(ShortName) orelse ShortName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Version, SpecialName, ShortName),

@@ -21,6 +21,7 @@
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 
 -module('NewUserFactory').
+-allbinary_package('org.allbinary.business.user').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -28,6 +29,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -46,8 +48,8 @@ getInstance(TransformInfoInterface) ->
         HttpTransformInfoInterface = TransformInfoInterface,
         HttpServletRequest = (fun(Target_N65966) -> (get({Target_N65966, '$class'})):getRequest(Target_N65966) end)((get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface)),
         HashMap = (fun(Target_N66026) -> (get({Target_N66026, '$class'})):toHashMap(Target_N66026) end)('RequestParams':new(HttpServletRequest)),
-        Role = (fun(Target_N66087) -> (get({Target_N66087, '$class'})):get(Target_N66087, (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'}))) end)((get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface)),
-        (get({HashMap, '$class'})):put(HashMap, (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'})), Role),
+        Role = (fun(Target_N66087) -> (get({Target_N66087, '$class'})):get(Target_N66087, (fun(Target_N66112) -> (get({Target_N66112, '$class'})):toString(Target_N66112) end)(get(allbinary_java:static_key('UserRoleData', 'NAME')))) end)((get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface)),
+        (get({HashMap, '$class'})):put(HashMap, (fun(Target_N66183) -> (get({Target_N66183, '$class'})):toString(Target_N66183) end)(get(allbinary_java:static_key('UserRoleData', 'NAME'))), Role),
         'CreateUserFactory':getInstance(HashMap).
 
 % throws Exception
@@ -56,8 +58,8 @@ getInstance(HttpServletRequest, PropertiesHashMap) ->
         case (PropertiesHashMap =/= undefined) of
             true ->
             RequestHashMap = (fun(Target_N66383) -> (get({Target_N66383, '$class'})):toHashMap(Target_N66383) end)('RequestParams':new(HttpServletRequest)),
-            RoleString = (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'}))),
-            (get({RequestHashMap, '$class'})):put(RequestHashMap, (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'})), RoleString),
+            RoleString = (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, (fun(Target_N66461) -> (get({Target_N66461, '$class'})):toString(Target_N66461) end)(get(allbinary_java:static_key('UserRoleData', 'NAME')))),
+            (get({RequestHashMap, '$class'})):put(RequestHashMap, (fun(Target_N66532) -> (get({Target_N66532, '$class'})):toString(Target_N66532) end)(get(allbinary_java:static_key('UserRoleData', 'NAME'))), RoleString),
             throw({'$return', 'CreateUserFactory':getInstance(RequestHashMap)});
             false ->
             erlang:error({'Exception', "Null HashMap"})

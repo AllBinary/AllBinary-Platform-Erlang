@@ -19,8 +19,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('GroupFactory').
+-allbinary_package('org.allbinary.game.identification').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'GroupFactory':new()),
@@ -34,6 +34,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -44,7 +45,7 @@ new() ->
 
 
 getInstance() ->
-        get({'GroupFactory', instance}).
+        get(allbinary_java:static_key('GroupFactory', instance)).
 
 getNextGroup(This) ->
         Group = array:get(get({This, index}), get({get({This, list}), objectArray})),
@@ -71,9 +72,9 @@ init(This, Groups, NameArray) when is_integer(Groups), (is_tuple(NameArray) orel
                 put({local, name}, array:get(get({local, size}), NameArray));
                 false ->
                 (get({StringMaker, '$class'})):delete(StringMaker, 0, (get({StringMaker, '$class'})):length(StringMaker)),
-                put({local, name}, (fun(Target_N66713) -> (get({Target_N66713, '$class'})):toString(Target_N66713) end)((fun(Target_N66720) -> (get({Target_N66720, '$class'})):appendint(Target_N66720, get({local, size})) end)((get({StringMaker, '$class'})):append(StringMaker, TEAM))))
+                put({local, name}, (fun(Target_N66720) -> (get({Target_N66720, '$class'})):toString(Target_N66720) end)((fun(Target_N66727) -> (get({Target_N66727, '$class'})):appendint(Target_N66727, get({local, size})) end)((get({StringMaker, '$class'})):append(StringMaker, TEAM))))
             end,
-            (get({get({This, list}), '$class'})):add(get({This, list}), 'Group':new(get({local, name}), ((get({local, size}) + 3)))),
+            (get({get({This, list}), '$class'})):add(get({This, list}), 'JGroup':new(get({local, name}), ((get({local, size}) + 3)))),
             put({local, size}, get({local, size}) + 1),
             Loop();
         false -> ok end end)().

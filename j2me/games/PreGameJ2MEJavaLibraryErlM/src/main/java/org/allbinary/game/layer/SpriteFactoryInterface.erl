@@ -16,6 +16,7 @@
 % import javax.microedition.lcdui.game.Sprite
 
 -module('SpriteFactoryInterface').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

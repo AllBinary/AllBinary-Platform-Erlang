@@ -18,18 +18,21 @@
 % import org.allbinary.animation.AnimationBehavior
 
 -module('AllBinaryAdjustedSpriteRotationAnimation').
+-allbinary_package('org.allbinary.animation.image.sprite').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinarySpriteRotationAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinarySpriteRotationAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, dx}, 0),
-    put({This, dy}, 0),
+    allbinary_java:init_field(This, dx, 0),
+    allbinary_java:init_field(This, dy, 0),
     ok.
 
 
 new(Sprite, Image, Dx, Dy, AnimationBehavior) when is_integer(Dx), is_integer(Dy) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Sprite, Image, Dx, Dy, AnimationBehavior),
@@ -43,5 +46,7 @@ new(Sprite, Image, Dx, Dy, AnimationBehavior) when is_integer(Dx), is_integer(Dy
 
 paintXY(This, G, X, Y) when is_integer(X), is_integer(Y) ->
         (get({get({This, sprite}), '$class'})):setPosition(get({This, sprite}), (X + get({This, dx})), (Y + get({This, dy}))),
-        (get({This, '$class'})):paint(This, G).
+        (get({This, '$class'})):paint(This, G);
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'AllBinarySpriteRotationAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

@@ -19,7 +19,9 @@
 % import tags.StoreValidationTransformTag
 
 -module('PaymentTag').
+-allbinary_package('tags.generic.payment').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['StoreValidationTransformTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('StoreValidationTransformTag', Function, Arguments).
@@ -29,6 +31,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -47,7 +50,7 @@ doStartTag(This) ->
             (get({This, '$class'})):setObjectFile(This, "views.generic.payment.ValidationView"),
             case ((get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                case ((((fun(Target_N65874) -> (get({Target_N65874, '$class'})):compareTo(Target_N65874, get({'PaymentData', 'VIEW'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N65921) -> (get({Target_N65921, '$class'})):compareTo(Target_N65921, get({'PaymentData', 'CHANGE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) orelse ((fun(Target_N65969) -> (get({Target_N65969, '$class'})):compareTo(Target_N65969, get({'PaymentData', 'ADDNEW'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) of
+                case ((((fun(Target_N65874) -> (get({Target_N65874, '$class'})):compareTo(Target_N65874, get(allbinary_java:static_key('PaymentData', 'VIEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N65921) -> (get({Target_N65921, '$class'})):compareTo(Target_N65921, get(allbinary_java:static_key('PaymentData', 'CHANGE'))) end)((get({This, '$class'})):getCommand(This)) =:= 0)) orelse ((fun(Target_N65969) -> (get({Target_N65969, '$class'})):compareTo(Target_N65969, get(allbinary_java:static_key('PaymentData', 'ADDNEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0)) of
                     true ->
                     ok;
                     false ->
@@ -59,11 +62,11 @@ doStartTag(This) ->
                     true ->
                     throw({'$return', get({This, 'EVAL_BODY_INCLUDE'})});
                     false ->
-                    case ((fun(Target_N66126) -> (get({Target_N66126, '$class'})):compareTo(Target_N66126, get({'PaymentData', 'SELECT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66126) -> (get({Target_N66126, '$class'})):compareTo(Target_N66126, get(allbinary_java:static_key('PaymentData', 'SELECT'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     throw({'$return', get({This, 'EVAL_BODY_INCLUDE'})});
                     false ->
-                    erlang:error({'Exception', lists:concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
                 end
                 end
                 end
@@ -74,7 +77,7 @@ doStartTag(This) ->
             erlang:error({'Exception', "Command Null"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'PaymentTag', 'SKIP_BODY'})
+            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

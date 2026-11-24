@@ -14,23 +14,26 @@
 % package org.allbinary.input.automation.module
 % import java.net.URL
 % import javax.help.HelpSet
-% import javax.swing
+% import javax.swing.JPanel
 % import org.allbinary.logic.java.help.JavaHelpUtil
 
 -module('AbstractInputAutomationFactory').
+-allbinary_package('org.allbinary.input.automation.module').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['InputAutomationModuleFactoryInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('InputAutomationModuleFactoryInterface', Function, Arguments).
 
 init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, jPanel}, undefined),
-    put({This, helpSet}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, jPanel, undefined),
+    allbinary_java:init_field(This, helpSet, undefined),
     ok.
 
 
 new(Name, JPanel, HelpSet) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, JPanel, HelpSet),
@@ -44,6 +47,7 @@ new(Name, JPanel, HelpSet) when (is_list(Name) orelse Name =:= undefined) ->
         put({This, helpSet}, HelpSet).
 
 new(Name, JPanel) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, JPanel),
@@ -55,7 +59,7 @@ new(Name, JPanel) when (is_list(Name) orelse Name =:= undefined) ->
         put({This, name}, Name),
         put({This, jPanel}, JPanel),
         Url = (get({get({This, '$class'}), '$class'})):getResource(get({This, '$class'}), "/help/Help.hs"),
-        put({This, helpSet}, (fun(Target_N66074) -> (get({Target_N66074, '$class'})):getHelpSet(Target_N66074, Url) end)('JavaHelpUtil':getInstance())).
+        put({This, helpSet}, (fun(Target_N66075) -> (get({Target_N66075, '$class'})):getHelpSet(Target_N66075, Url) end)('JavaHelpUtil':getInstance())).
 
 getName(This) ->
         get({This, name}).

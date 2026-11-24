@@ -14,18 +14,21 @@
 % package tags
 
 -module('CommandTag').
+-allbinary_package('tags').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CustomTagSupport']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CustomTagSupport', Function, Arguments).
 
 init_fields(This) ->
     put({This, tagStrings}, 'TagStrings':getInstance()),
-    put({This, command}, undefined),
+    allbinary_java:init_field(This, command, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,7 +40,9 @@ new() ->
         ok.
 
 setCommand(This, Command) when (is_list(Command) orelse Command =:= undefined) ->
-        put({This, command}, Command).
+        put({This, command}, Command);
+setCommand(This, Argument1) ->
+    'CustomTagSupport':setCommand(This, Argument1).
 
 getCommand(This) ->
         get({This, command}).

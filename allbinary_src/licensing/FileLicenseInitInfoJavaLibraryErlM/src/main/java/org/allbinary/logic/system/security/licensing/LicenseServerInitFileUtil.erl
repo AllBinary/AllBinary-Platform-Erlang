@@ -25,6 +25,7 @@
 % import org.allbinary.string.CommonStrings
 
 -module('LicenseServerInitFileUtil').
+-allbinary_package('org.allbinary.logic.system.security.licensing').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -34,6 +35,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -68,7 +70,7 @@ write(This) ->
             put({local, fileOutputStream}, (get({FileStreamFactory, '$class'})):getFileOutputStreamInstance(FileStreamFactory, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), FilePath)),
             put({local, b}, 0),
             put({local, index}, 0),
-            (fun Loop() -> case true of true ->
+            try (fun Loop() -> case true of true ->
                 put({local, b}, (get({InputStream, '$class'})):read(InputStream)),
                 case (get({local, b}) =:= (-1)) of
                     true ->
@@ -78,8 +80,8 @@ write(This) ->
                 (get({get({local, fileOutputStream}), '$class'})):write(get({local, fileOutputStream}), get({local, b})),
                 put({local, index}, get({local, index}) + 1),
                 Loop();
-            false -> ok end end)(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Wrote Bytes: ", get({local, index})]), This, get({get({This, commonStrings}), 'INIT'})),
+            false -> ok end end)() catch throw:'$break' -> ok end,
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Wrote Bytes: ", get({local, index})]), This, get({get({This, commonStrings}), 'INIT'})),
             (get({get({local, fileOutputStream}), '$class'})):flush(get({local, fileOutputStream}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), E)

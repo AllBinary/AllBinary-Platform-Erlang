@@ -15,13 +15,16 @@
 % import org.allbinary.TsUtil
 
 -module('ComparableObject').
+-allbinary_package('org.allbinary.logic.math.permutations').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements Comparable
+-allbinary_implements(['Comparable']).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

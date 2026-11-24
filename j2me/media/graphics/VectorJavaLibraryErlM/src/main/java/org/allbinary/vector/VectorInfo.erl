@@ -14,17 +14,19 @@
 % package org.allbinary.vector
 
 -module('VectorInfo').
+-allbinary_package('org.allbinary.vector').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, width}, 0),
-    put({This, height}, 0),
-    put({This, points}, undefined),
-    put({This, totalFrames}, 0),
+    allbinary_java:init_field(This, width, 0),
+    allbinary_java:init_field(This, height, 0),
+    allbinary_java:init_field(This, points, undefined),
+    allbinary_java:init_field(This, totalFrames, 0),
     ok.
 
 
 new(Width, Height, Points, TotalFrames) when is_integer(Width), is_integer(Height), (is_tuple(Points) orelse Points =:= undefined), is_integer(TotalFrames) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Width, Height, Points, TotalFrames),

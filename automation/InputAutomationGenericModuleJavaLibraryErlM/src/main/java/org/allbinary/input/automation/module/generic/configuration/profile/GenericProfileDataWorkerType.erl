@@ -21,24 +21,26 @@
 % import org.w3c.dom.Node
 
 -module('GenericProfileDataWorkerType').
+-allbinary_package('org.allbinary.input.automation.module.generic.configuration.profile').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements GenericProfileDataWorkerTypeInterface
+-allbinary_implements(['GenericProfileDataWorkerTypeInterface']).
 
 static_init() ->
     put({?MODULE, hashMap}, (fun(Target_N65833) -> (get({Target_N65833, '$class'})):createHashMap(Target_N65833) end)('StdUtil':getInstance())),
-    put({?MODULE, 'SAVED_CAPTURE'}, get({'SavedCaptureGenericProfileDataWorkerType', 'SAVED_CAPTURE'})),
-    put({?MODULE, 'SCREEN_CAPTURE'}, 'GenericProfileDataWorkerType':new(lists:concat(["Screen ", (get({get({'InputImageType', 'CAPTURE'}), '$class'})):getName(get({'InputImageType', 'CAPTURE'}))]))),
-    put({?MODULE, 'COMPARISON'}, 'GenericProfileDataWorkerType':new((get({get({'InputImageType', 'COMPARISON'}), '$class'})):getName(get({'InputImageType', 'COMPARISON'})))),
-    put({?MODULE, 'MOTION'}, 'GenericProfileDataWorkerType':new((get({get({'InputImageType', 'MOTION'}), '$class'})):getName(get({'InputImageType', 'MOTION'})))),
+    put({?MODULE, 'SAVED_CAPTURE'}, get(allbinary_java:static_key('SavedCaptureGenericProfileDataWorkerType', 'SAVED_CAPTURE'))),
+    put({?MODULE, 'SCREEN_CAPTURE'}, 'GenericProfileDataWorkerType':new(allbinary_java:string_concat(["Screen ", (fun(Target_N65962) -> (get({Target_N65962, '$class'})):getName(Target_N65962) end)(get(allbinary_java:static_key('InputImageType', 'CAPTURE')))]))),
+    put({?MODULE, 'COMPARISON'}, 'GenericProfileDataWorkerType':new((fun(Target_N66036) -> (get({Target_N66036, '$class'})):getName(Target_N66036) end)(get(allbinary_java:static_key('InputImageType', 'COMPARISON'))))),
+    put({?MODULE, 'MOTION'}, 'GenericProfileDataWorkerType':new((fun(Target_N66109) -> (get({Target_N66109, '$class'})):getName(Target_N66109) end)(get(allbinary_java:static_key('InputImageType', 'MOTION'))))),
     ok.
 
 init_fields(This) ->
-    put({This, name}, undefined),
+    allbinary_java:init_field(This, name, undefined),
     ok.
 
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
@@ -47,7 +49,7 @@ new(Name) when (is_list(Name) orelse Name =:= undefined) ->
 '$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
     init_fields(This),
         (get({This, '$class'})):setName(This, Name),
-        (get({get({'GenericProfileDataWorkerType', hashMap}), '$class'})):put(get({'GenericProfileDataWorkerType', hashMap}), (get({This, '$class'})):getName(This), This).
+        (fun(Target_N66217) -> (get({Target_N66217, '$class'})):put(Target_N66217, (get({This, '$class'})):getName(This), This) end)(get(allbinary_java:static_key('GenericProfileDataWorkerType', hashMap))).
 
 getName(This) ->
         get({This, name}).
@@ -57,13 +59,13 @@ setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = 'ModDomHelper':createTextNode(Document, get({'GenericProfileDataWorkerData', 'NAME'}), get({This, name})),
+        Node = 'ModDomHelper':createTextNode(Document, get(allbinary_java:static_key('GenericProfileDataWorkerData', 'NAME')), get({This, name})),
         Node.
 
 toString(This) ->
-        lists:concat(["GenericProfileDataWorkerType: ", (get({This, '$class'})):getName(This)]).
+        allbinary_java:string_concat(["GenericProfileDataWorkerType: ", (get({This, '$class'})):getName(This)]).
 
 getInstance(Node) ->
         Name = 'DomNodeHelper':getTextNodeValue(Node),
-        (get({get({'GenericProfileDataWorkerType', hashMap}), '$class'})):get(get({'GenericProfileDataWorkerType', hashMap}), Name).
+        (fun(Target_N66687) -> (get({Target_N66687, '$class'})):get(Target_N66687, Name) end)(get(allbinary_java:static_key('GenericProfileDataWorkerType', hashMap))).
 

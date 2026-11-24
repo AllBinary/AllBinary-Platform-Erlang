@@ -15,23 +15,24 @@
 % import java.io.File
 
 -module('FilePathData').
+-allbinary_package('org.allbinary.logic.io.file').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'FilePathData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'SEPARATORCHAR'}, get({'File', separatorChar})),
-    put({This, 'PATH_START'}, get({'File', separator})),
+    put({This, 'SEPARATORCHAR'}, 'JavaFile':separatorChar()),
+    put({This, 'PATH_START'}, 'JavaFile':separator()),
     ok.
 
 
 getInstance() ->
-        get({'FilePathData', instance}).
+        get(allbinary_java:static_key('FilePathData', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,9 +40,9 @@ new() ->
 
 '$init'(This) ->
     init_fields(This),
-        case (get({'File', separatorChar}) =:= $\\) of
+        case ('JavaFile':separatorChar() =:= $\\) of
             true ->
-            put({This, 'PATH_START'}, (get({'File', separator}) + get({'File', separator})));
+            put({This, 'PATH_START'}, ('JavaFile':separator() + 'JavaFile':separator()));
             false -> ok
         end.
 

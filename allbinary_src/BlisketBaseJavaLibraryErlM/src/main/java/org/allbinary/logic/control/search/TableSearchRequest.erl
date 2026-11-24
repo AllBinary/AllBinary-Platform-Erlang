@@ -19,18 +19,20 @@
 % import org.w3c.dom.Node
 
 -module('TableSearchRequest').
+-allbinary_package('org.allbinary.logic.control.search').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, xslFile}, undefined),
-    put({This, pageName}, undefined),
-    put({This, contentType}, undefined),
-    put({This, keywords}, undefined),
-    put({This, searchParams}, undefined),
+    allbinary_java:init_field(This, xslFile, undefined),
+    allbinary_java:init_field(This, pageName, undefined),
+    allbinary_java:init_field(This, contentType, undefined),
+    allbinary_java:init_field(This, keywords, undefined),
+    allbinary_java:init_field(This, searchParams, undefined),
     ok.
 
 
 new(Keywords, SearchParams, XslFile, ContentType) when (is_list(Keywords) orelse Keywords =:= undefined), (is_list(XslFile) orelse XslFile =:= undefined), (is_list(ContentType) orelse ContentType =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Keywords, SearchParams, XslFile, ContentType),
@@ -67,7 +69,7 @@ getParams(This) ->
 
 % throws Exception
 getXslFile(This) ->
-        Path = lists:concat([((get({get({'TableSearchRequest', 'URLGLOBALS'}), '$class'})):getMainPath(get({'TableSearchRequest', 'URLGLOBALS'})) + get({(get({get({'TableSearchRequest', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'TableSearchRequest', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})), get({This, xslFile})]),
+        Path = allbinary_java:string_concat([('URLGLOBALS':getMainPath() + get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), get({This, xslFile})]),
         Path.
 
 getFileBaseName(This) ->
@@ -78,5 +80,5 @@ getContentType(This) ->
 
 % throws Exception
 getFileBaseNameNode(This, Document) ->
-        'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'FILENAME'}), (get({This, '$class'})):getFileBaseName(This)).
+        'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('SearchData', 'FILENAME')), (get({This, '$class'})):getFileBaseName(This)).
 

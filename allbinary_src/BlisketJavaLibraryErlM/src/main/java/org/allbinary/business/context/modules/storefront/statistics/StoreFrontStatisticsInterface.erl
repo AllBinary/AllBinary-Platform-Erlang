@@ -18,6 +18,7 @@
 % import org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface
 
 -module('StoreFrontStatisticsInterface').
+-allbinary_package('org.allbinary.business.context.modules.storefront.statistics').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

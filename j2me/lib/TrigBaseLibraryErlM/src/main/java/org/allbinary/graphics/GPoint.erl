@@ -20,17 +20,17 @@
 % import org.allbinary.string.CommonSeps
 
 -module('GPoint').
+-allbinary_package('org.allbinary.graphics').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'POINT_LABEL'}, "Point: "),
     ok.
 
 init_fields(This) ->
-    put({This, x}, 0),
-    put({This, y}, 0),
-    put({This, z}, 0),
+    allbinary_java:init_field(This, x, 0),
+    allbinary_java:init_field(This, y, 0),
+    allbinary_java:init_field(This, z, 0),
     ok.
 
 
@@ -38,6 +38,7 @@ getInstance(Point) ->
         'GPoint':new((get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point), (get({Point, '$class'})):getZ(Point)).
 
 new(X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, X, Y, Z),
@@ -73,7 +74,7 @@ toString(This) ->
 toStringStatic(X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         StringBuffer = 'StringMaker':new(),
         PositionStrings = 'PositionStrings':getInstance(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'GPoint', 'POINT_LABEL'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('GPoint', 'POINT_LABEL'))),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({PositionStrings, 'X_LABEL'})),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, X),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),

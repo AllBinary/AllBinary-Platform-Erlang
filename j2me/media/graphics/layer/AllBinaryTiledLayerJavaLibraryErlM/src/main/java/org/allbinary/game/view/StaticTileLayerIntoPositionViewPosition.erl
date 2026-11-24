@@ -19,15 +19,16 @@
 % import org.allbinary.view.ViewPosition
 
 -module('StaticTileLayerIntoPositionViewPosition').
+-allbinary_package('org.allbinary.game.view').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['ViewPosition']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ViewPosition', Function, Arguments).
 
 static_init() ->
     put({?MODULE, tiledLayer}, 'NullLayer':getInstance()),
-    put({?MODULE, layer}, get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'})),
+    put({?MODULE, layer}, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
     ok.
 
 init_fields(This) ->
@@ -35,6 +36,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -44,14 +46,14 @@ new() ->
         'ViewPosition':'$init'(This, 0, 0, 0).
 
 getX(This) ->
-        ('ViewPosition':getX(This) - (get({get({'StaticTileLayerIntoPositionViewPosition', tiledLayer}), '$class'})):getXP(get({'StaticTileLayerIntoPositionViewPosition', tiledLayer}))).
+        ('ViewPosition':getX(This) - (fun(Target_N65900) -> (get({Target_N65900, '$class'})):getXP(Target_N65900) end)(get(allbinary_java:static_key('StaticTileLayerIntoPositionViewPosition', tiledLayer)))).
 
 getY(This) ->
-        ('ViewPosition':getY(This) - (get({get({'StaticTileLayerIntoPositionViewPosition', tiledLayer}), '$class'})):getYP(get({'StaticTileLayerIntoPositionViewPosition', tiledLayer}))).
+        ('ViewPosition':getY(This) - (fun(Target_N65981) -> (get({Target_N65981, '$class'})):getYP(Target_N65981) end)(get(allbinary_java:static_key('StaticTileLayerIntoPositionViewPosition', tiledLayer)))).
 
 getZ(This) ->
-        ('ViewPosition':getZ(This) - (get({get({'StaticTileLayerIntoPositionViewPosition', tiledLayer}), '$class'})):getZP(get({'StaticTileLayerIntoPositionViewPosition', tiledLayer}))).
+        ('ViewPosition':getZ(This) - (fun(Target_N66062) -> (get({Target_N66062, '$class'})):getZP(Target_N66062) end)(get(allbinary_java:static_key('StaticTileLayerIntoPositionViewPosition', tiledLayer)))).
 
 setTiledLayer(TiledLayer) ->
-        put({'StaticTileLayerIntoPositionViewPosition', tiledLayer}, TiledLayer).
+        put(allbinary_java:static_key('StaticTileLayerIntoPositionViewPosition', tiledLayer), TiledLayer).
 

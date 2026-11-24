@@ -27,8 +27,11 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('TextAnimation').
+-allbinary_package('org.allbinary.animation.text').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['IndexedAnimation']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('IndexedAnimation', Function, Arguments).
@@ -37,7 +40,7 @@ init_fields(This) ->
     put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
     put({This, textArrayP}, get({'StringUtil':getInstance(), 'ONE_EMPTY_STRING_ARRAY'})),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     put({This, fontHeight}, 0),
     put({This, offsetY}, 0),
     put({This, textChangeListener}, 'TextChangeListener':getInstance()),
@@ -45,6 +48,7 @@ init_fields(This) ->
 
 
 new(Text, AnimationBehavior) when (is_list(Text) orelse Text =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Text, AnimationBehavior),
@@ -58,7 +62,7 @@ new(Text, AnimationBehavior) when (is_list(Text) orelse Text =:= undefined) ->
 updateMeasurement(This, Graphics) ->
         Font = (get({Graphics, '$class'})):getFont(Graphics),
         put({This, fontHeight}, (get({Font, '$class'})):getHeight(Font)),
-        AdjustedFontHeight = trunc((-((float(get({This, fontHeight})) * 2.00)))),
+        AdjustedFontHeight = trunc((-(float(get({This, fontHeight})) * 2.00))),
         put({This, offsetY}, case (fun(Target_N66565) -> (get({Target_N66565, '$class'})):isJOGL(Target_N66565) end)('SWTJOGLProcessor':getInstance()) of true -> AdjustedFontHeight; false -> 0 end),
         (get({get({This, textChangeListener}), '$class'})):onMeasure(get({This, textChangeListener})),
         put({This, textChangeListener}, 'TextChangeListener':getInstance()),
@@ -70,27 +74,33 @@ nextFrame(This) ->
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        (get({This, '$class'})):paintXYNoUpdate(This, Graphics, X, Y).
+        (get({This, '$class'})):paintXYNoUpdate(This, Graphics, X, Y);
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'IndexedAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 paintXYNoUpdate(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP3(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This), (get({This, '$class'})):getColor(This)),
         Size = array:size(get({This, textArrayP})),
         lists:foreach(fun(Index) ->
             (get({Graphics, '$class'})):drawString(Graphics, array:get(Index, get({This, textArrayP})), X, ((Y + get({This, offsetY})) + ((Index * get({This, fontHeight})))), get({This, anchor}))
-        end, lists:seq(0, Size - 1)).
+        end, lists:seq(0, Size - 1));
+paintXYNoUpdate(This, Argument1, Argument2, Argument3) ->
+    'IndexedAnimation':paintXYNoUpdate(This, Argument1, Argument2, Argument3).
 
 setTextWithOnMeasure(This, Text, TextChangeListener) when (is_list(Text) orelse Text =:= undefined) ->
         (get({This, '$class'})):setText(This, Text),
-        put({This, textChangeListener}, TextChangeListener).
+        put({This, textChangeListener}, TextChangeListener);
+setTextWithOnMeasure(This, Argument1, Argument2) ->
+    'IndexedAnimation':setTextWithOnMeasure(This, Argument1, Argument2).
 
 setText(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
         List = 'BasicArrayListD':new(),
-        case ((Text =/= undefined) andalso (string:length(Text) > 0)) of
+        case (string:length(Text) > 0) of
             true ->
             put({local, index}, 0),
             put({local, startIndex}, 0),
             put({local, endIndex}, 0),
-            (fun Loop() -> case (get({local, index}) >= 0) of true ->
+            try (fun Loop() -> case (get({local, index}) >= 0) of true ->
                 put({local, startIndex}, get({local, index})),
                 put({local, index}, (get({Text, '$class'})):indexOf(Text, $\n, get({local, startIndex}))),
                 put({local, endIndex}, get({local, index})),
@@ -107,7 +117,7 @@ setText(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
                 end,
                 put({local, index}, get({local, index}) + 1),
                 Loop();
-            false -> ok end end)();
+            false -> ok end end)() catch throw:'$break' -> ok end;
             false -> ok
         end,
         case ((get({List, '$class'})):size(List) > 0) of
@@ -121,7 +131,9 @@ setText(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
             false ->
             put({This, textArrayP}, get({'StringUtil':getInstance(), 'ONE_EMPTY_STRING_ARRAY'}))
         end,
-        put({This, myFontProcessor}, get({This, updateMyFontProcessor})).
+        put({This, myFontProcessor}, get({This, updateMyFontProcessor}));
+setText(This, Argument1) ->
+    'IndexedAnimation':setText(This, Argument1).
 
 getTextArray(This) ->
         get({This, textArrayP}).

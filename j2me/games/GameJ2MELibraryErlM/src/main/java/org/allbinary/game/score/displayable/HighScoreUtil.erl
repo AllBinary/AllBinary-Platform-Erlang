@@ -29,28 +29,30 @@
 % import org.allbinary.string.CommonStrings
 
 -module('HighScoreUtil').
+-allbinary_package('org.allbinary.game.score.displayable').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements HighScoresResultsListener
+-allbinary_implements(['HighScoresResultsListener']).
 
 static_init() ->
-    put({?MODULE, 'SUBMIT_TEXTBOX_COMMAND'}, 'Command':new("Submit", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Command', 'SCREEN'}), 1)),
+    put({?MODULE, 'SUBMIT_TEXTBOX_COMMAND'}, 'Command':new("Submit", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
     ok.
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, highScoresFactoryInterface}, undefined),
-    put({This, highScoresArray}, undefined),
-    put({This, highScore}, undefined),
-    put({This, abeClientInformation}, undefined),
-    put({This, gameInfo}, undefined),
-    put({This, highScoresHelper}, undefined),
+    allbinary_java:init_field(This, highScoresFactoryInterface, undefined),
+    allbinary_java:init_field(This, highScoresArray, undefined),
+    allbinary_java:init_field(This, highScore, undefined),
+    allbinary_java:init_field(This, abeClientInformation, undefined),
+    allbinary_java:init_field(This, gameInfo, undefined),
+    allbinary_java:init_field(This, highScoresHelper, undefined),
     put({This, firstTime}, true),
     ok.
 
 
 new(HighScoresFactoryInterface, HighScoresHelper, AbeClientInformation, GameInfo, CmdListener, Name, HighScore) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HighScoresFactoryInterface, HighScoresHelper, AbeClientInformation, GameInfo, CmdListener, Name, HighScore),
@@ -98,5 +100,5 @@ saveHighScore(This) ->
 
 submit(This, MyCanvas) ->
         CommandListener = (get({MyCanvas, '$class'})):getCustomCommandListener(MyCanvas),
-        (get({CommandListener, '$class'})):commandAction(CommandListener, get({'HighScoreUtil', 'SUBMIT_TEXTBOX_COMMAND'}), MyCanvas).
+        (get({CommandListener, '$class'})):commandAction(CommandListener, get(allbinary_java:static_key('HighScoreUtil', 'SUBMIT_TEXTBOX_COMMAND')), MyCanvas).
 

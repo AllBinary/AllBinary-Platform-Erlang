@@ -23,17 +23,20 @@
 % import org.microemu.android.device.AndroidImageInterface
 
 -module('AllBinaryScreenRelationalImageAnimationInterfaceFactory').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BaseImageAnimationFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseImageAnimationFactory', Function, Arguments).
 
 init_fields(This) ->
-    put({This, lastImage}, get({'NullImage', 'NULL_IMAGE'})),
+    put({This, lastImage}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
     ok.
 
 
 new(Image, AnimationBehaviorFactory) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, AnimationBehaviorFactory),
@@ -42,7 +45,7 @@ new(Image, AnimationBehaviorFactory) ->
 '$init'(This, Image, AnimationBehaviorFactory) ->
         'BaseImageAnimationFactory':'$init'(This, Image, 'PrimitiveIntUtil':getArrayInstance(), 0, 0, 0, 0, AnimationBehaviorFactory),
         init_fields(This),
-        case (get({This, lastImage}) =/= get({'NullImage', 'NULL_IMAGE'})) of
+        case (get({This, lastImage}) =/= get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
             true ->
             AndroidImageInterface = get({This, lastImage}),
             (fun(Target_N66053) -> (get({Target_N66053, '$class'})):recycle(Target_N66053) end)((get({AndroidImageInterface, '$class'})):getBitmap(AndroidImageInterface));
@@ -53,5 +56,7 @@ new(Image, AnimationBehaviorFactory) ->
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        'ImageAnimation':new(get({This, lastImage}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory}))).
+        'ImageAnimation':new(get({This, lastImage}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})));
+getInstance(This, Argument1) ->
+    'BaseImageAnimationFactory':getInstance(This, Argument1).
 

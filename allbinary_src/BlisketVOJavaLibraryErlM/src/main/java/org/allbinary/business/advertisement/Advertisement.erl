@@ -19,27 +19,30 @@
 % import org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface
 
 -module('Advertisement').
+-allbinary_package('org.allbinary.business.advertisement').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AdvertisementInterface
+-allbinary_implements(['AdvertisementInterface']).
 
 init_fields(This) ->
-    put({This, artist}, undefined),
-    put({This, artistLink}, undefined),
-    put({This, title}, undefined),
-    put({This, dateAdded}, undefined),
-    put({This, directory}, undefined),
-    put({This, framedLink}, undefined),
-    put({This, rank}, 0),
-    put({This, listPrice}, undefined),
-    put({This, ourPrice}, undefined),
-    put({This, image}, undefined),
-    put({This, product}, undefined),
-    put({This, thumbnail}, undefined),
-    put({This, displayInBrowserContraintsInterface}, undefined),
+    allbinary_java:init_field(This, artist, undefined),
+    allbinary_java:init_field(This, artistLink, undefined),
+    allbinary_java:init_field(This, title, undefined),
+    allbinary_java:init_field(This, dateAdded, undefined),
+    allbinary_java:init_field(This, directory, undefined),
+    allbinary_java:init_field(This, framedLink, undefined),
+    allbinary_java:init_field(This, rank, 0),
+    allbinary_java:init_field(This, listPrice, undefined),
+    allbinary_java:init_field(This, ourPrice, undefined),
+    allbinary_java:init_field(This, image, undefined),
+    allbinary_java:init_field(This, product, undefined),
+    allbinary_java:init_field(This, thumbnail, undefined),
+    allbinary_java:init_field(This, displayInBrowserContraintsInterface, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

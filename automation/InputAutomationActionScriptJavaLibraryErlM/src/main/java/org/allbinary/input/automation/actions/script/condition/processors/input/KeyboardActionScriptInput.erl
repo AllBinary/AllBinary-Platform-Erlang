@@ -30,9 +30,11 @@
 % import org.w3c.dom.NodeList
 
 -module('KeyboardActionScriptInput').
+-allbinary_package('org.allbinary.input.automation.actions.script.condition.processors.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements KeyboardActionScriptInputInterface
+-allbinary_super(['BasicProfileActionScriptInput']).
+-allbinary_implements(['KeyboardActionScriptInputInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicProfileActionScriptInput', Function, Arguments).
@@ -43,47 +45,48 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, keyArray}, array:from_list(['KeySingletonFactory':getInstance(get({'KeyEvent', 'VK_0'}))])),
-    put({This, keyboardActionScriptInputJPanel}, undefined),
-    put({This, press}, false),
-    put({This, release}, false),
-    put({This, delayBetweenKeys}, 0),
+    put({This, keyArray}, array:from_list(['KeySingletonFactory':getInstance(get(allbinary_java:static_key('KeyEvent', 'VK_0')))])),
+    allbinary_java:init_field(This, keyboardActionScriptInputJPanel, undefined),
+    allbinary_java:init_field(This, press, false),
+    allbinary_java:init_field(This, release, false),
+    allbinary_java:init_field(This, delayBetweenKeys, 0),
     ok.
 
 
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Node) ->
-        'BasicProfileActionScriptInput':'$init'(This, get({'KeyboardActionScriptInput', 'NAME'}), Node),
+        'BasicProfileActionScriptInput':'$init'(This, get(allbinary_java:static_key('KeyboardActionScriptInput', 'NAME')), Node),
         init_fields(This),
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        ActionNode = 'DomSearchHelper':getNode(get({'KeyboardActionScriptInputData', 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)),
+        ActionNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('KeyboardActionScriptInputData', 'NAME')), (get({Node, '$class'})):getChildNodes(Node)),
         case (ActionNode =/= undefined) of
             true ->
             NodeList = (get({ActionNode, '$class'})):getChildNodes(ActionNode),
             Vector = 'BasicArrayListD':new(),
             lists:foreach(fun(Index) ->
                 ChildNode = (get({NodeList, '$class'})):item(NodeList, Index),
-                case (fun(Target_N66725) -> (get({Target_N66725, '$class'})):startsWith(Target_N66725, get({'KeyboardActionScriptInputData', 'KEY'})) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) of
+                case (fun(Target_N66725) -> (get({Target_N66725, '$class'})):startsWith(Target_N66725, get(allbinary_java:static_key('KeyboardActionScriptInputData', 'KEY'))) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) of
                     true ->
                     KeyString = 'DomNodeHelper':getTextNodeValue(ChildNode),
                     (get({Vector, '$class'})):add(Vector, allbinary_java:to_string(KeyString));
                     false ->
-                    case ((fun(Target_N66775) -> (get({Target_N66775, '$class'})):compareTo(Target_N66775, get({'KeyboardActionScriptInputData', 'DELAY_BETWEEN_KEYS'})) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
+                    case ((fun(Target_N66775) -> (get({Target_N66775, '$class'})):compareTo(Target_N66775, get(allbinary_java:static_key('KeyboardActionScriptInputData', 'DELAY_BETWEEN_KEYS'))) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
                     true ->
                     Time = 'DomNodeHelper':getTextNodeValue(ChildNode),
                     (get({This, '$class'})):setDelayBetweenKeys(This, (fun(Target_N67251) -> (get({Target_N67251, '$class'})):intValue(Target_N67251) end)(allbinary_java:to_string(Time)));
                     false ->
-                    case ((fun(Target_N66830) -> (get({Target_N66830, '$class'})):compareTo(Target_N66830, get({'KeyboardActionScriptInputData', 'PRESS'})) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
+                    case ((fun(Target_N66830) -> (get({Target_N66830, '$class'})):compareTo(Target_N66830, get(allbinary_java:static_key('KeyboardActionScriptInputData', 'PRESS'))) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
                     true ->
                     put({local, value}, 'DomNodeHelper':getTextNodeValue(ChildNode)),
                     (get({This, '$class'})):setPress(This, allbinary_java:to_string(get({local, value})));
                     false ->
-                    case ((fun(Target_N66885) -> (get({Target_N66885, '$class'})):compareTo(Target_N66885, get({'KeyboardActionScriptInputData', 'RELEASE'})) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
+                    case ((fun(Target_N66885) -> (get({Target_N66885, '$class'})):compareTo(Target_N66885, get(allbinary_java:static_key('KeyboardActionScriptInputData', 'RELEASE'))) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
                     true ->
                     put({local, value}, 'DomNodeHelper':getTextNodeValue(ChildNode)),
                     (get({This, '$class'})):setRelease(This, allbinary_java:to_string(get({local, value})));
@@ -107,13 +110,14 @@ new(Node) ->
         put({This, keyboardActionScriptInputJPanel}, 'KeyboardActionScriptInputJPanel':new(This)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'BasicProfileActionScriptInput':'$init'(This, get({'KeyboardActionScriptInput', 'NAME'})),
+        'BasicProfileActionScriptInput':'$init'(This, get(allbinary_java:static_key('KeyboardActionScriptInput', 'NAME'))),
         init_fields(This),
         case ((not (get({This, '$class'})):isPress(This)) andalso (not (get({This, '$class'})):isRelease(This))) of
             true ->
@@ -128,19 +132,25 @@ getDelayBetweenKeys(This) ->
         get({This, delayBetweenKeys}).
 
 setDelayBetweenKeys(This, DelayBetweenKeys) when is_integer(DelayBetweenKeys) ->
-        put({This, delayBetweenKeys}, DelayBetweenKeys).
+        put({This, delayBetweenKeys}, DelayBetweenKeys);
+setDelayBetweenKeys(This, Argument1) ->
+    'BasicProfileActionScriptInput':setDelayBetweenKeys(This, Argument1).
 
 isPress(This) ->
         get({This, press}).
 
 setPress(This, Press) when is_boolean(Press) ->
-        put({This, press}, Press).
+        put({This, press}, Press);
+setPress(This, Argument1) ->
+    'BasicProfileActionScriptInput':setPress(This, Argument1).
 
 isRelease(This) ->
         get({This, release}).
 
 setRelease(This, Release) when is_boolean(Release) ->
-        put({This, release}, Release).
+        put({This, release}, Release);
+setRelease(This, Argument1) ->
+    'BasicProfileActionScriptInput':setRelease(This, Argument1).
 
 isNormal(This) ->
         ((get({This, '$class'})):isRelease(This) andalso (get({This, '$class'})):isPress(This)).
@@ -158,7 +168,9 @@ setKeyArray(This, KeyArray) when (is_tuple(KeyArray) orelse KeyArray =:= undefin
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({'CommonLabels':getInstance(), 'START'}) + array:size(KeyArray)), This, "setKeyArray");
             false -> ok
         end,
-        put({This, keyArray}, KeyArray).
+        put({This, keyArray}, KeyArray);
+setKeyArray(This, Argument1) ->
+    'BasicProfileActionScriptInput':setKeyArray(This, Argument1).
 
 showDialog(This) ->
         (fun(Target_N68625) -> (get({Target_N68625, '$class'})):setVisible(Target_N68625, true) end)((get({get({This, keyboardActionScriptInputJPanel}), '$class'})):getKeyActionJDialog(get({This, keyboardActionScriptInputJPanel}))).
@@ -172,7 +184,7 @@ getText(IntegerArray) when (is_tuple(IntegerArray) orelse IntegerArray =:= undef
                 true ->
                 (get({StringBuffer, '$class'})):append(StringBuffer, 'KeyEvent':getKeyText(NextInteger));
                 false ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["&#", NextInteger]), ";"]))
+                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["&#", NextInteger]), ";"]))
             end,
             put({local, index}, get({local, index}) + 1),
             Loop();
@@ -182,13 +194,15 @@ getText(This) ->
         (get({This, '$class'})):getText(This, (get({This, '$class'})):getKeyArray(This)).
 
 setText(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({'CommonLabels':getInstance(), 'START'}), Text]), This, "setText"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({'CommonLabels':getInstance(), 'START'}), Text]), This, "setText"),
         IntegerArray = (get({This, '$class'})):integerArrayValue(This, Text),
-        (get({This, '$class'})):setKeyArray(This, IntegerArray).
+        (get({This, '$class'})):setKeyArray(This, IntegerArray);
+setText(This, Argument1) ->
+    'BasicProfileActionScriptInput':setText(This, Argument1).
 
 
 integerArrayValue(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({'CommonLabels':getInstance(), 'START'}), Text]), This, "integerArrayValue"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({'CommonLabels':getInstance(), 'START'}), Text]), This, "integerArrayValue"),
         Vector = 'BasicArrayListD':new(),
         put({local, index}, 0),
         (fun Loop() -> case (get({local, index}) < string:length(Text)) of true ->
@@ -202,7 +216,7 @@ integerArrayValue(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
                     case (EndIndex =/= (-1)) of
                         true ->
                         NextCharString = string:slice(Text, (get({local, index}) + 2), (EndIndex) - ((get({local, index}) + 2))),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([get({'CommonLabels':getInstance(), 'NEXT'}), " Char String: "]), NextCharString]), This, "integerArrayValue"),
+                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([get({'CommonLabels':getInstance(), 'NEXT'}), " Char String: "]), NextCharString]), This, "integerArrayValue"),
                         (get({Vector, '$class'})):add(Vector, allbinary_java:to_string(string:slice(NextCharString, get({local, index}), (string:length(NextCharString)) - (get({local, index}))))),
                         put({local, index}, ((get({local, index}) + string:length(NextCharString)) + 3)),
                         throw('$continue');
@@ -218,23 +232,25 @@ integerArrayValue(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
             Loop();
         false -> ok end end)(),
         IntegerArray = (get({Vector, '$class'})):toArrayType(Vector, array:new((get({Vector, '$class'})):size(Vector), {default, undefined})),
-        IntegerArray.
+        IntegerArray;
+integerArrayValue(This, Argument1) ->
+    'BasicProfileActionScriptInput':integerArrayValue(This, Argument1).
 
 toHashMap(This) ->
         HashMap = (fun(Target_N70306) -> (get({Target_N70306, '$class'})):createHashMap(Target_N70306) end)('StdUtil':getInstance()),
         lists:foreach(fun(Index) ->
-            (get({HashMap, '$class'})):put(HashMap, (get({'KeyboardActionScriptInputData', 'KEY'}) + Index), allbinary_java:to_string(array:get(Index, (get({This, '$class'})):getKeyArray(This))))
+            (get({HashMap, '$class'})):put(HashMap, (get(allbinary_java:static_key('KeyboardActionScriptInputData', 'KEY')) + Index), allbinary_java:to_string(array:get(Index, (get({This, '$class'})):getKeyArray(This))))
         end, lists:seq(0, array:size((get({This, '$class'})):getKeyArray(This)) - 1)),
-        (get({HashMap, '$class'})):put(HashMap, get({'KeyboardActionScriptInputData', 'DELAY_BETWEEN_KEYS'}), allbinary_java:to_string((get({This, '$class'})):getDelayBetweenKeys(This))),
-        (get({HashMap, '$class'})):put(HashMap, get({'KeyboardActionScriptInputData', 'PRESS'}), allbinary_java:to_string((get({This, '$class'})):isPress(This))),
-        (get({HashMap, '$class'})):put(HashMap, get({'KeyboardActionScriptInputData', 'RELEASE'}), allbinary_java:to_string((get({This, '$class'})):isRelease(This))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('KeyboardActionScriptInputData', 'DELAY_BETWEEN_KEYS')), allbinary_java:to_string((get({This, '$class'})):getDelayBetweenKeys(This))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('KeyboardActionScriptInputData', 'PRESS')), allbinary_java:to_string((get({This, '$class'})):isPress(This))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('KeyboardActionScriptInputData', 'RELEASE')), allbinary_java:to_string((get({This, '$class'})):isRelease(This))),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
         Node = 'BasicProfileActionScriptInput':toXmlNode(This, Document),
-        (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNodeWithValueNodes(Document, get({'KeyboardActionScriptInputData', 'NAME'}), (get({This, '$class'})):toHashMap(This))),
+        (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNodeWithValueNodes(Document, get(allbinary_java:static_key('KeyboardActionScriptInputData', 'NAME')), (get({This, '$class'})):toHashMap(This))),
         Node.
 
 % throws Exception

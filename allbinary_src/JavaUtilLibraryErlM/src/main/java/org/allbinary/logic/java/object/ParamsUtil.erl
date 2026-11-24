@@ -15,6 +15,7 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('ParamsUtil').
+-allbinary_package('org.allbinary.logic.java.anyType').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -22,6 +23,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,7 +44,7 @@ viewParams(Params) when (is_tuple(Params) orelse Params =:= undefined) ->
             end, lists:seq(0, array:size(Params) - 1)),
             throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)});
             false ->
-            "Params Null"
+            throw({'$return', "Params Null"})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

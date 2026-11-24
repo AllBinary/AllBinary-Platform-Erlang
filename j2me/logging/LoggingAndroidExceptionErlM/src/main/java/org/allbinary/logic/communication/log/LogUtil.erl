@@ -14,8 +14,8 @@
 % package org.allbinary.logic.communication.log
 
 -module('LogUtil').
+-allbinary_package('org.allbinary.logic.communication.log').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'LogUtil':new()),
@@ -29,9 +29,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'LogUtil', instance}).
+        get(allbinary_java:static_key('LogUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -62,5 +63,5 @@ put(This, SpecialMessage, AnyType, FunctionName, Exception) when (is_list(Specia
         put({local, className}, get({This, 'LABEL'})),
         put({local, className}, atom_to_list(get({AnyType, '$class'}))),
         Message = (get({get({This, logFormatUtil}), '$class'})):get(get({This, logFormatUtil}), get({local, className}), FunctionName, SpecialMessage, Exception),
-        (get({get({get({'android', util}), 'Log'}), '$class'})):i(get({get({'android', util}), 'Log'}), get({This, 'LABEL'}), lists:concat([get({This, 'LOG_SUCCESS'}), Message])).
+        (fun(Target_N66560) -> (get({Target_N66560, '$class'})):i(Target_N66560, get({This, 'LABEL'}), allbinary_java:string_concat([get({This, 'LOG_SUCCESS'}), Message])) end)(get({get(allbinary_java:static_key('android', util)), 'Log'})).
 

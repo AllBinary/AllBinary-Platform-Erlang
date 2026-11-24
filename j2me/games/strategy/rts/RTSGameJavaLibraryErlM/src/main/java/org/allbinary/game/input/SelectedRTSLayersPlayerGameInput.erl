@@ -41,27 +41,30 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface
 
 -module('SelectedRTSLayersPlayerGameInput').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['PlayerGameInput']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PlayerGameInput', Function, Arguments).
 
 init_fields(This) ->
     put({This, inputProcessorArray}, array:new(get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})),
-    put({This, list}, undefined),
+    allbinary_java:init_field(This, list, undefined),
     put({This, isSingleKeyProcessing}, ((fun(Target_N66597) -> (get({Target_N66597, '$class'})):isFeature(Target_N66597, get({'InputFeatureFactory':getInstance(), 'SINGLE_KEY_REPEAT_PRESS'})) end)('Features':getInstance()) orelse (fun(Target_N66648) -> (get({Target_N66648, '$class'})):isFeature(Target_N66648, get({'InputFeatureFactory':getInstance(), 'SINGLE_KEY_PRESS'})) end)('Features':getInstance()))),
     put({This, selectedRTSLayersList}, 'BasicArrayListD':new()),
     put({This, preSelectedRTSLayersList}, 'BasicArrayListD':new()),
     put({This, paintSelectedRTSLayersList}, (fun(Target_N66810) -> (get({Target_N66810, '$class'})):getImmutableInstance(Target_N66810) end)('BasicArrayListUtil':getInstance())),
-    put({This, rtsPlayerLayerInterface}, undefined),
-    put({This, selectRTSLayerVisitorInterface}, undefined),
-    put({This, upgradeGameNotificationEvent}, undefined),
-    put({This, noMoneyGameNotificationEvent}, undefined),
-    put({This, downgradeGameNotificationEvent}, undefined),
+    allbinary_java:init_field(This, rtsPlayerLayerInterface, undefined),
+    allbinary_java:init_field(This, selectRTSLayerVisitorInterface, undefined),
+    allbinary_java:init_field(This, upgradeGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, noMoneyGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, downgradeGameNotificationEvent, undefined),
     ok.
 
 
 new(TowerInfoPaintable, RtsPlayerLayerInterface, List, PlayerInputId, SelectRTSLayerVisitorFactoryInterface) when is_integer(PlayerInputId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TowerInfoPaintable, RtsPlayerLayerInterface, List, PlayerInputId, SelectRTSLayerVisitorFactoryInterface),
@@ -167,17 +170,19 @@ downgrade(This) ->
         end.
 
 initInputProcessors(This) ->
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'KEY_NUM1'}), 'SelectedRTSLayersPlayerUpgradeGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'KEY_NUM3'}), 'SelectedRTSLayersPlayerDowngradeGameInputProcessor':new(This), get({This, inputProcessorArray}))),
+        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_NUM1')), 'SelectedRTSLayersPlayerUpgradeGameInputProcessor':new(This), get({This, inputProcessorArray}))),
+        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_NUM3')), 'SelectedRTSLayersPlayerDowngradeGameInputProcessor':new(This), get({This, inputProcessorArray}))),
         'GameInputProcessorUtil':init(get({This, inputProcessorArray})).
 
 % throws Exception
 processInputKey(This, Key) when is_integer(Key) ->
         case (get({This, selectedRTSLayersList}) =/= undefined) of
             true ->
-            (fun(Target_N69809) -> (get({Target_N69809, '$class'})):processEvent(Target_N69809, 'AllBinaryGameLayerManager':getNullInstance(), get({'GameKeyEvent', 'NONE'})) end)(array:get(Key, get({This, inputProcessorArray})));
+            (fun(Target_N69809) -> (get({Target_N69809, '$class'})):processEvent(Target_N69809, 'AllBinaryGameLayerManager':getNullInstance(), get(allbinary_java:static_key('GameKeyEvent', 'NONE'))) end)(array:get(Key, get({This, inputProcessorArray})));
             false -> ok
-        end.
+        end;
+processInputKey(This, Argument1) ->
+    'PlayerGameInput':processInputKey(This, Argument1).
 
 % throws Exception
 processInput(This, LayerManager) ->

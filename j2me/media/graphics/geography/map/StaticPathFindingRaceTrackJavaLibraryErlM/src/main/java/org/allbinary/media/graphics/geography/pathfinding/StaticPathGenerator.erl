@@ -29,8 +29,10 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('StaticPathGenerator').
+-allbinary_package('org.allbinary.media.graphics.geography.pathfinding').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements PathGeneratorInterface
+-allbinary_implements(['PathGeneratorInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
@@ -39,6 +41,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -67,6 +70,7 @@ getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(This, Geo
 
 % throws Exception
 createList(This, GeographicMapInterface, GeographicMapCellHistory, PathFindingInfo, TotalPaths) when is_integer(TotalPaths) ->
+        try
         CommonStrings = 'CommonStrings':getInstance(),
         try
             PathCacheFactory = 'PathCacheFactory':getInstance(),
@@ -90,9 +94,10 @@ createList(This, GeographicMapInterface, GeographicMapCellHistory, PathFindingIn
                 false -> ok
             end,
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67754) -> (get({Target_N67754, '$class'})):toString(Target_N67754) end)((fun(Target_N67761) -> (get({Target_N67761, '$class'})):append(Target_N67761, (fun(Target_N67797) -> (get({Target_N67797, '$class'})):toString(Target_N67797, get({local, list})) end)('StringUtil':getInstance())) end)((fun(Target_N67768) -> (get({Target_N67768, '$class'})):append(Target_N67768, "Using Cached Path(s): ") end)('StringMaker':new()))), This, get({CommonStrings, 'GET_INSTANCE'})),
-            get({local, list})
+            throw({'$return', get({local, list})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E),
-            'BasicArrayListD':new()
-        end.
+            throw({'$return', 'BasicArrayListD':new()})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

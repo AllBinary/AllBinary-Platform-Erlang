@@ -15,18 +15,21 @@
 % import org.w3c.dom.Node
 
 -module('DisplayInBrowserContraints').
+-allbinary_package('org.allbinary.logic.control.contraints.display.browser').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DisplayInBrowserContraintsInterface
+-allbinary_implements(['DisplayInBrowserContraintsInterface']).
 
 init_fields(This) ->
-    put({This, frameable}, false),
-    put({This, mountable}, false),
-    put({This, quickFrameable}, false),
-    put({This, mountedLink}, undefined),
+    allbinary_java:init_field(This, frameable, false),
+    allbinary_java:init_field(This, mountable, false),
+    allbinary_java:init_field(This, quickFrameable, false),
+    allbinary_java:init_field(This, mountedLink, undefined),
     ok.
 
 
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),

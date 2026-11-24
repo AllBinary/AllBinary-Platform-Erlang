@@ -18,8 +18,9 @@
 % import org.allbinary.logic.util.cache.PoolInterface
 
 -module('ImageArrayRotationAnimationPool').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BasicArrayListResetablePool']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicArrayListResetablePool', Function, Arguments).
@@ -33,6 +34,7 @@ init_fields(This) ->
 
 
 new(CacheableInterfaceFactoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CacheableInterfaceFactoryInterface),
@@ -42,7 +44,7 @@ new(CacheableInterfaceFactoryInterface) ->
         'BasicArrayListResetablePool':'$init'(This, CacheableInterfaceFactoryInterface).
 
 getInstance() ->
-        get({'ImageArrayRotationAnimationPool', 'IMAGE_ROTATION_ANIMATION_POOL'}).
+        get(allbinary_java:static_key('ImageArrayRotationAnimationPool', 'IMAGE_ROTATION_ANIMATION_POOL')).
 
 % throws Exception
 remove(This, Key) ->

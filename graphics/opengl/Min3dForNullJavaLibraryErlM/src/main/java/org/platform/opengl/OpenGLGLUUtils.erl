@@ -6,8 +6,8 @@
 % import org.allbinary.image.opengles.OpenGLESImage
 
 -module('OpenGLGLUUtils').
+-allbinary_package('org.platform.opengl').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'OpenGLGLUUtils':new()),
@@ -17,6 +17,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -27,7 +28,7 @@ new() ->
 
 
 getInstance() ->
-        get({'OpenGLGLUUtils', instance}).
+        get(allbinary_java:static_key('OpenGLGLUUtils', instance)).
 
 makeByteBuffer(This, Bmp, Flip) when is_boolean(Flip) ->
         erlang:error({'RuntimeException'}).
@@ -36,5 +37,11 @@ texImage2D(This, Gl, GlVersion, Target, Level, GenerateMipMap, OpenGLESImage, Bo
         erlang:error({'RuntimeException'})
 % unreachable Java overload texImage2D(GL10 gl, String glVersion, INT target, INT level, BOOLEAN generateMipMap, OpenGLBitmap bitmap, INT border, BOOLEAN flip) has the same guards as an earlier clause
 .
+
+texImage2D__LGL10_2LString_2IIZLOpenGLESImage_2IZ(This, Gl, GlVersion, Target, Level, GenerateMipMap, OpenGLESImage, Border, Flip) when (is_list(GlVersion) orelse GlVersion =:= undefined), is_integer(Target), is_integer(Level), is_boolean(GenerateMipMap), is_integer(Border), is_boolean(Flip) ->
+        erlang:error({'RuntimeException'}).
+
+texImage2D__LGL10_2LString_2IIZLOpenGLBitmap_2IZ(This, Gl, GlVersion, Target, Level, GenerateMipMap, Bitmap, Border, Flip) when (is_list(GlVersion) orelse GlVersion =:= undefined), is_integer(Target), is_integer(Level), is_boolean(GenerateMipMap), is_integer(Border), is_boolean(Flip) ->
+        erlang:error({'RuntimeException'}).
 
 

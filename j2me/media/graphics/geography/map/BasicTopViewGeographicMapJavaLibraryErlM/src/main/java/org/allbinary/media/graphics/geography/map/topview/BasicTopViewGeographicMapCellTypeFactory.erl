@@ -22,24 +22,27 @@
 % import org.allbinary.util.HashtableUtil
 
 -module('BasicTopViewGeographicMapCellTypeFactory').
+-allbinary_package('org.allbinary.media.graphics.geography.map.topview').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GeographicMapCellTypeFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GeographicMapCellTypeFactory', Function, Arguments).
 
 init_fields(This) ->
-    put({This, 'BLOCK_CELL_TYPE'}, undefined),
-    put({This, 'OFF_MAP_CELL_TYPE'}, undefined),
-    put({This, 'FLOOR_CELL_TYPE'}, undefined),
-    put({This, 'DOOR_CELL_TYPE'}, undefined),
-    put({This, 'STAIRS_UP_CELL_TYPE'}, undefined),
-    put({This, 'STAIRS_DOWN_CELL_TYPE'}, undefined),
-    put({This, 'OTHER_CELL_TYPE'}, undefined),
-    put({This, maxTileId}, 0),
+    allbinary_java:init_field(This, 'BLOCK_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'OFF_MAP_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'FLOOR_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'DOOR_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'STAIRS_UP_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'STAIRS_DOWN_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'OTHER_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, maxTileId, 0),
     ok.
 
 
 new(TileTypeToTileIdsMap, MaxTileId) when is_integer(MaxTileId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TileTypeToTileIdsMap, MaxTileId),

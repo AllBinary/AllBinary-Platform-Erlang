@@ -21,8 +21,8 @@
 % import org.allbinary.util.BasicArrayListS
 
 -module('VectorExplosionGenerator').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'VectorExplosionGenerator':new()),
@@ -37,9 +37,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'VectorExplosionGenerator', instance}).
+        get(allbinary_java:static_key('VectorExplosionGenerator', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -71,6 +72,7 @@ getInstance(This, Points, HowMuch, Type) when (is_tuple(Points) orelse Points =:
 % throws Exception
 getInstanceStartFrame(This, Points, HowMuch, Type, StartFrame) when (is_tuple(Points) orelse Points =:= undefined), is_integer(HowMuch), is_boolean(StartFrame) ->
         try
+        try
             PointsBasicArrayList = 'BasicArrayListS':new(HowMuch),
             (get({PointsBasicArrayList, '$class'})):add(PointsBasicArrayList, (get({This, '$class'})):createPointsBasicArrayList(This, Points)),
             put({local, frameIndex}, 0),
@@ -88,19 +90,20 @@ getInstanceStartFrame(This, Points, HowMuch, Type, StartFrame) when (is_tuple(Po
                 (get({PointsBasicArrayList, '$class'})):removeAt(PointsBasicArrayList, 0);
                 false -> ok
             end,
-            PointsBasicArrayList
+            throw({'$return', PointsBasicArrayList})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 createListFromPoints(This, TempBasicArrayList, Points, HowMuch, Type) when (is_tuple(Points) orelse Points =:= undefined), is_integer(HowMuch) ->
         put({local, index}, 0),
         PointBasicArrayList = 'BasicArrayListD':new(),
         put({local, sectionBasicArrayList}, undefined),
-        (fun Loop() -> case (get({local, index}) < array:size(Points)) of true ->
+        try (fun Loop() -> case (get({local, index}) < array:size(Points)) of true ->
             put({local, sectionBasicArrayList}, 'BasicArrayListD':new()),
-            (fun Loop() -> case (array:get(0, array:get(get({local, index}), Points)) =/= 1000) of true ->
+            try (fun Loop() -> case (array:get(0, array:get(get({local, index}), Points)) =/= 1000) of true ->
                 (get({get({local, sectionBasicArrayList}), '$class'})):add(get({local, sectionBasicArrayList}), array:get(get({local, index}), get({TempBasicArrayList, objectArray}))),
                 put({local, index}, get({local, index}) + 1),
                 case (get({local, index}) >= array:size(Points)) of
@@ -109,7 +112,7 @@ createListFromPoints(This, TempBasicArrayList, Points, HowMuch, Type) when (is_t
                     false -> ok
                 end,
                 Loop();
-            false -> ok end end)(),
+            false -> ok end end)() catch throw:'$break' -> ok end,
             put({local, sectionBasicArrayList}, 'RandomTranslation':getInstance(get({local, sectionBasicArrayList}), HowMuch)),
             case (Type =:= get({This, 'ROTATION'})) of
                 true ->
@@ -132,7 +135,7 @@ createListFromPoints(This, TempBasicArrayList, Points, HowMuch, Type) when (is_t
             end
             end,
             Loop();
-        false -> ok end end)(),
+        false -> ok end end)() catch throw:'$break' -> ok end,
         PointBasicArrayList.
 
 % throws Exception

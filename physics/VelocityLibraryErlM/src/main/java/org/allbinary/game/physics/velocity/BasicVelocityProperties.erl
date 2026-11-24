@@ -24,20 +24,23 @@
 % import org.allbinary.string.CommonSeps
 
 -module('BasicVelocityProperties').
+-allbinary_package('org.allbinary.game.physics.velocity').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements BasicVelocityInterface
+-allbinary_implements(['BasicVelocityInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, velocityXBasicDecimal}, undefined),
-    put({This, velocityYBasicDecimal}, undefined),
-    put({This, velocityZBasicDecimal}, undefined),
+    allbinary_java:init_field(This, velocityXBasicDecimal, undefined),
+    allbinary_java:init_field(This, velocityYBasicDecimal, undefined),
+    allbinary_java:init_field(This, velocityZBasicDecimal, undefined),
     put({This, axisMathVectorUtil}, 'AxisMathVectorUtil':getInstance()),
     put({This, directionUtil}, 'DirectionUtil':getInstance()),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

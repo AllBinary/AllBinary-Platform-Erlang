@@ -16,6 +16,7 @@
 % import org.allbinary.game.input.Input
 
 -module('InputMappingInterface').
+-allbinary_package('org.allbinary.game.input.mapping').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

@@ -25,20 +25,23 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('PlayerComposite').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements Controllable
 % implements Player
+-allbinary_implements(['Controllable', 'Player']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, player}, undefined),
+    allbinary_java:init_field(This, player, undefined),
     put({This, timeElapsedHelper}, 'TimeDelayHelper':new(0)),
     put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
     ok.
 
 
 new(Player, RepeatTime) when is_integer(RepeatTime) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Player, RepeatTime),
@@ -99,11 +102,13 @@ setLoopCount(This, Count) when is_integer(Count) ->
 
 setMediaTime(This, Now) when is_integer(Now) ->
         try
-            (get({get({This, player}), '$class'})):setMediaTime(get({This, player}), Now)
+        try
+            throw({'$return', (get({get({This, player}), '$class'})):setMediaTime(get({This, player}), Now)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setMediaTime", E),
-            (-1)
-        end.
+            throw({'$return', (-1)})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 start(This) ->
         try

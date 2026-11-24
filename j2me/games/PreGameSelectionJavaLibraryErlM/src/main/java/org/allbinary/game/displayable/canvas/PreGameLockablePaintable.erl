@@ -20,18 +20,21 @@
 % import org.allbinary.graphics.form.ScrollCurrentSelectionForm
 
 -module('PreGameLockablePaintable').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['LockablePaintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('LockablePaintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, halfWidth}, 0),
-    put({This, paintableForm}, undefined),
+    allbinary_java:init_field(This, halfWidth, 0),
+    allbinary_java:init_field(This, paintableForm, undefined),
     ok.
 
 
 new(PaintableForm, LockedIndex) when is_integer(LockedIndex) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PaintableForm, LockedIndex),
@@ -48,7 +51,9 @@ paint(This, Graphics, CurrentIndex, X, Y) when is_integer(CurrentIndex), is_inte
             true ->
             (fun(Target_N66138) -> (get({Target_N66138, '$class'})):paintXY(Target_N66138, Graphics, ((fun(Target_N66170) -> (get({Target_N66170, '$class'})):getDx(Target_N66170) end)((get({This, '$class'})):getPaintableForm(This)) - get({This, halfWidth})), ((fun(Target_N66205) -> (get({Target_N66205, '$class'})):getDy(Target_N66205) end)((get({This, '$class'})):getPaintableForm(This)) + 34)) end)((get({This, '$class'})):getAnimation(This));
             false -> ok
-        end.
+        end;
+paint(This, Argument1, Argument2, Argument3, Argument4) ->
+    'LockablePaintable':paint(This, Argument1, Argument2, Argument3, Argument4).
 
 getPaintableForm(This) ->
         get({This, paintableForm}).

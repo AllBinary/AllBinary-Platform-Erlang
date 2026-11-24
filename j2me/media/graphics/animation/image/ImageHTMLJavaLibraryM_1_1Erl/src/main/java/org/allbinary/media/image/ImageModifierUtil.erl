@@ -26,16 +26,18 @@
 % import playn.core.util.Callback
 
 -module('ImageModifierUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, resourceCallbackStrings}, 'ResourceCallbackStrings':getInstance()),
-    put({This, alphaArray}, undefined),
+    allbinary_java:init_field(This, alphaArray, undefined),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -116,7 +118,7 @@ copy(This, ImageArray, Index, Image, Image3) when (is_tuple(ImageArray) orelse I
         try
             Image2 = 'Image':createImage((get({Image3, '$class'})):width(Image3), (get({Image3, '$class'})):height(Image3)),
             Graphics = (get({Image2, '$class'})):getGraphics(Image2),
-            (get({Graphics, '$class'})):drawImage(Graphics, Image, 0, 0, get({'Anchor', 'TOP_LEFT'})),
+            (get({Graphics, '$class'})):drawImage(Graphics, Image, 0, 0, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
             array:set(Index, Image2, ImageArray)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({This, commonStrings}), 'EXCEPTION_LABEL'}) + get({get({This, resourceCallbackStrings}), 'DONE'})), This, get({get({This, resourceCallbackStrings}), 'HANDLE_IMAGE'}))

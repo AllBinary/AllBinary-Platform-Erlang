@@ -12,11 +12,14 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.input.automation.robot
-% import java.awt
+% import java.awt.Rectangle
+% import java.awt.Color
+% import java.awt.Point
 % import java.awt.image.BufferedImage
 % import javax.help.HelpSet
 
 -module('InputRobotInterface').
+-allbinary_package('org.allbinary.input.automation.robot').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

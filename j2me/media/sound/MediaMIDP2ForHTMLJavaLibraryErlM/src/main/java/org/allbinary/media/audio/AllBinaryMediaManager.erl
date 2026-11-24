@@ -23,8 +23,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('AllBinaryMediaManager').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'THIS'}, "AllBinaryMediaManagerHTML5"),
@@ -35,6 +35,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -57,7 +58,7 @@ update() ->
 init(SoundsFactoryInterface) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonString = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get({'AllBinaryMediaManager', 'THIS'}), get({CommonString, 'INIT'})),
+        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), get({CommonString, 'INIT'})),
         (fun(Target_N66223) -> (get({Target_N66223, '$class'})):addNormalPortion(Target_N66223, 50, "Media Manager") end)('ProgressCanvasFactory':getInstance()),
         (fun(Target_N66262) -> (get({Target_N66262, '$class'})):init(Target_N66262) end)('Sounds':new(SoundsFactoryInterface)).
 
@@ -72,14 +73,14 @@ createPlayer(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
         try
         case (fun(Target_N66515) -> (get({Target_N66515, '$class'})):isFeature(Target_N66515, get({'GameFeatureFactory':getInstance(), 'SOUND'})) end)('Features':getInstance()) of
             true ->
-            case ((fun(Target_N66605) -> (get({Target_N66605, '$class'})):compareTo(Target_N66605, Resource, get({'Manager', 'TONE_DEVICE_LOCATOR'})) end)('TsUtil':getInstance()) =:= 0) of
+            case ((fun(Target_N66605) -> (get({Target_N66605, '$class'})):compareTo(Target_N66605, Resource, get(allbinary_java:static_key('Manager', 'TONE_DEVICE_LOCATOR'))) end)('TsUtil':getInstance()) =:= 0) of
                 true ->
                 throw({'$return', 'Manager':createPlayer(Resource)});
                 false ->
                 throw({'$return', 'Manager':createPlayer(string:slice(Resource, 0, ((string:length(Resource) - 4)) - (0)))})
             end;
             false ->
-            throw({'$return', get({'NoPlayer', 'NO_PLAYER'})})
+            throw({'$return', get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -12,14 +12,18 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.image.gui
-% import java.awt
+% import java.awt.Graphics
 % import java.awt.image.BufferedImage
 % import org.allbinary.graphics.displayable.CanvasStrings
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonStrings
+% import javax.swing.GroupLayout
+% import javax.swing.JPanel
 
 -module('ImageJPanel').
+-allbinary_package('org.allbinary.image.gui').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['JPanel']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('JPanel', Function, Arguments).
@@ -29,11 +33,12 @@ init_fields(This) ->
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, canvasStrings}, 'CanvasStrings':getInstance()),
     put({This, isDrawn}, false),
-    put({This, bufferedImage}, undefined),
+    allbinary_java:init_field(This, bufferedImage, undefined),
     ok.
 
 
 new(BufferedImage) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BufferedImage),
@@ -58,6 +63,6 @@ paint(This, Graphics) ->
 initComponents(This) ->
         Layout = 'GroupLayout':new(This),
         (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N66489) -> (get({Target_N66489, '$class'})):addGap(Target_N66489, 0, 400, get({'Short', 'MAX_VALUE'})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N66606) -> (get({Target_N66606, '$class'})):addGap(Target_N66606, 0, 300, get({'Short', 'MAX_VALUE'})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))).
+        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N66482) -> (get({Target_N66482, '$class'})):addGap(Target_N66482, 0, 400, 'Short':'MAX_VALUE'()) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N66583) -> (get({Target_N66583, '$class'})):addGap(Target_N66583, 0, 300, 'Short':'MAX_VALUE'()) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))).
 

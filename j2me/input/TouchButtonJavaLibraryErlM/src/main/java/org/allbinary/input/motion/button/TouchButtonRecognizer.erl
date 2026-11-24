@@ -22,6 +22,7 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('TouchButtonRecognizer').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -31,11 +32,12 @@ init_fields(This) ->
     put({This, downGameKeyEventHandler}, 'DownGameKeyEventHandler':getInstance()),
     put({This, lastPressedTouchButtonInput}, get({'BasicTouchInputFactory':getInstance(), 'NONE'})),
     put({This, currentlyPressedTouchButtonSingleton}, 'CurrentlyPressedTouchButtonSingleton':getInstance()),
-    put({This, releaseHelper}, undefined),
+    allbinary_java:init_field(This, releaseHelper, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,7 +45,7 @@ new() ->
 
 '$init'(This) ->
     init_fields(This),
-        case (fun(Target_N67464) -> (get({Target_N67464, '$class'})):isMultiTouch(Target_N67464) end)('TouchScreenFactory':getInstance()) of
+        case (fun(Target_N66177) -> (get({Target_N66177, '$class'})):isMultiTouch(Target_N66177) end)('TouchScreenFactory':getInstance()) of
             true ->
             put({This, releaseHelper}, 'MultitouchReleaseHelper':new(This));
             false ->
@@ -55,7 +57,7 @@ processRelease(This, TouchButtonInput, DeviceId) when is_integer(DeviceId) ->
         (get({get({This, releaseHelper}), '$class'})):release(get({This, releaseHelper}), TouchButtonInput, DeviceId),
         GameKeyEvent = (get({TouchButtonInput, '$class'})):getGameKeyEvent(TouchButtonInput),
         (get({get({This, upGameKeyEventHandler}), '$class'})):fireEvent(get({This, upGameKeyEventHandler}), GameKeyEvent),
-        (fun(Target_N67746) -> (get({Target_N67746, '$class'})):fireEvent(Target_N67746, GameKeyEvent) end)((get({get({This, upGameKeyEventHandler}), '$class'})):getInstanceForDevice(get({This, upGameKeyEventHandler}), DeviceId)),
+        (fun(Target_N66459) -> (get({Target_N66459, '$class'})):fireEvent(Target_N66459, GameKeyEvent) end)((get({get({This, upGameKeyEventHandler}), '$class'})):getInstanceForDevice(get({This, upGameKeyEventHandler}), DeviceId)),
         (get({get({This, currentlyPressedTouchButtonSingleton}), '$class'})):remove(get({This, currentlyPressedTouchButtonSingleton}), TouchButtonInput).
 
 % throws Exception
@@ -68,7 +70,7 @@ releaseTouchButtonInput(This, X, Y, DeviceId) when is_integer(X), is_integer(Y),
             (get({This, '$class'})):processRelease(This, get({local, touchButtonInput}), DeviceId),
             throw({'$return', true});
             false ->
-            List = (fun(Target_N68012) -> (get({Target_N68012, '$class'})):getList(Target_N68012) end)('TouchButtonFactory':getInstance()),
+            List = (fun(Target_N66725) -> (get({Target_N66725, '$class'})):getList(Target_N66725) end)('TouchButtonFactory':getInstance()),
             put({local, rectangle}, undefined),
             put({local, point}, undefined),
             put({local, touchButton}, undefined),
@@ -91,7 +93,7 @@ releaseTouchButtonInput(This, X, Y, DeviceId) when is_integer(X), is_integer(Y),
 % throws Exception
 pressTouchButtonInput(This, X, Y, DeviceId) when is_integer(X), is_integer(Y), is_integer(DeviceId) ->
         try
-        List = (fun(Target_N68752) -> (get({Target_N68752, '$class'})):getList(Target_N68752) end)('TouchButtonFactory':getInstance()),
+        List = (fun(Target_N67465) -> (get({Target_N67465, '$class'})):getList(Target_N67465) end)('TouchButtonFactory':getInstance()),
         put({local, rectangle}, undefined),
         put({local, point}, undefined),
         put({local, touchButton}, undefined),
@@ -111,7 +113,7 @@ pressTouchButtonInput(This, X, Y, DeviceId) when is_integer(X), is_integer(Y), i
                     (get({get({This, currentlyPressedTouchButtonSingleton}), '$class'})):add(get({This, currentlyPressedTouchButtonSingleton}), get({local, touchButtonInput})),
                     put({local, gameKeyEvent}, (get({get({local, touchButtonInput}), '$class'})):getGameKeyEvent(get({local, touchButtonInput}))),
                     (get({get({This, downGameKeyEventHandler}), '$class'})):fireEvent(get({This, downGameKeyEventHandler}), get({local, gameKeyEvent})),
-                    (fun(Target_N69430) -> (get({Target_N69430, '$class'})):fireEvent(Target_N69430, get({local, gameKeyEvent})) end)((get({get({This, downGameKeyEventHandler}), '$class'})):getInstanceForDevice(get({This, downGameKeyEventHandler}), DeviceId));
+                    (fun(Target_N68143) -> (get({Target_N68143, '$class'})):fireEvent(Target_N68143, get({local, gameKeyEvent})) end)((get({get({This, downGameKeyEventHandler}), '$class'})):getInstanceForDevice(get({This, downGameKeyEventHandler}), DeviceId));
                     false -> ok
                 end,
                 throw({'$return', true});
@@ -120,6 +122,4 @@ pressTouchButtonInput(This, X, Y, DeviceId) when is_integer(X), is_integer(Y), i
         end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1)),
         false
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
-% Java nested class ReleaseHelper: move it to its own module 'ReleaseHelper'
-% Java nested class MultitouchReleaseHelper: move it to its own module 'MultitouchReleaseHelper'
 

@@ -16,7 +16,9 @@
 % import org.allbinary.layer.NamedInterface
 
 -module('GameInputInterface').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['NamedInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

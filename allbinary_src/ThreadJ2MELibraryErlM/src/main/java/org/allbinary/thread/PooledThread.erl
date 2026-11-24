@@ -18,7 +18,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('PooledThread').
+-allbinary_package('org.allbinary.thread').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Thread']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Thread', Function, Arguments).
@@ -27,12 +29,13 @@ init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, threadObjectUtil}, 'ThreadObjectUtil':getInstance()),
-    put({This, threadPool}, undefined),
+    allbinary_java:init_field(This, threadPool, undefined),
     put({This, 'INTERRUPT_EXCEPTION'}, "Exit InterruptedException"),
     ok.
 
 
 new(ThreadPool) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ThreadPool),
@@ -46,7 +49,7 @@ new(ThreadPool) ->
 
 run(This) ->
         (get({get({This, threadPool}), '$class'})):threadStarted(get({This, threadPool})),
-        (fun Loop() -> case true of true ->
+        try (fun Loop() -> case true of true ->
             put({local, task2}, get({get({This, threadObjectUtil}), 'NULL_PRIORITY_RUNNABLE'})),
             try
                 put({local, task2}, (get({get({This, threadPool}), '$class'})):getTask(get({This, threadPool}))),
@@ -71,6 +74,6 @@ run(This) ->
                 (get({get({local, logUtil}), '$class'})):put(get({local, logUtil}), (fun(Target_N66675) -> (get({Target_N66675, '$class'})):toString(Target_N66675) end)((fun(Target_N66682) -> (get({Target_N66682, '$class'})):append(Target_N66682, (fun(Target_N66733) -> (get({Target_N66733, '$class'})):toString(Target_N66733, get({local, task2})) end)('StringUtil':getInstance())) end)((fun(Target_N66689) -> (get({Target_N66689, '$class'})):append(Target_N66689, get({get({This, commonStrings}), 'EXCEPTION_LABEL'})) end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'RUN'}), E)
             end,
             Loop();
-        false -> ok end end)(),
+        false -> ok end end)() catch throw:'$break' -> ok end,
         (get({get({This, threadPool}), '$class'})):threadStopped(get({This, threadPool})).
 

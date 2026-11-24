@@ -5,23 +5,24 @@
 % import android.view.ViewGroup
 
 -module('ViewSwapper').
+-allbinary_package('org.allbinary.android').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NULL_VIEW_ARRAY'}, array:new(0, {default, undefined})),
     ok.
 
 init_fields(This) ->
-    put({This, rootViewId}, 0),
-    put({This, activity}, undefined),
+    allbinary_java:init_field(This, rootViewId, 0),
+    allbinary_java:init_field(This, activity, undefined),
     put({This, currentMainViewId}, (-1)),
-    put({This, mainViewArray}, get({'ViewSwapper', 'NULL_VIEW_ARRAY'})),
-    put({This, topViewArray}, get({'ViewSwapper', 'NULL_VIEW_ARRAY'})),
+    put({This, mainViewArray}, get(allbinary_java:static_key('ViewSwapper', 'NULL_VIEW_ARRAY'))),
+    put({This, topViewArray}, get(allbinary_java:static_key('ViewSwapper', 'NULL_VIEW_ARRAY'))),
     ok.
 
 
 new(Activity, RootViewId) when is_integer(RootViewId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Activity, RootViewId),

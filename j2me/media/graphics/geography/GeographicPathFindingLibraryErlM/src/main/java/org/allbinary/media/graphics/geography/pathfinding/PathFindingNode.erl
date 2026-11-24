@@ -20,15 +20,17 @@
 % import org.allbinary.string.CommonLabels
 
 -module('PathFindingNode').
+-allbinary_package('org.allbinary.media.graphics.geography.pathfinding').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, parent}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    put({This, geographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
+    put({This, geographicMapCellPosition}, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
     ok.
 
 
 new(Parent, GeographicMapCellPosition) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Parent, GeographicMapCellPosition),
@@ -38,7 +40,7 @@ new(Parent, GeographicMapCellPosition) ->
     init_fields(This),
         put({This, parent}, Parent),
         (get({This, '$class'})):setGeographicMapCellPositionP(This, GeographicMapCellPosition),
-        case (get({This, geographicMapCellPosition}) =:= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
+        case (get({This, geographicMapCellPosition}) =:= get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) of
             true ->
             erlang:error({'Exception', "No GeographicMapCellPosition"});
             false -> ok

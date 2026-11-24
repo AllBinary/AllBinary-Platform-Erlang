@@ -14,8 +14,8 @@
 % package org.allbinary
 
 -module('AppletUtil').
+-allbinary_package('org.allbinary').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, applet}, false),
@@ -26,6 +26,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -36,8 +37,8 @@ new() ->
         ok.
 
 setApplet() ->
-        put({'AppletUtil', applet}, true).
+        put(allbinary_java:static_key('AppletUtil', applet), true).
 
 isAppletLoader(AnyType) ->
-        get({'AppletUtil', applet}).
+        get(allbinary_java:static_key('AppletUtil', applet)).
 

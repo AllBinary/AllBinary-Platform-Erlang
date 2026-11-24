@@ -21,28 +21,34 @@
 % import org.allbinary.logic.math.PrimitiveLongUtil
 
 -module('LevelHudWidget').
+-allbinary_package('org.allbinary.game.ag.layer.hud.basic.level').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements PaintableInterface
+-allbinary_super(['BasicHud']).
+-allbinary_implements(['PaintableInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicHud', Function, Arguments).
 
 init_fields(This) ->
-    put({This, level}, 0),
-    put({This, maxlevel}, 0),
-    put({This, levelString}, undefined),
+    allbinary_java:init_field(This, level, 0),
+    allbinary_java:init_field(This, maxlevel, 0),
+    allbinary_java:init_field(This, levelString, undefined),
     put({This, levelNumberCharArray}, get({'NullUtil':getInstance(), 'NULL_CHAR_ARRAY'})),
-    put({This, levelNumberTotalDigits}, 0),
-    put({This, offset}, 0),
-    put({This, primitiveLongUtil}, undefined),
+    allbinary_java:init_field(This, levelNumberTotalDigits, 0),
+    allbinary_java:init_field(This, offset, 0),
+    allbinary_java:init_field(This, primitiveLongUtil, undefined),
     ok.
 
 
 % throws Exception
 createHud(Maxlevel, Location, Direction) when is_integer(Maxlevel), is_integer(Location), is_integer(Direction) ->
-        'LevelHudWidget':new(Maxlevel, Location, Direction).
+        'LevelHudWidget':new(Maxlevel, Location, Direction);
+createHud(Argument1, Argument2, Argument3) ->
+    'BasicHud':createHud(Argument1, Argument2, Argument3).
 
 new(Maxlevel, Location, Direction) when is_integer(Maxlevel), is_integer(Location), is_integer(Direction) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Maxlevel, Location, Direction),
@@ -71,7 +77,9 @@ update(This) ->
 
 setLevel(This, Level) when is_integer(Level) ->
         put({This, level}, Level),
-        (get({This, '$class'})):update(This).
+        (get({This, '$class'})):update(This);
+setLevel(This, Argument1) ->
+    'BasicHud':setLevel(This, Argument1).
 
 nextLevel(This) ->
         put({This, level}, get({This, level}) + 1),

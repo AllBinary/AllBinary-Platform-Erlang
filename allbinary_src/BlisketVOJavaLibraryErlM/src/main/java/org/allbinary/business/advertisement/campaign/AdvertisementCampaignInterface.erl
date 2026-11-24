@@ -16,6 +16,7 @@
 % import org.allbinary.business.advertisement.search.AdvertisementSearchInterface
 
 -module('AdvertisementCampaignInterface').
+-allbinary_package('org.allbinary.business.advertisement.campaign').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

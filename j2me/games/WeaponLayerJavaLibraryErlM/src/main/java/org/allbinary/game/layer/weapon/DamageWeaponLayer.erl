@@ -19,7 +19,9 @@
 % import org.allbinary.view.ViewPositionBase
 
 -module('DamageWeaponLayer').
+-allbinary_package('org.allbinary.game.layer.weapon').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['WeaponLayer']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('WeaponLayer', Function, Arguments).
@@ -29,6 +31,7 @@ init_fields(This) ->
 
 
 new(Name, RemoteInfo, Movement, AnimationInterface, DestroyedAnimationInterface, Rectangle, ViewPosition, Username, ActorSessionId, Id, MultiPlayerType) when (is_list(Name) orelse Name =:= undefined), (is_list(Username) orelse Username =:= undefined), is_integer(ActorSessionId), is_integer(Id), is_integer(MultiPlayerType) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, RemoteInfo, Movement, AnimationInterface, DestroyedAnimationInterface, Rectangle, ViewPosition, Username, ActorSessionId, Id, MultiPlayerType),

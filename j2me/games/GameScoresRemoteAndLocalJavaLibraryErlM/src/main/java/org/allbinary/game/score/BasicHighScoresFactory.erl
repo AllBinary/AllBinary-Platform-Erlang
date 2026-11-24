@@ -25,15 +25,17 @@
 % import org.allbinary.thread.SecondaryThreadPool
 
 -module('BasicHighScoresFactory').
+-allbinary_package('org.allbinary.game.score').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['HighScoresBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HighScoresBase', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, abeClientInformation}, undefined),
-    put({This, softwareInformation}, undefined),
+    allbinary_java:init_field(This, abeClientInformation, undefined),
+    allbinary_java:init_field(This, softwareInformation, undefined),
     put({This, highScoresArray}, array:new(2, {default, undefined})),
     put({This, 'TOP'}, "Top"),
     put({This, 'SCORES'}, "Scores"),
@@ -44,6 +46,7 @@ init_fields(This) ->
 
 
 new(AbeClientInformation, SoftwareInformation) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, SoftwareInformation),
@@ -62,7 +65,9 @@ fetchHighScores(This, GameInfo, HighScoresResultsListener) ->
 fetchHighScoresPreload(This, GameInfo, HighScoresResultsListener, Preload) when is_boolean(Preload) ->
         (fun(Target_N66587) -> (get({Target_N66587, '$class'})):runTask(Target_N66587, 'ARunnable':new() % Java anonymous class body: implement it as a module
 %             ok % run
-) end)('SecondaryThreadPool':getInstance()).
+) end)('SecondaryThreadPool':getInstance());
+fetchHighScoresPreload(This, Argument1, Argument2, Argument3) ->
+    'HighScoresBase':fetchHighScoresPreload(This, Argument1, Argument2, Argument3).
 
 createHighScoresHelper(This) ->
         'HighScoresHelper2':new().
@@ -75,5 +80,7 @@ loaded(Index2) when is_integer(Index2) ->
             false -> ok
         end,
         false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+loaded(Argument1) ->
+    'HighScoresBase':loaded(Argument1).
 

@@ -14,7 +14,9 @@
 % package org.allbinary.thread
 
 -module('RunnableInterface').
+-allbinary_package('org.allbinary.thread').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Runnable']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

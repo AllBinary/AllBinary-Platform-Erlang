@@ -14,16 +14,18 @@
 % package org.allbinary.game.layer
 
 -module('BasicLayerPlacement').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, layerType}, undefined),
-    put({This, width}, 0),
-    put({This, height}, 0),
+    allbinary_java:init_field(This, layerType, undefined),
+    allbinary_java:init_field(This, width, 0),
+    allbinary_java:init_field(This, height, 0),
     ok.
 
 
 new(LayerType, Width, Height) when is_integer(Width), is_integer(Height) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, LayerType, Width, Height),

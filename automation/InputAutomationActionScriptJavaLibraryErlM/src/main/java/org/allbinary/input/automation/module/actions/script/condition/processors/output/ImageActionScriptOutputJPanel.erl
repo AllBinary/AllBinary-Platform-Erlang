@@ -14,13 +14,30 @@
 % package org.allbinary.input.automation.module.actions.script.condition.processors.output
 % import org.allbinary.util.BasicArrayList
 % import org.allbinary.util.BasicArrayListD
-% import javax.swing
+% import javax.swing.DefaultListModel
 % import org.allbinary.input.media.image.InputImageType
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonStrings
+% import java.awt.Dimension
+% import java.awt.Insets
+% import java.awt.event.ActionEvent
+% import java.awt.event.ActionListener
+% import javax.swing.AbstractListModel
+% import javax.swing.BorderFactory
+% import javax.swing.GroupLayout
+% import javax.swing.JButton
+% import javax.swing.JCheckBox
+% import javax.swing.JDialog
+% import javax.swing.JLabel
+% import javax.swing.JList
+% import javax.swing.JPanel
+% import javax.swing.JScrollPane
+% import javax.swing.LayoutStyle
 
 -module('ImageActionScriptOutputJPanel').
+-allbinary_package('org.allbinary.input.automation.module.actions.script.condition.processors.output').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['JPanel']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('JPanel', Function, Arguments).
@@ -28,20 +45,21 @@
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, capturedImageActionScriptOutputInterface}, undefined),
-    put({This, capturedImageActionJButton}, undefined),
-    put({This, capturedImageActionJDialog}, undefined),
-    put({This, displayJCheckBox}, undefined),
-    put({This, itemTypesJList}, undefined),
-    put({This, jLabel1}, undefined),
-    put({This, jScrollPane1}, undefined),
-    put({This, okJButton}, undefined),
-    put({This, saveJCheckBox}, undefined),
-    put({This, titleJLabel}, undefined),
+    allbinary_java:init_field(This, capturedImageActionScriptOutputInterface, undefined),
+    allbinary_java:init_field(This, capturedImageActionJButton, undefined),
+    allbinary_java:init_field(This, capturedImageActionJDialog, undefined),
+    allbinary_java:init_field(This, displayJCheckBox, undefined),
+    allbinary_java:init_field(This, itemTypesJList, undefined),
+    allbinary_java:init_field(This, jLabel1, undefined),
+    allbinary_java:init_field(This, jScrollPane1, undefined),
+    allbinary_java:init_field(This, okJButton, undefined),
+    allbinary_java:init_field(This, saveJCheckBox, undefined),
+    allbinary_java:init_field(This, titleJLabel, undefined),
     ok.
 
 
 new(CapturedImageActionScriptOutputInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CapturedImageActionScriptOutputInterface),
@@ -129,10 +147,10 @@ initComponents(This) ->
 %             ok % actionPerformed
 ),
         (get({get({This, saveJCheckBox}), '$class'})):setText(get({This, saveJCheckBox}), "Save To File"),
-        (get({get({This, saveJCheckBox}), '$class'})):setBorder(get({This, saveJCheckBox}), (get({get({get({'javax', swing}), 'BorderFactory'}), '$class'})):createEmptyBorder(get({get({'javax', swing}), 'BorderFactory'}), 0, 0, 0, 0)),
+        (get({get({This, saveJCheckBox}), '$class'})):setBorder(get({This, saveJCheckBox}), 'BorderFactory':createEmptyBorder(0, 0, 0, 0)),
         (get({get({This, saveJCheckBox}), '$class'})):setMargin(get({This, saveJCheckBox}), 'Insets':new(0, 0, 0, 0)),
         (get({get({This, displayJCheckBox}), '$class'})):setText(get({This, displayJCheckBox}), "Display"),
-        (get({get({This, displayJCheckBox}), '$class'})):setBorder(get({This, displayJCheckBox}), (get({get({get({'javax', swing}), 'BorderFactory'}), '$class'})):createEmptyBorder(get({get({'javax', swing}), 'BorderFactory'}), 0, 0, 0, 0)),
+        (get({get({This, displayJCheckBox}), '$class'})):setBorder(get({This, displayJCheckBox}), 'BorderFactory':createEmptyBorder(0, 0, 0, 0)),
         (get({get({This, displayJCheckBox}), '$class'})):setMargin(get({This, displayJCheckBox}), 'Insets':new(0, 0, 0, 0)),
         (get({get({This, displayJCheckBox}), '$class'})):addActionListener(get({This, displayJCheckBox}), 'ActionListener':new() % Java anonymous class body: implement it as a module
 %             ok % actionPerformed
@@ -144,9 +162,9 @@ initComponents(This) ->
 ),
         (get({get({This, jScrollPane1}), '$class'})):setViewportView(get({This, jScrollPane1}), get({This, itemTypesJList})),
         CapturedImageActionJDialogLayout = 'GroupLayout':new((get({get({This, capturedImageActionJDialog}), '$class'})):getContentPane(get({This, capturedImageActionJDialog}))),
-        (fun(Target_N69214) -> (get({Target_N69214, '$class'})):setLayout(Target_N69214, CapturedImageActionJDialogLayout) end)((get({get({This, capturedImageActionJDialog}), '$class'})):getContentPane(get({This, capturedImageActionJDialog}))),
-        (get({CapturedImageActionJDialogLayout, '$class'})):setHorizontalGroup(CapturedImageActionJDialogLayout, (fun(Target_N69273) -> (get({Target_N69273, '$class'})):addGroup(Target_N69273, (fun(Target_N69341) -> (get({Target_N69341, '$class'})):addContainerGap(Target_N69341) end)((fun(Target_N69348) -> (get({Target_N69348, '$class'})):addGroup(Target_N69348, (fun(Target_N69373) -> (get({Target_N69373, '$class'})):addGroup(Target_N69373, (fun(Target_N69832) -> (get({Target_N69832, '$class'})):addComponent(Target_N69832, get({This, jScrollPane1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 216, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N69839) -> (get({Target_N69839, '$class'})):addContainerGap(Target_N69839) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((fun(Target_N69380) -> (get({Target_N69380, '$class'})):addGroup(Target_N69380, (fun(Target_N69517) -> (get({Target_N69517, '$class'})):addGroup(Target_N69517, (fun(Target_N69550) -> (get({Target_N69550, '$class'})):addGroup(Target_N69550, (fun(Target_N69766) -> (get({Target_N69766, '$class'})):addComponent(Target_N69766, get({This, okJButton})) end)((fun(Target_N69773) -> (get({Target_N69773, '$class'})):addGap(Target_N69773, 84, 84, 84) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((fun(Target_N69557) -> (get({Target_N69557, '$class'})):addGroup(Target_N69557, (fun(Target_N69625) -> (get({Target_N69625, '$class'})):addComponent(Target_N69625, get({This, saveJCheckBox}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'})) end)((fun(Target_N69632) -> (get({Target_N69632, '$class'})):addComponent(Target_N69632, get({This, displayJCheckBox})) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((fun(Target_N69524) -> (get({Target_N69524, '$class'})):addContainerGap(Target_N69524) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((fun(Target_N69387) -> (get({Target_N69387, '$class'})):addGroup(Target_N69387, (fun(Target_N69455) -> (get({Target_N69455, '$class'})):addComponent(Target_N69455, get({This, titleJLabel})) end)((fun(Target_N69462) -> (get({Target_N69462, '$class'})):addGap(Target_N69462, 61, 61, 61) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({CapturedImageActionJDialogLayout, '$class'})):setVerticalGroup(CapturedImageActionJDialogLayout, (fun(Target_N69957) -> (get({Target_N69957, '$class'})):addGroup(Target_N69957, (fun(Target_N70025) -> (get({Target_N70025, '$class'})):addContainerGap(Target_N70025) end)((fun(Target_N70032) -> (get({Target_N70032, '$class'})):addComponent(Target_N70032, get({This, okJButton})) end)((fun(Target_N70039) -> (get({Target_N70039, '$class'})):addGap(Target_N70039, 9, 9, 9) end)((fun(Target_N70046) -> (get({Target_N70046, '$class'})):addComponent(Target_N70046, get({This, displayJCheckBox})) end)((fun(Target_N70053) -> (get({Target_N70053, '$class'})):addPreferredGap(Target_N70053, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N70060) -> (get({Target_N70060, '$class'})):addComponent(Target_N70060, get({This, saveJCheckBox})) end)((fun(Target_N70067) -> (get({Target_N70067, '$class'})):addPreferredGap(Target_N70067, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N70074) -> (get({Target_N70074, '$class'})):addComponent(Target_N70074, get({This, jScrollPane1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 105, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N70081) -> (get({Target_N70081, '$class'})):addGap(Target_N70081, 5, 5, 5) end)((fun(Target_N70088) -> (get({Target_N70088, '$class'})):addComponent(Target_N70088, get({This, titleJLabel})) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))))))))))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
+        (fun(Target_N69109) -> (get({Target_N69109, '$class'})):setLayout(Target_N69109, CapturedImageActionJDialogLayout) end)((get({get({This, capturedImageActionJDialog}), '$class'})):getContentPane(get({This, capturedImageActionJDialog}))),
+        (get({CapturedImageActionJDialogLayout, '$class'})):setHorizontalGroup(CapturedImageActionJDialogLayout, (fun(Target_N69168) -> (get({Target_N69168, '$class'})):addGroup(Target_N69168, (fun(Target_N69220) -> (get({Target_N69220, '$class'})):addContainerGap(Target_N69220) end)((fun(Target_N69227) -> (get({Target_N69227, '$class'})):addGroup(Target_N69227, (fun(Target_N69252) -> (get({Target_N69252, '$class'})):addGroup(Target_N69252, (fun(Target_N69647) -> (get({Target_N69647, '$class'})):addComponent(Target_N69647, get({This, jScrollPane1}), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 216, 'Short':'MAX_VALUE'()) end)((fun(Target_N69654) -> (get({Target_N69654, '$class'})):addContainerGap(Target_N69654) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((fun(Target_N69259) -> (get({Target_N69259, '$class'})):addGroup(Target_N69259, (fun(Target_N69380) -> (get({Target_N69380, '$class'})):addGroup(Target_N69380, (fun(Target_N69413) -> (get({Target_N69413, '$class'})):addGroup(Target_N69413, (fun(Target_N69581) -> (get({Target_N69581, '$class'})):addComponent(Target_N69581, get({This, okJButton})) end)((fun(Target_N69588) -> (get({Target_N69588, '$class'})):addGap(Target_N69588, 84, 84, 84) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((fun(Target_N69420) -> (get({Target_N69420, '$class'})):addGroup(Target_N69420, (fun(Target_N69472) -> (get({Target_N69472, '$class'})):addComponent(Target_N69472, get({This, saveJCheckBox}), get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'TRAILING'})) end)((fun(Target_N69479) -> (get({Target_N69479, '$class'})):addComponent(Target_N69479, get({This, displayJCheckBox})) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'}))))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'}))))) end)((fun(Target_N69387) -> (get({Target_N69387, '$class'})):addContainerGap(Target_N69387) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((fun(Target_N69266) -> (get({Target_N69266, '$class'})):addGroup(Target_N69266, (fun(Target_N69318) -> (get({Target_N69318, '$class'})):addComponent(Target_N69318, get({This, titleJLabel})) end)((fun(Target_N69325) -> (get({Target_N69325, '$class'})):addGap(Target_N69325, 61, 61, 61) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (get({CapturedImageActionJDialogLayout, '$class'})):setVerticalGroup(CapturedImageActionJDialogLayout, (fun(Target_N69756) -> (get({Target_N69756, '$class'})):addGroup(Target_N69756, (fun(Target_N69808) -> (get({Target_N69808, '$class'})):addContainerGap(Target_N69808) end)((fun(Target_N69815) -> (get({Target_N69815, '$class'})):addComponent(Target_N69815, get({This, okJButton})) end)((fun(Target_N69822) -> (get({Target_N69822, '$class'})):addGap(Target_N69822, 9, 9, 9) end)((fun(Target_N69829) -> (get({Target_N69829, '$class'})):addComponent(Target_N69829, get({This, displayJCheckBox})) end)((fun(Target_N69836) -> (get({Target_N69836, '$class'})):addPreferredGap(Target_N69836, get({get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'})) end)((fun(Target_N69843) -> (get({Target_N69843, '$class'})):addComponent(Target_N69843, get({This, saveJCheckBox})) end)((fun(Target_N69850) -> (get({Target_N69850, '$class'})):addPreferredGap(Target_N69850, get({get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'})) end)((fun(Target_N69857) -> (get({Target_N69857, '$class'})):addComponent(Target_N69857, get({This, jScrollPane1}), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 105, 'Short':'MAX_VALUE'()) end)((fun(Target_N69864) -> (get({Target_N69864, '$class'})):addGap(Target_N69864, 5, 5, 5) end)((fun(Target_N69871) -> (get({Target_N69871, '$class'})):addComponent(Target_N69871, get({This, titleJLabel})) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))))))))))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
         (get({This, '$class'})):setMinimumSize(This, 'Dimension':new(100, 0)),
         (get({get({This, capturedImageActionJButton}), '$class'})):setText(get({This, capturedImageActionJButton}), "Edit"),
         (get({get({This, capturedImageActionJButton}), '$class'})):addActionListener(get({This, capturedImageActionJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
@@ -155,16 +173,16 @@ initComponents(This) ->
         (get({get({This, jLabel1}), '$class'})):setText(get({This, jLabel1}), "Capture Image:"),
         Layout = 'GroupLayout':new(This),
         (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N70743) -> (get({Target_N70743, '$class'})):addGroup(Target_N70743, (fun(Target_N70811) -> (get({Target_N70811, '$class'})):addComponent(Target_N70811, get({This, capturedImageActionJButton})) end)((fun(Target_N70818) -> (get({Target_N70818, '$class'})):addPreferredGap(Target_N70818, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((fun(Target_N70825) -> (get({Target_N70825, '$class'})):addComponent(Target_N70825, get({This, jLabel1})) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N70989) -> (get({Target_N70989, '$class'})):addGroup(Target_N70989, (fun(Target_N71057) -> (get({Target_N71057, '$class'})):addComponent(Target_N71057, get({This, capturedImageActionJButton})) end)((fun(Target_N71064) -> (get({Target_N71064, '$class'})):addComponent(Target_N71064, get({This, jLabel1})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))).
+        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N70382) -> (get({Target_N70382, '$class'})):addGroup(Target_N70382, (fun(Target_N70434) -> (get({Target_N70434, '$class'})):addComponent(Target_N70434, get({This, capturedImageActionJButton})) end)((fun(Target_N70441) -> (get({Target_N70441, '$class'})):addPreferredGap(Target_N70441, get({get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'}), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 'Short':'MAX_VALUE'()) end)((fun(Target_N70448) -> (get({Target_N70448, '$class'})):addComponent(Target_N70448, get({This, jLabel1})) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N70580) -> (get({Target_N70580, '$class'})):addGroup(Target_N70580, (fun(Target_N70632) -> (get({Target_N70632, '$class'})):addComponent(Target_N70632, get({This, capturedImageActionJButton})) end)((fun(Target_N70639) -> (get({Target_N70639, '$class'})):addComponent(Target_N70639, get({This, jLabel1})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'BASELINE'}))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))).
 
 displayJCheckBoxActionPerformed(This, Evt) ->
         ok.
 
 okJButtonActionPerformed(This, Evt) ->
         (get({This, '$class'})):update(This),
-        (fun(Target_N71293) -> (get({Target_N71293, '$class'})):setVisible(Target_N71293, false) end)((get({This, '$class'})):getCapturedImageActionJDialog(This)).
+        (fun(Target_N70828) -> (get({Target_N70828, '$class'})):setVisible(Target_N70828, false) end)((get({This, '$class'})):getCapturedImageActionJDialog(This)).
 
 capturedImageActionJButtonActionPerformed(This, Evt) ->
-        (fun(Target_N71410) -> (get({Target_N71410, '$class'})):setVisible(Target_N71410, true) end)((get({This, '$class'})):getCapturedImageActionJDialog(This)).
+        (fun(Target_N70921) -> (get({Target_N70921, '$class'})):setVisible(Target_N70921, true) end)((get({This, '$class'})):getCapturedImageActionJDialog(This)).
 

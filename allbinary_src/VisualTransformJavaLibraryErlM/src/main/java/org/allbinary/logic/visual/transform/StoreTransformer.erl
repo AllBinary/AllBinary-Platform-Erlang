@@ -19,7 +19,9 @@
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 
 -module('StoreTransformer').
+-allbinary_package('org.allbinary.logic.visual.transform').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicTransformer']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicTransformer', Function, Arguments).
@@ -29,6 +31,7 @@ init_fields(This) ->
 
 
 new(AbeClientInformation, TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, TransformInfoInterface),

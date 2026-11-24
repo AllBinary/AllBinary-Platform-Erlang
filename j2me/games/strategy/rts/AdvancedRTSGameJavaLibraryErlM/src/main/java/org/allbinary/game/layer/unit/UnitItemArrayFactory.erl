@@ -31,9 +31,10 @@
 % import org.allbinary.layer.LayerInterfaceFactoryInterface
 
 -module('UnitItemArrayFactory').
+-allbinary_package('org.allbinary.game.layer.unit').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements ItemArraySingletonFactoryInterface
+-allbinary_implements(['ItemArraySingletonFactoryInterface']).
 
 static_init() ->
     put({?MODULE, 'ITEMS'}, get({'CustomItemUtil':getInstance(), 'CUSTOM_ITEM_ARRAY'})),
@@ -42,11 +43,12 @@ static_init() ->
 init_fields(This) ->
     put({This, commonSeps}, 'CommonSeps':getInstance()),
     put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'WHITE'})),
-    put({This, resources}, undefined),
+    allbinary_java:init_field(This, resources, undefined),
     ok.
 
 
 new(Resources) when (is_tuple(Resources) orelse Resources =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Resources),
@@ -71,12 +73,12 @@ createFlagItem(This, FlagResources, LayerInterfaceFactoryInterface) ->
 createNamedFlagItem(This, FlagResources, Name, LayerInterfaceFactoryInterface) when (is_list(Name) orelse Name =:= undefined) ->
         IMAGE_CACHE = 'GameFeatureImageCacheFactory':getInstance(),
         Image = (get({IMAGE_CACHE, '$class'})):getWithKey(IMAGE_CACHE, get({FlagResources, 'RESOURCE_ICON'})),
-        Item = 'LayerInterfaceFactoryImageItem':new(Name, Image, get({'ImageItem', 'LAYOUT_DEFAULT'}), get({FlagResources, 'NAME'}), get({This, basicColor}), array:from_list(['RTSLayerTextAnimation':new(get({'RTSGameStrings':getInstance(), 'DRAGGABLE'}), Image)]), LayerInterfaceFactoryInterface),
+        Item = 'LayerInterfaceFactoryImageItem':new(Name, Image, get(allbinary_java:static_key('ImageItem', 'LAYOUT_DEFAULT')), get({FlagResources, 'NAME'}), get({This, basicColor}), array:from_list(['RTSLayerTextAnimation':new(get({'RTSGameStrings':getInstance(), 'DRAGGABLE'}), Image)]), LayerInterfaceFactoryInterface),
         Item.
 
 % throws Exception
 getItems(This) ->
-        get({'UnitItemArrayFactory', 'ITEMS'}).
+        get(allbinary_java:static_key('UnitItemArrayFactory', 'ITEMS')).
 
 getResources(This) ->
         get({This, resources}).

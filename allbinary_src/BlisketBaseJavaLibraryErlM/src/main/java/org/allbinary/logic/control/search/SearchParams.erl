@@ -22,19 +22,21 @@
 % import org.w3c.dom.Node
 
 -module('SearchParams').
+-allbinary_package('org.allbinary.logic.control.search').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, columnsAndSearchValues}, undefined),
-    put({This, order}, undefined),
-    put({This, sortBy}, undefined),
-    put({This, listLength}, undefined),
-    put({This, startPage}, undefined),
-    put({This, endPage}, undefined),
+    allbinary_java:init_field(This, columnsAndSearchValues, undefined),
+    allbinary_java:init_field(This, order, undefined),
+    allbinary_java:init_field(This, sortBy, undefined),
+    allbinary_java:init_field(This, listLength, undefined),
+    allbinary_java:init_field(This, startPage, undefined),
+    allbinary_java:init_field(This, endPage, undefined),
     ok.
 
 
 new(Request) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Request),
@@ -43,20 +45,20 @@ new(Request) ->
 '$init'(This, Request) ->
     init_fields(This),
         put({This, columnsAndSearchValues}, (fun(Target_N66004) -> (get({Target_N66004, '$class'})):createHashMap(Target_N66004) end)('StdUtil':getInstance())),
-        (get({This, '$class'})):setLength(This, (get({Request, '$class'})):getParameter(Request, get({'SearchData', 'LENGTH'}))),
-        (get({This, '$class'})):setOrder(This, (get({Request, '$class'})):getParameter(Request, get({'SearchData', 'ORDER'}))),
-        Page = (get({Request, '$class'})):getParameter(Request, get({'SearchData', 'PAGE'})),
+        (get({This, '$class'})):setLength(This, (get({Request, '$class'})):getParameter(Request, get(allbinary_java:static_key('SearchData', 'LENGTH')))),
+        (get({This, '$class'})):setOrder(This, (get({Request, '$class'})):getParameter(Request, get(allbinary_java:static_key('SearchData', 'ORDER')))),
+        Page = (get({Request, '$class'})):getParameter(Request, get(allbinary_java:static_key('SearchData', 'PAGE'))),
         (get({This, '$class'})):setStartPage(This, Page),
         (get({This, '$class'})):setEndPage(This, Page),
-        (get({This, '$class'})):setSortBy(This, (get({Request, '$class'})):getParameter(Request, get({'SearchData', 'SORTBY'}))),
+        (get({This, '$class'})):setSortBy(This, (get({Request, '$class'})):getParameter(Request, get(allbinary_java:static_key('SearchData', 'SORTBY')))),
         put({local, index}, 0),
-        put({local, columnName}, (get({Request, '$class'})):getParameter(Request, lists:concat([get({'SearchData', 'COLUMNNAME'}), "[0]"]))),
-        put({local, columnValue}, (get({Request, '$class'})):getParameter(Request, lists:concat([get({'SearchData', 'COLUMNVALUE'}), "[0]"]))),
+        put({local, columnName}, (get({Request, '$class'})):getParameter(Request, allbinary_java:string_concat([get(allbinary_java:static_key('SearchData', 'COLUMNNAME')), "[0]"]))),
+        put({local, columnValue}, (get({Request, '$class'})):getParameter(Request, allbinary_java:string_concat([get(allbinary_java:static_key('SearchData', 'COLUMNVALUE')), "[0]"]))),
         (fun Loop() -> case (get({local, columnName}) =/= undefined) of true ->
             (get({This, '$class'})):add(This, get({local, columnName}), get({local, columnValue})),
             put({local, index}, get({local, index}) + 1),
-            put({local, columnName}, (get({Request, '$class'})):getParameter(Request, lists:concat([lists:concat([lists:concat([get({'SearchData', 'COLUMNNAME'}), "["]), get({local, index})]), "]"]))),
-            put({local, columnValue}, (get({Request, '$class'})):getParameter(Request, lists:concat([lists:concat([lists:concat([get({'SearchData', 'COLUMNVALUE'}), "["]), get({local, index})]), "]"]))),
+            put({local, columnName}, (get({Request, '$class'})):getParameter(Request, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([get(allbinary_java:static_key('SearchData', 'COLUMNNAME')), "["]), get({local, index})]), "]"]))),
+            put({local, columnValue}, (get({Request, '$class'})):getParameter(Request, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([get(allbinary_java:static_key('SearchData', 'COLUMNVALUE')), "["]), get({local, index})]), "]"]))),
             Loop();
         false -> ok end end)().
 
@@ -96,7 +98,7 @@ getLengthInt(This) ->
             true ->
             throw({'$return', get({This, listLength})});
             false ->
-            0
+            throw({'$return', 0})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -112,7 +114,7 @@ getStartPageInt(This) ->
             true ->
             throw({'$return', get({This, startPage})});
             false ->
-            0
+            throw({'$return', 0})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -122,13 +124,13 @@ getEndPageInt(This) ->
             true ->
             throw({'$return', get({This, endPage})});
             false ->
-            0
+            throw({'$return', 0})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 getParamsNode(This, Document) ->
-        ParamsNode = 'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'PARAMS'}), get({'SearchData', 'PARAMS'})),
+        ParamsNode = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('SearchData', 'PARAMS')), get(allbinary_java:static_key('SearchData', 'PARAMS'))),
         (get({ParamsNode, '$class'})):appendChild(ParamsNode, (get({This, '$class'})):getFieldsNode(This, Document)),
         (get({ParamsNode, '$class'})):appendChild(ParamsNode, (get({This, '$class'})):getOrderNode(This, Document)),
         (get({ParamsNode, '$class'})):appendChild(ParamsNode, (get({This, '$class'})):getSortByNode(This, Document)),
@@ -137,26 +139,26 @@ getParamsNode(This, Document) ->
 
 % throws Exception
 getFieldsNode(This, Document) ->
-        FieldsNode = 'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'FIELDS'}), (fun(Target_N68243) -> (get({Target_N68243, '$class'})):toString(Target_N68243) end)((get({get({This, columnsAndSearchValues}), '$class'})):size(get({This, columnsAndSearchValues})))),
+        FieldsNode = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('SearchData', 'FIELDS')), (fun(Target_N68243) -> (get({Target_N68243, '$class'})):toString(Target_N68243) end)((get({get({This, columnsAndSearchValues}), '$class'})):size(get({This, columnsAndSearchValues})))),
         Set = (get({get({This, columnsAndSearchValues}), '$class'})):keySet(get({This, columnsAndSearchValues})),
         SearchValueArray = (get({Set, '$class'})):toArray(Set),
         Size = array:size(SearchValueArray),
         lists:foreach(fun(Index) ->
             Key = array:get(Index, SearchValueArray),
             SearchValue = (get({get({This, columnsAndSearchValues}), '$class'})):get(get({This, columnsAndSearchValues}), Key),
-            (get({FieldsNode, '$class'})):appendChild(FieldsNode, 'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'FIELD'}), Key, 'ToDomHelper':convertNull(SearchValue)))
+            (get({FieldsNode, '$class'})):appendChild(FieldsNode, 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('SearchData', 'FIELD')), Key, 'ToDomHelper':convertNull(SearchValue)))
         end, lists:seq(0, Size - 1)),
         FieldsNode.
 
 % throws Exception
 getOrderNode(This, Document) ->
-        'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'ORDER'}), 'ToDomHelper':convertNull((get({This, '$class'})):getOrder(This))).
+        'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('SearchData', 'ORDER')), 'ToDomHelper':convertNull((get({This, '$class'})):getOrder(This))).
 
 % throws Exception
 getSortByNode(This, Document) ->
-        'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'SORTBY'}), 'ToDomHelper':convertNull((get({This, '$class'})):getSortBy(This))).
+        'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('SearchData', 'SORTBY')), 'ToDomHelper':convertNull((get({This, '$class'})):getSortBy(This))).
 
 % throws Exception
 getLengthNode(This, Document) ->
-        'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'LENGTH'}), 'ToDomHelper':convertNull((get({This, '$class'})):getLength(This))).
+        'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('SearchData', 'LENGTH')), 'ToDomHelper':convertNull((get({This, '$class'})):getLength(This))).
 

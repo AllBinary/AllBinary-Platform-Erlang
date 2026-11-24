@@ -19,13 +19,15 @@
 % import org.allbinary.graphics.color.BasicColor
 
 -module('ImageModifierUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, paint}, 'Paint':new(get({'Paint', 'ANTI_ALIAS_FLAG'}))),
+    put({This, paint}, 'Paint':new(get(allbinary_java:static_key('Paint', 'ANTI_ALIAS_FLAG')))),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,10 +41,10 @@ getInstanceOrCreate() ->
         'ImageModifierUtil':new().
 
 setColor(This, UnusedOriginalImage, Image, ImageIndex, BasicColor) when is_integer(ImageIndex) ->
-        (get({get({This, paint}), '$class'})):setColorFilter(get({This, paint}), 'PorterDuffColorFilter':new((get({BasicColor, '$class'})):intValue(BasicColor), get({get({'PorterDuff', 'Mode'}), 'SRC_IN'}))).
+        (get({get({This, paint}), '$class'})):setColorFilter(get({This, paint}), 'PorterDuffColorFilter':new((get({BasicColor, '$class'})):intValue(BasicColor), get({get(allbinary_java:static_key('PorterDuff', 'Mode')), 'SRC_IN'}))).
 
 changeColor(This, UnusedOriginalImage, Image, ImageIndex, BasicColor) when is_integer(ImageIndex) ->
-        (get({get({This, paint}), '$class'})):setColorFilter(get({This, paint}), 'PorterDuffColorFilter':new((get({BasicColor, '$class'})):intValue(BasicColor), get({get({'PorterDuff', 'Mode'}), 'SRC_IN'}))).
+        (get({get({This, paint}), '$class'})):setColorFilter(get({This, paint}), 'PorterDuffColorFilter':new((get({BasicColor, '$class'})):intValue(BasicColor), get({get(allbinary_java:static_key('PorterDuff', 'Mode')), 'SRC_IN'}))).
 
 setAlpha(This, OriginalImage, Image, ImageIndex, AlphaInt) when is_integer(ImageIndex), is_integer(AlphaInt) ->
         case (AlphaInt =/= (get({get({This, paint}), '$class'})):getAlpha(get({This, paint}))) of

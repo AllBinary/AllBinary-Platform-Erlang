@@ -19,23 +19,25 @@
 % import javax.sound.sampled.Clip
 % import javax.sound.sampled.Control
 % import javax.sound.sampled.Control.Type
-% import javax.sound.sampled.Line.Info
+% import javax.sound.sampled.DataLine.Info
 % import javax.sound.sampled.LineListener
 % import javax.sound.sampled.LineUnavailableException
 
 -module('NullClip').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements Clip
+-allbinary_implements(['Clip']).
 
 static_init() ->
-    put({?MODULE, 'NULL_CONTROL'}, 'NullJ2SEControl':new(get({get({'BooleanControl', 'Type'}), 'MUTE'}))),
+    put({?MODULE, 'NULL_CONTROL'}, 'NullJ2SEControl':new(get({get(allbinary_java:static_key('BooleanControl', 'Type')), 'MUTE'}))),
     ok.
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -90,7 +92,7 @@ isActive(This) ->
         false.
 
 getFormat(This) ->
-        get({'NullAudioFormat', 'NULL_AUDIO_FORMAT'}).
+        get(allbinary_java:static_key('NullAudioFormat', 'NULL_AUDIO_FORMAT')).
 
 getBufferSize(This) ->
         0.
@@ -111,7 +113,7 @@ getLevel(This) ->
         0.0.
 
 getLineInfo(This) ->
-        'Info':new(get({This, '$class'}), get({'NullAudioFormat', 'NULL_AUDIO_FORMAT'})).
+        'Info':new(get({This, '$class'}), get(allbinary_java:static_key('NullAudioFormat', 'NULL_AUDIO_FORMAT'))).
 
 % throws LineUnavailableException
 open(This) ->
@@ -130,7 +132,7 @@ isControlSupported(This, Control) ->
         false.
 
 getControl(This, Control) ->
-        get({'NullClip', 'NULL_CONTROL'}).
+        get(allbinary_java:static_key('NullClip', 'NULL_CONTROL')).
 
 addLineListener(This, Listener) ->
         ok.

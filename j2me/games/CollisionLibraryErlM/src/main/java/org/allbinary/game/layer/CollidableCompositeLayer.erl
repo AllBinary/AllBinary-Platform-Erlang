@@ -28,9 +28,11 @@
 % import org.allbinary.logic.NullUtil
 
 -module('CollidableCompositeLayer').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements CollidableInterfaceCompositeInterface
+-allbinary_super(['AllBinaryGameLayer']).
+-allbinary_implements(['CollidableInterfaceCompositeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryGameLayer', Function, Arguments).
@@ -45,14 +47,15 @@ init_fields(This) ->
 
 
 getNullInstance() ->
-        case (get({'CollidableCompositeLayer', 'NULL_COLLIDABLE_COMPOSITE_LAYER'}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('CollidableCompositeLayer', 'NULL_COLLIDABLE_COMPOSITE_LAYER')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'CollidableCompositeLayer', 'NULL_COLLIDABLE_COMPOSITE_LAYER'}, 'CollidableCompositeLayer':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'RectangleFactory', 'SINGLETON'}), get({'ViewPositionBase', 'NULL_VIEW_POSITION'}), 'CollidableNeverCollideBehaviorFactory':getInstance()));
+            put(allbinary_java:static_key('CollidableCompositeLayer', 'NULL_COLLIDABLE_COMPOSITE_LAYER'), 'CollidableCompositeLayer':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), get(allbinary_java:static_key('ViewPositionBase', 'NULL_VIEW_POSITION')), 'CollidableNeverCollideBehaviorFactory':getInstance()));
             false -> ok
         end,
-        get({'CollidableCompositeLayer', 'NULL_COLLIDABLE_COMPOSITE_LAYER'}).
+        get(allbinary_java:static_key('CollidableCompositeLayer', 'NULL_COLLIDABLE_COMPOSITE_LAYER')).
 
 new(Name, LayerInfo, ViewPosition, CollidableBaseBehaviorFactory) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, LayerInfo, ViewPosition, CollidableBaseBehaviorFactory),

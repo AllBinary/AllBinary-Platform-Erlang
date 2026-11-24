@@ -27,7 +27,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('TouchButton').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Paintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Paintable', Function, Arguments).
@@ -35,19 +37,20 @@
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, touchButtonInput}, undefined),
-    put({This, animationInterface}, undefined),
-    put({This, rawRectangle}, undefined),
-    put({This, xBorder}, 0),
-    put({This, yBorder}, 0),
-    put({This, rectangle}, get({'RectangleFactory', 'SINGLETON'})),
-    put({This, cellPosition}, undefined),
-    put({This, animationX}, 0),
-    put({This, animationY}, 0),
+    allbinary_java:init_field(This, touchButtonInput, undefined),
+    allbinary_java:init_field(This, animationInterface, undefined),
+    allbinary_java:init_field(This, rawRectangle, undefined),
+    allbinary_java:init_field(This, xBorder, 0),
+    allbinary_java:init_field(This, yBorder, 0),
+    put({This, rectangle}, get(allbinary_java:static_key('RectangleFactory', 'SINGLETON'))),
+    allbinary_java:init_field(This, cellPosition, undefined),
+    allbinary_java:init_field(This, animationX, 0),
+    allbinary_java:init_field(This, animationY, 0),
     ok.
 
 
 new(TouchButtonInput, AnimationInterface, RawRectangle, CellPosition, XBorder, YBorder) when is_integer(XBorder), is_integer(YBorder) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TouchButtonInput, AnimationInterface, RawRectangle, CellPosition, XBorder, YBorder),

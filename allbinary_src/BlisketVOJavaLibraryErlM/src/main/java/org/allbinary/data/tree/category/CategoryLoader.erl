@@ -26,10 +26,15 @@
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
 % import org.w3c.dom.NodeList
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('CategoryLoader').
+-allbinary_package('org.allbinary.data.tree.category').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CategoryLoaderInterface
+-allbinary_super(['CategoryModifierTree']).
+-allbinary_implements(['CategoryLoaderInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CategoryModifierTree', Function, Arguments).
@@ -40,6 +45,7 @@ init_fields(This) ->
 
 
 new(CategoryFactoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryFactoryInterface),
@@ -48,7 +54,7 @@ new(CategoryFactoryInterface) ->
 '$init'(This, CategoryFactoryInterface) ->
         'CategoryModifierTree':'$init'(This, CategoryFactoryInterface),
         init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
+        case (fun(Target_N66232) -> (get({Target_N66232, '$class'})):contains(Target_N66232, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)");
             false -> ok
@@ -57,9 +63,9 @@ new(CategoryFactoryInterface) ->
 getDoc(This, CategoryInterface) ->
         try
         try
-            case ((fun(Target_N66422) -> (get({Target_N66422, '$class'})):getPath(Target_N66422, (get({CategoryInterface, '$class'})):getHierarchy(CategoryInterface)) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface)) =/= undefined) of
+            case ((fun(Target_N66400) -> (get({Target_N66400, '$class'})):getPath(Target_N66400, (get({CategoryInterface, '$class'})):getHierarchy(CategoryInterface)) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface)) =/= undefined) of
                 true ->
-                case ((fun(Target_N66511) -> (get({Target_N66511, '$class'})):getLevel(Target_N66511) end)((get({CategoryInterface, '$class'})):getHierarchy(CategoryInterface)) =:= 1) of
+                case ((fun(Target_N66489) -> (get({Target_N66489, '$class'})):getLevel(Target_N66489) end)((get({CategoryInterface, '$class'})):getHierarchy(CategoryInterface)) =:= 1) of
                     true ->
                     RootAbFile = 'AbFile':createAbFileFromAbPath((get({CategoryInterface, '$class'})):getRootFilePath(CategoryInterface)),
                     case (not (get({RootAbFile, '$class'})):isDirectory(RootAbFile)) of
@@ -83,7 +89,7 @@ getDoc(This, CategoryInterface) ->
                 erlang:error({'Exception', "Null Category"})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66961) -> (get({Target_N66961, '$class'})):contains(Target_N66961, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 try
                     (get({CategoryInterface, '$class'})):log(CategoryInterface)
@@ -93,75 +99,145 @@ getDoc(This, CategoryInterface) ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "getDoc", E);
                 false -> ok
             end,
-            undefined
+            throw({'$return', undefined})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 get(This, CategoryInterface) ->
         try
+        try
             Document = (get({This, '$class'})):getDoc(This, CategoryInterface),
             CategoryNode = 'DomSearchHelper':getNode(get({'CategoryData':getInstance(), 'NAME'}), (get({Document, '$class'})):getChildNodes(Document)),
-            (get({This, '$class'})):addProperties(This, CategoryInterface, (get({CategoryNode, '$class'})):getChildNodes(CategoryNode))
+            throw({'$return', (get({This, '$class'})):addProperties(This, CategoryInterface, (get({CategoryNode, '$class'})):getChildNodes(CategoryNode))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N67474) -> (get({Target_N67474, '$class'})):contains(Target_N67474, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), 'GET'}), E);
                 false -> ok
             end,
-            undefined
+            throw({'$return', undefined})
         end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end
 % unreachable Java overload get(Document document) has the same guards as an earlier clause
 .
+
+get__LCategoryInterface_2(This, CategoryInterface) ->
+        try
+        try
+            Document = (get({This, '$class'})):getDoc(This, CategoryInterface),
+            CategoryNode = 'DomSearchHelper':getNode(get({'CategoryData':getInstance(), 'NAME'}), (get({Document, '$class'})):getChildNodes(Document)),
+            throw({'$return', (get({This, '$class'})):addProperties(This, CategoryInterface, (get({CategoryNode, '$class'})):getChildNodes(CategoryNode))})
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            case (fun(Target_N67474) -> (get({Target_N67474, '$class'})):contains(Target_N67474, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                true ->
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), 'GET'}), E);
+                false -> ok
+            end,
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+
+get__LDocument_2(This, Document) ->
+        try
+        try
+            CategoryNode = 'DomSearchHelper':getNode(get({'CategoryData':getInstance(), 'NAME'}), (get({Document, '$class'})):getChildNodes(Document)),
+            LoadedCategoryInterface = (get({get({This, categoryFactoryInterface}), '$class'})):getRootInstanceFromNode(get({This, categoryFactoryInterface}), CategoryNode),
+            throw({'$return', (get({This, '$class'})):addProperties(This, LoadedCategoryInterface, (get({CategoryNode, '$class'})):getChildNodes(CategoryNode))})
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            case (fun(Target_N67903) -> (get({Target_N67903, '$class'})):contains(Target_N67903, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                true ->
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), 'GET'}), E);
+                false -> ok
+            end,
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 
 getAll(This, CategoryInterface) ->
         try
+        try
             Document = (get({This, '$class'})):getDoc(This, CategoryInterface),
-            (get({This, '$class'})):getAll(This, Document)
+            throw({'$return', (get({This, '$class'})):getAll(This, Document)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N68222) -> (get({Target_N68222, '$class'})):contains(Target_N68222, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), 'GET'}), E);
                 false -> ok
             end,
-            undefined
+            throw({'$return', undefined})
         end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end
 % unreachable Java overload getAll(Document document) has the same guards as an earlier clause
 .
 
+getAll__LCategoryInterface_2(This, CategoryInterface) ->
+        try
+        try
+            Document = (get({This, '$class'})):getDoc(This, CategoryInterface),
+            throw({'$return', (get({This, '$class'})):getAll(This, Document)})
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            case (fun(Target_N68222) -> (get({Target_N68222, '$class'})):contains(Target_N68222, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                true ->
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), 'GET'}), E);
+                false -> ok
+            end,
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+
+getAll__LDocument_2(This, Document) ->
+        try
+        try
+            CategoryNode = 'DomSearchHelper':getNode(get({'CategoryData':getInstance(), 'NAME'}), (get({Document, '$class'})):getChildNodes(Document)),
+            LoadedCategoryInterface = (get({get({This, categoryFactoryInterface}), '$class'})):getRootInstanceFromNode(get({This, categoryFactoryInterface}), CategoryNode),
+            throw({'$return', (get({This, '$class'})):addProperties(This, LoadedCategoryInterface, (get({CategoryNode, '$class'})):getChildNodes(CategoryNode))})
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            case (fun(Target_N68655) -> (get({Target_N68655, '$class'})):contains(Target_N68655, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                true ->
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), 'GET'}), E);
+                false -> ok
+            end,
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+
 
 getAll(This, ParentCategoryInterface, CategoryNodeList) ->
+        try
         try
             case (CategoryNodeList =/= undefined) of
                 true ->
                 lists:foreach(fun(Index) ->
                     CategoryNode = (get({CategoryNodeList, '$class'})):item(CategoryNodeList, Index),
-                    case ((CategoryNode =/= undefined) andalso ((fun(Target_N69575) -> (get({Target_N69575, '$class'})):compareTo(Target_N69575, get({'CategoryData':getInstance(), 'NAME'})) end)((get({CategoryNode, '$class'})):getNodeName(CategoryNode)) =:= 0)) of
+                    case ((CategoryNode =/= undefined) andalso ((fun(Target_N68993) -> (get({Target_N68993, '$class'})):compareTo(Target_N68993, get({'CategoryData':getInstance(), 'NAME'})) end)((get({CategoryNode, '$class'})):getNodeName(CategoryNode)) =:= 0)) of
                         true ->
-                        CategoryInterface = (get({get({This, categoryFactoryInterface}), '$class'})):getInstance(get({This, categoryFactoryInterface}), (fun(Target_N69671) -> (get({Target_N69671, '$class'})):getRoot(Target_N69671) end)((get({ParentCategoryInterface, '$class'})):getHierarchy(ParentCategoryInterface)), ParentCategoryInterface, CategoryNode),
+                        CategoryInterface = (get({get({This, categoryFactoryInterface}), '$class'})):getInstance(get({This, categoryFactoryInterface}), (fun(Target_N69089) -> (get({Target_N69089, '$class'})):getRoot(Target_N69089) end)((get({ParentCategoryInterface, '$class'})):getHierarchy(ParentCategoryInterface)), ParentCategoryInterface, CategoryNode),
                         (get({ParentCategoryInterface, '$class'})):addChild(ParentCategoryInterface, CategoryInterface);
                         false -> ok
                     end
                 end, lists:seq(0, (get({CategoryNodeList, '$class'})):getLength(CategoryNodeList) - 1));
                 false -> ok
             end,
-            ParentCategoryInterface
+            throw({'$return', ParentCategoryInterface})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N69294) -> (get({Target_N69294, '$class'})):contains(Target_N69294, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), 'GET'}), E);
                 false -> ok
             end,
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 addProperties(This, LoadedCategoryInterface, CategoryNodeList) ->
+        try
         try
             case (CategoryNodeList =/= undefined) of
                 true ->
                 lists:foreach(fun(Index) ->
                     CategoryNode = (get({CategoryNodeList, '$class'})):item(CategoryNodeList, Index),
-                    case ((CategoryNode =/= undefined) andalso ((fun(Target_N70343) -> (get({Target_N70343, '$class'})):compareTo(Target_N70343, get({'CategoryData':getInstance(), 'NAME'})) end)((get({CategoryNode, '$class'})):getNodeName(CategoryNode)) =:= 0)) of
+                    case ((CategoryNode =/= undefined) andalso ((fun(Target_N69649) -> (get({Target_N69649, '$class'})):compareTo(Target_N69649, get({'CategoryData':getInstance(), 'NAME'})) end)((get({CategoryNode, '$class'})):getNodeName(CategoryNode)) =:= 0)) of
                         true ->
                         CategoryPropertiesInterface = 'CategoryProperties':new(CategoryNode),
                         (get({LoadedCategoryInterface, '$class'})):addChildProperty(LoadedCategoryInterface, CategoryPropertiesInterface);
@@ -170,13 +246,14 @@ addProperties(This, LoadedCategoryInterface, CategoryNodeList) ->
                 end, lists:seq(0, (get({CategoryNodeList, '$class'})):getLength(CategoryNodeList) - 1));
                 false -> ok
             end,
-            LoadedCategoryInterface
+            throw({'$return', LoadedCategoryInterface})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N69911) -> (get({Target_N69911, '$class'})):contains(Target_N69911, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), 'GET'}), E);
                 false -> ok
             end,
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

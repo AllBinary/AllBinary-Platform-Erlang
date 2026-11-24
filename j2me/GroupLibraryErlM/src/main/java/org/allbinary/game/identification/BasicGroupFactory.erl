@@ -15,8 +15,8 @@
 % import org.allbinary.logic.NullUtil
 
 -module('BasicGroupFactory').
+-allbinary_package('org.allbinary.game.identification').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -25,10 +25,10 @@ static_init() ->
 init_fields(This) ->
     put({This, 'NAME'}, "GROUP_NAME"),
     put({This, 'NO_SUCH_GROUP'}, "No Such Group: "),
-    put({This, 'GOOD'}, 'Group':new("Good Guys", 0)),
-    put({This, 'ENEMY'}, 'Group':new("Bad Guys", 1)),
-    put({This, 'ENEMY_ON_LEVEL'}, 'Group':new("Bad Guys on Level", 2)),
-    put({This, 'NONE'}, 'Group':new("Not On A Team", 3)),
+    put({This, 'GOOD'}, 'JGroup':new("Good Guys", 0)),
+    put({This, 'ENEMY'}, 'JGroup':new("Bad Guys", 1)),
+    put({This, 'ENEMY_ON_LEVEL'}, 'JGroup':new("Bad Guys on Level", 2)),
+    put({This, 'NONE'}, 'JGroup':new("Not On A Team", 3)),
     put({This, 'GOOD_ARRAY'}, array:from_list([get({This, 'GOOD'})])),
     put({This, 'ENEMY_ARRAY'}, array:from_list([get({This, 'ENEMY'})])),
     put({This, 'ENEMY_ON_LEVEL_ARRAY'}, array:from_list([get({This, 'ENEMY'}), get({This, 'ENEMY_ON_LEVEL'})])),
@@ -36,6 +36,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -46,10 +47,10 @@ new() ->
 
 
 getInstance() ->
-        case (get({'BasicGroupFactory', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('BasicGroupFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'BasicGroupFactory', instance}, 'BasicGroupFactory':new());
+            put(allbinary_java:static_key('BasicGroupFactory', instance), 'BasicGroupFactory':new());
             false -> ok
         end,
-        get({'BasicGroupFactory', instance}).
+        get(allbinary_java:static_key('BasicGroupFactory', instance)).
 

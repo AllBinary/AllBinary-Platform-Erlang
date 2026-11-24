@@ -16,19 +16,20 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('CountedPickedUpLayerInterfaceFactoryPool').
+-allbinary_package('org.allbinary.game.layer.pickup').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'CountedPickedUpLayerInterfaceFactoryPool':new()),
     ok.
 
 init_fields(This) ->
-    put({This, list}, undefined),
+    allbinary_java:init_field(This, list, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,8 +43,8 @@ getList(This) ->
         get({This, list}).
 
 getInstance() ->
-        get({'CountedPickedUpLayerInterfaceFactoryPool', 'SINGLETON'}).
+        get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactoryPool', 'SINGLETON')).
 
 init() ->
-        put({'CountedPickedUpLayerInterfaceFactoryPool', 'SINGLETON'}, 'CountedPickedUpLayerInterfaceFactoryPool':new()).
+        put(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactoryPool', 'SINGLETON'), 'CountedPickedUpLayerInterfaceFactoryPool':new()).
 

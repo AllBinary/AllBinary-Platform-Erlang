@@ -16,8 +16,8 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('ImageOutputData').
+-allbinary_package('org.allbinary.input.automation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SAVE_PATH'}, (fun(Target_N65689) -> (get({Target_N65689, '$class'})):toString(Target_N65689) end)((fun(Target_N65696) -> (get({Target_N65696, '$class'})):appendchar(Target_N65696, get({'FilePathData':getInstance(), 'SEPARATORCHAR'})) end)((fun(Target_N65703) -> (get({Target_N65703, '$class'})):append(Target_N65703, "saves") end)((fun(Target_N65710) -> (get({Target_N65710, '$class'})):appendchar(Target_N65710, get({'FilePathData':getInstance(), 'SEPARATORCHAR'})) end)((fun(Target_N65717) -> (get({Target_N65717, '$class'})):append(Target_N65717, 'System':getProperty("user.dir")) end)('StringMaker':new())))))),
@@ -28,6 +28,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -17,13 +17,15 @@
 % import org.allbinary.math.AngleInfo
 
 -module('ImageArrayRotationAnimation').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ImageArrayBaseRotationAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ImageArrayBaseRotationAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, expectedTotalFrames}, 0),
+    allbinary_java:init_field(This, expectedTotalFrames, 0),
     ok.
 
 
@@ -33,6 +35,7 @@ createAnimation(AnyType, AnimationBehavior) ->
         'ImageArrayRotationAnimation':new((get({ImageRotationAnimationInfo, '$class'})):getImageArray(ImageRotationAnimationInfo), (get({ImageRotationAnimationInfo, '$class'})):getAngleInfoP(ImageRotationAnimationInfo), (get({ImageRotationAnimationInfo, '$class'})):getTotalAngle(ImageRotationAnimationInfo), AnimationBehavior).
 
 new(ImageArray, AngleInfo, TotalAngle, AnimationBehavior) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(TotalAngle) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ImageArray, AngleInfo, TotalAngle, AnimationBehavior),
@@ -41,19 +44,23 @@ new(ImageArray, AngleInfo, TotalAngle, AnimationBehavior) when (is_tuple(ImageAr
 '$init'(This, ImageArray, AngleInfo, TotalAngle, AnimationBehavior) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(TotalAngle) ->
         'ImageArrayBaseRotationAnimation':'$init'(This, ImageArray, AngleInfo, AnimationBehavior),
         init_fields(This),
-        (get({This, '$class'})):init(This, ImageArray, AngleInfo, TotalAngle).
+        (get({This, '$class'})):initImageArray(This, ImageArray, AngleInfo, TotalAngle).
 
 % throws Exception
-init(This, ImageArray, AngleInfo, TotalAngle) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(TotalAngle) ->
+initImageArray(This, ImageArray, AngleInfo, TotalAngle) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(TotalAngle) ->
         put({This, expectedTotalFrames}, (TotalAngle / (fun(Target_N66173) -> (get({Target_N66173, '$class'})):getAngleIncrement(Target_N66173) end)((get({get({This, angleInfo}), '$class'})):getAngleIncrementInfo(get({This, angleInfo}))))),
         (get({get({This, angleInfo}), '$class'})):adjustAngle(get({This, angleInfo}), 0),
         case (get({This, expectedTotalFrames}) =/= (get({This, '$class'})):getSize(This)) of
             true ->
             erlang:error({'Exception', "Wrong Number of Frames"});
             false -> ok
-        end.
+        end;
+initImageArray(This, Argument1, Argument2, Argument3) ->
+    'ImageArrayBaseRotationAnimation':initImageArray(This, Argument1, Argument2, Argument3).
 
 setImageArray(This, ImageArray) when (is_tuple(ImageArray) orelse ImageArray =:= undefined) ->
         'ImageArrayBaseRotationAnimation':setImageArray(This, ImageArray),
-        (get({get({This, angleInfo}), '$class'})):adjustAngle(get({This, angleInfo}), 0).
+        (get({get({This, angleInfo}), '$class'})):adjustAngle(get({This, angleInfo}), 0);
+setImageArray(This, Argument1) ->
+    'ImageArrayBaseRotationAnimation':setImageArray(This, Argument1).
 

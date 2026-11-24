@@ -23,6 +23,7 @@
 % import org.w3c.dom.Node
 
 -module('ModDomHelper').
+-allbinary_package('org.allbinary.data.tree.dom').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -30,6 +31,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,15 +50,15 @@ createTextNode(Document, Name, Text) when (is_list(Name) orelse Name =:= undefin
 
 % throws Exception
 createValueNode(Document, Text) when (is_list(Text) orelse Text =:= undefined) ->
-        'ModDomHelper':createTextNode(Document, get({'DomData', 'VALUE'}), Text).
+        'ModDomHelper':createTextNode(Document, get(allbinary_java:static_key('DomData', 'VALUE')), Text).
 
 % throws Exception
 createNameNode(Document, Text) when (is_list(Text) orelse Text =:= undefined) ->
-        'ModDomHelper':createTextNode(Document, get({'DomData', 'NAME'}), Text).
+        'ModDomHelper':createTextNode(Document, get(allbinary_java:static_key('DomData', 'NAME')), Text).
 
 % throws Exception
 createIndexNode(Document, Index) when is_integer(Index) ->
-        'ModDomHelper':createTextNode(Document, get({'DomData', 'INDEX'}), (get({Index, '$class'})):toString(Index)).
+        'ModDomHelper':createTextNode(Document, get(allbinary_java:static_key('DomData', 'INDEX')), (get({Index, '$class'})):toString(Index)).
 
 % throws Exception
 createNameValueNodes(Document, ElementName, NameText, ValueText) when (is_list(ElementName) orelse ElementName =:= undefined), (is_list(NameText) orelse NameText =:= undefined), (is_list(ValueText) orelse ValueText =:= undefined) ->
@@ -107,7 +109,7 @@ createNameValueNodes(Document, Node, HashMap) ->
                 true ->
                 (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, HashMap));
                 false ->
-                erlang:error({'Exception', lists:concat(["HashMap value is the wrong instance and is: ", 'ClassUtil':viewAll(AnyType, get({'CommonSeps':getInstance(), 'NEW_LINE'}))])})
+                erlang:error({'Exception', allbinary_java:string_concat(["HashMap value is the wrong instance and is: ", 'ClassUtil':viewAll(AnyType, get({'CommonSeps':getInstance(), 'NEW_LINE'}))])})
             end
             end
             end

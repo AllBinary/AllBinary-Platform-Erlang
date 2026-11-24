@@ -22,24 +22,30 @@
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('CssProperty').
+-allbinary_package('org.allbinary.logic.visual.dhtml.style.css.property').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, propertyName}, undefined),
-    put({This, cssPropertyValues}, undefined),
+    allbinary_java:init_field(This, propertyName, undefined),
+    allbinary_java:init_field(This, cssPropertyValues, undefined),
     ok.
 
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This;
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
@@ -51,11 +57,11 @@ new(Node) ->
         put({This, cssPropertyValues}, 'CssPropertyValues':new());
 '$init'(This, Node) ->
     init_fields(This),
-        PropertyNode = 'DomSearchHelper':getNode(get({'DomData', 'VALUE'}), (get({Node, '$class'})):getChildNodes(Node)),
+        PropertyNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('DomData', 'VALUE')), (get({Node, '$class'})):getChildNodes(Node)),
         put({This, propertyName}, 'DomNodeHelper':getTextNodeValue(PropertyNode)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'STYLE'})) of
+        case (fun(Target_N66357) -> (get({Target_N66357, '$class'})):contains(Target_N66357, get({'LogConfigTypeFactory':getInstance(), 'STYLE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Name: ", (get({This, '$class'})):getName(This)]), This, "CssProperty()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Name: ", (get({This, '$class'})):getName(This)]), This, "CssProperty()");
             false -> ok
         end,
         PropertyValuesNode = 'DomSearchHelper':getNode(get({'CssPropertyData':getInstance(), 'VALUES'}), (get({Node, '$class'})):getChildNodes(Node)),
@@ -66,16 +72,16 @@ getName(This) ->
         get({This, propertyName}).
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N66737) -> (get({Target_N66737, '$class'})):createHashMap(Target_N66737) end)('StdUtil':getInstance()),
+        HashMap = (fun(Target_N66715) -> (get({Target_N66715, '$class'})):createHashMap(Target_N66715) end)('StdUtil':getInstance()),
         (get({HashMap, '$class'})):put(HashMap, get({'CssPropertyData':getInstance(), 'NAME'}), get({This, propertyName})),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
         HashMap = (get({This, '$class'})):toHashMap(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N66896) -> (get({Target_N66896, '$class'})):contains(Target_N66896, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["CssView HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toXmlNode()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["CssView HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toXmlNode()");
             false -> ok
         end,
         Node = 'ModDomHelper':createNameValueNodes(Document, get({'CssPropertyData':getInstance(), 'NAME'}), get({This, propertyName})),

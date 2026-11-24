@@ -8,12 +8,13 @@
 % import org.allbinary.string.CommonStrings
 
 -module('AndroidMediaPlayerWrapperListener').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, androidMediaPlayerWrapper}, get({'AndroidMediaPlayerWrapper', 'NULL_ANDROID_MEDIA_PLAYER_WRAPPER'})),
+    put({This, androidMediaPlayerWrapper}, get(allbinary_java:static_key('AndroidMediaPlayerWrapper', 'NULL_ANDROID_MEDIA_PLAYER_WRAPPER'))),
     put({This, mOnBufferingUpdateListener}, 'AndroidMediaPlayerOnBufferingUpdateListener':new(This)),
     put({This, mOnPreparedListener}, 'AndroidMediaPlayerOnPreparedListener':new(This)),
     put({This, mOnErrorListener}, 'AndroidMediaPlayerOnErrorListener':new(This)),
@@ -22,6 +23,7 @@ init_fields(This) ->
 
 
 new(AndroidMediaPlayerWrapper) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AndroidMediaPlayerWrapper),

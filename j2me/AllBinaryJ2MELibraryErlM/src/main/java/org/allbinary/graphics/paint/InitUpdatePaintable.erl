@@ -14,8 +14,11 @@
 % package org.allbinary.graphics.paint
 
 -module('InitUpdatePaintable').
+-allbinary_package('org.allbinary.graphics.paint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements InitUpdatePaintableInterface
+-allbinary_super(['Paintable']).
+-allbinary_implements(['InitUpdatePaintableInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Paintable', Function, Arguments).
@@ -25,6 +28,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

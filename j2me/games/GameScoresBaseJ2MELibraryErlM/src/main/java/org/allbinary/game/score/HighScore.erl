@@ -19,18 +19,20 @@
 % import org.allbinary.string.CommonSeps
 
 -module('HighScore').
+-allbinary_package('org.allbinary.game.score').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, id}, 0),
-    put({This, name}, undefined),
-    put({This, gameInfo}, undefined),
-    put({This, score}, 0),
-    put({This, scoreString}, undefined),
+    allbinary_java:init_field(This, id, 0),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, gameInfo, undefined),
+    allbinary_java:init_field(This, score, 0),
+    allbinary_java:init_field(This, scoreString, undefined),
     ok.
 
 
 new(Id, Name, GameInfo, Score) when is_integer(Id), (is_list(Name) orelse Name =:= undefined), is_integer(Score) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Id, Name, GameInfo, Score),

@@ -17,6 +17,7 @@
 % import org.w3c.dom.Node
 
 -module('CategoryFactoryInterface').
+-allbinary_package('org.allbinary.business.category').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 
@@ -36,6 +37,15 @@ getInstance(This, RootCategoryInterface, ParentCategoryInterface, Node) ->
     erlang:error({abstract_method, getInstance})
 % unreachable Java overload getInstance(CategoryInterface rootCategoryInterface, CategoryInterface parentCategoryInterface, HashMap categoryPropertiesHashMap) has the same guards as an earlier clause
 .
+
+getInstance__LCategoryInterface_2LCategoryInterface_2LString_2(This, RootCategoryInterface, ParentCategoryInterface, Name) when (is_list(Name) orelse Name =:= undefined) ->
+    erlang:error({abstract_method, getInstance}).
+
+getInstance__LCategoryInterface_2LCategoryInterface_2LNode_2(This, RootCategoryInterface, ParentCategoryInterface, Node) ->
+    erlang:error({abstract_method, getInstance}).
+
+getInstance__LCategoryInterface_2LCategoryInterface_2LHashMap_2(This, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesHashMap) ->
+    erlang:error({abstract_method, getInstance}).
 
 
 

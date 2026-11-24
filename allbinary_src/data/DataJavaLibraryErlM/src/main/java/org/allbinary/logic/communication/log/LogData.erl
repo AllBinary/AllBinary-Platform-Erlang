@@ -15,18 +15,20 @@
 % import org.allbinary.logic.io.path.AbPathData
 
 -module('LogData').
+-allbinary_package('org.allbinary.logic.communication.log').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, 'MAX'}, 5000000),
     put({This, extension}, "log"),
-    put({This, backupFileExt}, lists:concat([lists:concat([lists:concat([get({'AbPathData':getInstance(), 'EXTENSION_SEP'}), "bak"]), get({'AbPathData':getInstance(), 'EXTENSION_SEP'})]), "txt"])),
+    put({This, backupFileExt}, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([get({'AbPathData':getInstance(), 'EXTENSION_SEP'}), "bak"]), get({'AbPathData':getInstance(), 'EXTENSION_SEP'})]), "txt"])),
     put({This, 'ALLBINARY'}, "allbinary"),
     put({This, 'NAME'}, "LOG_NAME"),
     put({This, 'DESCRIPTION'}, "LOG_DESCRIPTION"),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -30,8 +30,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('AllBinaryMediaManager').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'THIS'}, "AllBinaryMediaManagerPC"),
@@ -43,6 +43,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -65,7 +66,7 @@ update() ->
 init(SoundsFactoryInterface) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonString = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get({'AllBinaryMediaManager', 'THIS'}), get({CommonString, 'INIT'})),
+        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), get({CommonString, 'INIT'})),
         (fun(Target_N66390) -> (get({Target_N66390, '$class'})):addNormalPortion(Target_N66390, 50, "Media Manager") end)('ProgressCanvasFactory':getInstance()),
         (fun(Target_N66429) -> (get({Target_N66429, '$class'})):init(Target_N66429) end)('Sounds':new(SoundsFactoryInterface)).
 
@@ -78,7 +79,7 @@ shutdown(SoundsFactoryInterface) ->
 % throws Exception
 createPlayer(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
         try
-        case lists:prefix(get({'Manager', 'TONE_DEVICE_LOCATOR'}), Resource) of
+        case lists:prefix(get(allbinary_java:static_key('Manager', 'TONE_DEVICE_LOCATOR')), Resource) of
             true ->
             throw({'$return', 'AllBinaryMediaManager':createPlayerFromInputStream('ByteArrayInputStream':new(get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})), (fun(Target_N67316) -> (get({Target_N67316, '$class'})):getName(Target_N67316) end)(get({'AudioContentTypeDataFactory':getInstance(), 'MIME_AUDIO_TONE'})))});
             false ->
@@ -91,11 +92,11 @@ createPlayer(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
                 LogUtil = 'LogUtil':getInstance(),
                 CommonString = 'CommonStrings':getInstance(),
-                (get({LogUtil, '$class'})):put(LogUtil, get({CommonString, 'EXCEPTION'}), get({'AllBinaryMediaManager', 'THIS'}), get({'AllBinaryMediaManager', 'CREATE_PLAYER'}), E),
-                throw({'$return', get({'NoPlayer', 'NO_PLAYER'})})
+                (get({LogUtil, '$class'})):put(LogUtil, get({CommonString, 'EXCEPTION'}), get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), get(allbinary_java:static_key('AllBinaryMediaManager', 'CREATE_PLAYER')), E),
+                throw({'$return', get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))})
             end;
             false ->
-            throw({'$return', get({'NoPlayer', 'NO_PLAYER'})})
+            throw({'$return', get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))})
         end
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

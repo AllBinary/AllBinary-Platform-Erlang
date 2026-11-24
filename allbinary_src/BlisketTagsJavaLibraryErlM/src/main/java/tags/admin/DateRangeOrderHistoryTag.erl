@@ -16,20 +16,26 @@
 % import org.allbinary.logic.communication.http.request.AbResponseHandler
 % import org.allbinary.logic.communication.log.LogUtil
 % import tags.StoreValidationTransformTag
+% import org.allbinary.globals.GLOBALS2
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('DateRangeOrderHistoryTag').
+-allbinary_package('tags.admin').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['StoreValidationTransformTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('StoreValidationTransformTag', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, status}, undefined),
+    allbinary_java:init_field(This, status, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,13 +46,15 @@ new() ->
         init_fields(This).
 
 setStatus(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, status}, Value).
+        put({This, status}, Value);
+setStatus(This, Argument1) ->
+    'StoreValidationTransformTag':setStatus(This, Argument1).
 
 % throws JspTagException
 doStartTag(This) ->
         try
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
+            case (fun(Target_N66024) -> (get({Target_N66024, '$class'})):contains(Target_N66024, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Tag Start", This, get({get({This, tagStrings}), 'DO_START_TAG'}));
                 false -> ok
@@ -55,11 +63,11 @@ doStartTag(This) ->
             (get({This, '$class'})):setObjectFile(This, "views.admin.orderhistory.DateRangeOrderHistoryView"),
             case ((get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                case ((fun(Target_N66207) -> (get({Target_N66207, '$class'})):compareTo(Target_N66207, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'VIEW'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                case ((fun(Target_N66210) -> (get({Target_N66210, '$class'})):compareTo(Target_N66210, get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     ok;
                     false ->
-                    erlang:error({'Exception', lists:concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
                 end,
                 throw({'$return', 'StoreValidationTransformTag':doStartTag(This)});
                 false -> ok
@@ -67,7 +75,7 @@ doStartTag(This) ->
             erlang:error({'Exception', "Command Null"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            get({'DateRangeOrderHistoryTag', 'SKIP_BODY'})
+            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

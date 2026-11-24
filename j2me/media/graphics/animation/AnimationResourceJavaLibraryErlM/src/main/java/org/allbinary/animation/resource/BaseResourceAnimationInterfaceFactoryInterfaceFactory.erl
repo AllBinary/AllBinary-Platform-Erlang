@@ -25,21 +25,24 @@
 % import org.allbinary.util.ABHashtable
 
 -module('BaseResourceAnimationInterfaceFactoryInterfaceFactory').
+-allbinary_package('org.allbinary.animation.resource').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements FeatureResourceAnimationInterfaceFactoryInterface
+-allbinary_implements(['FeatureResourceAnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, hashtable}, undefined),
-    put({This, rectangleHashtable}, undefined),
-    put({This, rectangleArrayOfArraysHashtable}, undefined),
-    put({This, name}, undefined),
-    put({This, initialized}, false),
+    allbinary_java:init_field(This, hashtable, undefined),
+    allbinary_java:init_field(This, rectangleHashtable, undefined),
+    allbinary_java:init_field(This, rectangleArrayOfArraysHashtable, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, initialized, false),
     ok.
 
 
 new(Name, Hashtable, RectangleHashtable, RectangleArrayHashtable) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Hashtable, RectangleHashtable, RectangleArrayHashtable),
@@ -80,7 +83,7 @@ getBasicAnimationInterfaceFactoryInstance(This, Resource) when (is_list(Resource
         BasicAnimationInterfaceFactoryInterfaceCanBeNull = (get({get({This, hashtable}), '$class'})):get(get({This, hashtable}), Resource),
         case (BasicAnimationInterfaceFactoryInterfaceCanBeNull =:= undefined) of
             true ->
-            throw({'$return', get({'NullAnimationFactory', 'NULL_NOT_FOR_USE_ANIMATION_FACTORY'})});
+            throw({'$return', get(allbinary_java:static_key('NullAnimationFactory', 'NULL_NOT_FOR_USE_ANIMATION_FACTORY'))});
             false -> ok
         end,
         BasicAnimationInterfaceFactoryInterfaceCanBeNull
@@ -92,7 +95,7 @@ getRectangle(This, Resource) when (is_list(Resource) orelse Resource =:= undefin
         RectangleCanBeNull = (get({get({This, rectangleHashtable}), '$class'})):get(get({This, rectangleHashtable}), Resource),
         case (RectangleCanBeNull =:= undefined) of
             true ->
-            throw({'$return', get({'RectangleFactory', 'SINGLETON'})});
+            throw({'$return', get(allbinary_java:static_key('RectangleFactory', 'SINGLETON'))});
             false -> ok
         end,
         RectangleCanBeNull
@@ -111,7 +114,7 @@ getRectangleArrayOfArrays(This, Resource) when (is_list(Resource) orelse Resourc
             RectangleArrayOfArrays = ValueCanBeNull,
             throw({'$return', RectangleArrayOfArrays});
             false ->
-            throw({'$return', get({'RectangleFactory', 'ARRAY_OF_ARRAYS'})})
+            throw({'$return', get(allbinary_java:static_key('RectangleFactory', 'ARRAY_OF_ARRAYS'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

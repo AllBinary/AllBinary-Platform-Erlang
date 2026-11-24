@@ -28,11 +28,14 @@
 % import org.allbinary.string.CommonStrings
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('Category').
+-allbinary_package('org.allbinary.business.category').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements CategoryInterface
+-allbinary_implements(['CategoryInterface']).
 
 static_init() ->
     put({?MODULE, 'NOT_ROOT'}, "This is not the root so it has no file path."),
@@ -41,8 +44,8 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, categoryHierarchyInterface}, undefined),
-    put({This, categoryPropertiesInterface}, undefined),
+    allbinary_java:init_field(This, categoryHierarchyInterface, undefined),
+    allbinary_java:init_field(This, categoryPropertiesInterface, undefined),
     put({This, childCategoryVector}, 'BasicArrayListD':new()),
     put({This, typeVector}, 'BasicArrayListD':new()),
     put({This, 'PROPERTIES'}, 1),
@@ -51,6 +54,7 @@ init_fields(This) ->
 
 
 new(CategoryPropertiesFactoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryPropertiesFactoryInterface),
@@ -58,7 +62,7 @@ new(CategoryPropertiesFactoryInterface) ->
 
 '$init'(This, CategoryPropertiesFactoryInterface) ->
     init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
+        case (fun(Target_N66537) -> (get({Target_N66537, '$class'})):contains(Target_N66537, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'CONSTRUCTOR'}), This, "Category(CategoryPropertiesFactoryInterface)");
             false -> ok
@@ -68,6 +72,7 @@ new(CategoryPropertiesFactoryInterface) ->
         (get({This, '$class'})):log(This).
 
 new(CategoryPropertiesFactoryInterface, Level) when is_integer(Level) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryPropertiesFactoryInterface, Level),
@@ -80,6 +85,7 @@ new(CategoryPropertiesFactoryInterface, Level) when is_integer(Level) ->
         (get({This, '$class'})):log(This).
 
 new(RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface),
@@ -97,9 +103,9 @@ getKey(This) ->
 
 % throws Exception
 getRootFilePath(This) ->
-        put({local, rootAbPath}, 'AbPath':new(get({'Category', 'NOT_ROOT'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
+        put({local, rootAbPath}, 'AbPath':new(get(allbinary_java:static_key('Category', 'NOT_ROOT')), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
         CategoryInterface = (get({get({This, categoryHierarchyInterface}), '$class'})):getRoot(get({This, categoryHierarchyInterface})),
-        case (fun(Target_N67455) -> (get({Target_N67455, '$class'})):isRoot(Target_N67455) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface)) of
+        case (fun(Target_N67433) -> (get({Target_N67433, '$class'})):isRoot(Target_N67433) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface)) of
             true ->
             RootCategoryPropertiesInterface = (get({CategoryInterface, '$class'})):getProperties(CategoryInterface),
             put({local, rootAbPath}, (get({RootCategoryPropertiesInterface, '$class'})):getRootFilePath(RootCategoryPropertiesInterface));
@@ -109,12 +115,12 @@ getRootFilePath(This) ->
 
 % throws Exception
 getFilePath(This) ->
-        'AbPath':new(lists:concat([(fun(Target_N67648) -> (get({Target_N67648, '$class'})):toString(Target_N67648) end)((get({This, '$class'})):getRootFilePath(This)), (fun(Target_N67667) -> (get({Target_N67667, '$class'})):toString(Target_N67667) end)((fun(Target_N67674) -> (get({Target_N67674, '$class'})):getPath(Target_N67674, (get({This, '$class'})):getHierarchy(This)) end)((get({This, '$class'})):getProperties(This)))]), (fun(Target_N67709) -> (get({Target_N67709, '$class'})):getFileName(Target_N67709) end)((get({This, '$class'})):getProperties(This))).
+        'AbPath':new(allbinary_java:string_concat([(fun(Target_N67626) -> (get({Target_N67626, '$class'})):toString(Target_N67626) end)((get({This, '$class'})):getRootFilePath(This)), (fun(Target_N67645) -> (get({Target_N67645, '$class'})):toString(Target_N67645) end)((fun(Target_N67652) -> (get({Target_N67652, '$class'})):getPath(Target_N67652, (get({This, '$class'})):getHierarchy(This)) end)((get({This, '$class'})):getProperties(This)))]), (fun(Target_N67687) -> (get({Target_N67687, '$class'})):getFileName(Target_N67687) end)((get({This, '$class'})):getProperties(This))).
 
 % throws Exception
 getWebAppPath(This) ->
         CategoryInterface = (get({get({This, categoryHierarchyInterface}), '$class'})):getRoot(get({This, categoryHierarchyInterface})),
-        (fun(Target_N67821) -> (get({Target_N67821, '$class'})):getWebAppPath(Target_N67821) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface)).
+        (fun(Target_N67799) -> (get({Target_N67799, '$class'})):getWebAppPath(Target_N67799) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface)).
 
 % throws Exception
 getPath(This) ->
@@ -126,14 +132,14 @@ addChildProperty(This, CategoryPropertiesInterface) ->
 
 addChild(This, CategoryInterface) ->
         (get({This, '$class'})):removeDuplicateChild(This, CategoryInterface),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
+        case (fun(Target_N68097) -> (get({Target_N68097, '$class'})):contains(Target_N68097, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "adding", This, "addChild");
             false -> ok
         end,
         ChildCategoryHierarchyInterface = (get({CategoryInterface, '$class'})):getHierarchy(CategoryInterface),
         (get({ChildCategoryHierarchyInterface, '$class'})):setParent(ChildCategoryHierarchyInterface, This),
-        (get({ChildCategoryHierarchyInterface, '$class'})):setRoot(ChildCategoryHierarchyInterface, (fun(Target_N68420) -> (get({Target_N68420, '$class'})):getRoot(Target_N68420) end)((get({This, '$class'})):getHierarchy(This))),
+        (get({ChildCategoryHierarchyInterface, '$class'})):setRoot(ChildCategoryHierarchyInterface, (fun(Target_N68286) -> (get({Target_N68286, '$class'})):getRoot(Target_N68286) end)((get({This, '$class'})):getHierarchy(This))),
         (get({CategoryInterface, '$class'})):setHierarchy(CategoryInterface, ChildCategoryHierarchyInterface),
         (get({get({This, typeVector}), '$class'})):add(get({This, typeVector}), get({This, 'CATEGORY'})),
         (get({get({This, childCategoryVector}), '$class'})):add(get({This, childCategoryVector}), CategoryInterface).
@@ -150,7 +156,7 @@ removeChild(This, CategoryInterface) ->
                 true ->
                 AnyType = (get({get({This, childCategoryVector}), '$class'})):get(get({This, childCategoryVector}), Index),
                 CurrentCategoryInterface = AnyType,
-                case ((fun(Target_N68934) -> (get({Target_N68934, '$class'})):compareTo(Target_N68934, (fun(Target_N68967) -> (get({Target_N68967, '$class'})):getValue(Target_N68967) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface))) end)((fun(Target_N68941) -> (get({Target_N68941, '$class'})):getValue(Target_N68941) end)((get({CurrentCategoryInterface, '$class'})):getProperties(CurrentCategoryInterface))) =:= 0) of
+                case ((fun(Target_N68800) -> (get({Target_N68800, '$class'})):compareTo(Target_N68800, (fun(Target_N68833) -> (get({Target_N68833, '$class'})):getValue(Target_N68833) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface))) end)((fun(Target_N68807) -> (get({Target_N68807, '$class'})):getValue(Target_N68807) end)((get({CurrentCategoryInterface, '$class'})):getProperties(CurrentCategoryInterface))) =:= 0) of
                     true ->
                     (get({RemovalVector, '$class'})):add(RemovalVector, CurrentCategoryInterface),
                     put({local, bool_return}, true);
@@ -175,12 +181,12 @@ removeDuplicateChild(This, CategoryInterface) ->
         RemovalVector = 'BasicArrayListD':new(),
         put({local, bool_return}, false),
         Size = (get({get({This, childCategoryVector}), '$class'})):size(get({This, childCategoryVector})),
-        lists:foreach(fun(Index) ->
+        try lists:foreach(fun(Index) ->
             AnyType = (get({get({This, childCategoryVector}), '$class'})):get(get({This, childCategoryVector}), Index),
             case (get({This, 'PROPERTIES'}) =:= (get({get({This, typeVector}), '$class'})):get(get({This, typeVector}), Index)) of
                 true ->
                 put({local, categoryPropertiesInterface}, AnyType),
-                case ((fun(Target_N70131) -> (get({Target_N70131, '$class'})):compareTo(Target_N70131, (get({get({local, categoryPropertiesInterface}), '$class'})):getValue(get({local, categoryPropertiesInterface}))) end)((fun(Target_N70138) -> (get({Target_N70138, '$class'})):getValue(Target_N70138) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface))) =:= 0) of
+                case ((fun(Target_N69997) -> (get({Target_N69997, '$class'})):compareTo(Target_N69997, (get({get({local, categoryPropertiesInterface}), '$class'})):getValue(get({local, categoryPropertiesInterface}))) end)((fun(Target_N70004) -> (get({Target_N70004, '$class'})):getValue(Target_N70004) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface))) =:= 0) of
                     true ->
                     (get({RemovalVector, '$class'})):add(RemovalVector, get({local, categoryPropertiesInterface})),
                     put({local, bool_return}, true),
@@ -192,7 +198,7 @@ removeDuplicateChild(This, CategoryInterface) ->
                 true ->
                 ExistingCategoryInterface = AnyType,
                 put({local, categoryPropertiesInterface}, (get({ExistingCategoryInterface, '$class'})):getProperties(ExistingCategoryInterface)),
-                case ((fun(Target_N69950) -> (get({Target_N69950, '$class'})):compareTo(Target_N69950, (get({get({local, categoryPropertiesInterface}), '$class'})):getValue(get({local, categoryPropertiesInterface}))) end)((fun(Target_N69957) -> (get({Target_N69957, '$class'})):getValue(Target_N69957) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface))) =:= 0) of
+                case ((fun(Target_N69816) -> (get({Target_N69816, '$class'})):compareTo(Target_N69816, (get({get({local, categoryPropertiesInterface}), '$class'})):getValue(get({local, categoryPropertiesInterface}))) end)((fun(Target_N69823) -> (get({Target_N69823, '$class'})):getValue(Target_N69823) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface))) =:= 0) of
                     true ->
                     (get({RemovalVector, '$class'})):add(RemovalVector, ExistingCategoryInterface),
                     put({local, bool_return}, true),
@@ -202,7 +208,7 @@ removeDuplicateChild(This, CategoryInterface) ->
                 false -> ok
             end
             end
-        end, lists:seq(0, Size - 1)),
+        end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end,
         (get({This, '$class'})):removal(This, RemovalVector),
         get({local, bool_return}).
 
@@ -237,7 +243,7 @@ setHierarchy(This, CategoryHierarchyInterface) ->
 % throws Exception
 isValid(This) ->
         try
-        case (not (fun(Target_N70802) -> (get({Target_N70802, '$class'})):booleanValue(Target_N70802) end)((get({get({This, categoryPropertiesInterface}), '$class'})):isValid(get({This, categoryPropertiesInterface})))) of
+        case (not (fun(Target_N70668) -> (get({Target_N70668, '$class'})):booleanValue(Target_N70668) end)((get({get({This, categoryPropertiesInterface}), '$class'})):isValid(get({This, categoryPropertiesInterface})))) of
             true ->
             throw({'$return', false});
             false -> ok
@@ -248,7 +254,7 @@ isValid(This) ->
             case (get({This, 'PROPERTIES'}) =:= (get({get({This, typeVector}), '$class'})):get(get({This, typeVector}), Index)) of
                 true ->
                 CategoryPropertiesInterface = AnyType,
-                case (not (fun(Target_N71244) -> (get({Target_N71244, '$class'})):booleanValue(Target_N71244) end)((get({CategoryPropertiesInterface, '$class'})):isValid(CategoryPropertiesInterface))) of
+                case (not (fun(Target_N71110) -> (get({Target_N71110, '$class'})):booleanValue(Target_N71110) end)((get({CategoryPropertiesInterface, '$class'})):isValid(CategoryPropertiesInterface))) of
                     true ->
                     throw({'$return', false});
                     false -> ok
@@ -257,7 +263,7 @@ isValid(This) ->
                 case (get({This, 'CATEGORY'}) =:= (get({get({This, typeVector}), '$class'})):get(get({This, typeVector}), Index)) of
                 true ->
                 CategoryInterface = AnyType,
-                case (not (fun(Target_N71129) -> (get({Target_N71129, '$class'})):booleanValue(Target_N71129) end)((get({CategoryInterface, '$class'})):isValid(CategoryInterface))) of
+                case (not (fun(Target_N70995) -> (get({Target_N70995, '$class'})):booleanValue(Target_N70995) end)((get({CategoryInterface, '$class'})):isValid(CategoryInterface))) of
                     true ->
                     throw({'$return', false});
                     false -> ok
@@ -294,15 +300,15 @@ toVector(This) ->
 
 % throws Exception
 log(This) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
+        case (fun(Target_N71696) -> (get({Target_N71696, '$class'})):contains(Target_N71696, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, "Category Name: "),
             (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, categoryPropertiesInterface}), '$class'})):getValue(get({This, categoryPropertiesInterface}))),
             (get({StringBuffer, '$class'})):append(StringBuffer, "\nPath = "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N72153) -> (get({Target_N72153, '$class'})):toString(Target_N72153) end)((get({This, '$class'})):getPath(This))),
+            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71907) -> (get({Target_N71907, '$class'})):toString(Target_N71907) end)((get({This, '$class'})):getPath(This))),
             (get({StringBuffer, '$class'})):append(StringBuffer, "\nFile Path: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N72222) -> (get({Target_N72222, '$class'})):toString(Target_N72222) end)((get({This, '$class'})):getFilePath(This))),
+            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71976) -> (get({Target_N71976, '$class'})):toString(Target_N71976) end)((get({This, '$class'})):getFilePath(This))),
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "log()");
             false -> ok
         end.

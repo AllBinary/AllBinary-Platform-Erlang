@@ -29,10 +29,12 @@
 % import org.allbinary.util.ABStack
 
 -module('CommandForm').
+-allbinary_package('org.allbinary.graphics.displayable.screen').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements MyCommandInterface
 % implements MenuListener
+-allbinary_super(['Form']).
+-allbinary_implements(['MyCommandInterface', 'MenuListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Form', Function, Arguments).
@@ -45,19 +47,20 @@ init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, repaintProcessor}, (fun(Target_N66465) -> (get({Target_N66465, '$class'})):create(Target_N66465, This) end)('ScreenRepaintProcessorFactory':getInstance())),
-    put({This, commandStack}, undefined),
+    allbinary_java:init_field(This, commandStack, undefined),
     ok.
 
 
 getNullCommandForm() ->
-        case (get({'CommandForm', 'NULL_COMMAND_FORM'}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('CommandForm', 'NULL_COMMAND_FORM')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'CommandForm', 'NULL_COMMAND_FORM'}, 'CommandForm':new(get({'NullCommandListener', 'NULL_COMMAND_LISTENER'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'})));
+            put(allbinary_java:static_key('CommandForm', 'NULL_COMMAND_FORM'), 'CommandForm':new(get(allbinary_java:static_key('NullCommandListener', 'NULL_COMMAND_LISTENER')), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'})));
             false -> ok
         end,
-        get({'CommandForm', 'NULL_COMMAND_FORM'}).
+        get(allbinary_java:static_key('CommandForm', 'NULL_COMMAND_FORM')).
 
 new(CommandListener, FormTitle, BackgrounBasicColor, ForegroundBasicColor) when (is_list(FormTitle) orelse FormTitle =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CommandListener, FormTitle, BackgrounBasicColor, ForegroundBasicColor),

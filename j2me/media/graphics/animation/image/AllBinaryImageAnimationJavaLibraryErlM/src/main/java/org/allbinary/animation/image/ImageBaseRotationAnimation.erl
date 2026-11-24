@@ -23,18 +23,21 @@
 % import org.allbinary.util.CircularIndexUtil
 
 -module('ImageBaseRotationAnimation').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['RotationAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RotationAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, image}, undefined),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
+    allbinary_java:init_field(This, image, undefined),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(Image, AngleInfo, TotalAngle, AnimationBehavior) when is_integer(TotalAngle) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, AngleInfo, TotalAngle, AnimationBehavior),
@@ -50,13 +53,17 @@ getAnimationSize(This) ->
         (get({This, '$class'})):getSize(This).
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
-        ok.
+        ok;
+setSequence(This, Argument1) ->
+    'RotationAnimation':setSequence(This, Argument1).
 
 getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({Graphics, '$class'})):drawImage(Graphics, get({This, image}), X, Y, get({This, anchor})).
+        (get({Graphics, '$class'})):drawImage(Graphics, get({This, image}), X, Y, get({This, anchor}));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'RotationAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 getImage(This) ->
         get({This, image}).

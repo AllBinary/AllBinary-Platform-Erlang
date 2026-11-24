@@ -14,8 +14,8 @@
 % package org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.authorizenet.aim
 
 -module('AuthorizeNetAimData').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.authorizenet.aim').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'X_DELIM_DATA'}, "x_delim_data"),
@@ -33,6 +33,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

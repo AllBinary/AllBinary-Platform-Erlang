@@ -26,7 +26,9 @@
 % import org.allbinary.thread.SynchObject
 
 -module('OpenGLImageCache').
+-allbinary_package('org.allbinary.image.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ImageCache']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ImageCache', Function, Arguments).
@@ -34,7 +36,7 @@
 init_fields(This) ->
     put({This, imageCache}, 'ImageCacheFactory':getInstance()),
     put({This, preResourceImageUtil}, 'PreResourceImageUtil':getInstance()),
-    put({This, gl}, get({'NullGL10', 'NULL_GL10'})),
+    put({This, gl}, get(allbinary_java:static_key('NullGL10', 'NULL_GL10'))),
     put({This, lock}, 'SynchObject':new()),
     put({This, list}, 'BasicArrayListD':new()),
     put({This, renderer}, 'AllBinaryRendererBase3':new()),
@@ -42,6 +44,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -61,7 +64,7 @@ update(This, Gl) ->
         begin % synchronized
             lists:foreach(fun(Index) ->
                 OpenGLESImage = (array:get(Index, get({get({This, list}), objectArray}))),
-                case (OpenGLESImage =/= get({'OpenGLESImage', 'NULL_OPENGL_IMAGE'})) of
+                case (OpenGLESImage =/= get(allbinary_java:static_key('OpenGLESImage', 'NULL_OPENGL_IMAGE'))) of
                     true ->
                     (get({OpenGLESImage, '$class'})):set(OpenGLESImage, Gl);
                     false -> ok
@@ -88,20 +91,22 @@ createImage(This, Caller, Width, Height) when (is_list(Caller) orelse Caller =:=
         Image2 = (get({get({This, imageCache}), '$class'})):get(get({This, imageCache}), Caller, get({local, width}), get({local, height})),
         Image = (get({get({This, preResourceImageUtil}), '$class'})):encapsulate(get({This, preResourceImageUtil}), Image2),
         begin % synchronized
-            case (Image =/= get({'NullImage', 'NULL_IMAGE'})) of
+            case (Image =/= get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
                 true ->
                 (get({get({This, list}), '$class'})):add(get({This, list}), Image);
                 false -> ok
             end
         end,
-        Image.
+        Image;
+createImage(This, Argument1, Argument2, Argument3) ->
+    'ImageCache':createImage(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 createImageFromInputStream(This, Key, InputStream) ->
         CachedImage = (get({get({This, imageCache}), '$class'})):getWithKey(get({This, imageCache}), Key),
         Image = (get({get({This, preResourceImageUtil}), '$class'})):encapsulate(get({This, preResourceImageUtil}), CachedImage),
         begin % synchronized
-            case (Image =/= get({'NullImage', 'NULL_IMAGE'})) of
+            case (Image =/= get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
                 true ->
                 (get({get({This, list}), '$class'})):add(get({This, list}), Image);
                 false -> ok

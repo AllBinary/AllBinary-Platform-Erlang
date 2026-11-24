@@ -15,8 +15,8 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('AllBinaryMediaManagerShutdown').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AllBinaryMediaManagerShutdown':new()),
@@ -26,6 +26,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,5 +39,5 @@ new() ->
 % throws Exception
 shutdown(SoundsFactoryInterface) ->
         LogUtil = 'LogUtil':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, "No Media Shutdown for Android Process", get({'AllBinaryMediaManagerShutdown', instance}), "shutdown").
+        (get({LogUtil, '$class'})):putF(LogUtil, "No Media Shutdown for Android Process", get(allbinary_java:static_key('AllBinaryMediaManagerShutdown', instance)), "shutdown").
 

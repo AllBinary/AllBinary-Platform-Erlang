@@ -22,8 +22,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('OpenGLUtil').
+-allbinary_package('org.allbinary.graphics.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'OpenGLUtil':new()),
@@ -45,6 +45,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -55,14 +56,14 @@ new() ->
 
 
 getInstance() ->
-        get({'OpenGLUtil', instance}).
+        get(allbinary_java:static_key('OpenGLUtil', instance)).
 
 onSurfaceCreated(This, Gl) ->
         try
             case (not get({This, created})) of
                 true ->
                 put({This, created}, true),
-                'PreLogUtil':put(lists:concat([get({'CommonLabels':getInstance(), 'START_LABEL'}), (fun(Target_N66899) -> (get({Target_N66899, '$class'})):toString(Target_N66899) end)('OpenGLCapabilities':getInstance())]), This, get({get({This, renderStrings}), 'ON_SURFACE_CREATED'}));
+                'PreLogUtil':put(allbinary_java:string_concat([get({'CommonLabels':getInstance(), 'START_LABEL'}), (fun(Target_N66899) -> (get({Target_N66899, '$class'})):toString(Target_N66899) end)('OpenGLCapabilities':getInstance())]), This, get({get({This, renderStrings}), 'ON_SURFACE_CREATED'}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->

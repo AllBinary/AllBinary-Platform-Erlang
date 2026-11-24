@@ -24,8 +24,9 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('AndroidMediaPlayerWrapper').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BasicPlayer']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicPlayer', Function, Arguments).
@@ -36,18 +37,21 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, mediaPlayer}, get({'NullAndroidCanvas', 'NULL_MEDIA_PLAYER'})),
+    put({This, mediaPlayer}, get(allbinary_java:static_key('NullAndroidCanvas', 'NULL_MEDIA_PLAYER'))),
     ok.
 
 
 createPlayerWrapper() ->
         try
-            'AndroidMediaPlayerWrapper':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
+        try
+            throw({'$return', 'AndroidMediaPlayerWrapper':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error({'RuntimeException'})
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 new(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Resource),
@@ -72,13 +76,13 @@ new(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
                 (get({get({This, mediaPlayer}), '$class'})):setLooping(get({This, mediaPlayer}), false)
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([get({get({This, commonStrings}), 'EXCEPTION_LABEL'}), Resource]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E),
+            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat([get({get({This, commonStrings}), 'EXCEPTION_LABEL'}), Resource]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E),
             erlang:error(E)
         end.
 
 setLoopCount(This, Count) when is_integer(Count) ->
         'BasicPlayer':setLoopCount(This, Count),
-        case ((get({This, mediaPlayer}) =/= get({'NullAndroidCanvas', 'NULL_MEDIA_PLAYER'})) andalso (get({This, mediaPlayer}) =/= undefined)) of
+        case ((get({This, mediaPlayer}) =/= get(allbinary_java:static_key('NullAndroidCanvas', 'NULL_MEDIA_PLAYER'))) andalso (get({This, mediaPlayer}) =/= undefined)) of
             true ->
             case (Count =:= 0) of
                 true ->
@@ -87,7 +91,9 @@ setLoopCount(This, Count) when is_integer(Count) ->
                 ok
             end;
             false -> ok
-        end.
+        end;
+setLoopCount(This, Argument1) ->
+    'BasicPlayer':setLoopCount(This, Argument1).
 
 addPlayerListener(This, PlayerListener) ->
         'BasicPlayer':addPlayerListener(This, PlayerListener).
@@ -99,16 +105,16 @@ getState(This) ->
         try
         case (get({get({This, mediaPlayer}), '$class'})):isPlaying(get({This, mediaPlayer})) of
             true ->
-            throw({'$return', get({'Player', 'STARTED'})});
+            throw({'$return', get(allbinary_java:static_key('Player', 'STARTED'))});
             false ->
-            throw({'$return', get({'Player', 'PREFETCHED'})})
+            throw({'$return', get(allbinary_java:static_key('Player', 'PREFETCHED'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 close(This) ->
         try
             (get({get({This, mediaPlayer}), '$class'})):release(get({This, mediaPlayer})),
-            put({This, mediaPlayer}, get({'NullAndroidCanvas', 'NULL_MEDIA_PLAYER'}))
+            put({This, mediaPlayer}, get(allbinary_java:static_key('NullAndroidCanvas', 'NULL_MEDIA_PLAYER')))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CLOSE'}), E)
         end.
@@ -139,15 +145,19 @@ stop(This) ->
         end.
 
 update(This, Event) when (is_list(Event) orelse Event =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["LineEvent: ", Event]), This, get({get({This, commonStrings}), 'UPDATE'})),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["LineEvent: ", Event]), This, get({get({This, commonStrings}), 'UPDATE'})),
         Size = (get({get({This, listenersList}), '$class'})):size(get({This, listenersList})),
         lists:foreach(fun(Index) ->
             Listener = array:get(Index, get({get({This, listenersList}), objectArray})),
             (get({Listener, '$class'})):playerUpdate(Listener, This, Event, get({'NullUtil':getInstance(), 'NULL_OBJECT'}))
-        end, lists:seq(0, Size - 1)).
+        end, lists:seq(0, Size - 1));
+update(This, Argument1) ->
+    'BasicPlayer':update(This, Argument1).
 
 setVolume(This, LeftVolume, RightVolume) when is_integer(LeftVolume), is_integer(RightVolume) ->
-        (get({get({This, mediaPlayer}), '$class'})):setVolume(get({This, mediaPlayer}), ((float(LeftVolume)) / 100.0), ((float(RightVolume)) / 100.0)).
+        (get({get({This, mediaPlayer}), '$class'})):setVolume(get({This, mediaPlayer}), ((float(LeftVolume)) / 100.0), ((float(RightVolume)) / 100.0));
+setVolume(This, Argument1, Argument2) ->
+    'BasicPlayer':setVolume(This, Argument1, Argument2).
 
 getDuration(This) ->
         trunc((get({get({This, mediaPlayer}), '$class'})):getDuration(get({This, mediaPlayer}))).

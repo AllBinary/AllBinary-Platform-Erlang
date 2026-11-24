@@ -15,13 +15,16 @@
 % import org.allbinary.init.crypt.jcehelper.CryptInterface
 
 -module('NoCrypt').
+-allbinary_package('org.allbinary.logic.system.security.crypt.jcehelper').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CryptInterface
+-allbinary_implements(['CryptInterface']).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

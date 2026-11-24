@@ -20,19 +20,24 @@
 % import org.allbinary.string.CommonStrings
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('PaymentGatewayView').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.gateway').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, paymentGatewayInterface}, undefined),
+    allbinary_java:init_field(This, paymentGatewayInterface, undefined),
     ok.
 
 
 new(PaymentGatewayInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PaymentGatewayInterface),
@@ -47,27 +52,29 @@ getPaymentGatewayInterface(This) ->
 
 % throws Exception
 toHashMap(This) ->
-        HashMap = (fun(Target_N66126) -> (get({Target_N66126, '$class'})):createHashMap(Target_N66126) end)('StdUtil':getInstance()),
+        HashMap = (fun(Target_N66216) -> (get({Target_N66216, '$class'})):createHashMap(Target_N66216) end)('StdUtil':getInstance()),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        try
+            case (fun(Target_N66320) -> (get({Target_N66320, '$class'})):contains(Target_N66320, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "toXmlNode");
                 false -> ok
             end,
-            HashMap = (fun(Target_N66471) -> (get({Target_N66471, '$class'})):toHashMap(Target_N66471) end)('PaymentGatewayMapping':new(get({This, paymentGatewayInterface}))),
+            HashMap = (fun(Target_N66449) -> (get({Target_N66449, '$class'})):toHashMap(Target_N66449) end)('PaymentGatewayMapping':new(get({This, paymentGatewayInterface}))),
             (get({HashMap, '$class'})):putAll(HashMap, (get({This, '$class'})):toHashMap(This)),
-            PaymentGatewayNode = 'ModDomHelper':createNodeWithValueNodes(Document, (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'})), HashMap),
-            PaymentGatewayNode
+            PaymentGatewayNode = 'ModDomHelper':createNodeWithValueNodes(Document, (fun(Target_N66576) -> (get({Target_N66576, '$class'})):toString(Target_N66576) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))), HashMap),
+            throw({'$return', PaymentGatewayNode})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'XSLLOGGINGERROR'})) of
+            case (fun(Target_N66653) -> (get({Target_N66653, '$class'})):contains(Target_N66653, get({'LogConfigTypeFactory':getInstance(), 'XSLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "toXmlNode", E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

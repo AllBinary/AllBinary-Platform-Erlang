@@ -20,13 +20,16 @@
 % import org.allbinary.util.ABHashtable
 
 -module('TerrainPatrolAIFactory').
+-allbinary_package('org.allbinary.game.ag.ai.scroller').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ArtificialIntelligenceInterfaceFactoryInterface
+-allbinary_implements(['ArtificialIntelligenceInterfaceFactoryInterface']).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,6 +41,6 @@ new() ->
 
 % throws Exception
 getInstance(This, Hashtable, OwnerLayerInterface, GameInput) ->
-        (get({Hashtable, '$class'})):put(Hashtable, get({'BasePatrolAI', 'MAX_DISTANCE'}), (fun(Target_N65813) -> (get({Target_N65813, '$class'})):getAt(Target_N65813, 220) end)('SmallIntegerSingletonFactory':getInstance())),
+        (get({Hashtable, '$class'})):put(Hashtable, get(allbinary_java:static_key('BasePatrolAI', 'MAX_DISTANCE')), (fun(Target_N65813) -> (get({Target_N65813, '$class'})):getAt(Target_N65813, 220) end)('SmallIntegerSingletonFactory':getInstance())),
         'TerrainPatrolAI':new(Hashtable, OwnerLayerInterface, GameInput).
 

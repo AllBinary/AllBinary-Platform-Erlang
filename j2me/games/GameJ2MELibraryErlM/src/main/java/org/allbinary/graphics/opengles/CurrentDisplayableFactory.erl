@@ -37,8 +37,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('CurrentDisplayableFactory').
+-allbinary_package('org.allbinary.graphics.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'CurrentDisplayableFactory':new()),
@@ -63,9 +63,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'CurrentDisplayableFactory', instance}).
+        get(allbinary_java:static_key('CurrentDisplayableFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -75,9 +76,9 @@ new() ->
     init_fields(This),
         (get({get({This, 'DEFAULT_CHILD_NAME_LIST'}), '$class'})):add(get({This, 'DEFAULT_CHILD_NAME_LIST'}), get({get({This, canvasStrings}), 'ABOUT'})),
         (get({get({This, 'DEFAULT_CHILD_NAME_LIST'}), '$class'})):add(get({This, 'DEFAULT_CHILD_NAME_LIST'}), get({get({This, canvasStrings}), 'OPTIONS'})),
-        (get({get({This, 'DEFAULT_CHILD_NAME_LIST'}), '$class'})):add(get({This, 'DEFAULT_CHILD_NAME_LIST'}), get({'GameInputMappingCanvas', 'NAME'})),
-        (get({get({This, 'DEFAULT_CHILD_NAME_LIST'}), '$class'})):add(get({This, 'DEFAULT_CHILD_NAME_LIST'}), get({'GameInputMappingInstructionsCanvas', 'NAME'})),
-        (get({get({This, 'DEFAULT_CHILD_NAME_LIST'}), '$class'})):add(get({This, 'DEFAULT_CHILD_NAME_LIST'}), get({'HighScoresCanvas', 'NAME'})).
+        (get({get({This, 'DEFAULT_CHILD_NAME_LIST'}), '$class'})):add(get({This, 'DEFAULT_CHILD_NAME_LIST'}), get(allbinary_java:static_key('GameInputMappingCanvas', 'NAME'))),
+        (get({get({This, 'DEFAULT_CHILD_NAME_LIST'}), '$class'})):add(get({This, 'DEFAULT_CHILD_NAME_LIST'}), get(allbinary_java:static_key('GameInputMappingInstructionsCanvas', 'NAME'))),
+        (get({get({This, 'DEFAULT_CHILD_NAME_LIST'}), '$class'})):add(get({This, 'DEFAULT_CHILD_NAME_LIST'}), get(allbinary_java:static_key('HighScoresCanvas', 'NAME'))).
 
 setMyCanvas(This, Displayable) ->
         try
@@ -125,9 +126,9 @@ update(This) ->
             Features = 'Features':getInstance(),
             StringMaker = 'StringMaker':new(),
             (get({StringMaker, '$class'})):append(StringMaker, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), get({This, openGlReadydisplayable}))),
-            case (get({'SWTUtil', isSWT}) andalso (not (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})))) of
+            case (get(allbinary_java:static_key('SWTUtil', isSWT)) andalso (not (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})))) of
                 true ->
-                'PreLogUtil':put((fun(Target_N69465) -> (get({Target_N69465, '$class'})):toString(Target_N69465) end)((fun(Target_N69472) -> (get({Target_N69472, '$class'})):append(Target_N69472, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), 'NullRunnable':getInstance())) end)((fun(Target_N69479) -> (get({Target_N69479, '$class'})):append(Target_N69479, get({This, 'RUNNABLE'})) end)((fun(Target_N69486) -> (get({Target_N69486, '$class'})):append(Target_N69486, get({CommonSeps, 'SPACE'})) end)((fun(Target_N69493) -> (get({Target_N69493, '$class'})):append(Target_N69493, get({'SWTUtil', 'SWT'})) end)((get({StringMaker, '$class'})):append(StringMaker, get({CommonSeps, 'SPACE'}))))))), This, get({get({This, commonStrings}), 'UPDATE'})),
+                'PreLogUtil':put((fun(Target_N69465) -> (get({Target_N69465, '$class'})):toString(Target_N69465) end)((fun(Target_N69472) -> (get({Target_N69472, '$class'})):append(Target_N69472, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), 'NullRunnable':getInstance())) end)((fun(Target_N69479) -> (get({Target_N69479, '$class'})):append(Target_N69479, get({This, 'RUNNABLE'})) end)((fun(Target_N69486) -> (get({Target_N69486, '$class'})):append(Target_N69486, get({CommonSeps, 'SPACE'})) end)((fun(Target_N69493) -> (get({Target_N69493, '$class'})):append(Target_N69493, get(allbinary_java:static_key('SWTUtil', 'SWT'))) end)((get({StringMaker, '$class'})):append(StringMaker, get({CommonSeps, 'SPACE'}))))))), This, get({get({This, commonStrings}), 'UPDATE'})),
                 (get({This, '$class'})):setUsedRunnable(This, 'NullWaitGameRunnable':getInstance());
                 false ->
                 case 'J2MEUtil':isHTML() of

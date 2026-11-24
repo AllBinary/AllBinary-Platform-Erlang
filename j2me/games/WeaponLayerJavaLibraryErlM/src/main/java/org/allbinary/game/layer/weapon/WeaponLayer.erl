@@ -35,29 +35,33 @@
 % import org.allbinary.view.ViewPositionBase
 
 -module('WeaponLayer').
+-allbinary_package('org.allbinary.game.layer.weapon').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TickableInterface
+-allbinary_super(['MultiPlayerGameLayer']).
+-allbinary_implements(['TickableInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MultiPlayerGameLayer', Function, Arguments).
 
 init_fields(This) ->
     put({This, animationInterface}, (fun(Target_N66234) -> (get({Target_N66234, '$class'})):getInstance(Target_N66234, 0) end)('NullAnimationFactory':getFactoryInstance())),
-    put({This, initAnimationInterface}, undefined),
-    put({This, destroyedAnimationInterface}, undefined),
-    put({This, sourceLayerInterface}, get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'})),
-    put({This, totalDamage}, 0),
-    put({This, initDamage}, 0),
+    allbinary_java:init_field(This, initAnimationInterface, undefined),
+    allbinary_java:init_field(This, destroyedAnimationInterface, undefined),
+    put({This, sourceLayerInterface}, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
+    allbinary_java:init_field(This, totalDamage, 0),
+    allbinary_java:init_field(This, initDamage, 0),
     put({This, destroyed}, true),
     put({This, scoreableInterface}, 'NoScoreable':getInstance()),
-    put({This, movement}, undefined),
-    put({This, weaponProperties}, get({'WeaponProperties', 'NULL_WEAPON_PROPERTIES'})),
-    put({This, multiPlayerType}, 0),
+    allbinary_java:init_field(This, movement, undefined),
+    put({This, weaponProperties}, get(allbinary_java:static_key('WeaponProperties', 'NULL_WEAPON_PROPERTIES'))),
+    allbinary_java:init_field(This, multiPlayerType, 0),
     put({This, collidableWeaponBehavior}, 'CollidableWeaponBehavior':getNullInstance()),
     ok.
 
 
 new(Name, RemoteInfo, MultiPlayerType, Movement, AnimationInterface, DestroyedAnimationInterface, Rectangle, ViewPosition) when (is_list(Name) orelse Name =:= undefined), is_integer(MultiPlayerType) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, RemoteInfo, MultiPlayerType, Movement, AnimationInterface, DestroyedAnimationInterface, Rectangle, ViewPosition),
@@ -80,7 +84,9 @@ setCollidableInferface(This, CollidableInferface) ->
 initXYZ(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         put({This, x}, X),
         put({This, y}, Y),
-        put({This, z}, Z).
+        put({This, z}, Z);
+initXYZ(This, Argument1, Argument2, Argument3) ->
+    'MultiPlayerGameLayer':initXYZ(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 init(This, SourceLayerInterface, Angle, OtherAngle, WeaponProperties, Scoreable) when is_integer(Angle), is_integer(OtherAngle) ->
@@ -98,7 +104,9 @@ init(This, SourceLayerInterface, Angle, OtherAngle, WeaponProperties, Scoreable)
         put({This, totalDamage}, 0),
         put({This, initDamage}, (get({WeaponProperties, '$class'})):getDamage(WeaponProperties)),
         (get({This, '$class'})):setDestroyed(This, false),
-        (get({get({This, movement}), '$class'})):init(get({This, movement}), (get({WeaponProperties, '$class'})):getSpeed(WeaponProperties), Angle, OtherAngle).
+        (get({get({This, movement}), '$class'})):init(get({This, movement}), (get({WeaponProperties, '$class'})):getSpeed(WeaponProperties), Angle, OtherAngle);
+init(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'MultiPlayerGameLayer':init(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 setGroupInterfaces(This) ->
         BasicGroupFactory = 'BasicGroupFactory':getInstance(),
@@ -143,10 +151,14 @@ isDestroyed(This) ->
         get({This, destroyed}).
 
 damage(This, Damage, DamageType) when is_integer(Damage), is_integer(DamageType) ->
-        put({This, totalDamage}, (get({This, totalDamage}) + (Damage * Damage))).
+        put({This, totalDamage}, (get({This, totalDamage}) + (Damage * Damage)));
+damage(This, Argument1, Argument2) ->
+    'MultiPlayerGameLayer':damage(This, Argument1, Argument2).
 
 givePoints(This, Total) when is_integer(Total) ->
-        (get({get({This, scoreableInterface}), '$class'})):addPoints(get({This, scoreableInterface}), ((fun(Target_N68892) -> (get({Target_N68892, '$class'})):getCompetitionValue(Target_N68892) end)('GameConfigurationUtil':getInstance()) * Total)).
+        (get({get({This, scoreableInterface}), '$class'})):addPoints(get({This, scoreableInterface}), ((fun(Target_N68892) -> (get({Target_N68892, '$class'})):getCompetitionValue(Target_N68892) end)('GameConfigurationUtil':getInstance()) * Total));
+givePoints(This, Argument1) ->
+    'MultiPlayerGameLayer':givePoints(This, Argument1).
 
 isExhausted(This) ->
         try
@@ -168,7 +180,9 @@ getDamage(This, DamageType) when is_integer(DamageType) ->
             false -> ok
         end,
         0
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getDamage(This, Argument1) ->
+    'MultiPlayerGameLayer':getDamage(This, Argument1).
 
 setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
         put({This, destroyed}, Destroyed),
@@ -177,7 +191,9 @@ setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
             put({This, scoreableInterface}, 'NoScoreable':getInstance()),
             (fun(Target_N69355) -> (get({Target_N69355, '$class'})):add(Target_N69355, This) end)('DestroyedLayerProcessor':getInstance());
             false -> ok
-        end.
+        end;
+setDestroyed(This, Argument1) ->
+    'MultiPlayerGameLayer':setDestroyed(This, Argument1).
 
 getInitDamage(This) ->
         get({This, initDamage}).

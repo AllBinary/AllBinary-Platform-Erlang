@@ -18,8 +18,8 @@
 % import org.allbinary.logic.StdUtil
 
 -module('InputImageType').
+-allbinary_package('org.allbinary.input.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, hashMap}, (fun(Target_N65702) -> (get({Target_N65702, '$class'})):createHashMap(Target_N65702) end)('StdUtil':getInstance())),
@@ -30,12 +30,13 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, index}, 0),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, index, 0),
     ok.
 
 
 new(Name, Index) when (is_list(Name) orelse Name =:= undefined), is_integer(Index) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Index),
@@ -45,20 +46,20 @@ new(Name, Index) when (is_list(Name) orelse Name =:= undefined), is_integer(Inde
     init_fields(This),
         put({This, name}, Name),
         put({This, index}, Index),
-        (get({get({'InputImageType', 'TYPE_VECTOR'}), '$class'})):add(get({'InputImageType', 'TYPE_VECTOR'}), This),
-        (get({get({'InputImageType', hashMap}), '$class'})):put(get({'InputImageType', hashMap}), (get({This, '$class'})):getName(This), This).
+        (fun(Target_N66093) -> (get({Target_N66093, '$class'})):add(Target_N66093, This) end)(get(allbinary_java:static_key('InputImageType', 'TYPE_VECTOR'))),
+        (fun(Target_N66127) -> (get({Target_N66127, '$class'})):put(Target_N66127, (get({This, '$class'})):getName(This), This) end)(get(allbinary_java:static_key('InputImageType', hashMap))).
 
 toString(This) ->
-        lists:concat(["ImageType: ", (get({This, '$class'})):getName(This)]).
+        allbinary_java:string_concat(["ImageType: ", (get({This, '$class'})):getName(This)]).
 
 getName(This) ->
         get({This, name}).
 
 getInstance(ImageTypeString) when (is_list(ImageTypeString) orelse ImageTypeString =:= undefined) ->
-        (get({get({'InputImageType', hashMap}), '$class'})):get(get({'InputImageType', hashMap}), ImageTypeString).
+        (fun(Target_N66329) -> (get({Target_N66329, '$class'})):get(Target_N66329, ImageTypeString) end)(get(allbinary_java:static_key('InputImageType', hashMap))).
 
 getAllAsVector() ->
-        get({'InputImageType', 'TYPE_VECTOR'}).
+        get(allbinary_java:static_key('InputImageType', 'TYPE_VECTOR')).
 
 getIndex(This) ->
         get({This, index}).

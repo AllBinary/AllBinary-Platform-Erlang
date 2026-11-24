@@ -15,8 +15,8 @@
 % import org.allbinary.logic.io.file.CommonDataFileStrings
 
 -module('ContextConfigurationData').
+-allbinary_package('org.allbinary.business.context.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ContextConfigurationData':new()),
@@ -30,9 +30,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'ContextConfigurationData', instance}).
+        get(allbinary_java:static_key('ContextConfigurationData', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

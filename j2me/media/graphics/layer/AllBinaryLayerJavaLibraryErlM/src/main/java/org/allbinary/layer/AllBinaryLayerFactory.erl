@@ -17,15 +17,18 @@
 % import org.allbinary.view.ViewPosition
 
 -module('AllBinaryLayerFactory').
+-allbinary_package('org.allbinary.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AllBinaryLayerFactoryInterface
+-allbinary_implements(['AllBinaryLayerFactoryInterface']).
 
 init_fields(This) ->
-    put({This, rectangle}, undefined),
+    allbinary_java:init_field(This, rectangle, undefined),
     ok.
 
 
 new(Rectangle) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Rectangle),

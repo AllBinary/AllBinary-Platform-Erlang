@@ -19,7 +19,9 @@
 % import org.allbinary.layer.LayerProcessor
 
 -module('CollidableInterfaceLayerProcessor').
+-allbinary_package('org.allbinary.game.collision.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['LayerProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('LayerProcessor', Function, Arguments).
@@ -29,6 +31,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -44,7 +47,9 @@ processAt(This, AllBinaryLayerManager, LayerInterface, Index) when is_integer(In
             true ->
             (fun(Target_N65893) -> (get({Target_N65893, '$class'})):process(Target_N65893, (get({This, '$class'})):getLayerManager(This), CollidableInterfaceCompositeInterface, Index) end)('AllBinaryCollisionManager':getInstance());
             false -> ok
-        end.
+        end;
+processAt(This, Argument1, Argument2, Argument3) ->
+    'LayerProcessor':processAt(This, Argument1, Argument2, Argument3).
 
 isProcessorLayer(This, LayerInterface) ->
         try

@@ -26,8 +26,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('AllBinaryMediaManager').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'THIS'}, "AllBinaryMediaManagerAndroid"),
@@ -39,6 +39,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -61,18 +62,18 @@ update() ->
 init(SoundsFactoryInterface) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonString = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get({'AllBinaryMediaManager', 'THIS'}), get({CommonString, 'INIT'})),
+        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), get({CommonString, 'INIT'})),
         'AllBinaryMediaManager':shutdown(SoundsFactoryInterface),
         (fun(Target_N66353) -> (get({Target_N66353, '$class'})):addNormalPortion(Target_N66353, 50, "Media Manager") end)('ProgressCanvasFactory':getInstance()),
         (fun(Target_N66392) -> (get({Target_N66392, '$class'})):gc(Target_N66392) end)('TsUtil':getInstance()),
         (fun(Target_N66420) -> (get({Target_N66420, '$class'})):init(Target_N66420) end)('Sounds':new(SoundsFactoryInterface)),
-        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'END'}), get({'AllBinaryMediaManager', 'THIS'}), get({CommonString, 'INIT'})).
+        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'END'}), get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), get({CommonString, 'INIT'})).
 
 % throws Exception
 shutdown(SoundsFactoryInterface) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonString = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get({'AllBinaryMediaManager', 'THIS'}), "shutdown"),
+        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), "shutdown"),
         case (get({SoundsFactoryInterface, '$class'})):isInitialized(SoundsFactoryInterface) of
             true ->
             (fun(Target_N66776) -> (get({Target_N66776, '$class'})):stopAll(Target_N66776) end)('Sounds':new(SoundsFactoryInterface)),
@@ -92,7 +93,7 @@ shutdown(SoundsFactoryInterface) ->
                             put({local, androidMediaPlayerWrapper}, get({local, player2})),
                             (fun(Target_N67230) -> (get({Target_N67230, '$class'})):waitForMediaPlayer(Target_N67230, (get({get({local, androidMediaPlayerWrapper}), '$class'})):getMediaPlayer(get({local, androidMediaPlayerWrapper}))) end)('MediaPlayerUtil':getInstance());
                             false ->
-                            erlang:error({'Exception', lists:concat(["Unknown Property Player: ", atom_to_list(get({get({local, player}), '$class'}))])})
+                            erlang:error({'Exception', allbinary_java:string_concat(["Unknown Property Player: ", atom_to_list(get({get({local, player}), '$class'}))])})
                         end;
                         false -> ok
                     end;
@@ -102,26 +103,26 @@ shutdown(SoundsFactoryInterface) ->
             (fun(Target_N67360) -> (get({Target_N67360, '$class'})):closeAll(Target_N67360) end)('Sounds':new(SoundsFactoryInterface)),
             (fun(Target_N67395) -> (get({Target_N67395, '$class'})):gc(Target_N67395) end)('TsUtil':getInstance()),
             (get({SoundsFactoryInterface, '$class'})):setInitialized(SoundsFactoryInterface, false),
-            put({'AllBinaryMediaManager', mostUsedTotal}, 0);
+            put(allbinary_java:static_key('AllBinaryMediaManager', mostUsedTotal), 0);
             false -> ok
         end,
-        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get({'AllBinaryMediaManager', 'THIS'}), "shutdown").
+        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), "shutdown").
 
 % throws Exception
 createPlayer(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
         try
-        put({'AllBinaryMediaManager', mostUsedTotal}, get({'AllBinaryMediaManager', mostUsedTotal}) + 1),
+        put(allbinary_java:static_key('AllBinaryMediaManager', mostUsedTotal), get(allbinary_java:static_key('AllBinaryMediaManager', mostUsedTotal)) + 1),
         LogUtil = 'LogUtil':getInstance(),
         case (fun(Target_N67679) -> (get({Target_N67679, '$class'})):isFeature(Target_N67679, get({'GameFeatureFactory':getInstance(), 'SOUND'})) end)('Features':getInstance()) of
             true ->
             try
                 throw({'$return', 'AndroidMediaPlayerWrapper':new(Resource)})
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({LogUtil, '$class'})):put(LogUtil, lists:concat([lists:concat(["Could not create AndroidMediaPlayerWrapper using NoPlayer at ", get({'CommonLabels':getInstance(), 'TOTAL_LABEL'})]), get({'AllBinaryMediaManager', mostUsedTotal})]), get({'AllBinaryMediaManager', 'THIS'}), "createPlayer", E),
-                throw({'$return', get({'NoPlayer', 'NO_PLAYER'})})
+                (get({LogUtil, '$class'})):put(LogUtil, allbinary_java:string_concat([allbinary_java:string_concat(["Could not create AndroidMediaPlayerWrapper using NoPlayer at ", get({'CommonLabels':getInstance(), 'TOTAL_LABEL'})]), get(allbinary_java:static_key('AllBinaryMediaManager', mostUsedTotal))]), get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), "createPlayer", E),
+                throw({'$return', get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))})
             end;
             false ->
-            throw({'$return', get({'NoPlayer', 'NO_PLAYER'})})
+            throw({'$return', get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

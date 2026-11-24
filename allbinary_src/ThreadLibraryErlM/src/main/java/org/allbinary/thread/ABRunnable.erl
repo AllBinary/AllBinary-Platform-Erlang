@@ -14,14 +14,17 @@
 % package org.allbinary.thread
 
 -module('ABRunnable').
+-allbinary_package('org.allbinary.thread').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements RunnableInterface
+-allbinary_implements(['RunnableInterface']).
 
 init_fields(This) ->
     put({This, running}, false),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -20,18 +20,23 @@
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 % import org.allbinary.string.CommonStrings
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('RootStoreThemeCategoryPropertiesFactory').
+-allbinary_package('org.allbinary.business.category.properties.root.store.theme').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CategoryPropertiesFactoryInterface
+-allbinary_implements(['CategoryPropertiesFactoryInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, categoryPropertiesInterface}, undefined),
+    allbinary_java:init_field(This, categoryPropertiesInterface, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -42,6 +47,7 @@ new(TransformInfoInterface) ->
         put({This, categoryPropertiesInterface}, 'RootStoreThemeCategoryProperties':new(TransformInfoInterface)).
 
 new(TransformInfoInterface, AbPath) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, AbPath),
@@ -59,14 +65,16 @@ new(TransformInfoInterface, AbPath) ->
 
 getInstance(This) ->
         try
-            get({This, categoryPropertiesInterface})
+        try
+            throw({'$return', get({This, categoryPropertiesInterface})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'ENTITYFACTORYERROR'})) of
+            case (fun(Target_N66649) -> (get({Target_N66649, '$class'})):contains(Target_N66649, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E);
                 false -> ok
             end,
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

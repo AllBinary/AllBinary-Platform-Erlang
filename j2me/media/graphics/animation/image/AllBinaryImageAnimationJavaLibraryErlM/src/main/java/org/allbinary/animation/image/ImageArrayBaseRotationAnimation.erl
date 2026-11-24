@@ -25,22 +25,25 @@
 % import org.allbinary.util.CircularIndexUtil
 
 -module('ImageArrayBaseRotationAnimation').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['RotationAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RotationAnimation', Function, Arguments).
 
 init_fields(This) ->
     put({This, imageModifierUtil}, 'ImageModifierUtil':getInstanceOrCreate()),
-    put({This, originalImageArray}, undefined),
-    put({This, imageArray}, get({'NullImage', 'NULL_IMAGE_ARRAY'})),
-    put({This, currentImage}, undefined),
-    put({This, totalFrames}, 0),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
+    allbinary_java:init_field(This, originalImageArray, undefined),
+    put({This, imageArray}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE_ARRAY'))),
+    allbinary_java:init_field(This, currentImage, undefined),
+    allbinary_java:init_field(This, totalFrames, 0),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(OriginalImageArray, AngleInfo, AnimationBehavior) when (is_tuple(OriginalImageArray) orelse OriginalImageArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OriginalImageArray, AngleInfo, AnimationBehavior),
@@ -65,7 +68,9 @@ setAlpha(This, Alpha) when is_integer(Alpha) ->
             Index = (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})),
             (get({get({This, imageModifierUtil}), '$class'})):setAlpha(get({This, imageModifierUtil}), array:get(Index, get({This, originalImageArray})), array:get(Index, get({This, imageArray})), Index, get({This, alphaP}));
             false -> ok
-        end.
+        end;
+setAlpha(This, Argument1) ->
+    'RotationAnimation':setAlpha(This, Argument1).
 
 nextRotation(This) ->
         'RotationAnimation':nextRotation(This),
@@ -83,10 +88,14 @@ setFrame(This, Index2) when is_integer(Index2) ->
         'RotationAnimation':setFrame(This, Index2),
         Index = (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})),
         (get({get({This, imageModifierUtil}), '$class'})):setAlpha(get({This, imageModifierUtil}), array:get(Index, get({This, originalImageArray})), array:get(Index, get({This, imageArray})), Index, get({This, alphaP})),
-        put({This, currentImage}, array:get(Index, get({This, imageArray}))).
+        put({This, currentImage}, array:get(Index, get({This, imageArray})));
+setFrame(This, Argument1) ->
+    'RotationAnimation':setFrame(This, Argument1).
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
-        ok.
+        ok;
+setSequence(This, Argument1) ->
+    'RotationAnimation':setSequence(This, Argument1).
 
 getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
@@ -94,10 +103,14 @@ getSequence(This) ->
 setImageArray(This, ImageArray) when (is_tuple(ImageArray) orelse ImageArray =:= undefined) ->
         put({This, imageArray}, ImageArray),
         put({This, totalFrames}, array:size(ImageArray)),
-        put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(get({This, totalFrames}))).
+        put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(get({This, totalFrames})));
+setImageArray(This, Argument1) ->
+    'RotationAnimation':setImageArray(This, Argument1).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({Graphics, '$class'})):drawImage(Graphics, get({This, currentImage}), X, Y, get({This, anchor})).
+        (get({Graphics, '$class'})):drawImage(Graphics, get({This, currentImage}), X, Y, get({This, anchor}));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'RotationAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 close(This) ->

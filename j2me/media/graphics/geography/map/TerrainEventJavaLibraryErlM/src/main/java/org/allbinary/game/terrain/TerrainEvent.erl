@@ -17,17 +17,20 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('TerrainEvent').
+-allbinary_package('org.allbinary.game.terrain').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryEventObject']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, basicTerrainInfo}, get({'BasicTerrainInfo', 'NULL_BASIC_TERRAIN_INFO'})),
+    put({This, basicTerrainInfo}, get(allbinary_java:static_key('BasicTerrainInfo', 'NULL_BASIC_TERRAIN_INFO'))),
     ok.
 
 
 new(BasicTerrainInfo) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasicTerrainInfo),

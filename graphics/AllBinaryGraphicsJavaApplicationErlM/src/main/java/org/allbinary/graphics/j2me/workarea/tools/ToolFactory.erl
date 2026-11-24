@@ -17,8 +17,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ToolFactory').
+-allbinary_package('org.allbinary.graphics.j2me.workarea.tools').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ToolFactory':new()),
@@ -33,6 +33,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,11 +44,11 @@ new() ->
 
 
 getInstance() ->
-        get({'ToolFactory', instance}).
+        get(allbinary_java:static_key('ToolFactory', instance)).
 
 setSelectedTool(This, Tool) when (is_list(Tool) orelse Tool =:= undefined) ->
         try
-            (fun(Target_N66018) -> (get({Target_N66018, '$class'})):setStatus(Target_N66018, lists:concat([get({This, 'SELECTED_LABEL'}), Tool])) end)('StatusFactory':getInstance()),
+            (fun(Target_N66018) -> (get({Target_N66018, '$class'})):setStatus(Target_N66018, allbinary_java:string_concat([get({This, 'SELECTED_LABEL'}), Tool])) end)('StatusFactory':getInstance()),
             put({This, tool}, Tool)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setSelectionTool", E)
@@ -55,11 +56,11 @@ setSelectedTool(This, Tool) when (is_list(Tool) orelse Tool =:= undefined) ->
 
 getSelectedToolFactory(This) ->
         try
-        (fun(Target_N66240) -> (get({Target_N66240, '$class'})):setStatus(Target_N66240, lists:concat(["Tool In Use: ", get({This, tool})])) end)('StatusFactory':getInstance()),
+        (fun(Target_N66240) -> (get({Target_N66240, '$class'})):setStatus(Target_N66240, allbinary_java:string_concat(["Tool In Use: ", get({This, tool})])) end)('StatusFactory':getInstance()),
         case (get({This, tool}) =/= undefined) of
             true ->
             put({This, selectedTool}, (fun(Target_N66347) -> (get({Target_N66347, '$class'})):getInstance(Target_N66347, get({This, tool})) end)('GraphicItemFactory':getInstance())),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["New Tool: ", get({This, selectedTool})]), This, "getSelectedToolFactory"),
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["New Tool: ", get({This, selectedTool})]), This, "getSelectedToolFactory"),
             throw({'$return', get({This, selectedTool})});
             false ->
             throw({'$return', undefined})

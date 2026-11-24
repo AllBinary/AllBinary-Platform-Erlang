@@ -12,7 +12,9 @@
 % import org.allbinary.thread.ARunnable
 
 -module('BaseMusicService').
+-allbinary_package('org.allbinary.media.audio.music').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Service']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Service', Function, Arguments).
@@ -23,13 +25,14 @@ init_fields(This) ->
     put({This, commonStateStrings}, 'CommonStateStrings':getInstance()),
     put({This, 'ALREADY_PLAYING'}, "This is one song per music service"),
     put({This, 'WAITING_FOR_MUSIC_TO_END'}, "Waiting for music to end"),
-    put({This, player}, get({'NullAndroidCanvas', 'NULL_MEDIA_PLAYER'})),
+    put({This, player}, get(allbinary_java:static_key('NullAndroidCanvas', 'NULL_MEDIA_PLAYER'))),
     put({This, songId}, (-1)),
     put({This, leftVolume}, (-1)),
     put({This, rightVolume}, (-1)),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -49,7 +52,7 @@ onCreate(This) ->
 
 onDestroy(This) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStateStrings}), 'DESTROY'})),
-        case (get({This, player}) =/= get({'NullAndroidCanvas', 'NULL_MEDIA_PLAYER'})) of
+        case (get({This, player}) =/= get(allbinary_java:static_key('NullAndroidCanvas', 'NULL_MEDIA_PLAYER'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStateStrings}), 'PAUSE'})),
             (get({get({This, player}), '$class'})):stop(get({This, player})),
@@ -59,7 +62,7 @@ onDestroy(This) ->
         end.
 
 pause(This) ->
-        case (get({This, player}) =/= get({'NullAndroidCanvas', 'NULL_MEDIA_PLAYER'})) of
+        case (get({This, player}) =/= get(allbinary_java:static_key('NullAndroidCanvas', 'NULL_MEDIA_PLAYER'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStateStrings}), 'PAUSE'})),
             (get({get({This, player}), '$class'})):pause(get({This, player}));
@@ -67,7 +70,7 @@ pause(This) ->
         end.
 
 resume(This) ->
-        case ((get({This, player}) =/= get({'NullAndroidCanvas', 'NULL_MEDIA_PLAYER'})) andalso (not (get({get({This, player}), '$class'})):isPlaying(get({This, player})))) of
+        case ((get({This, player}) =/= get(allbinary_java:static_key('NullAndroidCanvas', 'NULL_MEDIA_PLAYER'))) andalso (not (get({get({This, player}), '$class'})):isPlaying(get({This, player})))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStateStrings}), 'RESUME'})),
             (get({get({This, player}), '$class'})):start(get({This, player}));
@@ -82,11 +85,15 @@ start(This) ->
 
 onStart(This, Intent, Startid) when is_integer(Startid) ->
         (get({This, '$class'})):onStartCommandIntent(This, Intent),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStateStrings}), 'START'})).
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStateStrings}), 'START'}));
+onStart(This, Argument1, Argument2) ->
+    'Service':onStart(This, Argument1, Argument2).
 
 onStartCommand(This, Intent, Flags, StartId) when is_integer(Flags), is_integer(StartId) ->
         (get({This, '$class'})):onStartCommandIntent(This, Intent),
-        get({'Service', 'START_STICKY'}).
+        get(allbinary_java:static_key('Service', 'START_STICKY'));
+onStartCommand(This, Argument1, Argument2, Argument3) ->
+    'Service':onStartCommand(This, Argument1, Argument2, Argument3).
 
 onStartCommandIntent(This, Intent) ->
         try
@@ -117,13 +124,11 @@ onStartCommandIntent(This, Intent) ->
         case (get({This, songId}) =/= (-1)) of
             true ->
             erlang:garbage_collect(),
-            case ((get({This, player}) =/= get({'NullAndroidCanvas', 'NULL_MEDIA_PLAYER'})) andalso (get({get({This, player}), '$class'})):isPlaying(get({This, player}))) of
+            case ((get({This, player}) =/= get(allbinary_java:static_key('NullAndroidCanvas', 'NULL_MEDIA_PLAYER'))) andalso (get({get({This, player}), '$class'})):isPlaying(get({This, player}))) of
                 true ->
                 Player = get({This, player}),
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'ALREADY_PLAYING'}), This, get({get({This, commonStateStrings}), 'ON_START_COMMAND'})),
-                ok % Java nested type MusicRunnable: move it to its own module
-,
-                Runnable = 'MusicRunnable':new(This),
+                Runnable = 'MusicRunnable':new(This, Player, Intent),
                 Thread = 'Thread':new(Runnable),
                 (get({Thread, '$class'})):start(Thread),
                 throw({'$return', ok});
@@ -133,4 +138,5 @@ onStartCommandIntent(This, Intent) ->
             false -> ok
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
+% Java nested class MusicRunnable: move it to its own module 'MusicRunnable'
 

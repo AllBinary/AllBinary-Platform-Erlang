@@ -14,8 +14,8 @@
 % package org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.authorizenet.sim
 
 -module('AuthorizeNetSimData').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.authorizenet.sim').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'X_FP_HASH'}, "x_fp_hash"),
@@ -41,6 +41,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

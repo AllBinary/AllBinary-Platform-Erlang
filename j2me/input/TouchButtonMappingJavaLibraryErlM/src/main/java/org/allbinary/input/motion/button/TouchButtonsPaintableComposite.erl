@@ -32,8 +32,11 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('TouchButtonsPaintableComposite').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CompleteMotionGestureInputEventListenerInterface
+-allbinary_super(['ProcessPaintable']).
+-allbinary_implements(['CompleteMotionGestureInputEventListenerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ProcessPaintable', Function, Arguments).
@@ -41,8 +44,8 @@
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, inputMappingInterface}, undefined),
-    put({This, touchButtonsPaintable}, undefined),
+    allbinary_java:init_field(This, inputMappingInterface, undefined),
+    allbinary_java:init_field(This, touchButtonsPaintable, undefined),
     put({This, timeHelper}, 'TimeDelayHelper':new(250)),
     put({This, released}, true),
     put({This, 'METHOD_NAME'}, "onCompleteMotionGestureInputEvent"),
@@ -53,6 +56,7 @@ init_fields(This) ->
 
 
 new(InputMappingInterface, BasicColor) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, InputMappingInterface, BasicColor),

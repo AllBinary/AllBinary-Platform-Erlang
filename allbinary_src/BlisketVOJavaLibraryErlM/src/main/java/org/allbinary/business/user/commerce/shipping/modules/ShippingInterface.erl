@@ -16,6 +16,7 @@
 % import org.allbinary.business.user.commerce.money.Money
 
 -module('ShippingInterface').
+-allbinary_package('org.allbinary.business.user.commerce.shipping.modules').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

@@ -23,8 +23,9 @@
 % import org.allbinary.util.CircularIndexUtil
 
 -module('BufferedGameCanvasPaintHelper').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['ProcessPaintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ProcessPaintable', Function, Arguments).
@@ -34,16 +35,17 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, gameCanvas}, get({'NullCanvas', 'NULL_CANVAS'})),
-    put({This, offScreenImage}, array:new(get({'BufferedGameCanvasPaintHelper', 'MAX_IMAGES'}), {default, undefined})),
-    put({This, previousImage}, get({'NullImage', 'NULL_IMAGE'})),
-    put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(get({'BufferedGameCanvasPaintHelper', 'MAX_IMAGES'}))),
-    put({This, drawCircularIndexUtil}, 'CircularIndexUtil':createInstanceAt((get({'BufferedGameCanvasPaintHelper', 'MAX_IMAGES'}) - 1), get({'BufferedGameCanvasPaintHelper', 'MAX_IMAGES'}))),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
+    put({This, gameCanvas}, get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))),
+    put({This, offScreenImage}, array:new(get(allbinary_java:static_key('BufferedGameCanvasPaintHelper', 'MAX_IMAGES')), {default, undefined})),
+    put({This, previousImage}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
+    put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(get(allbinary_java:static_key('BufferedGameCanvasPaintHelper', 'MAX_IMAGES')))),
+    put({This, drawCircularIndexUtil}, 'CircularIndexUtil':createInstanceAt((get(allbinary_java:static_key('BufferedGameCanvasPaintHelper', 'MAX_IMAGES')) - 1), get(allbinary_java:static_key('BufferedGameCanvasPaintHelper', 'MAX_IMAGES')))),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(GameCanvas) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameCanvas),

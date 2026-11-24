@@ -14,7 +14,9 @@
 % package org.allbinary.logic.visual.dhtml.html
 
 -module('HtmlPostForm').
+-allbinary_package('org.allbinary.logic.visual.dhtml.html').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['HtmlForm']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HtmlForm', Function, Arguments).
@@ -24,6 +26,7 @@ init_fields(This) ->
 
 
 new(Action) when (is_list(Action) orelse Action =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Action),

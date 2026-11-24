@@ -8,8 +8,8 @@
 % import jsinterop.annotations.JsMethod
 
 -module('ArrayUtil').
+-allbinary_package('org.allbinary.util').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ArrayUtil':new()),
@@ -20,6 +20,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -30,55 +31,55 @@ new() ->
 
 
 getInstance() ->
-        get({'ArrayUtil', instance}).
+        get(allbinary_java:static_key('ArrayUtil', instance)).
 
 copyOf(This, Original, NewLength) when (is_tuple(Original) orelse Original =:= undefined), is_integer(NewLength) ->
         (get({This, '$class'})):copyOfType(This, Original, NewLength, get({Original, '$class'})).
 
 copyOfType(This, Original, NewLength, NewType) when (is_tuple(Original) orelse Original =:= undefined), is_integer(NewLength) ->
-        Copy = array:new(NewLength, {default, undefined}),
-        allbinary_java:array_copy(Original, 0, Copy, 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength)),
-        Copy.
+        put({local, copy}, array:new(NewLength, {default, undefined})),
+        put({local, copy}, allbinary_java:array_copy(Original, 0, get({local, copy}), 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength))),
+        get({local, copy}).
 
 copyOfbyte(This, Original, NewLength) when (is_tuple(Original) orelse Original =:= undefined), is_integer(NewLength) ->
-        Copy = array:new(NewLength, {default, 0}),
-        allbinary_java:array_copy(Original, 0, Copy, 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength)),
-        Copy.
+        put({local, copy}, array:new(NewLength, {default, 0})),
+        put({local, copy}, allbinary_java:array_copy(Original, 0, get({local, copy}), 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength))),
+        get({local, copy}).
 
 copyOfshort(This, Original, NewLength) when (is_tuple(Original) orelse Original =:= undefined), is_integer(NewLength) ->
-        Copy = array:new(NewLength, {default, 0}),
-        allbinary_java:array_copy(Original, 0, Copy, 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength)),
-        Copy.
+        put({local, copy}, array:new(NewLength, {default, 0})),
+        put({local, copy}, allbinary_java:array_copy(Original, 0, get({local, copy}), 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength))),
+        get({local, copy}).
 
 copyOfint(This, Original, NewLength) when (is_tuple(Original) orelse Original =:= undefined), is_integer(NewLength) ->
-        Copy = array:new(NewLength, {default, 0}),
-        allbinary_java:array_copy(Original, 0, Copy, 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength)),
-        Copy.
+        put({local, copy}, array:new(NewLength, {default, 0})),
+        put({local, copy}, allbinary_java:array_copy(Original, 0, get({local, copy}), 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength))),
+        get({local, copy}).
 
 copyOflong(This, Original, NewLength) when (is_tuple(Original) orelse Original =:= undefined), is_integer(NewLength) ->
-        Copy = array:new(NewLength, {default, 0}),
-        allbinary_java:array_copy(Original, 0, Copy, 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength)),
-        Copy.
+        put({local, copy}, array:new(NewLength, {default, 0})),
+        put({local, copy}, allbinary_java:array_copy(Original, 0, get({local, copy}), 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength))),
+        get({local, copy}).
 
 copyOfchar(This, Original, NewLength) when (is_tuple(Original) orelse Original =:= undefined), is_integer(NewLength) ->
-        Copy = array:new(NewLength, {default, 0}),
-        allbinary_java:array_copy(Original, 0, Copy, 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength)),
-        Copy.
+        put({local, copy}, array:new(NewLength, {default, 0})),
+        put({local, copy}, allbinary_java:array_copy(Original, 0, get({local, copy}), 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength))),
+        get({local, copy}).
 
 copyOffloat(This, Original, NewLength) when (is_tuple(Original) orelse Original =:= undefined), is_integer(NewLength) ->
-        Copy = array:new(NewLength, {default, 0.0}),
-        allbinary_java:array_copy(Original, 0, Copy, 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength)),
-        Copy.
+        put({local, copy}, array:new(NewLength, {default, 0.0})),
+        put({local, copy}, allbinary_java:array_copy(Original, 0, get({local, copy}), 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength))),
+        get({local, copy}).
 
 copyOfdouble(This, Original, NewLength) when (is_tuple(Original) orelse Original =:= undefined), is_integer(NewLength) ->
-        Copy = array:new(NewLength, {default, 0.0}),
-        allbinary_java:array_copy(Original, 0, Copy, 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength)),
-        Copy.
+        put({local, copy}, array:new(NewLength, {default, 0.0})),
+        put({local, copy}, allbinary_java:array_copy(Original, 0, get({local, copy}), 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength))),
+        get({local, copy}).
 
 copyOfboolean(This, Original, NewLength) when (is_tuple(Original) orelse Original =:= undefined), is_integer(NewLength) ->
-        Copy = array:new(NewLength, {default, false}),
-        allbinary_java:array_copy(Original, 0, Copy, 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength)),
-        Copy.
+        put({local, copy}, array:new(NewLength, {default, false})),
+        put({local, copy}, allbinary_java:array_copy(Original, 0, get({local, copy}), 0, (get({get({This, mathUtil}), '$class'})):min(get({This, mathUtil}), array:size(Original), NewLength))),
+        get({local, copy}).
 
 reverse(This, IntArray) when (is_tuple(IntArray) orelse IntArray =:= undefined) ->
         Length = (array:size(IntArray) - 1),

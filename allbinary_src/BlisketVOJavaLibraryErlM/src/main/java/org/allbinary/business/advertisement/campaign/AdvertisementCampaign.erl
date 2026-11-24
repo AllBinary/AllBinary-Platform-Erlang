@@ -18,15 +18,18 @@
 % import org.allbinary.business.advertisement.search.AdvertisementSearchInterface
 
 -module('AdvertisementCampaign').
+-allbinary_package('org.allbinary.business.advertisement.campaign').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AdvertisementCampaignInterface
+-allbinary_implements(['AdvertisementCampaignInterface']).
 
 init_fields(This) ->
-    put({This, hashMap}, undefined),
+    allbinary_java:init_field(This, hashMap, undefined),
     ok.
 
 
 new(HashMap) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),
@@ -43,7 +46,7 @@ getName(This) ->
         (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), get({'AdvertisementCampaignData':getInstance(), 'NAME'})).
 
 setComponentName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({This, hashMap}), '$class'})):put(get({This, hashMap}), get({'DynamicObjectData', 'NAME'}), Name).
+        (get({get({This, hashMap}), '$class'})):put(get({This, hashMap}), get(allbinary_java:static_key('DynamicObjectData', 'NAME')), Name).
 
 setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
         (get({get({This, hashMap}), '$class'})):put(get({This, hashMap}), get({'AdvertisementCampaignData':getInstance(), 'NAME'}), Name).

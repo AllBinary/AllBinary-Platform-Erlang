@@ -21,8 +21,8 @@
 % import org.microemu.android.device.AndroidImageInterface
 
 -module('AndroidImageUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AndroidImageUtil':new()),
@@ -32,6 +32,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,24 +43,24 @@ new() ->
 
 
 getInstance() ->
-        get({'AndroidImageUtil', instance}).
+        get(allbinary_java:static_key('AndroidImageUtil', instance)).
 
 paintBitmap(This, Bitmap, OriginalBitmap, Paint) ->
-        (get({Bitmap, '$class'})):eraseColor(Bitmap, get({'Color', 'TRANSPARENT'})),
+        (get({Bitmap, '$class'})):eraseColor(Bitmap, get(allbinary_java:static_key('Color', 'TRANSPARENT'))),
         Canvas = 'Canvas':new(),
         (get({Canvas, '$class'})):setBitmap(Canvas, Bitmap),
         (get({Canvas, '$class'})):drawBitmap(Canvas, OriginalBitmap, 0.0, 0.0, Paint).
 
 paint(This, Image, OriginalImage, Paint) ->
         AndroidImage = Image,
-        (fun(Target_N66194) -> (get({Target_N66194, '$class'})):eraseColor(Target_N66194, get({'Color', 'TRANSPARENT'})) end)((get({AndroidImage, '$class'})):getBitmap(AndroidImage)),
+        (fun(Target_N66178) -> (get({Target_N66178, '$class'})):eraseColor(Target_N66178, get(allbinary_java:static_key('Color', 'TRANSPARENT'))) end)((get({AndroidImage, '$class'})):getBitmap(AndroidImage)),
         Canvas = (get({AndroidImage, '$class'})):getCanvas(AndroidImage),
         OriginalAndroidImage = OriginalImage,
         (get({Canvas, '$class'})):drawBitmap(Canvas, (get({OriginalAndroidImage, '$class'})):getBitmap(OriginalAndroidImage), 0.0, 0.0, Paint).
 
 rotate(This, Image, OriginalImage, Matrix, Paint) ->
         AndroidImage = Image,
-        (fun(Target_N66554) -> (get({Target_N66554, '$class'})):eraseColor(Target_N66554, get({'Color', 'TRANSPARENT'})) end)((get({AndroidImage, '$class'})):getBitmap(AndroidImage)),
+        (fun(Target_N66538) -> (get({Target_N66538, '$class'})):eraseColor(Target_N66538, get(allbinary_java:static_key('Color', 'TRANSPARENT'))) end)((get({AndroidImage, '$class'})):getBitmap(AndroidImage)),
         Canvas = (get({AndroidImage, '$class'})):getCanvas(AndroidImage),
         (get({Canvas, '$class'})):concat(Canvas, Matrix),
         OriginalAndroidImage = OriginalImage,

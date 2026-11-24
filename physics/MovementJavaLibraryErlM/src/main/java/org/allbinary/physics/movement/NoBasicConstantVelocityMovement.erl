@@ -17,7 +17,9 @@
 % import org.allbinary.logic.math.BasicDecimal
 
 -module('NoBasicConstantVelocityMovement').
+-allbinary_package('org.allbinary.physics.movement').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicConstantVelocityMovement']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicConstantVelocityMovement', Function, Arguments).
@@ -27,13 +29,14 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'BasicConstantVelocityMovement':'$init'(This, get({'BasicDecimal', 'ZERO_BIGDECIMAL'}), 'BasicVelocityProperties':new()).
+        'BasicConstantVelocityMovement':'$init'(This, get(allbinary_java:static_key('BasicDecimal', 'ZERO_BIGDECIMAL')), 'BasicVelocityProperties':new()).
 
 % throws Exception
 process(This, Layer) ->

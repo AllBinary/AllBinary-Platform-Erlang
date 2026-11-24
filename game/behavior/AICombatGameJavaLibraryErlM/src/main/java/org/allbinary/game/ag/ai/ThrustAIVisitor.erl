@@ -20,7 +20,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ThrustAIVisitor').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Visitor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Visitor', Function, Arguments).
@@ -32,6 +34,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,7 +48,7 @@ new() ->
 visit(This, AnyType) ->
         try
             BasicAI = AnyType,
-            (get({BasicAI, '$class'})):processKeyAI(BasicAI, get({'Canvas', 'UP'}))
+            (get({BasicAI, '$class'})):processKeyAI(BasicAI, get(allbinary_java:static_key('Canvas', 'UP')))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'VISIT'}), E)

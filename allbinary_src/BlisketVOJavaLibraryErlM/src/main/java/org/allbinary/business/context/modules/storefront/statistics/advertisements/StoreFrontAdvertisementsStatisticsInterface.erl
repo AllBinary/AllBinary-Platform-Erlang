@@ -15,7 +15,9 @@
 % import org.allbinary.data.tables.TableMappingInterface
 
 -module('StoreFrontAdvertisementsStatisticsInterface').
+-allbinary_package('org.allbinary.business.context.modules.storefront.statistics.advertisements').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TableMappingInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

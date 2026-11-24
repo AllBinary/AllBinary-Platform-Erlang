@@ -15,7 +15,9 @@
 % import org.allbinary.input.AllBinarySensor
 
 -module('AllBinaryMagneticFieldSensor').
+-allbinary_package('org.allbinary.input.magnetic.field').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinarySensor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinarySensor', Function, Arguments).
@@ -25,6 +27,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

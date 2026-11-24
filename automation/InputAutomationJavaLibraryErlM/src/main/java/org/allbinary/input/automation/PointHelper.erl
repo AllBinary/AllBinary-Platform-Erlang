@@ -12,11 +12,12 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.input.automation
-% import java.awt
+% import java.awt.Point
+% import java.awt.Rectangle
 
 -module('PointHelper').
+-allbinary_package('org.allbinary.input.automation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, two}, 2.0),
@@ -27,6 +28,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,7 +39,7 @@ new() ->
         ok.
 
 getCenterPoint(Rectangle) ->
-        X = ((get({Rectangle, '$class'})):getX(Rectangle) + ((get({Rectangle, '$class'})):getWidth(Rectangle) / get({'PointHelper', two}))),
-        Y = ((get({Rectangle, '$class'})):getY(Rectangle) + ((get({Rectangle, '$class'})):getHeight(Rectangle) / get({'PointHelper', two}))),
+        X = ((get({Rectangle, '$class'})):getX(Rectangle) + ((get({Rectangle, '$class'})):getWidth(Rectangle) / get(allbinary_java:static_key('PointHelper', two)))),
+        Y = ((get({Rectangle, '$class'})):getY(Rectangle) + ((get({Rectangle, '$class'})):getHeight(Rectangle) / get(allbinary_java:static_key('PointHelper', two)))),
         'PointFactory':getInstance(trunc(X), trunc(Y)).
 

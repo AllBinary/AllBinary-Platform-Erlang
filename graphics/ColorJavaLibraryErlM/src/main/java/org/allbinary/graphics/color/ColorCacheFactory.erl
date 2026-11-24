@@ -20,8 +20,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ColorCacheFactory').
+-allbinary_package('org.allbinary.graphics.color').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, cacheInterface}, undefined),
@@ -30,7 +30,7 @@ static_init() ->
         STATIC_BLOCK = "Static Block",
         try
             (get({LogUtil, '$class'})):putF(LogUtil, get({CommonStrings, 'START'}), 'ColorCacheFactory', STATIC_BLOCK),
-            put({'ColorCacheFactory', cacheInterface}, 'AutomaticCacheInterfaceFactory':getInstance('ColorCacheableFactory':new(), get({'CacheTypeFactory':getInstance(), 'CACHE'}), get({'CachePolicyFactory':getInstance(), 'THIRTY_MINUTES_TEN_THOUSAND_MAX'}))),
+            put(allbinary_java:static_key('ColorCacheFactory', cacheInterface), 'AutomaticCacheInterfaceFactory':getInstance('ColorCacheableFactory':new(), get({'CacheTypeFactory':getInstance(), 'CACHE'}), get({'CachePolicyFactory':getInstance(), 'THIRTY_MINUTES_TEN_THOUSAND_MAX'}))),
             (get({LogUtil, '$class'})):putF(LogUtil, get({CommonStrings, 'END'}), 'ColorCacheFactory', STATIC_BLOCK)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), 'ColorCacheFactory', STATIC_BLOCK, E)
@@ -43,6 +43,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -53,5 +54,5 @@ new() ->
         ok.
 
 getInstance() ->
-        get({'ColorCacheFactory', cacheInterface}).
+        get(allbinary_java:static_key('ColorCacheFactory', cacheInterface)).
 

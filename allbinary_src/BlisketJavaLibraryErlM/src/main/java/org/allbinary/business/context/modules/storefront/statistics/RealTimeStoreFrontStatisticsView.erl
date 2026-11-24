@@ -27,16 +27,19 @@
 % import org.w3c.dom.Node
 
 -module('RealTimeStoreFrontStatisticsView').
+-allbinary_package('org.allbinary.business.context.modules.storefront.statistics').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, storeFrontStatisticsInterface}, undefined),
-    put({This, userRole}, undefined),
+    allbinary_java:init_field(This, storeFrontStatisticsInterface, undefined),
+    allbinary_java:init_field(This, userRole, undefined),
     ok.
 
 
 new(StoreFrontStatisticsInterface, UserRole) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFrontStatisticsInterface, UserRole),

@@ -17,6 +17,7 @@
 % import org.allbinary.game.physics.velocity.VelocityProperties
 
 -module('FrictionProperties').
+-allbinary_package('org.allbinary.game.physics').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -24,6 +25,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -34,5 +36,5 @@ new() ->
         ok.
 
 friction(This, VelocityProperties, Nominator) when is_integer(Nominator) ->
-        (get({get({'DragVelocityBehavior', instance}), '$class'})):reduce(get({'DragVelocityBehavior', instance}), VelocityProperties, Nominator, 'FrictionData':getFrictionDenominator()).
+        (fun(Target_N65717) -> (get({Target_N65717, '$class'})):reduce(Target_N65717, VelocityProperties, Nominator, 'FrictionData':getFrictionDenominator()) end)(get(allbinary_java:static_key('DragVelocityBehavior', instance))).
 

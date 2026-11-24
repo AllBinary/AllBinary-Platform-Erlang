@@ -17,6 +17,7 @@
 % import org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface
 
 -module('UserConfigurationInterface').
+-allbinary_package('org.allbinary.business.user.modules.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

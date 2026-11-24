@@ -9,15 +9,18 @@
 % import org.allbinary.logic.NullUtil
 
 -module('XmlRpcClient').
+-allbinary_package('org.apache.xmlrpc').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements XmlRpcHandler
+-allbinary_implements(['XmlRpcHandler']).
 
 init_fields(This) ->
-    put({This, url}, undefined),
+    allbinary_java:init_field(This, url, undefined),
     ok.
 
 
 new(Url) when (is_list(Url) orelse Url =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Url),
@@ -38,6 +41,6 @@ execute(This, Method, Params) when (is_list(Method) orelse Method =:= undefined)
         get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
 
 % throws XmlRpcException, IOException
-execute(This, Method, Params, CryptInterface) when (is_list(Method) orelse Method =:= undefined) ->
+executeWithCrypt(This, Method, Params, CryptInterface) when (is_list(Method) orelse Method =:= undefined) ->
         get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
 

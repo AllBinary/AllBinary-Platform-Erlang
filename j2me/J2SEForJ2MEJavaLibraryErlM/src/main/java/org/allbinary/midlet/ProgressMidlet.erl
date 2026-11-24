@@ -19,17 +19,20 @@
 % import org.allbinary.thread.ThreadPool
 
 -module('ProgressMidlet').
+-allbinary_package('org.allbinary.midlet').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryMidlet']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryMidlet', Function, Arguments).
 
 init_fields(This) ->
-    put({This, abeClientInformation}, undefined),
+    allbinary_java:init_field(This, abeClientInformation, undefined),
     ok.
 
 
 new(ClientInformationFactory) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ClientInformationFactory),
@@ -57,5 +60,7 @@ exitProgress(This, IsProgress) when is_boolean(IsProgress) ->
             catch _:E2 when E2 =/= '$break', E2 =/= '$continue', (not is_tuple(E2) orelse element(1, E2) =/= '$return') ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "exit", E)
             end
-        end.
+        end;
+exitProgress(This, Argument1) ->
+    'AllBinaryMidlet':exitProgress(This, Argument1).
 

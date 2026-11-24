@@ -24,25 +24,27 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('OpenGLESImage').
+-allbinary_package('org.allbinary.image.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements OpenGLSurfaceChangedInterface
+-allbinary_implements(['OpenGLSurfaceChangedInterface']).
 
 static_init() ->
-    put({?MODULE, 'NULL_OPENGL_IMAGE'}, 'OpenGLESImage':new(get({'NullImage', 'NULL_IMAGE'}), get({'PlatformBitmapBaseFactory', 'NULL_PLATFORM_BITMAP_BASE_FACTORY'}), get({'PlatformTextureBaseFactory', 'NULL_PLATFORM_TEXTURE_BASE_FACTORY'}))),
+    put({?MODULE, 'NULL_OPENGL_IMAGE'}, 'OpenGLESImage':new(get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')), get(allbinary_java:static_key('PlatformBitmapBaseFactory', 'NULL_PLATFORM_BITMAP_BASE_FACTORY')), get(allbinary_java:static_key('PlatformTextureBaseFactory', 'NULL_PLATFORM_TEXTURE_BASE_FACTORY')))),
     put({?MODULE, texture2dList}, 'BasicArrayListD':new()),
     put({?MODULE, 'TYPE'}, 4),
     ok.
 
 init_fields(This) ->
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, textureFactory}, undefined),
-    put({This, openGLBitmap}, undefined),
+    allbinary_java:init_field(This, textureFactory, undefined),
+    allbinary_java:init_field(This, openGLBitmap, undefined),
     put({This, openGLESImageProperties}, 'OpenGLESImageProperties':new()),
     ok.
 
 
 new(Image, BitmapFactory, TextureFactory) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, BitmapFactory, TextureFactory),
@@ -67,5 +69,5 @@ draw(This, Gl, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         ok.
 
 getType(This) ->
-        get({'OpenGLESImage', 'TYPE'}).
+        get(allbinary_java:static_key('OpenGLESImage', 'TYPE')).
 

@@ -20,18 +20,21 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('DestroyedEvent').
+-allbinary_package('org.allbinary.game.combat.destroy.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryEventObject']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
     put({This, allBinaryGameCanvas}, 'NullGameCanvas':getInstance()),
-    put({This, allBinaryLayerInterface}, get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'})),
+    put({This, allBinaryLayerInterface}, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
     ok.
 
 
 new(CombatGameCanvas) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CombatGameCanvas),

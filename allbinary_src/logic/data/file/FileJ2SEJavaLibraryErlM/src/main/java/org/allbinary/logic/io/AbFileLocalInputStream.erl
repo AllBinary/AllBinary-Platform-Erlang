@@ -17,7 +17,9 @@
 % import org.allbinary.logic.io.file.AbFileNativeUtil
 
 -module('AbFileLocalInputStream').
+-allbinary_package('org.allbinary.logic.io').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AbFileInputStream']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbFileInputStream', Function, Arguments).
@@ -27,11 +29,12 @@ init_fields(This) ->
 
 
 new(File) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, File),
     This.
 
 '$init'(This, File) ->
-        'AbFileInputStream':'$init'(This, 'AbFileNativeUtil':get(File)).
+        'AbFileInputStream':'$init'(This, (fun(Target_N65698) -> (get({Target_N65698, '$class'})):getPath(Target_N65698) end)('AbFileNativeUtil':get(File))).
 

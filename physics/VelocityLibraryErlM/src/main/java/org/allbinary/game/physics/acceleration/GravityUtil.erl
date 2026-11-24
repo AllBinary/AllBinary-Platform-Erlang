@@ -15,8 +15,8 @@
 % import org.allbinary.game.physics.velocity.BasicVelocityProperties
 
 -module('GravityUtil').
+-allbinary_package('org.allbinary.game.physics.acceleration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'GravityUtil':new()),
@@ -28,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,7 +39,7 @@ new() ->
 
 
 getInstance() ->
-        get({'GravityUtil', instance}).
+        get(allbinary_java:static_key('GravityUtil', instance)).
 
 process(This, VelocityProperties, CustomGravity) when is_integer(CustomGravity) ->
         (fun(Target_N65818) -> (get({Target_N65818, '$class'})):addint(Target_N65818, CustomGravity) end)((get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)).

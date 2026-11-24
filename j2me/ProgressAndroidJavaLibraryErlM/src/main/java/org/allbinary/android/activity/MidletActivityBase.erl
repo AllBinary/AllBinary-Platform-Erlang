@@ -23,12 +23,15 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('MidletActivityBase').
+-allbinary_package('org.allbinary.android.activity').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements GameFeatureListenerInterface
 % implements GameInitializedListenerInterface
 % implements SimpleProgressActivityInterface
 % implements KeyInputViewCompositeInterface
 % implements GenericMotionEventVerifyInterface
+-allbinary_super(['Activity']).
+-allbinary_implements(['GameFeatureListenerInterface', 'GameInitializedListenerInterface', 'SimpleProgressActivityInterface', 'KeyInputViewCompositeInterface', 'GenericMotionEventVerifyInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Activity', Function, Arguments).
@@ -37,6 +40,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -58,15 +62,21 @@ onGameInitialized(This, GameInitializedEvent) ->
 
 % throws Exception
 onSetProgress(This, Value, Text) when is_integer(Value), (is_list(Text) orelse Text =:= undefined) ->
-        ok.
+        ok;
+onSetProgress(This, Argument1, Argument2) ->
+    'Activity':onSetProgress(This, Argument1, Argument2).
 
 % throws Exception
 onDismissProgress(This, AnimationSequence) when (is_tuple(AnimationSequence) orelse AnimationSequence =:= undefined) ->
-        ok.
+        ok;
+onDismissProgress(This, Argument1) ->
+    'Activity':onDismissProgress(This, Argument1).
 
 % throws Exception
 onShowProgress(This, Indeterminate, AnimationSequence) when is_boolean(Indeterminate), (is_tuple(AnimationSequence) orelse AnimationSequence =:= undefined) ->
-        ok.
+        ok;
+onShowProgress(This, Argument1, Argument2) ->
+    'Activity':onShowProgress(This, Argument1, Argument2).
 
 getRootView(This) ->
         erlang:error({'RuntimeException'}).

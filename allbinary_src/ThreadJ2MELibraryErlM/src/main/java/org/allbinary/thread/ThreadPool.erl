@@ -20,12 +20,12 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('ThreadPool').
+-allbinary_package('org.allbinary.thread').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'ROOT_NAME'}, "-PooledThread-"),
-    put({?MODULE, 'NORMAL_PRIORITY'}, get({'Thread', 'NORM_PRIORITY'})),
+    put({?MODULE, 'NORMAL_PRIORITY'}, 'Thread':'NORM_PRIORITY'()),
     ok.
 
 init_fields(This) ->
@@ -34,17 +34,18 @@ init_fields(This) ->
     put({This, 'NULL_RUNNABLE'}, 'NullRunnable':getInstance()),
     put({This, threadPoolStrings}, 'ThreadPoolStrings':getInstance()),
     put({This, threadObjectUtil}, 'ThreadObjectUtil':getInstance()),
-    put({This, poolName}, undefined),
-    put({This, priority}, 0),
+    allbinary_java:init_field(This, poolName, undefined),
+    allbinary_java:init_field(This, priority, 0),
     put({This, isAlive}, false),
     put({This, taskQueue}, (fun(Target_N66198) -> (get({Target_N66198, '$class'})):getImmutableInstance(Target_N66198) end)('BasicArrayListUtil':getInstance())),
-    put({This, threadID}, 0),
-    put({This, numThreads}, 0),
-    put({This, runningTask}, false),
+    allbinary_java:init_field(This, threadID, 0),
+    allbinary_java:init_field(This, numThreads, 0),
+    allbinary_java:init_field(This, runningTask, false),
     ok.
 
 
 new(PoolName, NumThreads, Priority) when (is_list(PoolName) orelse PoolName =:= undefined), is_integer(NumThreads), is_integer(Priority) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PoolName, NumThreads, Priority),
@@ -86,7 +87,7 @@ runTaskWithPriority(This, Task) ->
                 Size = (get({get({This, taskQueue}), '$class'})):size(get({This, taskQueue})),
                 put({local, runnable}, undefined),
                 put({local, lowerPriorityRunnable}, get({get({This, threadObjectUtil}), 'NULL_PRIORITY_RUNNABLE'})),
-                lists:foreach(fun(Index) ->
+                try lists:foreach(fun(Index) ->
                     put({local, runnable}, (get({get({This, taskQueue}), '$class'})):get(get({This, taskQueue}), Index)),
                     case ((get({get({local, runnable}), '$class'})):getPriority(get({local, runnable})) > (get({Task, '$class'})):getPriority(Task)) of
                         true ->
@@ -94,7 +95,7 @@ runTaskWithPriority(This, Task) ->
                         throw('$break');
                         false -> ok
                     end
-                end, lists:seq(0, Size - 1)),
+                end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end,
                 case (get({local, lowerPriorityRunnable}) =:= get({get({This, threadObjectUtil}), 'NULL_PRIORITY_RUNNABLE'})) of
                     true ->
                     (get({get({This, taskQueue}), '$class'})):add(get({This, taskQueue}), Task);
@@ -204,5 +205,5 @@ completedTask(This, Task) ->
         ok.
 
 createName(This) ->
-        (fun(Target_N68637) -> (get({Target_N68637, '$class'})):toString(Target_N68637) end)((fun(Target_N68644) -> (get({Target_N68644, '$class'})):appendint(Target_N68644, allbinary_java:first(get({This, threadID}), put({This, threadID}, get({This, threadID}) + 1))) end)((fun(Target_N68651) -> (get({Target_N68651, '$class'})):append(Target_N68651, get({'ThreadPool', 'ROOT_NAME'})) end)((fun(Target_N68658) -> (get({Target_N68658, '$class'})):append(Target_N68658, get({This, poolName})) end)('StringMaker':new())))).
+        (fun(Target_N68637) -> (get({Target_N68637, '$class'})):toString(Target_N68637) end)((fun(Target_N68644) -> (get({Target_N68644, '$class'})):appendint(Target_N68644, allbinary_java:first(get({This, threadID}), put({This, threadID}, get({This, threadID}) + 1))) end)((fun(Target_N68651) -> (get({Target_N68651, '$class'})):append(Target_N68651, get(allbinary_java:static_key('ThreadPool', 'ROOT_NAME'))) end)((fun(Target_N68658) -> (get({Target_N68658, '$class'})):append(Target_N68658, get({This, poolName})) end)('StringMaker':new())))).
 

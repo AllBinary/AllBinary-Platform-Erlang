@@ -12,23 +12,24 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer.capital.event
-% import org.allbinary.game.identification.Group
+% import org.allbinary.game.identification.JGroup
 
 -module('CapitalEventHandlerFactory').
+-allbinary_package('org.allbinary.game.layer.capital.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, capitalEventHandlerArray}, array:new(10, {default, undefined})),
         lists:foreach(fun(Index) ->
-            put({'CapitalEventHandlerFactory', capitalEventHandlerArray}, array:set(Index, 'CapitalEventHandler':new(), get({'CapitalEventHandlerFactory', capitalEventHandlerArray})))
-        end, lists:seq((array:size(get({'CapitalEventHandlerFactory', capitalEventHandlerArray})) - 1), 0, -1)),
+            put(allbinary_java:static_key('CapitalEventHandlerFactory', capitalEventHandlerArray), array:set(Index, 'CapitalEventHandler':new(), get(allbinary_java:static_key('CapitalEventHandlerFactory', capitalEventHandlerArray))))
+        end, lists:seq((array:size(get(allbinary_java:static_key('CapitalEventHandlerFactory', capitalEventHandlerArray))) - 1), 0, -1)),
     ok.
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,10 +42,10 @@ new() ->
 
 getInstance(GroupInterface) ->
         GroupId = trunc((get({GroupInterface, '$class'})):getGroupId(GroupInterface)),
-        array:get(GroupId, get({'CapitalEventHandlerFactory', capitalEventHandlerArray})).
+        array:get(GroupId, get(allbinary_java:static_key('CapitalEventHandlerFactory', capitalEventHandlerArray))).
 
 removeAll() ->
         lists:foreach(fun(Index) ->
-            (fun(Target_N66016) -> (get({Target_N66016, '$class'})):removeAllListeners(Target_N66016) end)(array:get(Index, get({'CapitalEventHandlerFactory', capitalEventHandlerArray})))
-        end, lists:seq((array:size(get({'CapitalEventHandlerFactory', capitalEventHandlerArray})) - 1), 0, -1)).
+            (fun(Target_N66018) -> (get({Target_N66018, '$class'})):removeAllListeners(Target_N66018) end)(array:get(Index, get(allbinary_java:static_key('CapitalEventHandlerFactory', capitalEventHandlerArray))))
+        end, lists:seq((array:size(get(allbinary_java:static_key('CapitalEventHandlerFactory', capitalEventHandlerArray))) - 1), 0, -1)).
 

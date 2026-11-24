@@ -16,6 +16,7 @@
 % import javax.servlet.jsp.PageContext
 
 -module('TransformInfoFactoryInterface').
+-allbinary_package('org.allbinary.logic.visual.transform.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

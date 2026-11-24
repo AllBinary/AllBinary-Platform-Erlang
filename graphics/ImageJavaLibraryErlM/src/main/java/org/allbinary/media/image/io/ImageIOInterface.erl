@@ -14,6 +14,7 @@
 % package org.allbinary.media.image.io
 
 -module('ImageIOInterface').
+-allbinary_package('org.allbinary.media.image.io').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

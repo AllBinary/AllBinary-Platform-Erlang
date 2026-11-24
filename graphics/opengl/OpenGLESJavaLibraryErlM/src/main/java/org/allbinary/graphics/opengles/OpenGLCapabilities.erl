@@ -30,8 +30,8 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('OpenGLCapabilities').
+-allbinary_package('org.allbinary.graphics.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'OpenGLCapabilities':new()),
@@ -48,7 +48,7 @@ init_fields(This) ->
     put({This, glRenderer}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
     put({This, glVendor}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
     put({This, glExtensions}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, possiblyAccelerated}, false),
+    allbinary_java:init_field(This, possiblyAccelerated, false),
     put({This, acceleratedString}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
     put({This, maxTextureSize}, 64),
     put({This, 'VERSION_1_0'}, "1.0"),
@@ -63,18 +63,19 @@ init_fields(This) ->
     put({This, 'GL_EXT_GPU_SHADER4'}, "GL_EXT_gpu_shader4"),
     put({This, glVersion}, get({This, glVersionString})),
     put({This, glInstanceVersion}, get({This, 'VERSION_UNK'})),
-    put({This, glExtensionDrawTexture}, false),
-    put({This, glThreedDrawTexture}, false),
-    put({This, glExtensionGPUShader4}, false),
-    put({This, glExtensionGPUShader100}, false),
-    put({This, vertexBufferObjectSupport}, false),
+    allbinary_java:init_field(This, glExtensionDrawTexture, false),
+    allbinary_java:init_field(This, glThreedDrawTexture, false),
+    allbinary_java:init_field(This, glExtensionGPUShader4, false),
+    allbinary_java:init_field(This, glExtensionGPUShader100, false),
+    allbinary_java:init_field(This, vertexBufferObjectSupport, false),
     ok.
 
 
 getInstance() ->
-        get({'OpenGLCapabilities', instance}).
+        get(allbinary_java:static_key('OpenGLCapabilities', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -97,7 +98,7 @@ initCapabilities(This, Gl) ->
             OpenGLFeatureFactory = 'OpenGLFeatureFactory':getInstance(),
             OpenGLImageSpecificFactory = 'OpenGLImageSpecificFactory':getInstance(),
             StringBuffer = 'StringMaker':new(),
-            put({This, glVersionString}, (get({Gl, '$class'})):glGetString(Gl, get({get({'OpenGLCapabilities', 'GL10'}), 'GL_VERSION'}))),
+            put({This, glVersionString}, (get({Gl, '$class'})):glGetString(Gl, get(allbinary_java:static_key('GL10', 'GL_VERSION')))),
             GL_SHADING_LANGUAGE_VERSION = 16#8b8c,
             put({This, glShaderVersionString}, (get({Gl, '$class'})):glGetString(Gl, GL_SHADING_LANGUAGE_VERSION)),
             case (get({This, glShaderVersionString}) =:= undefined) of
@@ -108,7 +109,7 @@ initCapabilities(This, Gl) ->
             try
                 case ((get({This, glShaderVersionString}) =/= undefined) andalso (allbinary_java:index_of(get({This, glShaderVersionString}), $.) >= 0)) of
                     true ->
-                    StartIndex = (get({get({This, glShaderVersionString}), '$class'})):lastIndexOf(get({This, glShaderVersionString}), $\s),
+                    StartIndex = allbinary_java:last_index_of(get({This, glShaderVersionString}), $\s),
                     case (StartIndex >= 0) of
                         true ->
                         put({This, glShaderVersionString}, string:slice(get({This, glShaderVersionString}), (StartIndex + 1)));
@@ -121,9 +122,9 @@ initCapabilities(This, Gl) ->
                 put({local, commonStrings}, 'CommonStrings':getInstance()),
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({local, commonStrings}), 'EXCEPTION'}), This, METHOD_NAME, E)
             end,
-            put({This, glRenderer}, (get({Gl, '$class'})):glGetString(Gl, get({get({'OpenGLCapabilities', 'GL10'}), 'GL_RENDERER'}))),
-            put({This, glVendor}, (get({Gl, '$class'})):glGetString(Gl, get({get({'OpenGLCapabilities', 'GL10'}), 'GL_VENDOR'}))),
-            put({This, glExtensions}, (get({Gl, '$class'})):glGetString(Gl, get({get({'OpenGLCapabilities', 'GL10'}), 'GL_EXTENSIONS'}))),
+            put({This, glRenderer}, (get({Gl, '$class'})):glGetString(Gl, get(allbinary_java:static_key('GL10', 'GL_RENDERER')))),
+            put({This, glVendor}, (get({Gl, '$class'})):glGetString(Gl, get(allbinary_java:static_key('GL10', 'GL_VENDOR')))),
+            put({This, glExtensions}, (get({Gl, '$class'})):glGetString(Gl, get(allbinary_java:static_key('GL10', 'GL_EXTENSIONS')))),
             case (allbinary_java:index_of(get({This, glExtensions}), get({This, 'GL_EXT_GPU_SHADER_100'})) >= 0) of
                 true ->
                 put({This, glExtensionGPUShader100}, true);
@@ -143,10 +144,10 @@ initCapabilities(This, Gl) ->
             end,
             case (allbinary_java:index_of(string:lowercase(get({This, glRenderer})), "pixelflinger") >= 0) of
                 true ->
-                put({This, acceleratedString}, lists:concat(["Probably Not for ", get({This, glRenderer})])),
+                put({This, acceleratedString}, allbinary_java:string_concat(["Probably Not for ", get({This, glRenderer})])),
                 put({This, possiblyAccelerated}, false);
                 false ->
-                put({This, acceleratedString}, lists:concat(["Probably for ", get({This, glRenderer})])),
+                put({This, acceleratedString}, allbinary_java:string_concat(["Probably for ", get({This, glRenderer})])),
                 put({This, possiblyAccelerated}, true)
             end,
             put({This, glExtensionDrawTexture}, false),
@@ -222,7 +223,7 @@ initCapabilities(This, Gl) ->
                 (get({OpenGLImageSpecificFactory, '$class'})):setImageFactory(OpenGLImageSpecificFactory, 'OpenGLESGL10ImageFactory':new())
             end,
             MaxTextureSizeArray = array:new(1, {default, 0}),
-            (get({Gl, '$class'})):glGetIntegerv(Gl, get({get({'OpenGLCapabilities', 'GL10'}), 'GL_MAX_TEXTURE_SIZE'}), MaxTextureSizeArray, 0),
+            (get({Gl, '$class'})):glGetIntegerv(Gl, get(allbinary_java:static_key('GL10', 'GL_MAX_TEXTURE_SIZE')), MaxTextureSizeArray, 0),
             put({This, maxTextureSize}, array:get(0, MaxTextureSizeArray)),
             put({This, initialized}, true)
         catch _:E_N70630 when E_N70630 =/= '$break', E_N70630 =/= '$continue', (not is_tuple(E_N70630) orelse element(1, E_N70630) =/= '$return') ->

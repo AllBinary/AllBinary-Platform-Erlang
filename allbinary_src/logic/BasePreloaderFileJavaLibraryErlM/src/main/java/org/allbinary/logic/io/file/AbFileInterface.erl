@@ -17,6 +17,7 @@
 % import java.net.URI
 
 -module('AbFileInterface').
+-allbinary_package('org.allbinary.logic.io.file').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

@@ -28,8 +28,8 @@
 % import org.microemu.device.j2se.J2SEMutableImage
 
 -module('ImageUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImageUtil':new()),
@@ -44,9 +44,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'ImageUtil', instance}).
+        get(allbinary_java:static_key('ImageUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -63,7 +64,7 @@ getDefaultConfiguration(This) ->
 
 create(This, Width, Height) when is_integer(Width), is_integer(Height) ->
         GraphicsConfiguration = (get({This, '$class'})):getDefaultConfiguration(This),
-        (get({GraphicsConfiguration, '$class'})):createCompatibleImage(GraphicsConfiguration, Width, Height, get({'Transparency', 'TRANSLUCENT'})).
+        (get({GraphicsConfiguration, '$class'})):createCompatibleImage(GraphicsConfiguration, Width, Height, get(allbinary_java:static_key('Transparency', 'TRANSLUCENT'))).
 
 % throws Exception
 createBufferedImageForResize(This, BufferedImageArray, Percent, Scale) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined), is_integer(Percent), is_boolean(Scale) ->
@@ -132,7 +133,7 @@ createBufferedImageAllowTranslate(This, BufferedImage, NewWidth, NewHeight, Scal
             (get({AffineTransform, '$class'})):translate(AffineTransform, Dx, Dy);
             false -> ok
         end,
-        NewBufferedImage = 'BufferedImage':new(NewWidth, NewHeight, get({'BufferedImage', 'TYPE_INT_ARGB_PRE'})),
+        NewBufferedImage = 'BufferedImage':new(NewWidth, NewHeight, get(allbinary_java:static_key('BufferedImage', 'TYPE_INT_ARGB_PRE'))),
         Graphics = (get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage),
         (get({Graphics, '$class'})):drawRenderedImage(Graphics, BufferedImage, AffineTransform),
         NewBufferedImage.
@@ -151,7 +152,7 @@ createBufferedImageWithLargerCanvas(This, BufferedImage, NewWidth, NewHeight) wh
         Dy = (Dy2 div 2),
         Dx4 = (Dx2 div 4),
         Dy4 = (Dy2 div 4),
-        NewBufferedImage = 'BufferedImage':new(NewWidth, NewHeight, get({'BufferedImage', 'TYPE_INT_ARGB_PRE'})),
+        NewBufferedImage = 'BufferedImage':new(NewWidth, NewHeight, get(allbinary_java:static_key('BufferedImage', 'TYPE_INT_ARGB_PRE'))),
         Graphics = (get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage),
         (get({Graphics, '$class'})):drawImage(Graphics, BufferedImage, Dx4, Dy4, undefined),
         NewBufferedImage.
@@ -163,7 +164,7 @@ convertToBufferedImage(This, ToolkitImage) ->
             throw({'$return', undefined});
             false -> ok
         end,
-        BufferedImage = 'BufferedImage':new((get({ToolkitImage, '$class'})):getWidth(ToolkitImage, undefined), (get({ToolkitImage, '$class'})):getHeight(ToolkitImage, undefined), get({'BufferedImage', 'TYPE_INT_ARGB'})),
+        BufferedImage = 'BufferedImage':new((get({ToolkitImage, '$class'})):getWidth(ToolkitImage, undefined), (get({ToolkitImage, '$class'})):getHeight(ToolkitImage, undefined), get(allbinary_java:static_key('BufferedImage', 'TYPE_INT_ARGB'))),
         G2d = (get({BufferedImage, '$class'})):createGraphics(BufferedImage),
         (get({G2d, '$class'})):drawImage(G2d, ToolkitImage, 0, 0, undefined),
         (get({G2d, '$class'})):dispose(G2d),

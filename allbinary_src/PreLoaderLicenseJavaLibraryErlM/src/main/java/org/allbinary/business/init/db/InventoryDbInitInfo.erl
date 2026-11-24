@@ -14,8 +14,9 @@
 % package org.allbinary.business.init.db
 
 -module('InventoryDbInitInfo').
+-allbinary_package('org.allbinary.business.init.db').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['DbInitInfo']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('DbInitInfo', Function, Arguments).
@@ -29,20 +30,22 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'DbInitInfo':'$init'(This, get({'InventoryDbInitInfo', 'INITFILE'}), true).
+        'DbInitInfo':'$init'(This, get(allbinary_java:static_key('InventoryDbInitInfo', 'INITFILE')), true).
 
 new(Read) when is_boolean(Read) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Read),
     This.
 
 '$init'(This, Read) when is_boolean(Read) ->
-        'DbInitInfo':'$init'(This, get({'InventoryDbInitInfo', 'INITFILE'}), Read).
+        'DbInitInfo':'$init'(This, get(allbinary_java:static_key('InventoryDbInitInfo', 'INITFILE')), Read).
 

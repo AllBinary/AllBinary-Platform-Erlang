@@ -16,8 +16,8 @@
 % import org.allbinary.graphics.color.BasicColor
 
 -module('ImageModifierUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImageModifierUtil':new()),
@@ -27,6 +27,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,7 +38,7 @@ new() ->
 
 
 getInstanceOrCreate() ->
-        get({'ImageModifierUtil', instance}).
+        get(allbinary_java:static_key('ImageModifierUtil', instance)).
 
 setColor(This, UnusedOriginalImage, Image, ImageIndex, BasicColor) when is_integer(ImageIndex) ->
         ok.

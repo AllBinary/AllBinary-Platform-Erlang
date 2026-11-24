@@ -32,28 +32,30 @@
 % import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 
 -module('BaseGameInitialization').
+-allbinary_package('org.allbinary.game.init').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements GameInitializationInterface
+-allbinary_implements(['GameInitializationInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_BASE_GAME_INITIALIZATION'}, 'BaseGameInitialization':new(array:new(0, {default, undefined}), 0)),
     ok.
 
 init_fields(This) ->
-    put({This, resourceInitializationArray}, undefined),
-    put({This, portion}, 0),
-    put({This, initialized}, false),
+    allbinary_java:init_field(This, resourceInitializationArray, undefined),
+    allbinary_java:init_field(This, portion, 0),
+    allbinary_java:init_field(This, initialized, false),
     put({This, 'EARLY_RESOURCES'}, 0),
     put({This, 'GAME_RESOURCES'}, 1),
     put({This, 'EARLY_CHANGABLE_RESOURCES'}, 2),
     put({This, 'GAME_CHANGABLE_RESOURCES'}, 3),
-    put({This, gameInitialized}, false),
-    put({This, allLoaded}, false),
+    allbinary_java:init_field(This, gameInitialized, false),
+    allbinary_java:init_field(This, allLoaded, false),
     ok.
 
 
 new(ResourceInitializationArray, Portion) when (is_tuple(ResourceInitializationArray) orelse ResourceInitializationArray =:= undefined), is_integer(Portion) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ResourceInitializationArray, Portion),

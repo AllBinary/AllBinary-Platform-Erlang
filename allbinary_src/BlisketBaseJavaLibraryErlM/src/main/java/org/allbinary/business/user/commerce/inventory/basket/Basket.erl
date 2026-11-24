@@ -23,9 +23,11 @@
 % import org.allbinary.logic.StdUtil
 
 -module('Basket').
+-allbinary_package('org.allbinary.business.user.commerce.inventory.basket').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements BasketInterface
 % implements Serializable
+-allbinary_implements(['BasketInterface', 'Serializable']).
 
 init_fields(This) ->
     put({This, items}, (fun(Target_N65942) -> (get({Target_N65942, '$class'})):createHashMap(Target_N65942) end)('StdUtil':getInstance())),
@@ -33,6 +35,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

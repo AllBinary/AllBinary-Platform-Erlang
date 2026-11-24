@@ -12,26 +12,27 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.input.automation.osgi
-% import javax.swing
+% import javax.swing.JDialog
 % import org.osgi.framework.Bundle
 % import org.osgi.framework.BundleContext
 % import bundle.input.automation.InputAutomationBundleActivator
 % import org.allbinary.gui.dialog.BasicTextJDialog
 
 -module('DesktopBundle').
+-allbinary_package('org.allbinary.input.automation.osgi').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'DESKTOP_SYMBOLIC_NAME'}, "org.knopflerfish.bundle.desktop"),
     ok.
 
 init_fields(This) ->
-    put({This, bundle}, undefined),
+    allbinary_java:init_field(This, bundle, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -46,7 +47,7 @@ new() ->
             lists:foreach(fun(Index) ->
                 Bundle = array:get(Index, BundleArray),
                 SymbolicName = (get({Bundle, '$class'})):getSymbolicName(Bundle),
-                case ((get({SymbolicName, '$class'})):compareTo(SymbolicName, get({'DesktopBundle', 'DESKTOP_SYMBOLIC_NAME'})) =:= 0) of
+                case ((get({SymbolicName, '$class'})):compareTo(SymbolicName, get(allbinary_java:static_key('DesktopBundle', 'DESKTOP_SYMBOLIC_NAME'))) =:= 0) of
                     true ->
                     put({This, bundle}, Bundle);
                     false -> ok

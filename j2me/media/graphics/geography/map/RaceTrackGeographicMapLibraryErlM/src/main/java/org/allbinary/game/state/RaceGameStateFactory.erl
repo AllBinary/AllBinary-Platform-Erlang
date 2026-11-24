@@ -15,8 +15,8 @@
 % import org.allbinary.logic.NullUtil
 
 -module('RaceGameStateFactory').
+-allbinary_package('org.allbinary.game.state').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -29,6 +29,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,10 +40,10 @@ new() ->
 
 
 getInstance() ->
-        case (get({'RaceGameStateFactory', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('RaceGameStateFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'RaceGameStateFactory', instance}, 'RaceGameStateFactory':new());
+            put(allbinary_java:static_key('RaceGameStateFactory', instance), 'RaceGameStateFactory':new());
             false -> ok
         end,
-        get({'RaceGameStateFactory', instance}).
+        get(allbinary_java:static_key('RaceGameStateFactory', instance)).
 

@@ -15,17 +15,20 @@
 % import org.allbinary.game.score.Scoreable
 
 -module('ScoreableAddOnlyForHud').
+-allbinary_package('org.allbinary.game.ag.layer.hud.basic.score').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Scoreable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Scoreable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, scoreHudWidget}, undefined),
+    allbinary_java:init_field(This, scoreHudWidget, undefined),
     ok.
 
 
 new(ScoreVectorGraphic) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ScoreVectorGraphic),
@@ -38,11 +41,15 @@ new(ScoreVectorGraphic) ->
         (fun(Target_N65729) -> (get({Target_N65729, '$class'})):set(Target_N65729, 0) end)((get({This, '$class'})):getScoreHudWidget(This)).
 
 removePoints(This, Points) when is_integer(Points) ->
-        ok.
+        ok;
+removePoints(This, Argument1) ->
+    'Scoreable':removePoints(This, Argument1).
 
 addPoints(This, Points) when is_integer(Points) ->
         'Scoreable':addPoints(This, Points),
-        (fun(Target_N65875) -> (get({Target_N65875, '$class'})):add(Target_N65875, Points) end)((get({This, '$class'})):getScoreHudWidget(This)).
+        (fun(Target_N65875) -> (get({Target_N65875, '$class'})):add(Target_N65875, Points) end)((get({This, '$class'})):getScoreHudWidget(This));
+addPoints(This, Argument1) ->
+    'Scoreable':addPoints(This, Argument1).
 
 getScoreHudWidget(This) ->
         get({This, scoreHudWidget}).

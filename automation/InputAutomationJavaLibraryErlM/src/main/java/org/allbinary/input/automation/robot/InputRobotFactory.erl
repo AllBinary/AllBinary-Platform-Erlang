@@ -29,8 +29,8 @@
 % import org.allbinary.util.ABHashtable
 
 -module('InputRobotFactory').
+-allbinary_package('org.allbinary.input.automation.robot').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, inputRobotFactory}, 'InputRobotFactory':new()),
@@ -40,15 +40,16 @@ init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, hashtable}, (fun(Target_N66207) -> (get({Target_N66207, '$class'})):createHashtable(Target_N66207) end)('StdUtil':getInstance())),
-    put({This, helpSetListenerInterface}, undefined),
+    allbinary_java:init_field(This, helpSetListenerInterface, undefined),
     ok.
 
 
 % throws Exception
 getInstance() ->
-        get({'InputRobotFactory', inputRobotFactory}).
+        get(allbinary_java:static_key('InputRobotFactory', inputRobotFactory)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -62,10 +63,10 @@ new() ->
             put({local, inputRobotInterface}, undefined),
             lists:foreach(fun(I) ->
                 put({local, inputRobotInterface}, 'InputRobot':new(array:get(I, Screens))),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Adding Robot: ", (get({get({local, inputRobotInterface}), '$class'})):getName(get({local, inputRobotInterface}))]), This, "getRobots"),
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Adding Robot: ", (get({get({local, inputRobotInterface}), '$class'})):getName(get({local, inputRobotInterface}))]), This, "getRobots"),
                 (fun(Target_N66576) -> (get({Target_N66576, '$class'})):put(Target_N66576, (get({get({local, inputRobotInterface}), '$class'})):getName(get({local, inputRobotInterface})), get({local, inputRobotInterface})) end)((get({This, '$class'})):get(This))
             end, lists:seq(0, array:size(Screens) - 1)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Number Of Robots: ", (get({get({This, hashtable}), '$class'})):size(get({This, hashtable}))]), This, "getRobots")
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Number Of Robots: ", (get({get({This, hashtable}), '$class'})):size(get({This, hashtable}))]), This, "getRobots")
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}))
         end.
@@ -75,7 +76,7 @@ addListener(This, HelpSetListenerInterface) ->
 
 % throws Exception
 add(This, InputRobotInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Adding InputRobotInterface: ", (get({InputRobotInterface, '$class'})):getName(InputRobotInterface)]), This, "add"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Adding InputRobotInterface: ", (get({InputRobotInterface, '$class'})):getName(InputRobotInterface)]), This, "add"),
         (fun(Target_N67022) -> (get({Target_N67022, '$class'})):put(Target_N67022, (get({InputRobotInterface, '$class'})):getName(InputRobotInterface), InputRobotInterface) end)((get({This, '$class'})):get(This)),
         HelpSet = (get({InputRobotInterface, '$class'})):getHelpSet(InputRobotInterface),
         case (get({This, helpSetListenerInterface}) =/= undefined) of
@@ -84,12 +85,12 @@ add(This, InputRobotInterface) ->
                 true ->
                 case (not 'JavaHelpSetNotifier':isNotified(HelpSet)) of
                     true ->
-                    HelpSetEvent = 'HelpSetEvent':new(This, HelpSet, get({'HelpSetEvent', 'HELPSET_ADDED'})),
+                    HelpSetEvent = 'HelpSetEvent':new(This, HelpSet, get(allbinary_java:static_key('HelpSetEvent', 'HELPSET_ADDED'))),
                     (get({get({This, helpSetListenerInterface}), '$class'})):helpSetAdded(get({This, helpSetListenerInterface}), HelpSetEvent);
                     false -> ok
                 end;
                 false ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Null HelpSet For: ", (get({InputRobotInterface, '$class'})):getName(InputRobotInterface)]), This, "add")
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Null HelpSet For: ", (get({InputRobotInterface, '$class'})):getName(InputRobotInterface)]), This, "add")
             end;
             false ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "No HelpSet Listener", This, "add")
@@ -121,7 +122,7 @@ loadLibrary(InputRobotInterface) ->
         LogUtil = 'LogUtil':getInstance(),
         case 'InterfaceUtil':isImplemented('SecuredNativeLibraryInterface', InputRobotInterface) of
             true ->
-            (get({LogUtil, '$class'})):putF(LogUtil, lists:concat(["Loading Library: ", (get({InputRobotInterface, '$class'})):getName(InputRobotInterface)]), "InputRobotFactory", "loadLibraries"),
+            (get({LogUtil, '$class'})):putF(LogUtil, allbinary_java:string_concat(["Loading Library: ", (get({InputRobotInterface, '$class'})):getName(InputRobotInterface)]), "InputRobotFactory", "loadLibraries"),
             SecuredNativeLibraryInterface = InputRobotInterface,
             (get({SecuredNativeLibraryInterface, '$class'})):load(SecuredNativeLibraryInterface);
             false -> ok
@@ -138,7 +139,7 @@ unloadLibraries(This) ->
             put({local, inputRobotInterface}, (get({This, '$class'})):get(This, array:get(Index, InputRobotArray))),
             case 'InterfaceUtil':isImplemented('SecuredNativeLibraryInterface', get({local, inputRobotInterface})) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Unloading Library: ", (get({get({local, inputRobotInterface}), '$class'})):getName(get({local, inputRobotInterface}))]), This, "unloadLibraries"),
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Unloading Library: ", (get({get({local, inputRobotInterface}), '$class'})):getName(get({local, inputRobotInterface}))]), This, "unloadLibraries"),
                 SecuredNativeLibraryInterface = get({local, inputRobotInterface}),
                 (get({SecuredNativeLibraryInterface, '$class'})):unload(SecuredNativeLibraryInterface);
                 false -> ok
@@ -150,6 +151,6 @@ get(This) ->
         get({This, hashtable}).
 
 get(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Getting Robot: ", Name]), This, "getRobots"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Getting Robot: ", Name]), This, "getRobots"),
         (get({get({This, hashtable}), '$class'})):get(get({This, hashtable}), Name).
 

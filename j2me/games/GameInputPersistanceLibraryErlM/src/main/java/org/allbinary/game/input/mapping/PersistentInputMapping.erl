@@ -30,8 +30,8 @@
 % import org.allbinary.util.EnumerationUtil
 
 -module('PersistentInputMapping').
+-allbinary_package('org.allbinary.game.input.mapping').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -42,21 +42,22 @@ init_fields(This) ->
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, enumerationUtil}, 'EnumerationUtil':getInstance()),
     put({This, inputMapping}, 'InputToGameKeyMapping':new()),
-    put({This, inputMappingEventListenerInterface}, get({'NullInputMappingEventListener', 'NULL_INPUT_MAPPING_EVENT_LISTENER'})),
-    put({This, inputPersistance}, undefined),
+    put({This, inputMappingEventListenerInterface}, get(allbinary_java:static_key('NullInputMappingEventListener', 'NULL_INPUT_MAPPING_EVENT_LISTENER'))),
+    allbinary_java:init_field(This, inputPersistance, undefined),
     put({This, inputMappingEvent}, 'InputMappingEvent':new(This)),
     ok.
 
 
 getNullInstance() ->
-        case (get({'PersistentInputMapping', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('PersistentInputMapping', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'PersistentInputMapping', instance}, 'PersistentInputMapping':new(get({'GamePersistanceStrings':getInstance(), 'SAVED_INPUT_CONFIGURATION_RECORD_ID'})));
+            put(allbinary_java:static_key('PersistentInputMapping', instance), 'PersistentInputMapping':new(get({'GamePersistanceStrings':getInstance(), 'SAVED_INPUT_CONFIGURATION_RECORD_ID'})));
             false -> ok
         end,
-        get({'PersistentInputMapping', instance}).
+        get(allbinary_java:static_key('PersistentInputMapping', instance)).
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name),

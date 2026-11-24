@@ -19,8 +19,9 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('GameNotificationEventHandler').
+-allbinary_package('org.allbinary.game.layer.hud.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BasicEventHandler']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicEventHandler', Function, Arguments).
@@ -35,6 +36,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -46,7 +48,7 @@ new() ->
         ok.
 
 removeAllListeners(This) ->
-        put({local, eventListenerInterface}, get({'NullEventListener', 'NULL_EVENT_LISTENER'})),
+        put({local, eventListenerInterface}, get(allbinary_java:static_key('NullEventListener', 'NULL_EVENT_LISTENER'))),
         List = get({This, eventListenerInterfaceList}),
         case ((get({List, '$class'})):size(List) > 0) of
             true ->
@@ -54,14 +56,14 @@ removeAllListeners(This) ->
             false -> ok
         end,
         'BasicEventHandler':removeAllListeners(This),
-        case (get({local, eventListenerInterface}) =/= get({'NullEventListener', 'NULL_EVENT_LISTENER'})) of
+        case (get({local, eventListenerInterface}) =/= get(allbinary_java:static_key('NullEventListener', 'NULL_EVENT_LISTENER'))) of
             true ->
             (get({This, '$class'})):addListenerInterface(This, get({local, eventListenerInterface}));
             false -> ok
         end.
 
 getInstance() ->
-        get({'GameNotificationEventHandler', instance}).
+        get(allbinary_java:static_key('GameNotificationEventHandler', instance)).
 
 % throws Exception
 process(This, EventObject, EventListenerInterface) ->

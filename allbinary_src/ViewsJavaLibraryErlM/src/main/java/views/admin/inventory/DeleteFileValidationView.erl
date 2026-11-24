@@ -25,18 +25,22 @@
 % import org.w3c.dom.Node
 
 -module('DeleteFileValidationView').
+-allbinary_package('views.admin.inventory').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ValidationComponentInterface
+-allbinary_super(['InventoryItemView']).
+-allbinary_implements(['ValidationComponentInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('InventoryItemView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, id}, undefined),
+    allbinary_java:init_field(This, id, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -68,12 +72,12 @@ isValid(This) ->
             put({This, itemInterface}, (fun(Target_N66444) -> (get({Target_N66444, '$class'})):getItem(Target_N66444, get({This, id})) end)((fun(Target_N66451) -> (get({Target_N66451, '$class'})):getInventoryEntityInstance(Target_N66451) end)('InventoryEntityFactory':getInstance()))),
             case (get({This, itemInterface}) =:= undefined) of
                 true ->
-                false;
+                throw({'$return', false});
                 false -> ok
             end,
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            false
+            throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -84,6 +88,7 @@ toValidationInfoNode(This, Document) ->
         undefined.
 
 validationInfo(This) ->
+        try
         try
             StringBuffer = 'StringMaker':new(),
             case ((get({This, id}) =:= undefined) orelse (not (fun(Target_N66810) -> (get({Target_N66810, '$class'})):isNumber(Target_N66810, get({This, id})) end)('StringValidationUtil':getInstance()))) of
@@ -96,10 +101,11 @@ validationInfo(This) ->
                 (get({StringBuffer, '$class'})):append(StringBuffer, "Item does not exist.<br />");
                 false -> ok
             end,
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
+            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            "Unkown Validation Error.<br />"
-        end.
+            throw({'$return', "Unkown Validation Error.<br />"})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 getTransformInfoInterface(This) ->

@@ -19,8 +19,11 @@
 % import org.w3c.dom.Node
 
 -module('SetValidationView').
+-allbinary_package('views.generic.address.billing').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ValidationComponentInterface
+-allbinary_super(['BillingAddressView']).
+-allbinary_implements(['ValidationComponentInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BillingAddressView', Function, Arguments).
@@ -30,6 +33,7 @@ init_fields(This) ->
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -42,7 +46,7 @@ isValid(This) ->
         true.
 
 validationInfo(This) ->
-        get({get({'SetValidationView', 'MESSAGES'}), 'CONTACTADMIN'}).
+        get(allbinary_java:static_key('MESSAGES', 'CONTACTADMIN')).
 
 toValidationInfoDoc(This) ->
         undefined.

@@ -28,21 +28,28 @@
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
 % import views.business.context.HttpContextView
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
+% import views.ValidationOnlyTempUtil
 
 -module('AddValidationStoreFrontView').
+-allbinary_package('views.admin.storefront').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ValidationComponentInterface
+-allbinary_super(['HttpContextView']).
+-allbinary_implements(['ValidationComponentInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HttpContextView', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, newStoreFrontInterface}, undefined),
+    allbinary_java:init_field(This, newStoreFrontInterface, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -51,14 +58,15 @@ new(TransformInfoInterface) ->
 '$init'(This, TransformInfoInterface) ->
         'HttpContextView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        put({This, newStoreFrontInterface}, 'StoreFront':new((fun(Target_N66251) -> (get({Target_N66251, '$class'})):getRequest(Target_N66251) end)((get({This, '$class'})):getPageContext(This)))),
+        put({This, newStoreFrontInterface}, 'StoreFront':new((fun(Target_N66356) -> (get({Target_N66356, '$class'})):getRequest(Target_N66356) end)((get({This, '$class'})):getPageContext(This)))),
         case ((get({get({This, newStoreFrontInterface}), '$class'})):getName(get({This, newStoreFrontInterface})) =:= undefined) of
             true ->
-            (get({get({This, newStoreFrontInterface}), '$class'})):setName(get({This, newStoreFrontInterface}), (fun(Target_N66345) -> (get({Target_N66345, '$class'})):getStoreName(Target_N66345) end)((get({This, '$class'})):getWeblisketSession(This)));
+            (get({get({This, newStoreFrontInterface}), '$class'})):setName(get({This, newStoreFrontInterface}), (fun(Target_N66450) -> (get({Target_N66450, '$class'})):getStoreName(Target_N66450) end)((get({This, '$class'})):getWeblisketSession(This)));
             false -> ok
         end.
 
 isValid(This) ->
+        try
         try
             put({local, valid}, true),
             case ((get({get({This, newStoreFrontInterface}), '$class'})):isValid(get({This, newStoreFrontInterface})) =:= false) of
@@ -71,30 +79,32 @@ isValid(This) ->
                 put({local, valid}, false);
                 false -> ok
             end,
-            case (fun(Target_N66653) -> (get({Target_N66653, '$class'})):isFile(Target_N66653) end)('AbFile':createAbFileFromAbPath('AbPath':new((get({This, '$class'})):getStoreViewsPath(This), get({'StringUtil':getInstance(), 'EMPTY_STRING'})))) of
+            case (fun(Target_N66758) -> (get({Target_N66758, '$class'})):isFile(Target_N66758) end)('AbFile':createAbFileFromAbPath('AbPath':new((get({This, '$class'})):getStoreViewsPath(This), get({'StringUtil':getInstance(), 'EMPTY_STRING'})))) of
                 true ->
                 put({local, valid}, false);
                 false -> ok
             end,
-            get({local, valid})
+            throw({'$return', get({local, valid})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N66903) -> (get({Target_N66903, '$class'})):contains(Target_N66903, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
                 false -> ok
             end,
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 getStoreViewsPath(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'AddValidationStoreFrontView', 'URLGLOBALS'}), '$class'})):getMainPath(get({'AddValidationStoreFrontView', 'URLGLOBALS'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'AddValidationStoreFrontView', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'AddValidationStoreFrontView', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, newStoreFrontInterface}), '$class'})):getName(get({This, newStoreFrontInterface}))),
         (get({StringBuffer, '$class'})):toString(StringBuffer).
 
 validationInfo(This) ->
+        try
         try
             StringBuffer = 'StringMaker':new(),
             case ((get({get({This, newStoreFrontInterface}), '$class'})):isValid(get({This, newStoreFrontInterface})) =:= false) of
@@ -107,20 +117,21 @@ validationInfo(This) ->
                 (get({StringBuffer, '$class'})):append(StringBuffer, "Store name already used<br/>");
                 false -> ok
             end,
-            case (fun(Target_N67556) -> (get({Target_N67556, '$class'})):isFile(Target_N67556) end)('AbFile':createAbFileFromAbPath('AbPath':new((get({This, '$class'})):getStoreViewsPath(This), get({'StringUtil':getInstance(), 'EMPTY_STRING'})))) of
+            case (fun(Target_N67549) -> (get({Target_N67549, '$class'})):isFile(Target_N67549) end)('AbFile':createAbFileFromAbPath('AbPath':new((get({This, '$class'})):getStoreViewsPath(This), get({'StringUtil':getInstance(), 'EMPTY_STRING'})))) of
                 true ->
                 (get({StringBuffer, '$class'})):append(StringBuffer, "Store name clashes with template name<br/>");
                 false -> ok
             end,
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
+            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N67696) -> (get({Target_N67696, '$class'})):contains(Target_N67696, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
                 false -> ok
             end,
-            "Error Validating Form"
-        end.
+            throw({'$return', "Error Validating Form"})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toValidationInfoDoc(This) ->
         undefined.
@@ -130,7 +141,7 @@ toValidationInfoNode(This, Document) ->
 
 % throws Exception
 view(This) ->
-        (fun(Target_N68076) -> (get({Target_N68076, '$class'})):view(Target_N68076, This) end)((get({get({get({This, views}), 'ValidationOnlyTempUtil'}), '$class'})):getInstance(get({get({This, views}), 'ValidationOnlyTempUtil'}))).
+        (fun(Target_N67957) -> (get({Target_N67957, '$class'})):view(Target_N67957, This) end)('ValidationOnlyTempUtil':getInstance()).
 
 % throws Exception
 getTransformInfoInterface(This) ->

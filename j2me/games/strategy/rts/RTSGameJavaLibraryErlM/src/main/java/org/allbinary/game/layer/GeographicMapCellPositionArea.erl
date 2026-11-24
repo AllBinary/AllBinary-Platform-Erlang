@@ -23,7 +23,9 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('GeographicMapCellPositionArea').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GeographicMapCellPositionAreaBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GeographicMapCellPositionAreaBase', Function, Arguments).
@@ -34,7 +36,7 @@ init_fields(This) ->
     put({This, reusableOccupyingGeographicMapCellPositionList}, 'BasicArrayListS':new(4)),
     put({This, reusableSurroundingGeographicMapCellPositionList}, 'BasicArrayListS':new(12)),
     put({This, surroundingCircularIndexUtil}, 'CircularIndexUtil':createInstance(0)),
-    put({This, layerInterface}, undefined),
+    allbinary_java:init_field(This, layerInterface, undefined),
     put({This, 'LIST'}, (fun(Target_N66199) -> (get({Target_N66199, '$class'})):getImmutableInstance(Target_N66199) end)('BasicArrayListUtil':getInstance())),
     put({This, occupyingGeographicMapCellPositionList}, get({This, 'LIST'})),
     put({This, surroundingGeographicMapCellPositionList}, get({This, 'LIST'})),
@@ -42,6 +44,7 @@ init_fields(This) ->
 
 
 new(LayerInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, LayerInterface),

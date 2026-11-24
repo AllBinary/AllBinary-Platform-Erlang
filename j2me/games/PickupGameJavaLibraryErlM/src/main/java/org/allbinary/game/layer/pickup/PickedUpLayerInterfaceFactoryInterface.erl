@@ -16,6 +16,7 @@
 % import org.allbinary.layer.AllBinaryLayer
 
 -module('PickedUpLayerInterfaceFactoryInterface').
+-allbinary_package('org.allbinary.game.layer.pickup').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

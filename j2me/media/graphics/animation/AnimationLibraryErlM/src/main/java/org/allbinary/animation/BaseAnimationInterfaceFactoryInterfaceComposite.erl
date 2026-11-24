@@ -15,15 +15,18 @@
 % import org.allbinary.media.ScaleProperties
 
 -module('BaseAnimationInterfaceFactoryInterfaceComposite').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AnimationInterfaceFactoryInterface
+-allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
-    put({This, basicAnimationInterfaceFactoryInterfaceArray}, undefined),
+    allbinary_java:init_field(This, basicAnimationInterfaceFactoryInterfaceArray, undefined),
     ok.
 
 
 new(BasicAnimationInterfaceFactoryInterfaceArray) when (is_tuple(BasicAnimationInterfaceFactoryInterfaceArray) orelse BasicAnimationInterfaceFactoryInterfaceArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasicAnimationInterfaceFactoryInterfaceArray),

@@ -32,18 +32,22 @@
 % import org.w3c.dom.Node
 
 -module('EditValidationView').
+-allbinary_package('views.admin.inventory.download').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ValidationComponentInterface
+-allbinary_super(['DownloadableInventoryItemView']).
+-allbinary_implements(['ValidationComponentInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('DownloadableInventoryItemView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, downloadItemId}, undefined),
+    allbinary_java:init_field(This, downloadItemId, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -63,7 +67,7 @@ getFormData(This) ->
             false -> ok
         end,
         put({This, id}, (get({HashMap, '$class'})):get(HashMap, get({get({This, basicItemData}), 'ID'}))),
-        put({This, downloadItemId}, (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'ID'}))).
+        put({This, downloadItemId}, (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('DownloadItemData', 'ID')))).
 
 % throws Exception
 isValid(This) ->

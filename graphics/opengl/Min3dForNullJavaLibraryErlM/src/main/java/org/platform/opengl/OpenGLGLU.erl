@@ -3,8 +3,8 @@
 % import javax.microedition.khronos.opengles.GL10
 
 -module('OpenGLGLU').
+-allbinary_package('org.platform.opengl').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'OpenGLGLU':new()),
@@ -14,6 +14,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -24,7 +25,7 @@ new() ->
 
 
 getInstance() ->
-        get({'OpenGLGLU', instance}).
+        get(allbinary_java:static_key('OpenGLGLU', instance)).
 
 gluLookAt(This, Gl, EyeX, EyeY, EyeZ, CenterX, CenterY, CenterZ, UpX, UpY, UpZ) when is_number(EyeX), is_number(EyeY), is_number(EyeZ), is_number(CenterX), is_number(CenterY), is_number(CenterZ), is_number(UpX), is_number(UpY), is_number(UpZ) ->
         erlang:error({'RuntimeException'}).

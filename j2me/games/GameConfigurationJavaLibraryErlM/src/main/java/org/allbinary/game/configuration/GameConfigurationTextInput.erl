@@ -18,8 +18,8 @@
 % import org.allbinary.util.ABHashtable
 
 -module('GameConfigurationTextInput').
+-allbinary_package('org.allbinary.game.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, hashtable}, (fun(Target_N65707) -> (get({Target_N65707, '$class'})):createHashtable(Target_N65707) end)('StdUtil':getInstance())),
@@ -34,6 +34,7 @@ init_fields(This) ->
 
 
 new(Label, Text) when (is_list(Label) orelse Label =:= undefined), (is_list(Text) orelse Text =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Text),
@@ -43,11 +44,11 @@ new(Label, Text) when (is_list(Label) orelse Label =:= undefined), (is_list(Text
     init_fields(This),
         (get({This, '$class'})):setText(This, Text),
         (get({This, '$class'})):setLabel(This, Label),
-        (get({get({'GameConfigurationTextInput', hashtable}), '$class'})):put(get({'GameConfigurationTextInput', hashtable}), (get({This, '$class'})):getLabel(This), This).
+        (fun(Target_N66050) -> (get({Target_N66050, '$class'})):put(Target_N66050, (get({This, '$class'})):getLabel(This), This) end)(get(allbinary_java:static_key('GameConfigurationTextInput', hashtable))).
 
 update(TextField) ->
         AnyType = (get({TextField, '$class'})):getLabel(TextField),
-        GameConfigurationTextInput = (get({get({'GameConfigurationTextInput', hashtable}), '$class'})):get(get({'GameConfigurationTextInput', hashtable}), AnyType),
+        GameConfigurationTextInput = (fun(Target_N66227) -> (get({Target_N66227, '$class'})):get(Target_N66227, AnyType) end)(get(allbinary_java:static_key('GameConfigurationTextInput', hashtable))),
         (get({GameConfigurationTextInput, '$class'})):setText(GameConfigurationTextInput, (get({TextField, '$class'})):getString(TextField)).
 
 setText(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
@@ -63,5 +64,5 @@ getLabel(This) ->
         get({This, label}).
 
 getHashtable() ->
-        get({'GameConfigurationTextInput', hashtable}).
+        get(allbinary_java:static_key('GameConfigurationTextInput', hashtable)).
 

@@ -15,6 +15,7 @@
 % import org.allbinary.logic.communication.smtp.EmailInterface
 
 -module('EmailQueueInterface').
+-allbinary_package('org.allbinary.logic.communication.smtp.queue').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

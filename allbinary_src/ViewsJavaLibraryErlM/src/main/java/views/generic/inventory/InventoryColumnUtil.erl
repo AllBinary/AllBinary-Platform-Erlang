@@ -21,8 +21,8 @@
 % import org.allbinary.logic.string.StringValidationUtil
 
 -module('InventoryColumnUtil').
+-allbinary_package('views.generic.inventory').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'InventoryColumnUtil':new()),
@@ -34,6 +34,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -44,10 +45,10 @@ new() ->
 
 
 getInstance() ->
-        get({'InventoryColumnUtil', instance}).
+        get(allbinary_java:static_key('InventoryColumnUtil', instance)).
 
 getColumnWhereLike(This, InventoryEntity, Category, Column) when (is_list(Category) orelse Category =:= undefined), (is_list(Column) orelse Column =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Start Category: ", Category]), This, "getKeywords"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Start Category: ", Category]), This, "getKeywords"),
         Keywords = 'BasicArrayListD':new(),
         VectorOfHashMaps = (get({InventoryEntity, '$class'})):getAllRows(InventoryEntity),
         Size = (get({VectorOfHashMaps, '$class'})):size(VectorOfHashMaps),

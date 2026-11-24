@@ -24,9 +24,11 @@
 % import org.w3c.dom.NodeList
 
 -module('TimeIntervalActionScriptCondition').
+-allbinary_package('org.allbinary.input.automation.actions.script.condition').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements TimeIntervalActionScriptConditionInterface
+-allbinary_super(['BasicProfileActionScriptCondition']).
+-allbinary_implements(['TimeIntervalActionScriptConditionInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicProfileActionScriptCondition', Function, Arguments).
@@ -37,27 +39,28 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, timeIntervalActionScriptConditionJPanel}, undefined),
-    put({This, timeHelper}, undefined),
+    allbinary_java:init_field(This, timeIntervalActionScriptConditionJPanel, undefined),
+    allbinary_java:init_field(This, timeHelper, undefined),
     ok.
 
 
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Node) ->
-        'BasicProfileActionScriptCondition':'$init'(This, get({'TimeIntervalActionScriptCondition', 'NAME'}), Node),
+        'BasicProfileActionScriptCondition':'$init'(This, get(allbinary_java:static_key('TimeIntervalActionScriptCondition', 'NAME')), Node),
         init_fields(This),
-        ActionNode = 'DomSearchHelper':getNode(get({'TimeIntervalActionScriptConditionData', 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)),
+        ActionNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('TimeIntervalActionScriptConditionData', 'NAME')), (get({Node, '$class'})):getChildNodes(Node)),
         case (ActionNode =/= undefined) of
             true ->
             NodeList = (get({ActionNode, '$class'})):getChildNodes(ActionNode),
             lists:foreach(fun(Index) ->
                 ChildNode = (get({NodeList, '$class'})):item(NodeList, Index),
-                case ((fun(Target_N66341) -> (get({Target_N66341, '$class'})):compareTo(Target_N66341, get({'TimeIntervalActionScriptConditionData', 'TIME'})) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
+                case ((fun(Target_N66341) -> (get({Target_N66341, '$class'})):compareTo(Target_N66341, get(allbinary_java:static_key('TimeIntervalActionScriptConditionData', 'TIME'))) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
                     true ->
                     Interval = 'DomNodeHelper':getTextNodeValue(ChildNode),
                     (get({This, '$class'})):setTimeDelayHelper(This, 'TimeDelayHelper':new(allbinary_java:to_string(Interval)));
@@ -71,13 +74,14 @@ new(Node) ->
         (get({This, '$class'})):init(This).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'BasicProfileActionScriptCondition':'$init'(This, get({'TimeIntervalActionScriptCondition', 'NAME'})),
+        'BasicProfileActionScriptCondition':'$init'(This, get(allbinary_java:static_key('TimeIntervalActionScriptCondition', 'NAME'))),
         init_fields(This),
         (get({This, '$class'})):setTimeDelayHelper(This, 'TimeDelayHelper':new(0)),
         (get({This, '$class'})):init(This).
@@ -90,18 +94,18 @@ showDialog(This) ->
 
 toHashMap(This) ->
         HashMap = (fun(Target_N66921) -> (get({Target_N66921, '$class'})):createHashMap(Target_N66921) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'TimeIntervalActionScriptConditionData', 'TIME'}), allbinary_java:to_string(get({get({This, timeHelper}), delay}))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('TimeIntervalActionScriptConditionData', 'TIME')), allbinary_java:to_string(get({get({This, timeHelper}), delay}))),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
         Node = 'BasicProfileActionScriptCondition':toXmlNode(This, Document),
-        (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNodeWithValueNodes(Document, get({'TimeIntervalActionScriptConditionData', 'NAME'}), (get({This, '$class'})):toHashMap(This))),
+        (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNodeWithValueNodes(Document, get(allbinary_java:static_key('TimeIntervalActionScriptConditionData', 'NAME')), (get({This, '$class'})):toHashMap(This))),
         Node.
 
 log(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Time Interval: ", get({get({This, timeHelper}), delay})]), This, "log").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Time Interval: ", get({get({This, timeHelper}), delay})]), This, "log").
 
 getTimeDelayHelper(This) ->
         get({This, timeHelper}).

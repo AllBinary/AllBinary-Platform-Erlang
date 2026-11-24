@@ -24,48 +24,51 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('PaymentGateway').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.gateway').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements PaymentGatewayInterface
+-allbinary_implements(['PaymentGatewayInterface']).
 
 init_fields(This) ->
-    put({This, storeName}, undefined),
-    put({This, name}, undefined),
-    put({This, enable}, undefined),
-    put({This, paymentMethod}, undefined),
-    put({This, mode}, undefined),
-    put({This, testProtocol}, undefined),
-    put({This, testServer}, undefined),
-    put({This, testPort}, undefined),
-    put({This, testPath}, undefined),
-    put({This, serverProtocol}, undefined),
-    put({This, server}, undefined),
-    put({This, serverPort}, undefined),
-    put({This, serverPath}, undefined),
-    put({This, timeout}, undefined),
-    put({This, userName}, undefined),
-    put({This, password}, undefined),
-    put({This, proxyProtocol}, undefined),
-    put({This, proxyServer}, undefined),
-    put({This, proxyPort}, undefined),
-    put({This, proxyPath}, undefined),
-    put({This, proxyUserName}, undefined),
-    put({This, proxyPassword}, undefined),
-    put({This, proxyTimeout}, undefined),
-    put({This, special1}, undefined),
-    put({This, special2}, undefined),
-    put({This, special3}, undefined),
-    put({This, special4}, undefined),
-    put({This, special5}, undefined),
-    put({This, special6}, undefined),
-    put({This, special7}, undefined),
-    put({This, special8}, undefined),
-    put({This, special9}, undefined),
-    put({This, lastModified}, undefined),
-    put({This, timeEntered}, undefined),
+    allbinary_java:init_field(This, storeName, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, enable, undefined),
+    allbinary_java:init_field(This, paymentMethod, undefined),
+    allbinary_java:init_field(This, mode, undefined),
+    allbinary_java:init_field(This, testProtocol, undefined),
+    allbinary_java:init_field(This, testServer, undefined),
+    allbinary_java:init_field(This, testPort, undefined),
+    allbinary_java:init_field(This, testPath, undefined),
+    allbinary_java:init_field(This, serverProtocol, undefined),
+    allbinary_java:init_field(This, server, undefined),
+    allbinary_java:init_field(This, serverPort, undefined),
+    allbinary_java:init_field(This, serverPath, undefined),
+    allbinary_java:init_field(This, timeout, undefined),
+    allbinary_java:init_field(This, userName, undefined),
+    allbinary_java:init_field(This, password, undefined),
+    allbinary_java:init_field(This, proxyProtocol, undefined),
+    allbinary_java:init_field(This, proxyServer, undefined),
+    allbinary_java:init_field(This, proxyPort, undefined),
+    allbinary_java:init_field(This, proxyPath, undefined),
+    allbinary_java:init_field(This, proxyUserName, undefined),
+    allbinary_java:init_field(This, proxyPassword, undefined),
+    allbinary_java:init_field(This, proxyTimeout, undefined),
+    allbinary_java:init_field(This, special1, undefined),
+    allbinary_java:init_field(This, special2, undefined),
+    allbinary_java:init_field(This, special3, undefined),
+    allbinary_java:init_field(This, special4, undefined),
+    allbinary_java:init_field(This, special5, undefined),
+    allbinary_java:init_field(This, special6, undefined),
+    allbinary_java:init_field(This, special7, undefined),
+    allbinary_java:init_field(This, special8, undefined),
+    allbinary_java:init_field(This, special9, undefined),
+    allbinary_java:init_field(This, lastModified, undefined),
+    allbinary_java:init_field(This, timeEntered, undefined),
     ok.
 
 
 new(HashMap) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),
@@ -79,152 +82,152 @@ getFormData(This, HashMap) ->
         StringUtil = 'StringUtil':getInstance(),
         Empty = get({StringUtil, 'EMPTY_STRING'}),
         put({This, storeName}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67150) -> (get({Target_N67150, '$class'})):toString(Target_N67150) end)(get({'StoreFrontData':getInstance(), 'NAME'})))),
-        put({This, name}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'})))),
+        put({This, name}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67237) -> (get({Target_N67237, '$class'})):toString(Target_N67237) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))))),
         put({This, enable}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67333) -> (get({Target_N67333, '$class'})):toString(Target_N67333) end)(get({'EntryData':getInstance(), 'ENABLE'}))))),
-        put({This, paymentMethod}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentData', 'METHOD'}), '$class'})):toString(get({'PaymentData', 'METHOD'}))))),
-        put({This, mode}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'MODE'}), '$class'})):toString(get({'PaymentGatewayData', 'MODE'}))))),
-        put({This, testProtocol}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'TESTPROTOCOL'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTPROTOCOL'}))))),
-        put({This, testServer}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'TESTSERVER'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTSERVER'}))))),
-        put({This, testPort}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'TESTPORT'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTPORT'}))))),
-        put({This, testPath}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'TESTPATH'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTPATH'})))),
+        put({This, paymentMethod}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67439) -> (get({Target_N67439, '$class'})):toString(Target_N67439) end)(get(allbinary_java:static_key('PaymentData', 'METHOD')))))),
+        put({This, mode}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67533) -> (get({Target_N67533, '$class'})):toString(Target_N67533) end)(get(allbinary_java:static_key('PaymentGatewayData', 'MODE')))))),
+        put({This, testProtocol}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67627) -> (get({Target_N67627, '$class'})):toString(Target_N67627) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTPROTOCOL')))))),
+        put({This, testServer}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67721) -> (get({Target_N67721, '$class'})):toString(Target_N67721) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTSERVER')))))),
+        put({This, testPort}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67815) -> (get({Target_N67815, '$class'})):toString(Target_N67815) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTPORT')))))),
+        put({This, testPath}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67892) -> (get({Target_N67892, '$class'})):toString(Target_N67892) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTPATH'))))),
         case (get({This, testPath}) =:= undefined) of
             true ->
             put({This, testPath}, Empty);
             false -> ok
         end,
-        put({This, serverProtocol}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SERVERPROTOCOL'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVERPROTOCOL'})))),
+        put({This, serverProtocol}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N68018) -> (get({Target_N68018, '$class'})):toString(Target_N68018) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPROTOCOL'))))),
         case (get({This, serverProtocol}) =:= undefined) of
             true ->
             put({This, serverProtocol}, Empty);
             false -> ok
         end,
-        put({This, server}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SERVER'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVER'})))),
+        put({This, server}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N68144) -> (get({Target_N68144, '$class'})):toString(Target_N68144) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVER'))))),
         case (get({This, server}) =:= undefined) of
             true ->
             put({This, server}, Empty);
             false -> ok
         end,
-        put({This, serverPort}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SERVERPORT'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVERPORT'})))),
+        put({This, serverPort}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N68270) -> (get({Target_N68270, '$class'})):toString(Target_N68270) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPORT'))))),
         case (get({This, serverPort}) =:= undefined) of
             true ->
             put({This, serverPort}, Empty);
             false -> ok
         end,
-        put({This, serverPath}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SERVERPATH'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVERPATH'})))),
+        put({This, serverPath}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N68396) -> (get({Target_N68396, '$class'})):toString(Target_N68396) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPATH'))))),
         case (get({This, serverPath}) =:= undefined) of
             true ->
             put({This, serverPath}, Empty);
             false -> ok
         end,
-        put({This, userName}, (get({HashMap, '$class'})):get(HashMap, (get({get({'UserData', 'USERNAME'}), '$class'})):toString(get({'UserData', 'USERNAME'})))),
+        put({This, userName}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N68522) -> (get({Target_N68522, '$class'})):toString(Target_N68522) end)(get(allbinary_java:static_key('UserData', 'USERNAME'))))),
         case (get({This, userName}) =:= undefined) of
             true ->
             put({This, userName}, Empty);
             false -> ok
         end,
-        put({This, password}, (get({HashMap, '$class'})):get(HashMap, (get({get({'UserData', 'PASSWORD'}), '$class'})):toString(get({'UserData', 'PASSWORD'})))),
+        put({This, password}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N68648) -> (get({Target_N68648, '$class'})):toString(Target_N68648) end)(get(allbinary_java:static_key('UserData', 'PASSWORD'))))),
         case (get({This, password}) =:= undefined) of
             true ->
             put({This, password}, Empty);
             false -> ok
         end,
-        put({This, timeout}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'TIMEOUT'}), '$class'})):toString(get({'PaymentGatewayData', 'TIMEOUT'})))),
+        put({This, timeout}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N68774) -> (get({Target_N68774, '$class'})):toString(Target_N68774) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TIMEOUT'))))),
         case (get({This, timeout}) =:= undefined) of
             true ->
             put({This, timeout}, Empty);
             false -> ok
         end,
-        put({This, proxyProtocol}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'PROXYPROTOCOL'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPROTOCOL'})))),
+        put({This, proxyProtocol}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N68900) -> (get({Target_N68900, '$class'})):toString(Target_N68900) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPROTOCOL'))))),
         case (get({This, proxyProtocol}) =:= undefined) of
             true ->
             put({This, proxyProtocol}, Empty);
             false -> ok
         end,
-        put({This, proxyServer}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'PROXYSERVER'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYSERVER'})))),
+        put({This, proxyServer}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N69026) -> (get({Target_N69026, '$class'})):toString(Target_N69026) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYSERVER'))))),
         case (get({This, proxyServer}) =:= undefined) of
             true ->
             put({This, proxyServer}, Empty);
             false -> ok
         end,
-        put({This, proxyPort}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'PROXYPORT'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPORT'})))),
+        put({This, proxyPort}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N69152) -> (get({Target_N69152, '$class'})):toString(Target_N69152) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPORT'))))),
         case (get({This, proxyPort}) =:= undefined) of
             true ->
             put({This, proxyPort}, Empty);
             false -> ok
         end,
-        put({This, proxyPath}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'PROXYPATH'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPATH'})))),
+        put({This, proxyPath}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N69278) -> (get({Target_N69278, '$class'})):toString(Target_N69278) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPATH'))))),
         case (get({This, proxyPath}) =:= undefined) of
             true ->
             put({This, proxyPath}, Empty);
             false -> ok
         end,
-        put({This, proxyUserName}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'PROXYUSERNAME'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYUSERNAME'})))),
+        put({This, proxyUserName}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N69404) -> (get({Target_N69404, '$class'})):toString(Target_N69404) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYUSERNAME'))))),
         case (get({This, proxyUserName}) =:= undefined) of
             true ->
             put({This, proxyUserName}, Empty);
             false -> ok
         end,
-        put({This, proxyPassword}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'PROXYPASSWORD'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPASSWORD'})))),
+        put({This, proxyPassword}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N69530) -> (get({Target_N69530, '$class'})):toString(Target_N69530) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPASSWORD'))))),
         case (get({This, proxyPassword}) =:= undefined) of
             true ->
             put({This, proxyPassword}, Empty);
             false -> ok
         end,
-        put({This, proxyTimeout}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'PROXYTIMEOUT'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYTIMEOUT'})))),
+        put({This, proxyTimeout}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N69656) -> (get({Target_N69656, '$class'})):toString(Target_N69656) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYTIMEOUT'))))),
         case (get({This, proxyTimeout}) =:= undefined) of
             true ->
             put({This, proxyTimeout}, Empty);
             false -> ok
         end,
-        put({This, special1}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL1'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL1'})))),
+        put({This, special1}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N69782) -> (get({Target_N69782, '$class'})):toString(Target_N69782) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL1'))))),
         case (get({This, special1}) =:= undefined) of
             true ->
             put({This, special1}, Empty);
             false -> ok
         end,
-        put({This, special2}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL2'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL2'})))),
+        put({This, special2}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N69908) -> (get({Target_N69908, '$class'})):toString(Target_N69908) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL2'))))),
         case (get({This, special2}) =:= undefined) of
             true ->
             put({This, special2}, Empty);
             false -> ok
         end,
-        put({This, special3}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL3'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL3'})))),
+        put({This, special3}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N70034) -> (get({Target_N70034, '$class'})):toString(Target_N70034) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL3'))))),
         case (get({This, special3}) =:= undefined) of
             true ->
             put({This, special3}, Empty);
             false -> ok
         end,
-        put({This, special4}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL4'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL4'})))),
+        put({This, special4}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N70160) -> (get({Target_N70160, '$class'})):toString(Target_N70160) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL4'))))),
         case (get({This, special4}) =:= undefined) of
             true ->
             put({This, special4}, Empty);
             false -> ok
         end,
-        put({This, special5}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL5'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL5'})))),
+        put({This, special5}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N70286) -> (get({Target_N70286, '$class'})):toString(Target_N70286) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL5'))))),
         case (get({This, special5}) =:= undefined) of
             true ->
             put({This, special5}, Empty);
             false -> ok
         end,
-        put({This, special6}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL6'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL6'})))),
+        put({This, special6}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N70412) -> (get({Target_N70412, '$class'})):toString(Target_N70412) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL6'))))),
         case (get({This, special6}) =:= undefined) of
             true ->
             put({This, special6}, Empty);
             false -> ok
         end,
-        put({This, special7}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL7'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL7'})))),
+        put({This, special7}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N70538) -> (get({Target_N70538, '$class'})):toString(Target_N70538) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL7'))))),
         case (get({This, special7}) =:= undefined) of
             true ->
             put({This, special7}, Empty);
             false -> ok
         end,
-        put({This, special8}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL8'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL8'})))),
+        put({This, special8}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N70664) -> (get({Target_N70664, '$class'})):toString(Target_N70664) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL8'))))),
         case (get({This, special8}) =:= undefined) of
             true ->
             put({This, special8}, Empty);
             false -> ok
         end,
-        put({This, special9}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL9'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL9'})))),
+        put({This, special9}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N70790) -> (get({Target_N70790, '$class'})):toString(Target_N70790) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL9'))))),
         case (get({This, special9}) =:= undefined) of
             true ->
             put({This, special9}, Empty);
@@ -456,55 +459,55 @@ toHashMap(This, IsEncrypted) when is_boolean(IsEncrypted) ->
         PaymentGatewayHashMap = (fun(Target_N75285) -> (get({Target_N75285, '$class'})):createHashMap(Target_N75285) end)('StdUtil':getInstance()),
         (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, get({'EntryData':getInstance(), 'ENABLE'}), get({This, enable})),
         (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75403) -> (get({Target_N75403, '$class'})):toString(Target_N75403) end)(get({'StoreFrontData':getInstance(), 'NAME'})), get({This, storeName})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'})), (get({This, '$class'})):getName(This)),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentData', 'METHOD'}), '$class'})):toString(get({'PaymentData', 'METHOD'})), get({This, paymentMethod})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'MODE'}), '$class'})):toString(get({'PaymentGatewayData', 'MODE'})), get({This, mode})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'TESTPROTOCOL'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTPROTOCOL'})), get({This, testProtocol})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'TESTSERVER'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTSERVER'})), get({This, testServer})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'TESTPORT'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTPORT'})), get({This, testPort})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'TESTPATH'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTPATH'})), get({This, testPath})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SERVERPROTOCOL'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVERPROTOCOL'})), get({This, serverProtocol})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SERVER'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVER'})), get({This, server})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SERVERPORT'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVERPORT'})), get({This, serverPort})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SERVERPATH'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVERPATH'})), get({This, serverPath})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75469) -> (get({Target_N75469, '$class'})):toString(Target_N75469) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))), (get({This, '$class'})):getName(This)),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75531) -> (get({Target_N75531, '$class'})):toString(Target_N75531) end)(get(allbinary_java:static_key('PaymentData', 'METHOD'))), get({This, paymentMethod})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75589) -> (get({Target_N75589, '$class'})):toString(Target_N75589) end)(get(allbinary_java:static_key('PaymentGatewayData', 'MODE'))), get({This, mode})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75647) -> (get({Target_N75647, '$class'})):toString(Target_N75647) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTPROTOCOL'))), get({This, testProtocol})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75705) -> (get({Target_N75705, '$class'})):toString(Target_N75705) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTSERVER'))), get({This, testServer})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75763) -> (get({Target_N75763, '$class'})):toString(Target_N75763) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTPORT'))), get({This, testPort})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75821) -> (get({Target_N75821, '$class'})):toString(Target_N75821) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTPATH'))), get({This, testPath})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75879) -> (get({Target_N75879, '$class'})):toString(Target_N75879) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPROTOCOL'))), get({This, serverProtocol})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75937) -> (get({Target_N75937, '$class'})):toString(Target_N75937) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVER'))), get({This, server})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75995) -> (get({Target_N75995, '$class'})):toString(Target_N75995) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPORT'))), get({This, serverPort})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76053) -> (get({Target_N76053, '$class'})):toString(Target_N76053) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPATH'))), get({This, serverPath})),
         case IsEncrypted of
             true ->
-            put({local, superCrypt}, 'SuperCrypt':new(get({'PaymentGatewayData', 'CRYPTNUM'}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'UserData', 'USERNAME'}), '$class'})):toString(get({'UserData', 'USERNAME'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, userName}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'UserData', 'PASSWORD'}), '$class'})):toString(get({'UserData', 'PASSWORD'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, password})));
+            put({local, superCrypt}, 'SuperCrypt':new(get(allbinary_java:static_key('PaymentGatewayData', 'CRYPTNUM')))),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76308) -> (get({Target_N76308, '$class'})):toString(Target_N76308) end)(get(allbinary_java:static_key('UserData', 'USERNAME'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, userName}))),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76385) -> (get({Target_N76385, '$class'})):toString(Target_N76385) end)(get(allbinary_java:static_key('UserData', 'PASSWORD'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, password})));
             false ->
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'UserData', 'USERNAME'}), '$class'})):toString(get({'UserData', 'USERNAME'})), get({This, userName})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'UserData', 'PASSWORD'}), '$class'})):toString(get({'UserData', 'PASSWORD'})), get({This, password}))
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76127) -> (get({Target_N76127, '$class'})):toString(Target_N76127) end)(get(allbinary_java:static_key('UserData', 'USERNAME'))), get({This, userName})),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76185) -> (get({Target_N76185, '$class'})):toString(Target_N76185) end)(get(allbinary_java:static_key('UserData', 'PASSWORD'))), get({This, password}))
         end,
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'TIMEOUT'}), '$class'})):toString(get({'PaymentGatewayData', 'TIMEOUT'})), get({This, timeout})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'PROXYPROTOCOL'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPROTOCOL'})), get({This, proxyProtocol})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'PROXYSERVER'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYSERVER'})), get({This, proxyServer})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'PROXYPORT'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPORT'})), get({This, proxyPort})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'PROXYPATH'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPATH'})), get({This, proxyPath})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'PROXYUSERNAME'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYUSERNAME'})), get({This, proxyUserName})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'PROXYPASSWORD'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPASSWORD'})), get({This, proxyPassword})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'PROXYTIMEOUT'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYTIMEOUT'})), get({This, proxyTimeout})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76465) -> (get({Target_N76465, '$class'})):toString(Target_N76465) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TIMEOUT'))), get({This, timeout})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76523) -> (get({Target_N76523, '$class'})):toString(Target_N76523) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPROTOCOL'))), get({This, proxyProtocol})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76581) -> (get({Target_N76581, '$class'})):toString(Target_N76581) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYSERVER'))), get({This, proxyServer})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76639) -> (get({Target_N76639, '$class'})):toString(Target_N76639) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPORT'))), get({This, proxyPort})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76697) -> (get({Target_N76697, '$class'})):toString(Target_N76697) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPATH'))), get({This, proxyPath})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76755) -> (get({Target_N76755, '$class'})):toString(Target_N76755) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYUSERNAME'))), get({This, proxyUserName})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76813) -> (get({Target_N76813, '$class'})):toString(Target_N76813) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPASSWORD'))), get({This, proxyPassword})),
+        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76871) -> (get({Target_N76871, '$class'})):toString(Target_N76871) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYTIMEOUT'))), get({This, proxyTimeout})),
         case IsEncrypted of
             true ->
-            put({local, superCrypt}, 'SuperCrypt':new(get({'PaymentGatewayData', 'CRYPTNUM'}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL1'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL1'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special1}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL2'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL2'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special2}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL3'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL3'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special3}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL4'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL4'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special4}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL5'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL5'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special5}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL6'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL6'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special6}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL7'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL7'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special7}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL8'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL8'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special8})));
+            put({local, superCrypt}, 'SuperCrypt':new(get(allbinary_java:static_key('PaymentGatewayData', 'CRYPTNUM')))),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77532) -> (get({Target_N77532, '$class'})):toString(Target_N77532) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL1'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special1}))),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77609) -> (get({Target_N77609, '$class'})):toString(Target_N77609) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL2'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special2}))),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77686) -> (get({Target_N77686, '$class'})):toString(Target_N77686) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL3'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special3}))),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77763) -> (get({Target_N77763, '$class'})):toString(Target_N77763) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL4'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special4}))),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77840) -> (get({Target_N77840, '$class'})):toString(Target_N77840) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL5'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special5}))),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77917) -> (get({Target_N77917, '$class'})):toString(Target_N77917) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL6'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special6}))),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77994) -> (get({Target_N77994, '$class'})):toString(Target_N77994) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL7'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special7}))),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N78071) -> (get({Target_N78071, '$class'})):toString(Target_N78071) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL8'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special8})));
             false ->
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL1'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL1'})), get({This, special1})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL2'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL2'})), get({This, special2})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL3'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL3'})), get({This, special3})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL4'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL4'})), get({This, special4})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL5'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL5'})), get({This, special5})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL6'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL6'})), get({This, special6})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL7'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL7'})), get({This, special7})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL8'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL8'})), get({This, special8})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL9'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL9'})), get({This, special9}))
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76945) -> (get({Target_N76945, '$class'})):toString(Target_N76945) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL1'))), get({This, special1})),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77003) -> (get({Target_N77003, '$class'})):toString(Target_N77003) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL2'))), get({This, special2})),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77061) -> (get({Target_N77061, '$class'})):toString(Target_N77061) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL3'))), get({This, special3})),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77119) -> (get({Target_N77119, '$class'})):toString(Target_N77119) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL4'))), get({This, special4})),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77177) -> (get({Target_N77177, '$class'})):toString(Target_N77177) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL5'))), get({This, special5})),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77235) -> (get({Target_N77235, '$class'})):toString(Target_N77235) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL6'))), get({This, special6})),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77293) -> (get({Target_N77293, '$class'})):toString(Target_N77293) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL7'))), get({This, special7})),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77351) -> (get({Target_N77351, '$class'})):toString(Target_N77351) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL8'))), get({This, special8})),
+            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77409) -> (get({Target_N77409, '$class'})):toString(Target_N77409) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL9'))), get({This, special9}))
         end,
         (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N78151) -> (get({Target_N78151, '$class'})):toString(Target_N78151) end)(get({'EntryData':getInstance(), 'LASTMODIFIED'})), get({This, lastModified})),
         PaymentGatewayHashMap.
@@ -529,7 +532,7 @@ toVector(This, IsEncrypted) when is_boolean(IsEncrypted) ->
         (get({UpdateVector, '$class'})):add(UpdateVector, get({This, serverPath})),
         case IsEncrypted of
             true ->
-            put({local, superCrypt}, 'SuperCrypt':new(get({'PaymentGatewayData', 'CRYPTNUM'}))),
+            put({local, superCrypt}, 'SuperCrypt':new(get(allbinary_java:static_key('PaymentGatewayData', 'CRYPTNUM')))),
             (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, userName}))),
             (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, password})));
             false ->
@@ -546,7 +549,7 @@ toVector(This, IsEncrypted) when is_boolean(IsEncrypted) ->
         (get({UpdateVector, '$class'})):add(UpdateVector, get({This, proxyTimeout})),
         case IsEncrypted of
             true ->
-            put({local, superCrypt}, 'SuperCrypt':new(get({'PaymentGatewayData', 'CRYPTNUM'}))),
+            put({local, superCrypt}, 'SuperCrypt':new(get(allbinary_java:static_key('PaymentGatewayData', 'CRYPTNUM')))),
             (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special1}))),
             (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special2}))),
             (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special3}))),

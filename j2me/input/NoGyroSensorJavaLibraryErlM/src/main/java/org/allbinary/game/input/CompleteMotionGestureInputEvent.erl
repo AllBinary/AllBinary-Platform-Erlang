@@ -20,8 +20,11 @@
 % import org.allbinary.string.CommonStrings
 
 -module('CompleteMotionGestureInputEvent').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CompleteMotionGestureInputInterface
+-allbinary_super(['AllBinaryEventObject']).
+-allbinary_implements(['CompleteMotionGestureInputInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryEventObject', Function, Arguments).
@@ -34,6 +37,7 @@ init_fields(This) ->
 
 
 new(Name, MotionGestureInput) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, MotionGestureInput),
@@ -51,7 +55,9 @@ new(Name, MotionGestureInput) when (is_list(Name) orelse Name =:= undefined) ->
         end.
 
 setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({This, name}, Name).
+        put({This, name}, Name);
+setName(This, Argument1) ->
+    'AllBinaryEventObject':setName(This, Argument1).
 
 getName(This) ->
         get({This, name}).

@@ -20,7 +20,9 @@
 % import org.allbinary.util.ABHashtable
 
 -module('GameCanvasRunnableInterface').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['RunnableInterface', 'PaintableInterface', 'ItemStateListener', 'GameStateCompositeInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

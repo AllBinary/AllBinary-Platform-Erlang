@@ -19,18 +19,21 @@
 % import org.allbinary.logic.system.security.licensing.LockedUtil
 
 -module('LockablePaintable').
+-allbinary_package('org.allbinary.graphics.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ItemPaintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ItemPaintable', Function, Arguments).
 
 init_fields(This) ->
     put({This, animation}, (fun(Target_N65768) -> (get({Target_N65768, '$class'})):getInstance(Target_N65768, 0) end)((fun(Target_N65775) -> (get({Target_N65775, '$class'})):get(Target_N65775, get({'LockedResources':getInstance(), 'LOCKED_DEMO_GAME_FEATURE_RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance()))),
-    put({This, lockedIndex}, 0),
+    allbinary_java:init_field(This, lockedIndex, 0),
     ok.
 
 
 new(LockedIndex) when is_integer(LockedIndex) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, LockedIndex),
@@ -46,7 +49,9 @@ paint(This, Graphics, CurrentIndex, X, Y) when is_integer(CurrentIndex), is_inte
             true ->
             (fun(Target_N66028) -> (get({Target_N66028, '$class'})):paintXY(Target_N66028, Graphics, X, Y) end)((get({This, '$class'})):getAnimation(This));
             false -> ok
-        end.
+        end;
+paint(This, Argument1, Argument2, Argument3, Argument4) ->
+    'ItemPaintable':paint(This, Argument1, Argument2, Argument3, Argument4).
 
 getLockedIndex(This) ->
         get({This, lockedIndex}).

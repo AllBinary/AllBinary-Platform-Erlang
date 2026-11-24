@@ -17,8 +17,8 @@
 % import org.allbinary.logic.string.StringValidationUtil
 
 -module('PathUtil').
+-allbinary_package('org.allbinary.logic.io.path').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PathUtil':new()),
@@ -31,9 +31,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'PathUtil', instance}).
+        get(allbinary_java:static_key('PathUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -112,7 +113,7 @@ adjustStart(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         put({local, path}, Path),
         case (not (get({This, '$class'})):isValidStart(This, get({local, path}))) of
             true ->
-            put({local, path}, lists:concat([get({get({This, abPathData}), 'SEPARATOR'}), get({local, path})]));
+            put({local, path}, allbinary_java:string_concat([get({get({This, abPathData}), 'SEPARATOR'}), get({local, path})]));
             false -> ok
         end,
         get({local, path}).
@@ -121,7 +122,7 @@ adjustEnd(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         put({local, path}, Path),
         case (not (get({This, '$class'})):isValidEnd(This, get({local, path}))) of
             true ->
-            put({local, path}, lists:concat([get({local, path}), get({get({This, abPathData}), 'SEPARATOR'})]));
+            put({local, path}, allbinary_java:string_concat([get({local, path}), get({get({This, abPathData}), 'SEPARATOR'})]));
             false -> ok
         end,
         get({local, path}).
@@ -146,10 +147,10 @@ adjust(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
 % throws Exception
 removeNameFromPath(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
-        put({local, endIndex}, (get({Path, '$class'})):lastIndexOf(Path, get({get({This, abPathData}), 'SEPARATOR'}))),
+        put({local, endIndex}, allbinary_java:last_index_of(Path, get({get({This, abPathData}), 'SEPARATOR'}))),
         case (get({local, endIndex}) < 0) of
             true ->
-            put({local, endIndex}, (get({Path, '$class'})):lastIndexOf(Path, get({get({This, filePathData}), 'SEPARATORCHAR'})));
+            put({local, endIndex}, allbinary_java:last_index_of(Path, get({get({This, filePathData}), 'SEPARATORCHAR'})));
             false -> ok
         end,
         case (get({local, endIndex}) < 0) of

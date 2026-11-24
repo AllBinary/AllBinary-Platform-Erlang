@@ -32,26 +32,30 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('PreGameSelectionGameInputProcessor').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements GameInputProcessorInterface
 % implements PlayerGameInputCompositeInterface
+-allbinary_super(['Processor']).
+-allbinary_implements(['GameInputProcessorInterface', 'PlayerGameInputCompositeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Processor', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, gameCanvas}, undefined),
-    put({This, preGameSelectorPaintable}, undefined),
+    allbinary_java:init_field(This, gameCanvas, undefined),
+    allbinary_java:init_field(This, preGameSelectorPaintable, undefined),
     put({This, inputTimeHelper}, 'TimeDelayHelper':new(650)),
-    put({This, nextGameState}, undefined),
-    put({This, playerGameInput}, undefined),
-    put({This, lockedIndex}, 0),
+    allbinary_java:init_field(This, nextGameState, undefined),
+    allbinary_java:init_field(This, playerGameInput, undefined),
+    allbinary_java:init_field(This, lockedIndex, 0),
     put({This, abRunnable}, 'PreGameSelectionRunnable':new(This)),
     ok.
 
 
 new(GameCanvas, PreGameSelectorPaintable, NextGameState, LockedIndex) when is_integer(LockedIndex) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameCanvas, PreGameSelectorPaintable, NextGameState, LockedIndex),
@@ -73,10 +77,10 @@ process(This) ->
 % throws Exception
 onInput(This, List) ->
         Size = (get({List, '$class'})):size(List),
-        lists:foreach(fun(Index) ->
+        try lists:foreach(fun(Index) ->
             AnyType = (get({List, '$class'})):get(List, Index),
             Key = 'GameKeyEventUtil':getKey(AnyType),
-            case ((((Key =:= get({'Canvas', 'LEFT'})) orelse (Key =:= get({'Canvas', 'RIGHT'}))) orelse (Key =:= get({'Canvas', 'UP'}))) orelse (Key =:= get({'Canvas', 'DOWN'}))) of
+            case ((((Key =:= get(allbinary_java:static_key('Canvas', 'LEFT'))) orelse (Key =:= get(allbinary_java:static_key('Canvas', 'RIGHT')))) orelse (Key =:= get(allbinary_java:static_key('Canvas', 'UP')))) orelse (Key =:= get(allbinary_java:static_key('Canvas', 'DOWN')))) of
                 true ->
                 case (get({get({This, inputTimeHelper}), '$class'})):isTimeTNT(get({This, inputTimeHelper})) of
                     true ->
@@ -86,7 +90,7 @@ onInput(This, List) ->
                     false -> ok
                 end;
                 false ->
-                case (Key =:= get({'Canvas', 'KEY_NUM0'})) of
+                case (Key =:= get(allbinary_java:static_key('Canvas', 'KEY_NUM0'))) of
                 true ->
                 SelectedIndex = (fun(Target_N67724) -> (get({Target_N67724, '$class'})):getSelectedIndex(Target_N67724) end)((get({get({This, preGameSelectorPaintable}), '$class'})):getPreGameSelectionForm(get({This, preGameSelectorPaintable}))),
                 case ((SelectedIndex < get({This, lockedIndex})) orelse (not (fun(Target_N67798) -> (get({Target_N67798, '$class'})):isLocked(Target_N67798) end)('LockedUtil':getInstance()))) of
@@ -104,7 +108,7 @@ onInput(This, List) ->
                 false -> ok
             end
             end
-        end, lists:seq(0, Size - 1)),
+        end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end,
         (get({List, '$class'})):clear(List).
 
 getPreGameSelectorPaintable(This) ->

@@ -19,17 +19,20 @@
 % import org.allbinary.logic.math.PrimitiveIntUtil
 
 -module('SimultaneousCompoundIndexedAnimation').
+-allbinary_package('org.allbinary.animation.compound').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['IndexedAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('IndexedAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, animationInterfaceArray}, undefined),
+    allbinary_java:init_field(This, animationInterfaceArray, undefined),
     ok.
 
 
 new(AnimationInterfaceArray, AnimationBehavior) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterfaceArray, AnimationBehavior),
@@ -47,7 +50,9 @@ setFrame(This, FrameIndex) when is_integer(FrameIndex) ->
             put({local, indexedAnimation}, array:get(get({local, index}), get({This, animationInterfaceArray}))),
             (get({get({local, indexedAnimation}), '$class'})):setFrame(get({local, indexedAnimation}), FrameIndex),
             Loop();
-        false -> ok end end)().
+        false -> ok end end)();
+setFrame(This, Argument1) ->
+    'IndexedAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
         IndexedAnimation = array:get(0, get({This, animationInterfaceArray})),
@@ -67,7 +72,9 @@ previousFrame(This) ->
         false -> ok end end)().
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
-        ok.
+        ok;
+setSequence(This, Argument1) ->
+    'IndexedAnimation':setSequence(This, Argument1).
 
 getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
@@ -84,17 +91,23 @@ paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         Size = array:size(get({This, animationInterfaceArray})),
         lists:foreach(fun(Index) ->
             (fun(Target_N66924) -> (get({Target_N66924, '$class'})):paintXY(Target_N66924, Graphics, X, Y) end)(array:get(Index, get({This, animationInterfaceArray})))
-        end, lists:seq(0, Size - 1)).
+        end, lists:seq(0, Size - 1));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'IndexedAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 paintThreedXYZ(This, Graphics, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         Size = array:size(get({This, animationInterfaceArray})),
         lists:foreach(fun(Index) ->
             (fun(Target_N67205) -> (get({Target_N67205, '$class'})):paintThreedXYZ(Target_N67205, Graphics, X, Y, Z) end)(array:get(Index, get({This, animationInterfaceArray})))
-        end, lists:seq(0, Size - 1)).
+        end, lists:seq(0, Size - 1));
+paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4) ->
+    'IndexedAnimation':paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4).
 
 getAnimationInterfaceArray(This) ->
         get({This, animationInterfaceArray}).
 
 setAnimationInterfaceArray(This, AnimationInterfaceArray) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined) ->
-        put({This, animationInterfaceArray}, AnimationInterfaceArray).
+        put({This, animationInterfaceArray}, AnimationInterfaceArray);
+setAnimationInterfaceArray(This, Argument1) ->
+    'IndexedAnimation':setAnimationInterfaceArray(This, Argument1).
 

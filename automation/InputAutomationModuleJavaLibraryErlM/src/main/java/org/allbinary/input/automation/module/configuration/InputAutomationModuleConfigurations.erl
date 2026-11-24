@@ -26,15 +26,17 @@
 % import org.w3c.dom.NodeList
 
 -module('InputAutomationModuleConfigurations').
+-allbinary_package('org.allbinary.input.automation.module.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, hashMap}, undefined),
+    allbinary_java:init_field(This, hashMap, undefined),
     ok.
 
 
 new(AbeClientInformation, File) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, File),
@@ -47,13 +49,13 @@ new(AbeClientInformation, File) ->
         IdFile = 'FileInputStream':new(File),
         Length = (get({IdFile, '$class'})):read(IdFile, Bytes),
         Data = allbinary_java:to_string(Bytes),
-        EndIndex = (get({Data, '$class'})):lastIndexOf(Data, $>),
+        EndIndex = allbinary_java:last_index_of(Data, $>),
         Document = 'DomDocumentHelper':create(string:slice(Data, 0, ((EndIndex + 1)) - (0))),
-        NodeList = (get({Document, '$class'})):getElementsByTagName(Document, get({'NewInputAutomationModulesData', 'NAME'})),
+        NodeList = (get({Document, '$class'})):getElementsByTagName(Document, get(allbinary_java:static_key('NewInputAutomationModulesData', 'NAME'))),
         case ((get({NodeList, '$class'})):getLength(NodeList) > 0) of
             true ->
-            NameNodeList = (get({Document, '$class'})):getElementsByTagName(Document, get({'InputAutomationModuleData', 'NAME'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Number Of Module(s) Specified: ", (get({NameNodeList, '$class'})):getLength(NameNodeList)]), This, "Contructor"),
+            NameNodeList = (get({Document, '$class'})):getElementsByTagName(Document, get(allbinary_java:static_key('InputAutomationModuleData', 'NAME'))),
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Number Of Module(s) Specified: ", (get({NameNodeList, '$class'})):getLength(NameNodeList)]), This, "Contructor"),
             lists:foreach(fun(Index) ->
                 Node = (get({NameNodeList, '$class'})):item(NameNodeList, Index),
                 (get({This, '$class'})):add(This, 'InputAutomationModuleConfiguration':new(AbeClientInformation, Node))
@@ -65,6 +67,7 @@ new(AbeClientInformation, File) ->
 
 
 new(InputAutomationModuleConfigurationList) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, InputAutomationModuleConfigurationList),
@@ -81,6 +84,7 @@ new(InputAutomationModuleConfigurationList) ->
         end, lists:seq(0, Size - 1)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

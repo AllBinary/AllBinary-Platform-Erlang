@@ -19,19 +19,22 @@
 % import org.allbinary.graphics.paint.InitUpdatePaintable
 
 -module('PreGameSelectorPaintable').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['InitUpdatePaintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('InitUpdatePaintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, title}, undefined),
-    put({This, canvasDrawLineString}, undefined),
-    put({This, preGameScrollSelectionForm}, undefined),
+    allbinary_java:init_field(This, title, undefined),
+    allbinary_java:init_field(This, canvasDrawLineString, undefined),
+    allbinary_java:init_field(This, preGameScrollSelectionForm, undefined),
     ok.
 
 
 new(Title, PreGameScrollSelectionForm) when (is_list(Title) orelse Title =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Title, PreGameScrollSelectionForm),

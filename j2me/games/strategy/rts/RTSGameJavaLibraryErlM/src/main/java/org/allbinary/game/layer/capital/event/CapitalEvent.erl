@@ -15,17 +15,20 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('CapitalEvent').
+-allbinary_package('org.allbinary.game.layer.capital.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryEventObject']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, value}, 0),
+    allbinary_java:init_field(This, value, 0),
     ok.
 
 
 new(AnyType) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType),
@@ -45,5 +48,7 @@ getValue(This) ->
         get({This, value}).
 
 setValue(This, Value) when is_integer(Value) ->
-        put({This, value}, Value).
+        put({This, value}, Value);
+setValue(This, Argument1) ->
+    'AllBinaryEventObject':setValue(This, Argument1).
 

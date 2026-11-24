@@ -20,8 +20,11 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('LogTableEntity').
+-allbinary_package('org.allbinary.data.tables.log').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements LogTableEntityInterface
+-allbinary_super(['AbSqlBean']).
+-allbinary_implements(['LogTableEntityInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbSqlBean', Function, Arguments).
@@ -32,6 +35,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -52,7 +56,9 @@ createTable(This) ->
         'AbSqlBean':createTable(This, (get({This, '$class'})):createTableStatement(This)).
 
 deleteWhere(This, Key, Value) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
-        'AbSqlBean':deleteWhere(This, Key, Value).
+        'AbSqlBean':deleteWhere(This, Key, Value);
+deleteWhere(This, Argument1, Argument2) ->
+    'AbSqlBean':deleteWhere(This, Argument1, Argument2).
 
 insert(This, Values) ->
         'AbSqlBean':insert(This, Values).

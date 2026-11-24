@@ -16,8 +16,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('PlayerStateUtil').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PlayerStateUtil':new()),
@@ -33,6 +33,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,27 +44,27 @@ new() ->
 
 
 getInstance() ->
-        get({'PlayerStateUtil', instance}).
+        get(allbinary_java:static_key('PlayerStateUtil', instance)).
 
 convert(This, State) when is_integer(State) ->
         try
-        case (State =:= get({'Player', 'UNREALIZED'})) of
+        case (State =:= get(allbinary_java:static_key('Player', 'UNREALIZED'))) of
             true ->
             throw({'$return', get({This, 'UNREALIZED'})});
             false ->
-            case (State =:= get({'Player', 'REALIZED'})) of
+            case (State =:= get(allbinary_java:static_key('Player', 'REALIZED'))) of
             true ->
             throw({'$return', get({This, 'REALIZED'})});
             false ->
-            case (State =:= get({'Player', 'PREFETCHED'})) of
+            case (State =:= get(allbinary_java:static_key('Player', 'PREFETCHED'))) of
             true ->
             throw({'$return', get({This, 'PREFETCHED'})});
             false ->
-            case (State =:= get({'Player', 'STARTED'})) of
+            case (State =:= get(allbinary_java:static_key('Player', 'STARTED'))) of
             true ->
             throw({'$return', get({This, 'STARTED'})});
             false ->
-            case (State =:= get({'Player', 'CLOSED'})) of
+            case (State =:= get(allbinary_java:static_key('Player', 'CLOSED'))) of
             true ->
             throw({'$return', get({This, 'CLOSED'})});
             false -> ok

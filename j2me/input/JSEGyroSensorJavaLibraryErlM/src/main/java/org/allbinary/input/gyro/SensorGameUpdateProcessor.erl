@@ -18,13 +18,15 @@
 % import org.allbinary.input.accelerometer.AccelerometerSensorFactory
 
 -module('SensorGameUpdateProcessor').
+-allbinary_package('org.allbinary.input.gyro').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, inputSensor}, undefined),
+    allbinary_java:init_field(This, inputSensor, undefined),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

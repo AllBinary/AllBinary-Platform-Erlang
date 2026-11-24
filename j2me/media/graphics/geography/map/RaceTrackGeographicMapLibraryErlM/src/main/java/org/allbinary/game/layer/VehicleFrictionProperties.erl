@@ -16,20 +16,23 @@
 % import org.allbinary.game.physics.friction.FrictionData
 
 -module('VehicleFrictionProperties').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['FrictionProperties']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('FrictionProperties', Function, Arguments).
 
 init_fields(This) ->
-    put({This, 'TIRE_FRICTION_NOMINATOR'}, 0),
-    put({This, 'BRAKE_FRICTION_NOMINATOR'}, 0),
-    put({This, 'AIR_FRICTION_NOMINATOR'}, 0),
-    put({This, 'CRASH_FRICTION_NOMINATOR'}, 0),
+    allbinary_java:init_field(This, 'TIRE_FRICTION_NOMINATOR', 0),
+    allbinary_java:init_field(This, 'BRAKE_FRICTION_NOMINATOR', 0),
+    allbinary_java:init_field(This, 'AIR_FRICTION_NOMINATOR', 0),
+    allbinary_java:init_field(This, 'CRASH_FRICTION_NOMINATOR', 0),
     ok.
 
 
 new(TireFriction, BrakeFriction, AirFriction, CrashFriction) when is_integer(TireFriction), is_integer(BrakeFriction), is_integer(AirFriction), is_integer(CrashFriction) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TireFriction, BrakeFriction, AirFriction, CrashFriction),

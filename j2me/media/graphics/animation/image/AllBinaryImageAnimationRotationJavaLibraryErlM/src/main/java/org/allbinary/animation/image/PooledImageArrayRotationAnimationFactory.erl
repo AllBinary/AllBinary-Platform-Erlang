@@ -23,12 +23,14 @@
 % import org.allbinary.media.image.ImageToRotationImageArrayUtil
 
 -module('PooledImageArrayRotationAnimationFactory').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AnimationInterfaceFactoryInterface
+-allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
     put({This, allBinaryImageRotationAnimationInfo}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    put({This, animationBehaviorFactory}, undefined),
+    allbinary_java:init_field(This, animationBehaviorFactory, undefined),
     ok.
 
 
@@ -36,7 +38,7 @@ init_fields(This) ->
 createFactory(Image, AnimationBehaviorFactory) ->
         TotalAngle = trunc(get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'})),
         AngleIncrement = ((TotalAngle / (fun(Target_N65936) -> (get({Target_N65936, '$class'})):getGameControlFidelity(Target_N65936) end)('GameConfigurationCentral':getInstance()))),
-        'PooledImageArrayRotationAnimationFactory':new(Image, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), (-(((get({Image, '$class'})):getWidth(Image) bsr 2))), (-(((get({Image, '$class'})):getHeight(Image) bsr 2))), AngleIncrement, AnimationBehaviorFactory).
+        'PooledImageArrayRotationAnimationFactory':new(Image, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), (-((get({Image, '$class'})):getWidth(Image) bsr 2)), (-((get({Image, '$class'})):getHeight(Image) bsr 2)), AngleIncrement, AnimationBehaviorFactory).
 
 % throws Exception
 createDXY(Image, Dx, Dy, AnimationBehaviorFactory) when is_integer(Dx), is_integer(Dy) ->
@@ -45,6 +47,7 @@ createDXY(Image, Dx, Dy, AnimationBehaviorFactory) when is_integer(Dx), is_integ
         'PooledImageArrayRotationAnimationFactory':new(Image, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), Dx, Dy, AngleIncrement, AnimationBehaviorFactory).
 
 new(Image, Width, Height, Dx, Dy, AngleIncrement, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy), is_integer(AngleIncrement) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, Width, Height, Dx, Dy, AngleIncrement, AnimationBehaviorFactory),

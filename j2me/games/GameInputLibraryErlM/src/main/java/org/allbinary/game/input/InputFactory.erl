@@ -19,8 +19,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('InputFactory').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -38,14 +38,15 @@ init_fields(This) ->
 
 
 getInstance() ->
-        case (get({'InputFactory', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('InputFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'InputFactory', instance}, 'InputFactory':new());
+            put(allbinary_java:static_key('InputFactory', instance), 'InputFactory':new());
             false -> ok
         end,
-        get({'InputFactory', instance}).
+        get(allbinary_java:static_key('InputFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

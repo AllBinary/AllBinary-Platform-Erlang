@@ -16,8 +16,8 @@
 % import org.allbinary.view.ViewPositionFactoryInterface
 
 -module('MineLayerCircularStaticPool').
+-allbinary_package('org.allbinary.game.ag.layer.weapon.mine').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'WEAPON_LAYER_CIRCULAR_STATIC_POOL'}, 'WeaponLayerCircularPool':new()),
@@ -27,6 +27,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,8 +40,8 @@ new() ->
 % throws Exception
 init(ViewPositionFactoryInterface) ->
         'MineCountedPickedUpLayerInterfaceFactory':init(),
-        (get({get({'MineLayerCircularStaticPool', 'WEAPON_LAYER_CIRCULAR_STATIC_POOL'}), '$class'})):initAllBinaryLayerCircularPool(get({'MineLayerCircularStaticPool', 'WEAPON_LAYER_CIRCULAR_STATIC_POOL'}), 'MineLayerFactory':new(ViewPositionFactoryInterface), 20).
+        (fun(Target_N65735) -> (get({Target_N65735, '$class'})):initAllBinaryLayerCircularPool(Target_N65735, 'MineLayerFactory':new(ViewPositionFactoryInterface), 20) end)(get(allbinary_java:static_key('MineLayerCircularStaticPool', 'WEAPON_LAYER_CIRCULAR_STATIC_POOL'))).
 
 getInstance() ->
-        get({'MineLayerCircularStaticPool', 'WEAPON_LAYER_CIRCULAR_STATIC_POOL'}).
+        get(allbinary_java:static_key('MineLayerCircularStaticPool', 'WEAPON_LAYER_CIRCULAR_STATIC_POOL')).
 

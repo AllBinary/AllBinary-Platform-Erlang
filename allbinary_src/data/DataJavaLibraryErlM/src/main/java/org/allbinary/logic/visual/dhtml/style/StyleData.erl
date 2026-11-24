@@ -14,8 +14,8 @@
 % package org.allbinary.logic.visual.dhtml.style
 
 -module('StyleData').
+-allbinary_package('org.allbinary.logic.visual.dhtml.style').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'StyleData':new()),
@@ -28,9 +28,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'StyleData', instance}).
+        get(allbinary_java:static_key('StyleData', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

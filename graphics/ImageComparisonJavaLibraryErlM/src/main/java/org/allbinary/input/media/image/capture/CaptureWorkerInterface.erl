@@ -16,7 +16,9 @@
 % import org.allbinary.thread.RunnableInterface
 
 -module('CaptureWorkerInterface').
+-allbinary_package('org.allbinary.input.media.image.capture').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['RunnableInterface', 'BasicEventHandlerInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

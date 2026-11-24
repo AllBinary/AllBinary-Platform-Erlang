@@ -15,18 +15,21 @@
 % import org.allbinary.game.layer.CollidableCompositeLayer
 
 -module('DestroyableSimpleBehavior').
+-allbinary_package('org.allbinary.game.combat.destroy').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['DestroyableBaseBehavior']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('DestroyableBaseBehavior', Function, Arguments).
 
 init_fields(This) ->
-    put({This, ownerLayer}, undefined),
+    allbinary_java:init_field(This, ownerLayer, undefined),
     put({This, destroyed}, false),
     ok.
 
 
 new(OwnerLayer) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayer),
@@ -46,5 +49,7 @@ setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
             true ->
             (fun(Target_N65873) -> (get({Target_N65873, '$class'})):add(Target_N65873, get({This, ownerLayer})) end)('DestroyedLayerProcessor':getInstance());
             false -> ok
-        end.
+        end;
+setDestroyed(This, Argument1) ->
+    'DestroyableBaseBehavior':setDestroyed(This, Argument1).
 

@@ -16,17 +16,20 @@
 % import org.allbinary.logic.string.StringValidationUtil
 
 -module('WebAppUrlGlobals').
+-allbinary_package('org.allbinary.globals').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['UrlGlobalsInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('UrlGlobalsInterface', Function, Arguments).
 
 init_fields(This) ->
-    put({This, path}, undefined),
+    allbinary_java:init_field(This, path, undefined),
     put({This, isWebappPathSet}, false),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -46,7 +49,9 @@ getWebappPath(This) ->
 setWebappPath(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         put({local, path}, Path),
         put({local, path}, get({local, path})),
-        put({This, isWebappPathSet}, true).
+        put({This, isWebappPathSet}, true);
+setWebappPath(This, Argument1) ->
+    'UrlGlobalsInterface':setWebappPath(This, Argument1).
 
 getTestHtmlPath(This) ->
         (fun(Target_N65917) -> (get({Target_N65917, '$class'})):getTestHtmlPath(Target_N65917) end)('InitInfo':getInstance()).

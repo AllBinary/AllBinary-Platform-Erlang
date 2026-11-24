@@ -15,18 +15,21 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('HtmlValueInput').
+-allbinary_package('org.allbinary.logic.visual.dhtml.html.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['HtmlInput']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HtmlInput', Function, Arguments).
 
 init_fields(This) ->
-    put({This, value}, undefined),
+    allbinary_java:init_field(This, value, undefined),
     put({This, 'VALUE'}, "VALUE"),
     ok.
 
 
 new(Before, Type, Name, Value, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Type) orelse Type =:= undefined), (is_list(Name) orelse Name =:= undefined), (is_list(Value) orelse Value =:= undefined), (is_list(After) orelse After =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Before, Type, Name, Value, After),

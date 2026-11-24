@@ -20,19 +20,23 @@
 % import org.allbinary.logic.io.file.AbFile
 % import org.allbinary.logic.io.path.AbPath
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('HttpFilePermissions').
+-allbinary_package('org.allbinary.logic.communication.http.file.upload').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, file}, undefined),
+    allbinary_java:init_field(This, file, undefined),
     put({This, userRoles}, 'BasicArrayListD':new()),
     ok.
 
 
 new(FullPath) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, FullPath),
@@ -41,9 +45,9 @@ new(FullPath) ->
 '$init'(This, FullPath) ->
     init_fields(This),
         put({This, file}, 'AbFile':createAbFileFromAbPath('AbPath':new((get({FullPath, '$class'})):toFileSystemString(FullPath), get({'FileUploadData':getInstance(), 'FILE'})))),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+        case (fun(Target_N66213) -> (get({Target_N66213, '$class'})):contains(Target_N66213, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Loading Privileges: ", (get({FullPath, '$class'})):toFileSystemString(FullPath)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Loading Privileges: ", (get({FullPath, '$class'})):toFileSystemString(FullPath)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
             false -> ok
         end,
         case (get({This, '$class'})):isFile(This) of
@@ -51,9 +55,9 @@ new(FullPath) ->
             (get({get({This, userRoles}), '$class'})):add(get({This, userRoles}), get({'BasicUserRoleFactory':getInstance(), 'ADMINISTRATOR'}));
             false -> ok
         end,
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+        case (fun(Target_N66424) -> (get({Target_N66424, '$class'})):contains(Target_N66424, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["User Roles: ", get({This, userRoles})]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["User Roles: ", get({This, userRoles})]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
             false -> ok
         end.
 

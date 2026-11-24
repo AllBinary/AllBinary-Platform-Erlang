@@ -13,10 +13,11 @@
 % Generated Code Do Not Modify
 % package org.allbinary.logic.math.permutations
 % import org.allbinary.logic.util.visitor.Visitor
+% import org.allbinary.logic.string.StringMaker
 
 -module('OrderedIntArrayPermutationUtil').
+-allbinary_package('org.allbinary.logic.math.permutations').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'OrderedIntArrayPermutationUtil':new()),
@@ -29,9 +30,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'OrderedIntArrayPermutationUtil', instance}).
+        get(allbinary_java:static_key('OrderedIntArrayPermutationUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -98,6 +100,6 @@ main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
         PermutationVisitor = 'IntPermutationVisitor':new(Data),
         ORIGINAL_DATA_LABEL = "Original Data: ",
         io:format("~ts", [allbinary_java:to_string(ORIGINAL_DATA_LABEL)]),
-        (get({PermutationVisitor, '$class'})):print(PermutationVisitor, Data),
-        (fun(Target_N67582) -> (get({Target_N67582, '$class'})):generate(Target_N67582, Data, PermutationVisitor) end)('OrderedIntArrayPermutationUtil':getInstance()).
+        (get({PermutationVisitor, '$class'})):print(PermutationVisitor, Data, 'StringMaker':new()),
+        (fun(Target_N67624) -> (get({Target_N67624, '$class'})):generate(Target_N67624, Data, PermutationVisitor) end)('OrderedIntArrayPermutationUtil':getInstance()).
 

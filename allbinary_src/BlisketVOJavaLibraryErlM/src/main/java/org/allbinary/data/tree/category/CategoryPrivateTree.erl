@@ -21,17 +21,21 @@
 % import org.allbinary.logic.io.file.AbFile
 % import org.allbinary.string.CommonStrings
 % import org.w3c.dom.Document
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('CategoryPrivateTree').
+-allbinary_package('org.allbinary.data.tree.category').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, categoryFactoryInterface}, undefined),
+    allbinary_java:init_field(This, categoryFactoryInterface, undefined),
     ok.
 
 
 new(CategoryFactoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryFactoryInterface),
@@ -39,7 +43,7 @@ new(CategoryFactoryInterface) ->
 
 '$init'(This, CategoryFactoryInterface) ->
     init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
+        case (fun(Target_N66049) -> (get({Target_N66049, '$class'})):contains(Target_N66049, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             CommonStrings = 'CommonStrings':getInstance(),
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)");
@@ -49,15 +53,15 @@ new(CategoryFactoryInterface) ->
 
 % throws Exception
 save(This, CategoryInterface) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+        case (fun(Target_N66280) -> (get({Target_N66280, '$class'})):contains(Target_N66280, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Saving Category File: ", (get({CategoryInterface, '$class'})):getFilePath(CategoryInterface)]), This, "save()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Saving Category File: ", (get({CategoryInterface, '$class'})):getFilePath(CategoryInterface)]), This, "save()");
             false -> ok
         end,
-        Document = (fun(Target_N66542) -> (get({Target_N66542, '$class'})):toXmlDoc(Target_N66542) end)('CategoryComponent':new(CategoryInterface)),
+        Document = (fun(Target_N66408) -> (get({Target_N66408, '$class'})):toXmlDoc(Target_N66408) end)('CategoryComponent':new(CategoryInterface)),
         CryptFileWriter = 'CryptFileWriter':new(get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'CategoryData':getInstance(), 'ENCRYPTED_EXTENSION'})),
         (get({CryptFileWriter, '$class'})):write(CryptFileWriter, (get({CategoryInterface, '$class'})):getFilePath(CategoryInterface), Document),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+        case (fun(Target_N66599) -> (get({Target_N66599, '$class'})):contains(Target_N66599, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "end", This, "save()");
             false -> ok
@@ -70,15 +74,15 @@ delete(This, CategoryInterface) ->
             CategoryFile = 'AbFile':createAbFileFromAbPath((get({CategoryInterface, '$class'})):getFilePath(CategoryInterface)),
             case (get({CategoryFile, '$class'})):delete(CategoryFile) of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+                case (fun(Target_N66974) -> (get({Target_N66974, '$class'})):contains(Target_N66974, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Removed: ", (get({CategoryInterface, '$class'})):getFilePath(CategoryInterface)]), This, "delete(CategoryInterface)");
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Removed: ", (get({CategoryInterface, '$class'})):getFilePath(CategoryInterface)]), This, "delete(CategoryInterface)");
                     false -> ok
                 end;
                 false -> ok
             end;
             false ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66782) -> (get({Target_N66782, '$class'})):contains(Target_N66782, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Not a leaf unable to remove", This, "delete(CategoryInterface)");
                 false -> ok

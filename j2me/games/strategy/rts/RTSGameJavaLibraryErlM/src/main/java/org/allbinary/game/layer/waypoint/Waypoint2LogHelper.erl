@@ -18,8 +18,8 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('Waypoint2LogHelper').
+-allbinary_package('org.allbinary.game.layer.waypoint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'Waypoint2LogHelper':new()),
@@ -29,6 +29,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,7 +40,7 @@ new() ->
 
 
 getInstance() ->
-        get({'Waypoint2LogHelper', instance}).
+        get(allbinary_java:static_key('Waypoint2LogHelper', instance)).
 
 initRange(This, AssociatedAdvancedRTSGameLayer, CloseRange, SensorRange) when is_integer(CloseRange), is_integer(SensorRange) ->
         ok.

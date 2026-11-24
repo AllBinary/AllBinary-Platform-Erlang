@@ -29,9 +29,12 @@
 % import org.allbinary.util.ABStack
 
 -module('MyCanvas').
+-allbinary_package('org.allbinary.graphics.displayable').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DisplayableInterface
 % implements MyCommandInterface
+-allbinary_super(['Canvas']).
+-allbinary_implements(['DisplayableInterface', 'MyCommandInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Canvas', Function, Arguments).
@@ -42,16 +45,17 @@ init_fields(This) ->
     put({This, canvasStrings}, 'CanvasStrings':getInstance()),
     put({This, stringUtil}, 'StringUtil':getInstance()),
     put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
-    put({This, name}, undefined),
-    put({This, childNameList}, undefined),
-    put({This, commandStack}, undefined),
-    put({This, commandListener}, get({'NullCommandListener', 'NULL_COMMAND_LISTENER'})),
-    put({This, paused}, false),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, childNameList, undefined),
+    allbinary_java:init_field(This, commandStack, undefined),
+    put({This, commandListener}, get(allbinary_java:static_key('NullCommandListener', 'NULL_COMMAND_LISTENER'))),
+    allbinary_java:init_field(This, paused, false),
     put({This, touchME}, 'TouchJ2ME':new()),
     ok.
 
 
 new(Name, ChildNameList) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, ChildNameList),
@@ -74,10 +78,14 @@ getHeight(This) ->
 
 setFullScreenMode(This, Mode) when is_boolean(Mode) ->
         'Canvas':setFullScreenMode(This, Mode),
-        (get({get({This, displayInfo}), '$class'})):update(get({This, displayInfo}), This, get({get({This, canvasStrings}), 'SET_FULL_SCREEN_MODE'})).
+        (get({get({This, displayInfo}), '$class'})):update(get({This, displayInfo}), This, get({get({This, canvasStrings}), 'SET_FULL_SCREEN_MODE'}));
+setFullScreenMode(This, Argument1) ->
+    'Canvas':setFullScreenMode(This, Argument1).
 
 sizeChanged(This, W, H) when is_integer(W), is_integer(H) ->
-        (get({get({This, displayInfo}), '$class'})):update(get({This, displayInfo}), This, get({get({This, canvasStrings}), 'SIZE_CHANGED'})).
+        (get({get({This, displayInfo}), '$class'})):update(get({This, displayInfo}), This, get({get({This, canvasStrings}), 'SIZE_CHANGED'}));
+sizeChanged(This, Argument1, Argument2) ->
+    'Canvas':sizeChanged(This, Argument1, Argument2).
 
 getCommandStack(This) ->
         get({This, commandStack}).
@@ -145,26 +153,42 @@ destroy(This) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Destroyed MyCanvas", This, "destroy").
 
 setPaused(This, IsPaused) when is_boolean(IsPaused) ->
-        put({This, paused}, IsPaused).
+        put({This, paused}, IsPaused);
+setPaused(This, Argument1) ->
+    'Canvas':setPaused(This, Argument1).
 
 keyPressedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
-        ok.
+        ok;
+keyPressedByDevice(This, Argument1, Argument2) ->
+    'Canvas':keyPressedByDevice(This, Argument1, Argument2).
 
 keyRepeatedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
-        ok.
+        ok;
+keyRepeatedByDevice(This, Argument1, Argument2) ->
+    'Canvas':keyRepeatedByDevice(This, Argument1, Argument2).
 
 keyReleasedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
-        ok.
+        ok;
+keyReleasedByDevice(This, Argument1, Argument2) ->
+    'Canvas':keyReleasedByDevice(This, Argument1, Argument2).
 
 pointerDragged(This, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, touchME}), '$class'})):pointerDragged(get({This, touchME}), X, Y).
+        (get({get({This, touchME}), '$class'})):pointerDragged(get({This, touchME}), X, Y);
+pointerDragged(This, Argument1, Argument2) ->
+    'Canvas':pointerDragged(This, Argument1, Argument2).
 
 pointerPressed(This, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, touchME}), '$class'})):pointerPressed(get({This, touchME}), X, Y).
+        (get({get({This, touchME}), '$class'})):pointerPressed(get({This, touchME}), X, Y);
+pointerPressed(This, Argument1, Argument2) ->
+    'Canvas':pointerPressed(This, Argument1, Argument2).
 
 pointerReleased(This, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, touchME}), '$class'})):pointerReleased(get({This, touchME}), X, Y).
+        (get({get({This, touchME}), '$class'})):pointerReleased(get({This, touchME}), X, Y);
+pointerReleased(This, Argument1, Argument2) ->
+    'Canvas':pointerReleased(This, Argument1, Argument2).
 
 nextSong(This, NextSongSound, LeftVolume, RightVolume) when is_integer(LeftVolume), is_integer(RightVolume) ->
-        ok.
+        ok;
+nextSong(This, Argument1, Argument2, Argument3) ->
+    'Canvas':nextSong(This, Argument1, Argument2, Argument3).
 

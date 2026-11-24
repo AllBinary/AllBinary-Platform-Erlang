@@ -20,15 +20,15 @@
 % import jsinterop.annotations.JsConstructor
 
 -module('AngleInfo').
+-allbinary_package('org.allbinary.math').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'ANGLE'}, "Angle: "),
     ok.
 
 init_fields(This) ->
-    put({This, angleIncrementInfo}, undefined),
+    allbinary_java:init_field(This, angleIncrementInfo, undefined),
     put({This, angle}, 0),
     put({This, frameUtil}, 'FrameUtil':getInstance()),
     ok.
@@ -38,6 +38,7 @@ getInstance(AngleIncrement) when is_integer(AngleIncrement) ->
         'AngleInfo':new((fun(Target_N65815) -> (get({Target_N65815, '$class'})):getAt(Target_N65815, AngleIncrement) end)('AngleIncrementInfoFactory':getInstance())).
 
 new(AngleIncrementInfo) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AngleIncrementInfo),
@@ -62,7 +63,7 @@ getAngleIncrementInfo(This) ->
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AngleInfo', 'ANGLE'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('AngleInfo', 'ANGLE'))),
         (get({StringBuffer, '$class'})):appendshort(StringBuffer, get({This, angle})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66676) -> (get({Target_N66676, '$class'})):toString(Target_N66676, (get({This, '$class'})):getAngleIncrementInfo(This)) end)('StringUtil':getInstance())),

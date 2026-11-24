@@ -19,20 +19,25 @@
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('ShippingMethods').
+-allbinary_package('org.allbinary.business.user.commerce.shipping').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ShippingMethodsInterface
+-allbinary_implements(['ShippingMethodsInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, shippingVector}, undefined),
-    put({This, defaultShippingMethodInterface}, undefined),
+    allbinary_java:init_field(This, shippingVector, undefined),
+    allbinary_java:init_field(This, defaultShippingMethodInterface, undefined),
     ok.
 
 
 new(AbeClientInformation, StoreFrontInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, StoreFrontInterface),
@@ -40,14 +45,15 @@ new(AbeClientInformation, StoreFrontInterface) ->
 
 '$init'(This, AbeClientInformation, StoreFrontInterface) ->
     init_fields(This),
-        put({This, defaultShippingMethodInterface}, (fun(Target_N66025) -> (get({Target_N66025, '$class'})):getDefaultInstance(Target_N66025) end)('ShippingMethodsFactory':new(AbeClientInformation, StoreFrontInterface))),
-        put({This, shippingVector}, (fun(Target_N66084) -> (get({Target_N66084, '$class'})):getInstance(Target_N66084) end)('ShippingMethodsFactory':new(AbeClientInformation, StoreFrontInterface))).
+        put({This, defaultShippingMethodInterface}, (fun(Target_N66115) -> (get({Target_N66115, '$class'})):getDefaultInstance(Target_N66115) end)('ShippingMethodsFactory':new(AbeClientInformation, StoreFrontInterface))),
+        put({This, shippingVector}, (fun(Target_N66174) -> (get({Target_N66174, '$class'})):getInstance(Target_N66174) end)('ShippingMethodsFactory':new(AbeClientInformation, StoreFrontInterface))).
 
 get(This) ->
         get({This, shippingVector}).
 
 % throws Exception
 getShippingInterface(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
+        try
         put({local, shipping}, undefined),
         Size = (get({get({This, shippingVector}), '$class'})):size(get({This, shippingVector})),
         lists:foreach(fun(Index) ->
@@ -58,13 +64,14 @@ getShippingInterface(This, Name) when (is_list(Name) orelse Name =:= undefined) 
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        Error = lists:concat(["Error Finding Shipping: ", Name]),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SHIPPINGERROR'})) of
+        Error = allbinary_java:string_concat(["Error Finding Shipping: ", Name]),
+        case (fun(Target_N66660) -> (get({Target_N66660, '$class'})):contains(Target_N66660, get({'LogConfigTypeFactory':getInstance(), 'SHIPPINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getShippingInterface(String name)");
             false -> ok
         end,
-        erlang:error({'Exception', Error}).
+        erlang:error({'Exception', Error})
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 getDefault(This) ->

@@ -19,6 +19,7 @@
 % import org.allbinary.logic.string.StringValidationUtil
 
 -module('CreateUserFactory').
+-allbinary_package('org.allbinary.business.user').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -26,6 +27,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,7 +42,7 @@ getInstance(HashMap) ->
         try
         case (HashMap =/= undefined) of
             true ->
-            RoleString = (get({HashMap, '$class'})):get(HashMap, (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'}))),
+            RoleString = (get({HashMap, '$class'})):get(HashMap, (fun(Target_N65849) -> (get({Target_N65849, '$class'})):toString(Target_N65849) end)(get(allbinary_java:static_key('UserRoleData', 'NAME')))),
             case (not (fun(Target_N65907) -> (get({Target_N65907, '$class'})):isEmpty(Target_N65907, RoleString) end)('StringValidationUtil':getInstance())) of
                 true ->
                 Role = 'UserRoleB':getRole(RoleString),

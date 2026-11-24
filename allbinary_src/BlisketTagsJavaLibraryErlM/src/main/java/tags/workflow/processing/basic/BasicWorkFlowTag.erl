@@ -17,9 +17,13 @@
 % import org.allbinary.logic.communication.http.request.AbResponseHandler
 % import org.allbinary.logic.communication.log.LogUtil
 % import tags.StoreWorkFlowTag
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('BasicWorkFlowTag').
+-allbinary_package('tags.workflow.processing.basic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['StoreWorkFlowTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('StoreWorkFlowTag', Function, Arguments).
@@ -30,6 +34,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,7 +43,7 @@ new() ->
 '$init'(This) ->
     'StoreWorkFlowTag':'$init'(This),
     init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
+        case (fun(Target_N65889) -> (get({Target_N65889, '$class'})):contains(Target_N65889, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
             false -> ok
@@ -47,15 +52,17 @@ new() ->
 % throws JspTagException
 doStartTag(This) ->
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
+        try
+            case (fun(Target_N66048) -> (get({Target_N66048, '$class'})):contains(Target_N66048, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, tagStrings}), 'DO_START_TAG'}));
                 false -> ok
             end,
-            (fun(Target_N66308) -> (get({Target_N66308, '$class'})):put(Target_N66308, get({'DynamicObjectData', 'NAME'}), "workflows.template.data.BasicStoreWorkFlow") end)((get({This, '$class'})):getPropertiesHashMap(This)),
-            'StoreWorkFlowTag':doStartTag(This)
+            (fun(Target_N66174) -> (get({Target_N66174, '$class'})):put(Target_N66174, get(allbinary_java:static_key('DynamicObjectData', 'NAME')), "workflows.template.data.BasicStoreWorkFlow") end)((get({This, '$class'})):getPropertiesHashMap(This)),
+            throw({'$return', 'StoreWorkFlowTag':doStartTag(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            get({'BasicWorkFlowTag', 'SKIP_BODY'})
-        end.
+            throw({'$return', get(allbinary_java:static_key('StoreWorkFlowTag', 'SKIP_BODY'))})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

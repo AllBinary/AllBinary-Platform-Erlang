@@ -22,27 +22,30 @@
 % import org.allbinary.logic.util.event.EventStrings
 
 -module('VirtualKeyboardAPI3').
+-allbinary_package('org.allbinary.android.input.api3').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements VirtualKeyboardEventListenerInterface
+-allbinary_super(['VirtualKeyboard']).
+-allbinary_implements(['VirtualKeyboardEventListenerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('VirtualKeyboard', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'MAX_API'}, get({'Integer', 'MAX_VALUE'})),
+    put({?MODULE, 'MAX_API'}, 'Integer':'MAX_VALUE'()),
     put({?MODULE, 'MIN_API'}, 3),
     ok.
 
 init_fields(This) ->
-    put({This, virtualKeyboard}, false),
-    put({This, activity}, undefined),
-    put({This, showVirtualKeyboardRunnable}, undefined),
-    put({This, hideVirtualKeyboardRunnable}, undefined),
+    allbinary_java:init_field(This, virtualKeyboard, false),
+    allbinary_java:init_field(This, activity, undefined),
+    allbinary_java:init_field(This, showVirtualKeyboardRunnable, undefined),
+    allbinary_java:init_field(This, hideVirtualKeyboardRunnable, undefined),
     ok.
 
 
 new(Activity) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Activity),

@@ -16,8 +16,9 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('ProfilingRefreshHelper').
+-allbinary_package('org.allbinary.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['AndroidGameStatistics']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AndroidGameStatistics', Function, Arguments).
@@ -28,16 +29,17 @@ static_init() ->
 
 init_fields(This) ->
     put({This, firstTime}, true),
-    put({This, bestFrameProcessingTime}, 0),
-    put({This, worstFrameProcessingTime}, 0),
-    put({This, frameProcessingTimeElapsed}, 0),
+    allbinary_java:init_field(This, bestFrameProcessingTime, 0),
+    allbinary_java:init_field(This, worstFrameProcessingTime, 0),
+    allbinary_java:init_field(This, frameProcessingTimeElapsed, 0),
     ok.
 
 
 getInstance() ->
-        get({'ProfilingRefreshHelper', instance}).
+        get(allbinary_java:static_key('ProfilingRefreshHelper', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -51,7 +53,7 @@ new() ->
 initView(This, View) ->
         'AndroidGameStatistics':initView(This, View),
         put({This, frameProcessingTimeElapsed}, (fun(Target_N65925) -> (get({Target_N65925, '$class'})):getStartTime(Target_N65925) end)((get({This, '$class'})):getTimeDelayHelper(This))),
-        put({This, bestFrameProcessingTime}, get({'Integer', 'MAX_VALUE'})),
+        put({This, bestFrameProcessingTime}, 'Integer':'MAX_VALUE'()),
         put({This, worstFrameProcessingTime}, 0).
 
 nextFrame(This) ->

@@ -35,18 +35,22 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('NoCacheWaypoint').
+-allbinary_package('org.allbinary.game.layer.waypoint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements BuildingEventListenerInterface
+-allbinary_super(['WaypointBase']).
+-allbinary_implements(['BuildingEventListenerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('WaypointBase', Function, Arguments).
 
 init_fields(This) ->
-    put({This, ownerLayer}, undefined),
+    allbinary_java:init_field(This, ownerLayer, undefined),
     ok.
 
 
 new(OwnerLayer, Sound) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayer, Sound),
@@ -78,14 +82,14 @@ getEndGeographicMapCellPosition(This, StartGeographicMapCellPosition) ->
         put({local, endGeographicMapCellPosition}, (fun(Target_N66953) -> (get({Target_N66953, '$class'})):getRandom(Target_N66953, EndList) end)('BasicArrayListUtil':getInstance())),
         case (StartGeographicMapCellPosition =:= get({local, endGeographicMapCellPosition})) of
             true ->
-            lists:foreach(fun(Index) ->
+            try lists:foreach(fun(Index) ->
                 put({local, endGeographicMapCellPosition}, (get({EndList, '$class'})):get(EndList, Index)),
                 case (StartGeographicMapCellPosition =/= get({local, endGeographicMapCellPosition})) of
                     true ->
                     throw('$break');
                     false -> ok
                 end
-            end, lists:seq(((get({EndList, '$class'})):size(EndList) - 1), 0, -1));
+            end, lists:seq(((get({EndList, '$class'})):size(EndList) - 1), 0, -1)) catch throw:'$break' -> ok end;
             false -> ok
         end,
         get({local, endGeographicMapCellPosition}).
@@ -105,7 +109,7 @@ createPaths(This, StartGeographicMapCellPosition) ->
                 true ->
                 throw({'$return', (fun(Target_N67536) -> (get({Target_N67536, '$class'})):getImmutableInstance(Target_N67536) end)('BasicArrayListUtil':getInstance())});
                 false ->
-                erlang:error({'Exception', lists:concat(["Start should not be End: ", EndGeographicMapCellPosition])})
+                erlang:error({'Exception', allbinary_java:string_concat(["Start should not be End: ", EndGeographicMapCellPosition])})
             end;
             false -> ok
         end,
@@ -150,7 +154,7 @@ visit(This, UnitLayer) ->
         case (Size > 0) of
             true ->
             UnitWaypointBehavior = (get({UnitLayer, '$class'})):getWaypointBehavior(UnitLayer),
-            (fun Loop() -> case ((fun(Target_N69093) -> (get({Target_N69093, '$class'})):size(Target_N69093) end)((get({This, '$class'})):getConnectedWaypointList(This)) > 0) of true ->
+            try (fun Loop() -> case ((fun(Target_N69093) -> (get({Target_N69093, '$class'})):size(Target_N69093) end)((get({This, '$class'})):getConnectedWaypointList(This)) > 0) of true ->
                 RtsLayer = (fun(Target_N68888) -> (get({Target_N68888, '$class'})):get(Target_N68888, 0) end)((get({This, '$class'})):getConnectedWaypointList(This)),
                 case (get({RtsLayer, '$class'})):isDestroyed(RtsLayer) of
                     true ->
@@ -161,7 +165,7 @@ visit(This, UnitLayer) ->
                     throw('$break')
                 end,
                 Loop();
-            false -> ok end end)();
+            false -> ok end end)() catch throw:'$break' -> ok end;
             false -> ok
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

@@ -18,7 +18,9 @@
 % import org.allbinary.image.ImageCacheFactory
 
 -module('LazyProgressCanvas').
+-allbinary_package('org.allbinary.graphics.canvas.transition.progress').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ProgressCanvas']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ProgressCanvas', Function, Arguments).
@@ -28,6 +30,7 @@ init_fields(This) ->
 
 
 new(Title, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Title, BackgroundBasicColor, ForegroundBasicColor),

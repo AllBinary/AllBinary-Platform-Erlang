@@ -16,7 +16,9 @@
 % import org.allbinary.game.input.InputFactory
 
 -module('MotionGestureInput').
+-allbinary_package('org.allbinary.input.motion.gesture').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Input']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Input', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new(Id, Name) when is_integer(Id), (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Id, Name),

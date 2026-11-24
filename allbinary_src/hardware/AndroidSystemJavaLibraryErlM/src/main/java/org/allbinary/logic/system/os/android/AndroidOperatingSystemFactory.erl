@@ -21,8 +21,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('AndroidOperatingSystemFactory').
+-allbinary_package('org.allbinary.logic.system.os.android').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AndroidOperatingSystemFactory':new()),
@@ -35,9 +35,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'AndroidOperatingSystemFactory', instance}).
+        get(allbinary_java:static_key('AndroidOperatingSystemFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -50,6 +51,7 @@ new() ->
 % throws Exception
 getOperatingSystemInstance(This) ->
         try
+        try
             put({local, 'GenericOperatingSystem'}, undefined),
             SystemProperties = 'SystemProperties':getInstance(),
             OsName = (get({SystemProperties, '$class'})):getName(SystemProperties),
@@ -61,13 +63,14 @@ getOperatingSystemInstance(This) ->
                     true ->
                     put({local, 'GenericOperatingSystem'}, 'AndroidOS':new());
                     false ->
-                    erlang:error({'Exception', lists:concat(["Specific Android OS Not Supported: ", OsName])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["Specific Android OS Not Supported: ", OsName])})
                 end
             end,
-            get({local, 'GenericOperatingSystem'})
+            throw({'$return', get({local, 'GenericOperatingSystem'})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to get OperatingSystem returning NoOperatingSystem", This, get({CommonStrings, 'GET_INSTANCE'}), E),
-            get({'NoOperatingSystem', 'NO_OPERATING_SYSTEM'})
-        end.
+            throw({'$return', get(allbinary_java:static_key('NoOperatingSystem', 'NO_OPERATING_SYSTEM'))})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

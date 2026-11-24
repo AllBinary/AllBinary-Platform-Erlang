@@ -17,17 +17,20 @@
 % import org.allbinary.layer.AllBinaryLayerManager
 
 -module('SingleAnalogControllerVisitor').
+-allbinary_package('org.allbinary.android.input.motion').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AnalogControllerVisitor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AnalogControllerVisitor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, playerInputId}, 0),
+    allbinary_java:init_field(This, playerInputId, 0),
     ok.
 
 
 new(PlayerInputId) when is_integer(PlayerInputId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PlayerInputId),

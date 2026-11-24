@@ -21,18 +21,21 @@
 % import org.allbinary.logic.math.PrimitiveIntUtil
 
 -module('ImageAnimation').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['IndexedAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('IndexedAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, image}, undefined),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
+    allbinary_java:init_field(This, image, undefined),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(Image, AnimationBehavior) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, AnimationBehavior),
@@ -54,7 +57,9 @@ previousFrame(This) ->
         ok.
 
 setFrame(This, Index) when is_integer(Index) ->
-        ok.
+        ok;
+setFrame(This, Argument1) ->
+    'IndexedAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
         0.
@@ -63,13 +68,17 @@ getSize(This) ->
         1.
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
-        ok.
+        ok;
+setSequence(This, Argument1) ->
+    'IndexedAnimation':setSequence(This, Argument1).
 
 getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({Graphics, '$class'})):drawImage(Graphics, get({This, image}), X, Y, get({This, anchor})).
+        (get({Graphics, '$class'})):drawImage(Graphics, get({This, image}), X, Y, get({This, anchor}));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'IndexedAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 getImage(This) ->
         get({This, image}).

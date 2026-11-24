@@ -19,15 +19,18 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface
 
 -module('GeologicalGeographicMapCellPositionFactory').
+-allbinary_package('org.allbinary.game.layer.geological.resources').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements GeographicMapCellPositionFactoryInterface
+-allbinary_implements(['GeographicMapCellPositionFactoryInterface']).
 
 init_fields(This) ->
-    put({This, resourcePerMapCellType}, undefined),
+    allbinary_java:init_field(This, resourcePerMapCellType, undefined),
     ok.
 
 
 new(ResourcePerMapCellType) when (is_tuple(ResourcePerMapCellType) orelse ResourcePerMapCellType =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ResourcePerMapCellType),

@@ -17,8 +17,9 @@
 % import android.view.WindowManager
 
 -module('ActivityFractureUtilAPI1').
+-allbinary_package('org.allbinary.android.api1').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['ActivityFractureUtil']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ActivityFractureUtil', Function, Arguments).
@@ -31,6 +32,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,12 +44,12 @@ new() ->
 
 
 getInstance() ->
-        get({'ActivityFractureUtilAPI1', instance}).
+        get(allbinary_java:static_key('ActivityFractureUtilAPI1', instance)).
 
 % throws Exception
 process(This, Activity) ->
         ok.
 
 setFullScreen(This, Activity) ->
-        (fun(Target_N65848) -> (get({Target_N65848, '$class'})):setFlags(Target_N65848, get({get({'WindowManager', 'LayoutParams'}), 'FLAG_FULLSCREEN'}), get({get({'WindowManager', 'LayoutParams'}), 'FLAG_FULLSCREEN'})) end)((get({Activity, '$class'})):getWindow(Activity)).
+        (fun(Target_N65848) -> (get({Target_N65848, '$class'})):setFlags(Target_N65848, get({get(allbinary_java:static_key('WindowManager', 'LayoutParams')), 'FLAG_FULLSCREEN'}), get({get(allbinary_java:static_key('WindowManager', 'LayoutParams')), 'FLAG_FULLSCREEN'})) end)((get({Activity, '$class'})):getWindow(Activity)).
 

@@ -17,9 +17,10 @@
 % import org.allbinary.string.CommonSeps
 
 -module('Health').
+-allbinary_package('org.allbinary.game.health').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements HealthInterface
+-allbinary_implements(['HealthInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_HEALTH'}, 'Health':new(0)),
@@ -29,13 +30,14 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, health}, 0),
-    put({This, maxHealth}, 0),
-    put({This, healthListenerInterface}, get({'NullHealthListener', 'NULL_HEALTH_LISTENER'})),
+    allbinary_java:init_field(This, health, 0),
+    allbinary_java:init_field(This, maxHealth, 0),
+    put({This, healthListenerInterface}, get(allbinary_java:static_key('NullHealthListener', 'NULL_HEALTH_LISTENER'))),
     ok.
 
 
 new(MaxHealth) when is_integer(MaxHealth) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MaxHealth),
@@ -127,9 +129,9 @@ addListener(This, HealthGraphic) ->
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'Health', 'HEALTH_LABEL'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('Health', 'HEALTH_LABEL'))),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, health})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'Health', 'MAX_HEALTH_LABEL'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('Health', 'MAX_HEALTH_LABEL'))),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, maxHealth})),
         (get({StringBuffer, '$class'})):toString(StringBuffer).
 

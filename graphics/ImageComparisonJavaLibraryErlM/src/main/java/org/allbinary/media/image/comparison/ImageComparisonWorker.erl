@@ -26,8 +26,11 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('ImageComparisonWorker').
+-allbinary_package('org.allbinary.media.image.comparison').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CapturedImageWorkerResultsListener
+-allbinary_super(['BasicEventHandler']).
+-allbinary_implements(['CapturedImageWorkerResultsListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicEventHandler', Function, Arguments).
@@ -36,14 +39,15 @@ init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, bufferedImageVector}, 'BasicArrayListD':new()),
-    put({This, imageComparatorConstraintsInterface}, undefined),
-    put({This, imageComparator}, undefined),
-    put({This, running}, false),
-    put({This, index2}, 0),
+    allbinary_java:init_field(This, imageComparatorConstraintsInterface, undefined),
+    allbinary_java:init_field(This, imageComparator, undefined),
+    allbinary_java:init_field(This, running, false),
+    allbinary_java:init_field(This, index2, 0),
     ok.
 
 
 new(ImageComparatorConstraintsInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ImageComparatorConstraintsInterface),
@@ -59,7 +63,9 @@ isRunning(This) ->
         get({This, running}).
 
 setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running).
+        put({This, running}, Running);
+setRunning(This, Argument1) ->
+    'BasicEventHandler':setRunning(This, Argument1).
 
 onCaptureEvent(This, CapturedImageWorkerResultsEvent) ->
         (get({get({This, bufferedImageVector}), '$class'})):add(get({This, bufferedImageVector}), CapturedImageWorkerResultsEvent),

@@ -28,7 +28,7 @@
 % import org.allbinary.logic.java.bool.BooleanFactory
 % import org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil
 % import org.allbinary.logic.system.security.licensing.LockedUtil
-% import org.allbinary.game.identification.Group
+% import org.allbinary.game.identification.JGroup
 % import org.allbinary.game.layer.AllBinaryGameLayerManager
 % import org.allbinary.game.layer.hud.event.GameNotificationEvent
 % import org.allbinary.game.layer.hud.event.GameNotificationEventHandler
@@ -48,27 +48,30 @@
 % import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory
 
 -module('BuildingRTSFormInput').
+-allbinary_package('org.allbinary.game.input.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['RTSFormInput']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RTSFormInput', Function, Arguments).
 
 init_fields(This) ->
-    put({This, isUnitProducer}, false),
-    put({This, buildOnPathGameNotificationEvent}, undefined),
-    put({This, spotTakenGameNotificationEvent}, undefined),
-    put({This, selectBuildSpotGameNotificationEvent}, undefined),
-    put({This, roadCollisionGameNotificationEvent}, undefined),
-    put({This, noMoneyGameNotificationEvent}, undefined),
-    put({This, buildingCollisionGameNotificationEvent}, undefined),
-    put({This, structureToCloseCollisionGameNotificationEvent}, undefined),
-    put({This, buildingGameNotificationEvent}, undefined),
-    put({This, mapEdgeGameNotificationEvent}, undefined),
+    allbinary_java:init_field(This, isUnitProducer, false),
+    allbinary_java:init_field(This, buildOnPathGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, spotTakenGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, selectBuildSpotGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, roadCollisionGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, noMoneyGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, buildingCollisionGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, structureToCloseCollisionGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, buildingGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, mapEdgeGameNotificationEvent, undefined),
     put({This, dropCellPositionHistory}, 'DropCellPositionHistory':getInstance()),
     ok.
 
 
 new(GroupInterface, IsUnitProducer) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), is_boolean(IsUnitProducer) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GroupInterface, IsUnitProducer),
@@ -108,7 +111,9 @@ setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager) ->
 % throws Exception
 processGameSpecific(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, ItemIndex) when is_integer(ItemIndex) ->
         'RTSFormInput':process(This, LayerManager),
-        (get({This, '$class'})):buildFromMotionInput(This, RtsPlayerLayerInterface, LayerManager, Item, ItemIndex).
+        (get({This, '$class'})):buildFromMotionInput(This, RtsPlayerLayerInterface, LayerManager, Item, ItemIndex);
+processGameSpecific(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'RTSFormInput':processGameSpecific(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 isPositionBlocked(This) ->
         (get({get({This, dropCellPositionHistory}), '$class'})):isCellPositionWithDrop(get({This, dropCellPositionHistory}), (get({This, '$class'})):getSelectedGeographicCellPosition(This)).
@@ -117,7 +122,7 @@ isDemoLocked(This, Item) ->
         try
         FactoryItem = Item,
         LayerInterfaceFactoryInterface = (get({FactoryItem, '$class'})):getLayerInterfaceFactoryInterface(FactoryItem),
-        case ((fun(Target_N69510) -> (get({Target_N69510, '$class'})):isLocked(Target_N69510) end)('LockedUtil':getInstance()) andalso (get({LayerInterfaceFactoryInterface, '$class'})):isDemoLocked(LayerInterfaceFactoryInterface)) of
+        case ((fun(Target_N69512) -> (get({Target_N69512, '$class'})):isLocked(Target_N69512) end)('LockedUtil':getInstance()) andalso (get({LayerInterfaceFactoryInterface, '$class'})):isDemoLocked(LayerInterfaceFactoryInterface)) of
             true ->
             throw({'$return', true});
             false ->
@@ -140,12 +145,12 @@ buildFromMotionInput(This, RtsPlayerLayerInterface, LayerManager, Item, ItemInde
         case (get({This, '$class'})):isDemoLocked(This, Item) of
             true ->
             (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
-            (fun(Target_N69961) -> (get({Target_N69961, '$class'})):fireWithColor(Target_N69961, (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)('LockedFeatureNotificationUtil':getInstance()),
+            (fun(Target_N69963) -> (get({Target_N69963, '$class'})):fireWithColor(Target_N69963, (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)('LockedFeatureNotificationUtil':getInstance()),
             throw({'$return', ok});
             false -> ok
         end,
         GeographicMapCellPosition = (get({This, '$class'})):getSelectedGeographicCellPosition(This),
-        case (GeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
+        case (GeographicMapCellPosition =/= get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) of
             true ->
             case (not (get({This, '$class'})):isPositionBlocked(This)) of
                 true ->
@@ -157,18 +162,18 @@ buildFromMotionInput(This, RtsPlayerLayerInterface, LayerManager, Item, ItemInde
                         true ->
                         put({This, newUnconstructedRTSLayerInterfaceArray}, array:set(ItemIndex, (get({This, '$class'})):getInstance(This, LayerManager, Item, GeographicMapCellPosition), get({This, newUnconstructedRTSLayerInterfaceArray})));
                         false ->
-                        put({local, rtsLayer}, array:get(ItemIndex, get({This, newUnconstructedRTSLayerInterfaceArray}))),
+                        PositionedLayer = array:get(ItemIndex, get({This, newUnconstructedRTSLayerInterfaceArray})),
                         CellPoint = (get({GeographicMapCellPosition, '$class'})):getPoint(GeographicMapCellPosition),
-                        (get({get({local, rtsLayer}), '$class'})):setPosition(get({local, rtsLayer}), (get({CellPoint, '$class'})):getX(CellPoint), (get({CellPoint, '$class'})):getY(CellPoint), (get({CellPoint, '$class'})):getZ(CellPoint)),
-                        (get({get({get({local, rtsLayer}), geographicMapCellPositionAreaBase}), '$class'})):update(get({get({local, rtsLayer}), geographicMapCellPositionAreaBase}), GeographicMapInterface)
+                        (get({PositionedLayer, '$class'})):setPosition(PositionedLayer, (get({CellPoint, '$class'})):getX(CellPoint), (get({CellPoint, '$class'})):getY(CellPoint), (get({CellPoint, '$class'})):getZ(CellPoint)),
+                        (get({get({PositionedLayer, geographicMapCellPositionAreaBase}), '$class'})):update(get({PositionedLayer, geographicMapCellPositionAreaBase}), GeographicMapInterface)
                     end,
-                    put({local, rtsLayer}, array:get(ItemIndex, get({This, newUnconstructedRTSLayerInterfaceArray}))),
-                    (get({This, '$class'})):attemptBuild(This, RtsPlayerLayerInterface, LayerManager, get({local, rtsLayer}), ItemIndex);
+                    RtsLayer = array:get(ItemIndex, get({This, newUnconstructedRTSLayerInterfaceArray})),
+                    (get({This, '$class'})):attemptBuild(This, RtsPlayerLayerInterface, LayerManager, RtsLayer, ItemIndex);
                     false ->
                     (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
                     case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                         true ->
-                        (fun(Target_N70595) -> (get({Target_N70595, '$class'})):fireEvent(Target_N70595, get({This, buildOnPathGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                        (fun(Target_N70597) -> (get({Target_N70597, '$class'})):fireEvent(Target_N70597, get({This, buildOnPathGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                         false -> ok
                     end
                 end;
@@ -176,7 +181,7 @@ buildFromMotionInput(This, RtsPlayerLayerInterface, LayerManager, Item, ItemInde
                 (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
                 case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                     true ->
-                    (fun(Target_N70312) -> (get({Target_N70312, '$class'})):fireEvent(Target_N70312, get({This, spotTakenGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                    (fun(Target_N70314) -> (get({Target_N70314, '$class'})):fireEvent(Target_N70314, get({This, spotTakenGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                     false -> ok
                 end
             end;
@@ -184,16 +189,18 @@ buildFromMotionInput(This, RtsPlayerLayerInterface, LayerManager, Item, ItemInde
             (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
             case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                 true ->
-                (fun(Target_N70168) -> (get({Target_N70168, '$class'})):fireEvent(Target_N70168, get({This, selectBuildSpotGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                (fun(Target_N70170) -> (get({Target_N70170, '$class'})):fireEvent(Target_N70170, get({This, selectBuildSpotGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                 false -> ok
             end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+buildFromMotionInput(This, Argument1, Argument2, Argument3, Argument4) ->
+    'RTSFormInput':buildFromMotionInput(This, Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 attemptBuild(This, RtsPlayerLayerInterface, LayerManager, LayerInterface, ItemIndex) when is_integer(ItemIndex) ->
         try
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N71295) -> (get({Target_N71295, '$class'})):toString(Target_N71295) end)((fun(Target_N71302) -> (get({Target_N71302, '$class'})):append(Target_N71302, (fun(Target_N71338) -> (get({Target_N71338, '$class'})):toString(Target_N71338, LayerInterface) end)('StringUtil':getInstance())) end)((fun(Target_N71309) -> (get({Target_N71309, '$class'})):append(Target_N71309, "Layer: ") end)('StringMaker':new()))), This, "attemptBuild"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N71297) -> (get({Target_N71297, '$class'})):toString(Target_N71297) end)((fun(Target_N71304) -> (get({Target_N71304, '$class'})):append(Target_N71304, (fun(Target_N71340) -> (get({Target_N71340, '$class'})):toString(Target_N71340, LayerInterface) end)('StringUtil':getInstance())) end)((fun(Target_N71311) -> (get({Target_N71311, '$class'})):append(Target_N71311, "Layer: ") end)('StringMaker':new()))), This, "attemptBuild"),
         GeographicMapCellPositionArea = get({LayerInterface, geographicMapCellPositionAreaBase}),
         OccupyList = (get({GeographicMapCellPositionArea, '$class'})):getOccupyingGeographicMapCellPositionList(GeographicMapCellPositionArea),
         case (not (get({This, '$class'})):isBuildAttemptValid(This, RtsPlayerLayerInterface, LayerInterface)) of
@@ -212,7 +219,7 @@ attemptBuild(This, RtsPlayerLayerInterface, LayerManager, LayerInterface, ItemIn
                 (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
                 case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                     true ->
-                    (fun(Target_N71934) -> (get({Target_N71934, '$class'})):fireEvent(Target_N71934, get({This, roadCollisionGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                    (fun(Target_N71936) -> (get({Target_N71936, '$class'})):fireEvent(Target_N71936, get({This, roadCollisionGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                     false -> ok
                 end,
                 throw({'$return', false});
@@ -240,12 +247,14 @@ attemptBuild(This, RtsPlayerLayerInterface, LayerManager, LayerInterface, ItemIn
             (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
             case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                 true ->
-                (fun(Target_N72559) -> (get({Target_N72559, '$class'})):fireEvent(Target_N72559, get({This, noMoneyGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                (fun(Target_N72561) -> (get({Target_N72561, '$class'})):fireEvent(Target_N72561, get({This, noMoneyGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                 false -> ok
             end,
             throw({'$return', false})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+attemptBuild(This, Argument1, Argument2, Argument3, Argument4) ->
+    'RTSFormInput':attemptBuild(This, Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 isBuildAttemptValid(This, RtsPlayerLayerInterface, LayerInterface) ->
@@ -257,7 +266,7 @@ isBuildAttemptValid(This, RtsPlayerLayerInterface, LayerInterface) ->
             (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
             case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                 true ->
-                (fun(Target_N73120) -> (get({Target_N73120, '$class'})):fireEvent(Target_N73120, get({This, buildingCollisionGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                (fun(Target_N73122) -> (get({Target_N73122, '$class'})):fireEvent(Target_N73122, get({This, buildingCollisionGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                 false -> ok
             end,
             throw({'$return', false});
@@ -268,7 +277,7 @@ isBuildAttemptValid(This, RtsPlayerLayerInterface, LayerInterface) ->
             (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
             case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                 true ->
-                (fun(Target_N73467) -> (get({Target_N73467, '$class'})):fireEvent(Target_N73467, get({This, structureToCloseCollisionGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                (fun(Target_N73469) -> (get({Target_N73469, '$class'})):fireEvent(Target_N73469, get({This, structureToCloseCollisionGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                 false -> ok
             end,
             throw({'$return', false});
@@ -278,7 +287,7 @@ isBuildAttemptValid(This, RtsPlayerLayerInterface, LayerInterface) ->
                 (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
                 case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                     true ->
-                    (fun(Target_N73336) -> (get({Target_N73336, '$class'})):fireEvent(Target_N73336, get({This, mapEdgeGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                    (fun(Target_N73338) -> (get({Target_N73338, '$class'})):fireEvent(Target_N73338, get({This, mapEdgeGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                     false -> ok
                 end,
                 throw({'$return', false});
@@ -299,7 +308,7 @@ add(This, RtsPlayerLayerInterface, LayerManager, LayerInterface) ->
         (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'BuildingSound':getInstance()),
         case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
             true ->
-            (fun(Target_N73964) -> (get({Target_N73964, '$class'})):fireEvent(Target_N73964, get({This, buildingGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+            (fun(Target_N73966) -> (get({Target_N73966, '$class'})):fireEvent(Target_N73966, get({This, buildingGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
             false -> ok
         end.
 
@@ -316,7 +325,7 @@ isSurroundingCellsOffMap(This, LayerInterface) ->
         (get({StringBuffer, '$class'})):append(StringBuffer, " surroundSize: "),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, SurroundSize),
         (get({StringBuffer, '$class'})):append(StringBuffer, " surroundList: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N74537) -> (get({Target_N74537, '$class'})):toString(Target_N74537, SurroundList) end)('StringUtil':getInstance())),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N74539) -> (get({Target_N74539, '$class'})):toString(Target_N74539, SurroundList) end)('StringUtil':getInstance())),
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "isSurroundingCellsOffMap"),
         put({local, isSurroundOffMap}, false),
         case ((OccupySize =:= 1) andalso (SurroundSize =/= 8)) of

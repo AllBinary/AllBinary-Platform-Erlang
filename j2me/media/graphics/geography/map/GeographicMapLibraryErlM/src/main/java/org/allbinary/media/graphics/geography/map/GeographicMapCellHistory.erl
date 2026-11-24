@@ -31,9 +31,10 @@
 % import org.allbinary.logic.math.BasicDecimal
 
 -module('GeographicMapCellHistory').
+-allbinary_package('org.allbinary.media.graphics.geography.map').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements UpdateMyFontInterface
+-allbinary_implements(['UpdateMyFontInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY'}, array:new(0, {default, undefined})),
@@ -42,12 +43,12 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, booleanFactory}, 'BooleanFactory':getInstance()),
-    put({This, list}, undefined),
-    put({This, visitedList}, undefined),
+    allbinary_java:init_field(This, list, undefined),
+    allbinary_java:init_field(This, visitedList, undefined),
     put({This, 'MISSED_INFO'}, "Missed"),
     put({This, animation}, 'TextAnimation':new(get({This, 'MISSED_INFO'}), 'AnimationBehavior':getInstance())),
     put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, totalVisited}, 0),
+    allbinary_java:init_field(This, totalVisited, 0),
     put({This, halfWidth}, 0),
     put({This, fontHeight}, 0),
     put({This, 'RED'}, (fun(Target_N71119) -> (get({Target_N71119, '$class'})):intValue(Target_N71119) end)(get({'BasicColorFactory':getInstance(), 'RED'}))),
@@ -55,6 +56,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

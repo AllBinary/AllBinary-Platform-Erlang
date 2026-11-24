@@ -24,16 +24,18 @@
 % import org.allbinary.string.CommonStrings
 
 -module('OnDemandLoader').
+-allbinary_package('org.allbinary.game.layer.resources').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, onDemandResourcesFactory}, undefined),
-    put({This, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory}, undefined),
-    put({This, resourceAnimationInterfaceFactoryInterfaceFactory}, undefined),
+    allbinary_java:init_field(This, onDemandResourcesFactory, undefined),
+    allbinary_java:init_field(This, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, undefined),
+    allbinary_java:init_field(This, resourceAnimationInterfaceFactoryInterfaceFactory, undefined),
     ok.
 
 
 new(OnDemandResourcesFactory, GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, ResourceAnimationInterfaceFactoryInterfaceFactory) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OnDemandResourcesFactory, GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, ResourceAnimationInterfaceFactoryInterfaceFactory),
@@ -75,7 +77,7 @@ initAll(This, ImageCache, LoadingString) when (is_list(LoadingString) orelse Loa
         put({local, onDemandIndex}, (get({get({This, onDemandResourcesFactory}), '$class'})):size(get({This, onDemandResourcesFactory}))),
         (fun Loop() -> case (begin put({local, onDemandIndex}, get({local, onDemandIndex}) - 1), get({local, onDemandIndex}) end >= 0) of true ->
             put({local, onDemandResources}, (get({get({This, onDemandResourcesFactory}), '$class'})):remove(get({This, onDemandResourcesFactory}), get({local, onDemandIndex}))),
-            case (get({local, onDemandResources}) =/= get({'OnDemandResources', 'NULL_ON_DEMAND_RESOURCES'})) of
+            case (get({local, onDemandResources}) =/= get(allbinary_java:static_key('OnDemandResources', 'NULL_ON_DEMAND_RESOURCES'))) of
                 true ->
                 put({local, index}, (get({get({local, onDemandResources}), '$class'})):initAt(get({local, onDemandResources}), ImageCache, get({This, resourceAnimationInterfaceFactoryInterfaceFactory}), Portion, LoadingString, get({local, index})));
                 false -> ok
@@ -94,7 +96,7 @@ initLevel(This, LayerPlacementInterfaceBasicArrayListFactoryInterface, ImageCach
         put({local, onDemandIndex}, array:size(OnDemandArray)),
         (fun Loop() -> case (begin put({local, onDemandIndex}, get({local, onDemandIndex}) - 1), get({local, onDemandIndex}) end >= 0) of true ->
             put({local, onDemandResources}, (get({get({This, onDemandResourcesFactory}), '$class'})):remove(get({This, onDemandResourcesFactory}), array:get(get({local, onDemandIndex}), OnDemandArray))),
-            case (get({local, onDemandResources}) =/= get({'OnDemandResources', 'NULL_ON_DEMAND_RESOURCES'})) of
+            case (get({local, onDemandResources}) =/= get(allbinary_java:static_key('OnDemandResources', 'NULL_ON_DEMAND_RESOURCES'))) of
                 true ->
                 put({local, index}, (get({get({local, onDemandResources}), '$class'})):initAt(get({local, onDemandResources}), ImageCache, get({This, resourceAnimationInterfaceFactoryInterfaceFactory}), Portion, LoadingString, get({local, index})));
                 false -> ok

@@ -37,8 +37,8 @@
 % import org.w3c.dom.NodeList
 
 -module('ShippingMethodsFactory').
+-allbinary_package('org.allbinary.business.user.commerce.shipping').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SHIPPINGMETHODSFILEPATHSTRING'}, undefined),
@@ -50,18 +50,19 @@ static_init() ->
         (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
         (get({StringBuffer, '$class'})):append(StringBuffer, "shipping"),
         (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        put({'ShippingMethodsFactory', 'SHIPPINGMETHODSFILEPATHSTRING'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
+        put(allbinary_java:static_key('ShippingMethodsFactory', 'SHIPPINGMETHODSFILEPATHSTRING'), (get({StringBuffer, '$class'})):toString(StringBuffer)),
     ok.
 
 init_fields(This) ->
-    put({This, defaultShippingMethodInterface}, undefined),
-    put({This, document}, undefined),
-    put({This, shippingVector}, undefined),
+    allbinary_java:init_field(This, defaultShippingMethodInterface, undefined),
+    allbinary_java:init_field(This, document, undefined),
+    allbinary_java:init_field(This, shippingVector, undefined),
     ok.
 
 
 
 new(AbeClientInformation, StoreFrontInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, StoreFrontInterface),
@@ -71,27 +72,27 @@ new(AbeClientInformation, StoreFrontInterface) ->
     init_fields(This),
         StringBuffer = 'StringMaker':new(),
         Sep = get({'AbPathData':getInstance(), 'SEPARATOR'}),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'ShippingMethodsFactory', 'URLGLOBALS'}), '$class'})):getMainPath(get({'ShippingMethodsFactory', 'URLGLOBALS'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'ShippingMethodsFactory', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'ShippingMethodsFactory', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
         (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingMethodsFactory', 'SHIPPINGMETHODSFILEPATHSTRING'})),
-        AbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({?MODULE, 'SHIPPINGMETHODSFILENAME'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('ShippingMethodsFactory', 'SHIPPINGMETHODSFILEPATHSTRING'))),
+        AbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get(allbinary_java:static_key(?MODULE, 'SHIPPINGMETHODSFILENAME'))),
         Data = (fun(Target_N67246) -> (get({Target_N67246, '$class'})):get(Target_N67246, AbPath) end)('CryptFileReader':new(get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
         put({This, document}, 'DomDocumentHelper':create(Data)),
         put({This, shippingVector}, 'BasicArrayListD':new()),
-        NodeList = (get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'ShippingMethodsData', 'NAME'})),
+        NodeList = (get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get(allbinary_java:static_key('ShippingMethodsData', 'NAME'))),
         lists:foreach(fun(Index) ->
             Node = (get({NodeList, '$class'})):item(NodeList, Index),
             ShippingMethodNodeChildren = (get({Node, '$class'})):getChildNodes(Node),
-            ShippingMethodNameNode = 'DomSearchHelper':getNode(get({'ShippingMethodData', 'NAME'}), ShippingMethodNodeChildren),
-            ClassNameNode = 'DomSearchHelper':getNode(get({'DynamicObjectData', 'NAME'}), (get({ShippingMethodNameNode, '$class'})):getChildNodes(ShippingMethodNameNode)),
+            ShippingMethodNameNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('ShippingMethodData', 'NAME')), ShippingMethodNodeChildren),
+            ClassNameNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('DynamicObjectData', 'NAME')), (get({ShippingMethodNameNode, '$class'})):getChildNodes(ShippingMethodNameNode)),
             ShippingMethodClassName = 'DomNodeHelper':getTextNodeValue(ClassNameNode),
             ShippingMethodInterface = (fun(Target_N67858) -> (get({Target_N67858, '$class'})):getInstance(Target_N67858, AbeClientInformation, ShippingMethodClassName) end)('AbeFactory':getInstance()),
             (get({get({This, shippingVector}), '$class'})):add(get({This, shippingVector}), ShippingMethodInterface),
-            DefaultShippingMethodNameNode = 'DomSearchHelper':getNode(get({'ShippingMethodData', 'DEFAULT'}), (get({ShippingMethodNameNode, '$class'})):getChildNodes(ShippingMethodNameNode)),
+            DefaultShippingMethodNameNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('ShippingMethodData', 'DEFAULT')), (get({ShippingMethodNameNode, '$class'})):getChildNodes(ShippingMethodNameNode)),
             DefaultShippingMethodNameNodeValue = 'DomNodeHelper':getTextNodeValue(DefaultShippingMethodNameNode),
-            case ((DefaultShippingMethodNameNodeValue =/= undefined) andalso ((get({DefaultShippingMethodNameNodeValue, '$class'})):compareTo(DefaultShippingMethodNameNodeValue, get({'ShippingMethodData', 'DEFAULT'})) =:= 0)) of
+            case ((DefaultShippingMethodNameNodeValue =/= undefined) andalso ((get({DefaultShippingMethodNameNodeValue, '$class'})):compareTo(DefaultShippingMethodNameNodeValue, get(allbinary_java:static_key('ShippingMethodData', 'DEFAULT'))) =:= 0)) of
                 true ->
                 put({This, defaultShippingMethodInterface}, ShippingMethodInterface);
                 false -> ok

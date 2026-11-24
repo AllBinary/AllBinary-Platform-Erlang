@@ -15,7 +15,9 @@
 % import org.allbinary.business.init.db.DbConnectionInfo
 
 -module('AbSqlTablePresentation').
+-allbinary_package('org.allbinary.logic.communication.sql').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AbSqlBasic']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbSqlBasic', Function, Arguments).
@@ -25,6 +27,7 @@ init_fields(This) ->
 
 
 new(DatabaseConnectionInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, DatabaseConnectionInfoInterface),

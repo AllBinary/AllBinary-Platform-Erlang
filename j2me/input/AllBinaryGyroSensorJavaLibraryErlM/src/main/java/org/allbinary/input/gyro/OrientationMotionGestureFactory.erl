@@ -17,32 +17,33 @@
 % import org.allbinary.logic.NullUtil
 
 -module('OrientationMotionGestureFactory').
+-allbinary_package('org.allbinary.input.gyro').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, 'LEFT'}, undefined),
-    put({This, 'RIGHT'}, undefined),
-    put({This, 'UP'}, undefined),
-    put({This, 'DOWN'}, undefined),
-    put({This, 'ROLL_LEFT'}, undefined),
-    put({This, 'ROLL_RIGHT'}, undefined),
+    allbinary_java:init_field(This, 'LEFT', undefined),
+    allbinary_java:init_field(This, 'RIGHT', undefined),
+    allbinary_java:init_field(This, 'UP', undefined),
+    allbinary_java:init_field(This, 'DOWN', undefined),
+    allbinary_java:init_field(This, 'ROLL_LEFT', undefined),
+    allbinary_java:init_field(This, 'ROLL_RIGHT', undefined),
     ok.
 
 
 getInstance() ->
-        case (get({'OrientationMotionGestureFactory', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('OrientationMotionGestureFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'OrientationMotionGestureFactory', instance}, 'OrientationMotionGestureFactory':new());
+            put(allbinary_java:static_key('OrientationMotionGestureFactory', instance), 'OrientationMotionGestureFactory':new());
             false -> ok
         end,
-        get({'OrientationMotionGestureFactory', instance}).
+        get(allbinary_java:static_key('OrientationMotionGestureFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

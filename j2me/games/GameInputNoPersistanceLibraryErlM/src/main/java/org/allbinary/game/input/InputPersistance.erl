@@ -28,7 +28,9 @@
 % import org.allbinary.util.ABHashtable
 
 -module('InputPersistance').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicPersitance']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicPersitance', Function, Arguments).
@@ -39,6 +41,7 @@ init_fields(This) ->
 
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
@@ -51,7 +54,7 @@ new(Name) when (is_list(Name) orelse Name =:= undefined) ->
 % throws Exception
 loadAll(This, AbeClientInformation) ->
         RecordStore = 'RecordStore':openRecordStore((get({This, '$class'})):getRecordId(This, AbeClientInformation), true),
-        RecordEnum = (get({RecordStore, '$class'})):enumerateRecords(RecordStore, get({'NullRecordFilter', 'NULL_RECORD_FILTER'}), get({'NullRecordComparator', 'NULL_RECORD_COMPARATOR'}), true),
+        RecordEnum = (get({RecordStore, '$class'})):enumerateRecords(RecordStore, get(allbinary_java:static_key('NullRecordFilter', 'NULL_RECORD_FILTER')), get(allbinary_java:static_key('NullRecordComparator', 'NULL_RECORD_COMPARATOR')), true),
         put({local, hashtable}, undefined),
         StringBuffer = 'StringMaker':new(),
         SmallIntegerSingletonFactory = 'SmallIntegerSingletonFactory':getInstance(),

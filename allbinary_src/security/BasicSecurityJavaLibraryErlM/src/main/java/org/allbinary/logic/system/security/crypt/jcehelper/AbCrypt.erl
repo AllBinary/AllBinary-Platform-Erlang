@@ -25,17 +25,20 @@
 % import org.bouncycastle.jce.provider.BouncyCastleProvider
 
 -module('AbCrypt').
+-allbinary_package('org.allbinary.logic.system.security.crypt.jcehelper').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CryptInterface
+-allbinary_implements(['CryptInterface']).
 
 init_fields(This) ->
     put({This, tsUtil}, 'TsUtil':getInstance()),
-    put({This, secretComposite}, get({'BaseSecretComposite', 'NULL_SECRET_COMPOSITE'})),
-    put({This, algorithm}, undefined),
+    put({This, secretComposite}, get(allbinary_java:static_key('BaseSecretComposite', 'NULL_SECRET_COMPOSITE'))),
+    allbinary_java:init_field(This, algorithm, undefined),
     ok.
 
 
 new(Algorithm) when (is_list(Algorithm) orelse Algorithm =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Algorithm),
@@ -65,17 +68,21 @@ init(This, KeyAsString) when (is_list(KeyAsString) orelse KeyAsString =:= undefi
 
 encrypt(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
         try
-            (get({get({This, secretComposite}), '$class'})):encrypt(get({This, secretComposite}), Array)
+        try
+            throw({'$return', (get({get({This, secretComposite}), '$class'})):encrypt(get({This, secretComposite}), Array)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'PreLogUtil':putOE("Encrypt Failed", This, "encrypt", E),
-            get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})
-        end.
+            throw({'$return', get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 decrypt(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
         try
-            (get({get({This, secretComposite}), '$class'})):decrypt(get({This, secretComposite}), Array)
+        try
+            throw({'$return', (get({get({This, secretComposite}), '$class'})):decrypt(get({This, secretComposite}), Array)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'PreLogUtil':putOE("decrypt Failed", This, "decrypt", E),
-            get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})
-        end.
+            throw({'$return', get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

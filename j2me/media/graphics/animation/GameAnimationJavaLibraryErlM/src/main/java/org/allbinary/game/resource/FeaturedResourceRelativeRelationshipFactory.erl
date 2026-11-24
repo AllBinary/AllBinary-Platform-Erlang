@@ -22,8 +22,9 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('FeaturedResourceRelativeRelationshipFactory').
+-allbinary_package('org.allbinary.game.resource').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['FeaturedResourceFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('FeaturedResourceFactory', Function, Arguments).
@@ -38,6 +39,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -49,7 +51,7 @@ new() ->
         ok.
 
 getInstance() ->
-        get({'FeaturedResourceRelativeRelationshipFactory', 'INSTANCE'}).
+        get(allbinary_java:static_key('FeaturedResourceRelativeRelationshipFactory', 'INSTANCE')).
 
 % throws Exception
 getRelativeRelationshipList(This, Resource, Layer) when (is_list(Resource) orelse Resource =:= undefined) ->
@@ -70,7 +72,9 @@ getRelativeRelationshipList(This, Resource, Layer) when (is_list(Resource) orels
             end
         end, lists:seq(0, Size - 1)),
         erlang:error({'Exception', (fun(Target_N66382) -> (get({Target_N66382, '$class'})):toString(Target_N66382) end)((fun(Target_N66389) -> (get({Target_N66389, '$class'})):append(Target_N66389, Resource) end)((fun(Target_N66396) -> (get({Target_N66396, '$class'})):append(Target_N66396, "Not available for current feature selection or Resource: ") end)('StringMaker':new())))})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getRelativeRelationshipList(This, Argument1, Argument2) ->
+    'FeaturedResourceFactory':getRelativeRelationshipList(This, Argument1, Argument2).
 
 % throws Exception
 duplicate(This, List, Layer) ->

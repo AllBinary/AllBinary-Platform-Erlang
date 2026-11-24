@@ -17,28 +17,35 @@
 % import org.allbinary.graphics.color.BasicColor
 
 -module('AdjustedCircleAnimation').
+-allbinary_package('org.allbinary.animation.vector').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CircleAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CircleAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, xAdjustment}, 0),
-    put({This, yAdjustment}, 0),
+    allbinary_java:init_field(This, xAdjustment, 0),
+    allbinary_java:init_field(This, yAdjustment, 0),
     ok.
 
 
 createAnimation(Width, Height, XAdjustment, YAdjustment, BasicColor) when is_integer(Width), is_integer(Height), is_integer(XAdjustment), is_integer(YAdjustment) ->
         AdjustedCircleAnimation = 'AdjustedCircleAnimation':new(Width, Height, BasicColor),
         (get({AdjustedCircleAnimation, '$class'})):initXY(AdjustedCircleAnimation, XAdjustment, YAdjustment),
-        AdjustedCircleAnimation.
+        AdjustedCircleAnimation;
+createAnimation(Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'CircleAnimation':createAnimation(Argument1, Argument2, Argument3, Argument4, Argument5).
 
 createW(Width, Height, InnerWidth, BasicColor) when is_integer(Width), is_integer(Height), is_integer(InnerWidth) ->
         AdjustedCircleAnimation = 'AdjustedCircleAnimation':new(Width, Height, BasicColor),
         (get({AdjustedCircleAnimation, '$class'})):init(AdjustedCircleAnimation, InnerWidth),
-        AdjustedCircleAnimation.
+        AdjustedCircleAnimation;
+createW(Argument1, Argument2, Argument3, Argument4) ->
+    'CircleAnimation':createW(Argument1, Argument2, Argument3, Argument4).
 
 new(Width, Height, BasicColor) when is_integer(Width), is_integer(Height) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Width, Height, BasicColor),
@@ -50,20 +57,26 @@ new(Width, Height, BasicColor) when is_integer(Width), is_integer(Height) ->
 
 initXY(This, XAdjustment, YAdjustment) when is_integer(XAdjustment), is_integer(YAdjustment) ->
         put({This, xAdjustment}, XAdjustment),
-        put({This, yAdjustment}, YAdjustment).
+        put({This, yAdjustment}, YAdjustment);
+initXY(This, Argument1, Argument2) ->
+    'CircleAnimation':initXY(This, Argument1, Argument2).
 
 init(This, InnerWidth) when is_integer(InnerWidth) ->
         case 'AndroidUtil':isAndroid() of
             true ->
             WidthPortion = ((((((InnerWidth div 3)) * 10)) div 7)),
-            put({This, xAdjustment}, (-((((get({This, width}) bsr 1)) - WidthPortion)))),
+            put({This, xAdjustment}, (-(((get({This, width}) bsr 1)) - WidthPortion))),
             put({This, yAdjustment}, get({This, xAdjustment}));
             false ->
-            put({This, xAdjustment}, (-((((get({This, width}) bsr 1)) - InnerWidth)))),
+            put({This, xAdjustment}, (-(((get({This, width}) bsr 1)) - InnerWidth))),
             put({This, yAdjustment}, get({This, xAdjustment}))
-        end.
+        end;
+init(This, Argument1) ->
+    'CircleAnimation':init(This, Argument1).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP3(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This), (get({This, '$class'})):getColor(This)),
-        (get({Graphics, '$class'})):drawArc(Graphics, (X + get({This, xAdjustment})), (Y + get({This, yAdjustment})), get({This, width}), get({This, height}), 0, get({This, 'TOTAL_ANGLE'})).
+        (get({Graphics, '$class'})):drawArc(Graphics, (X + get({This, xAdjustment})), (Y + get({This, yAdjustment})), get({This, width}), get({This, height}), 0, get({This, 'TOTAL_ANGLE'}));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'CircleAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

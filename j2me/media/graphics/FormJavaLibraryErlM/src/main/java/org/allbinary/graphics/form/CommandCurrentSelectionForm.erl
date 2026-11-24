@@ -26,8 +26,11 @@
 % import org.allbinary.graphics.form.item.ABCustomItem
 
 -module('CommandCurrentSelectionForm').
+-allbinary_package('org.allbinary.graphics.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['ScrollCurrentSelectionForm']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ScrollCurrentSelectionForm', Function, Arguments).
@@ -39,6 +42,7 @@ init_fields(This) ->
 
 
 new(Title, Items, Border, MoveForSmallScreen, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined), (is_tuple(Items) orelse Items =:= undefined), is_integer(Border), is_boolean(MoveForSmallScreen) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Title, Items, Border, MoveForSmallScreen, BackgroundBasicColor, ForegroundBasicColor),
@@ -72,7 +76,9 @@ addAll(This, Items) when (is_tuple(Items) orelse Items =:= undefined) ->
         (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
             (get({This, '$class'})):addAt(This, get({local, index}), array:get(get({local, index}), Items)),
             Loop();
-        false -> ok end end)().
+        false -> ok end end)();
+addAll(This, Argument1) ->
+    'ScrollCurrentSelectionForm':addAll(This, Argument1).
 
 addAt(This, Index, Item) when is_integer(Index) ->
         BasicColorFactory = 'BasicColorFactory':getInstance(),
@@ -81,7 +87,7 @@ addAt(This, Index, Item) when is_integer(Index) ->
         Width = (get({Item, '$class'})):getMinimumWidth(Item),
         Height = (get({Item, '$class'})):getMinimumHeight(Item),
         put({local, adjustedBorder}, 3),
-        Offset = (-((get({This, halfBorder}) + get({local, adjustedBorder})))),
+        Offset = (-(get({This, halfBorder}) + get({local, adjustedBorder}))),
         RectWidth = ((Width + get({This, border})) - get({local, adjustedBorder})),
         RectHeight = ((Height + get({This, border})) - get({local, adjustedBorder})),
         case ('J2MEUtil':isJ2ME() orelse 'J2MEUtil':isHTML()) of
@@ -96,7 +102,9 @@ addAt(This, Index, Item) when is_integer(Index) ->
             put({This, unSelectedAnimationArray}, array:set(Index, 'RectangleAdjustedAnimation':new(RectWidth, RectHeight, Offset, Offset, ButtonColor), get({This, unSelectedAnimationArray})));
             false ->
             put({This, unSelectedAnimationArray}, array:set(Index, 'RectangleFilledAdjustedAnimation':new(RectWidth, RectHeight, Offset, Offset, ButtonColor), get({This, unSelectedAnimationArray})))
-        end.
+        end;
+addAt(This, Argument1, Argument2) ->
+    'ScrollCurrentSelectionForm':addAt(This, Argument1, Argument2).
 
 updateAll(This, Graphics, Items) when (is_tuple(Items) orelse Items =:= undefined) ->
         put({local, index}, array:size(Items)),
@@ -104,7 +112,9 @@ updateAll(This, Graphics, Items) when (is_tuple(Items) orelse Items =:= undefine
             (fun(Target_N68016) -> (get({Target_N68016, '$class'})):preMeasurement(Target_N68016, Graphics) end)(array:get(get({local, index}), Items)),
             (get({This, '$class'})):updateAt(This, get({local, index}), array:get(get({local, index}), Items)),
             Loop();
-        false -> ok end end)().
+        false -> ok end end)();
+updateAll(This, Argument1, Argument2) ->
+    'ScrollCurrentSelectionForm':updateAll(This, Argument1, Argument2).
 
 updateAt(This, Index, Item) when is_integer(Index) ->
         BasicColorFactory = 'BasicColorFactory':getInstance(),
@@ -113,7 +123,7 @@ updateAt(This, Index, Item) when is_integer(Index) ->
         Width = (get({Item, '$class'})):getMinimumWidth(Item),
         Height = (get({Item, '$class'})):getMinimumHeight(Item),
         put({local, adjustedBorder}, 3),
-        Offset = (-((get({This, halfBorder}) + get({local, adjustedBorder})))),
+        Offset = (-(get({This, halfBorder}) + get({local, adjustedBorder}))),
         RectWidth = ((Width + get({This, border})) - get({local, adjustedBorder})),
         RectHeight = ((Height + get({This, border})) - get({local, adjustedBorder})),
         case ('J2MEUtil':isJ2ME() orelse 'J2MEUtil':isHTML()) of
@@ -148,7 +158,9 @@ updateAt(This, Index, Item) when is_integer(Index) ->
             (get({get({local, rectangleAdjustedAnimation}), '$class'})):setOffsetX(get({local, rectangleAdjustedAnimation}), Offset),
             (get({get({local, rectangleAdjustedAnimation}), '$class'})):setOffsetY(get({local, rectangleAdjustedAnimation}), Offset),
             (get({get({local, rectangleAdjustedAnimation}), '$class'})):setBasicColorP(get({local, rectangleAdjustedAnimation}), ButtonColor)
-        end.
+        end;
+updateAt(This, Argument1, Argument2) ->
+    'ScrollCurrentSelectionForm':updateAt(This, Argument1, Argument2).
 
 getSelectedCommand(This) ->
         Index = 'ScrollCurrentSelectionForm':getSelectedIndex(This),
@@ -161,17 +173,23 @@ append(This, Item) ->
         Result.
 
 delete(This, ItemNum) when is_integer(ItemNum) ->
-        'ScrollCurrentSelectionForm':delete(This, ItemNum).
+        'ScrollCurrentSelectionForm':delete(This, ItemNum);
+delete(This, Argument1) ->
+    'ScrollCurrentSelectionForm':delete(This, Argument1).
 
 deleteAll(This) ->
         (get({This, '$class'})):initAnimations(This),
         'ScrollCurrentSelectionForm':deleteAll(This).
 
 insert(This, ItemNum, Item) when is_integer(ItemNum) ->
-        'ScrollCurrentSelectionForm':insert(This, ItemNum, Item).
+        'ScrollCurrentSelectionForm':insert(This, ItemNum, Item);
+insert(This, Argument1, Argument2) ->
+    'ScrollCurrentSelectionForm':insert(This, Argument1, Argument2).
 
 set(This, ItemNum, Item) when is_integer(ItemNum) ->
-        'ScrollCurrentSelectionForm':set(This, ItemNum, Item).
+        'ScrollCurrentSelectionForm':set(This, ItemNum, Item);
+set(This, Argument1, Argument2) ->
+    'ScrollCurrentSelectionForm':set(This, Argument1, Argument2).
 
 paint(This, Graphics) ->
         (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
@@ -180,10 +198,14 @@ paint(This, Graphics) ->
 % throws Exception
 paintItem(This, Graphics, Index, Item, X, Y) when is_integer(Index), is_integer(X), is_integer(Y) ->
         (fun(Target_N70648) -> (get({Target_N70648, '$class'})):paintXY(Target_N70648, Graphics, X, Y) end)(array:get(Index, get({This, selectedAnimationArray}))),
-        'ScrollCurrentSelectionForm':paintItem(This, Graphics, Index, Item, X, Y).
+        'ScrollCurrentSelectionForm':paintItem(This, Graphics, Index, Item, X, Y);
+paintItem(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'ScrollCurrentSelectionForm':paintItem(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 % throws Exception
 paintUnselectedItem(This, Graphics, Index, Item, X, Y) when is_integer(Index), is_integer(X), is_integer(Y) ->
         (fun(Target_N70927) -> (get({Target_N70927, '$class'})):paintXY(Target_N70927, Graphics, X, Y) end)(array:get(Index, get({This, unSelectedAnimationArray}))),
-        'ScrollCurrentSelectionForm':paintUnselectedItem(This, Graphics, Index, Item, X, Y).
+        'ScrollCurrentSelectionForm':paintUnselectedItem(This, Graphics, Index, Item, X, Y);
+paintUnselectedItem(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'ScrollCurrentSelectionForm':paintUnselectedItem(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 

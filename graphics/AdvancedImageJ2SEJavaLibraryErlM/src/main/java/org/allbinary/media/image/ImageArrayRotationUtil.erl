@@ -18,8 +18,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ImageArrayRotationUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImageArrayRotationUtil':new()),
@@ -32,6 +32,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,7 +43,7 @@ new() ->
 
 
 getInstance() ->
-        get({'ImageArrayRotationUtil', instance}).
+        get(allbinary_java:static_key('ImageArrayRotationUtil', instance)).
 
 % throws IOException
 process(This, ImageProcessorInput, Input, Visitor) when (is_list(Input) orelse Input =:= undefined) ->
@@ -61,7 +62,7 @@ process(This, ImageProcessorInput, Input, Visitor) when (is_list(Input) orelse I
         put({local, generatedBufferedImage}, undefined),
         BufferedImageArray = (get({ImageProcessorInput, '$class'})):getBufferedImageArray(ImageProcessorInput),
         lists:foreach(fun(Index) ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'TOTAL_ANGLE'}), get({local, totalAngle})]), This, get({get({This, commonStrings}), 'RUN'})),
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'TOTAL_ANGLE'}), get({local, totalAngle})]), This, get({get({This, commonStrings}), 'RUN'})),
             put({local, generatedBufferedImage}, (fun(Target_N66372) -> (get({Target_N66372, '$class'})):getRotatedImage(Target_N66372, array:get(Index, BufferedImageArray), (get({get({local, totalAngle}), '$class'})):intValue(get({local, totalAngle}))) end)('ImageJ2SERotationUtil':getInstance())),
             (get({Visitor, '$class'})):visit(Visitor, get({local, generatedBufferedImage}), Input, Index)
         end, lists:seq(0, array:size(BufferedImageArray) - 1)).

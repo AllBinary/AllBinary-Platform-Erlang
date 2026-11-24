@@ -27,17 +27,19 @@
 % import org.allbinary.string.CommonStrings
 
 -module('InputAutomationModuleFactoryFactory').
+-allbinary_package('org.allbinary.input.automation.module').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, hashMap}, undefined),
-    put({This, defaultListModelHelper}, undefined),
-    put({This, helpSetListenerInterface}, undefined),
+    allbinary_java:init_field(This, hashMap, undefined),
+    allbinary_java:init_field(This, defaultListModelHelper, undefined),
+    allbinary_java:init_field(This, helpSetListenerInterface, undefined),
     ok.
 
 
 new(InputAutomationModuleConfigurations, HelpSetListenerInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, InputAutomationModuleConfigurations, HelpSetListenerInterface),
@@ -57,7 +59,7 @@ new(InputAutomationModuleConfigurations, HelpSetListenerInterface) ->
             Loop();
         false -> ok end end)(),
         (get({get({This, defaultListModelHelper}), '$class'})):initDefaultModelList(get({This, defaultListModelHelper})),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat([lists:concat(["Loaded ", (get({get({This, hashMap}), '$class'})):size(get({This, hashMap}))]), "/"]), (fun(Target_N66514) -> (get({Target_N66514, '$class'})):getSize(Target_N66514) end)((get({get({This, defaultListModelHelper}), '$class'})):getListModel(get({This, defaultListModelHelper})))]), " Input Automation Modules"]), This, "Contructor").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Loaded ", (get({get({This, hashMap}), '$class'})):size(get({This, hashMap}))]), "/"]), (fun(Target_N66514) -> (get({Target_N66514, '$class'})):getSize(Target_N66514) end)((get({get({This, defaultListModelHelper}), '$class'})):getListModel(get({This, defaultListModelHelper})))]), " Input Automation Modules"]), This, "Contructor").
 
 add(This, InputAutomationModuleConfiguration) ->
         InputAutomationModuleInterface = (get({InputAutomationModuleConfiguration, '$class'})):getInputAutomationModuleInterface(InputAutomationModuleConfiguration),
@@ -66,7 +68,7 @@ add(This, InputAutomationModuleConfiguration) ->
         HelpSet = (get({InputAutomationModuleInterface, '$class'})):getHelpSet(InputAutomationModuleInterface),
         case (not 'JavaHelpSetNotifier':isNotified(HelpSet)) of
             true ->
-            HelpSetEvent = 'HelpSetEvent':new(This, HelpSet, get({'HelpSetEvent', 'HELPSET_ADDED'})),
+            HelpSetEvent = 'HelpSetEvent':new(This, HelpSet, get(allbinary_java:static_key('HelpSetEvent', 'HELPSET_ADDED'))),
             (get({get({This, helpSetListenerInterface}), '$class'})):helpSetAdded(get({This, helpSetListenerInterface}), HelpSetEvent);
             false -> ok
         end.
@@ -76,11 +78,11 @@ getListModel(This) ->
 
 getInstance(This, ModuleName) when (is_list(ModuleName) orelse ModuleName =:= undefined) ->
         CommonStrings = 'CommonStrings':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Getting Module: ", ModuleName]), This, get({CommonStrings, 'GET_INSTANCE'})),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Getting Module: ", ModuleName]), This, get({CommonStrings, 'GET_INSTANCE'})),
         InputAutomationModuleFactoryInterface = (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), ModuleName),
         case (InputAutomationModuleFactoryInterface =:= undefined) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat(["Module: ", ModuleName]), " was null"]), This, get({CommonStrings, 'GET_INSTANCE'}));
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat(["Module: ", ModuleName]), " was null"]), This, get({CommonStrings, 'GET_INSTANCE'}));
             false -> ok
         end,
         InputAutomationModuleFactoryInterface.

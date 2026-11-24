@@ -18,21 +18,24 @@
 % import org.allbinary.layer.AllBinaryLayer
 
 -module('HealthBarAnimation').
+-allbinary_package('org.allbinary.game.health').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Animation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Animation', Function, Arguments).
 
 init_fields(This) ->
     put({This, basicColorFactory}, 'BasicColorFactory':getInstance()),
-    put({This, x2}, 0),
-    put({This, thickness}, 0),
-    put({This, location}, 0),
-    put({This, allbinaryLayer}, undefined),
+    allbinary_java:init_field(This, x2, 0),
+    allbinary_java:init_field(This, thickness, 0),
+    allbinary_java:init_field(This, location, 0),
+    allbinary_java:init_field(This, allbinaryLayer, undefined),
     ok.
 
 
 new(LayerInterface, Location) when is_integer(Location) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, LayerInterface, Location),
@@ -83,7 +86,9 @@ onHealthChange(This, NewX2) when is_integer(NewX2) ->
             put({This, colorP}, (get({get({This, basicColor}), '$class'})):intValue(get({This, basicColor})))
         end
         end
-        end.
+        end;
+onHealthChange(This, Argument1) ->
+    'Animation':onHealthChange(This, Argument1).
 
 getY(This) ->
         try

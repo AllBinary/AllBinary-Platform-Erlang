@@ -1,9 +1,14 @@
 % Generated Code Do Not Modify
 % package javax.microedition.khronos.opengles
+% import java.nio.Buffer
+% import java.nio.FloatBuffer
+% import java.nio.IntBuffer
+% import java.nio.ShortBuffer
 
 -module('GL11Ext').
+-allbinary_package('javax.microedition.khronos.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['GL']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

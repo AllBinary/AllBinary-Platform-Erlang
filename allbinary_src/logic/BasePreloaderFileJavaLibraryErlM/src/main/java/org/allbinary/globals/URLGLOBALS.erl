@@ -14,17 +14,18 @@
 % package org.allbinary.globals
 
 -module('URLGLOBALS').
+-allbinary_package('org.allbinary.globals').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
-    put({?MODULE, urlGlobalsInterface}, get({'AppUrlGlobals', 'NULL_APP_URL_GLOBALS'})),
+    put({?MODULE, urlGlobalsInterface}, get(allbinary_java:static_key('AppUrlGlobals', 'NULL_APP_URL_GLOBALS'))),
     ok.
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -35,18 +36,18 @@ new() ->
 
 
 init(UrlGlobalsInterface) ->
-        put({get({'URLGLOBALS', 'URLGLOBALS'}), urlGlobalsInterface}, UrlGlobalsInterface).
+        put(allbinary_java:static_key('URLGLOBALS', urlGlobalsInterface), UrlGlobalsInterface).
 
 isTestingMode() ->
-        (get({get({get({'URLGLOBALS', 'URLGLOBALS'}), urlGlobalsInterface}), '$class'})):isTestingMode(get({get({'URLGLOBALS', 'URLGLOBALS'}), urlGlobalsInterface})).
+        (fun(Target_N65718) -> (get({Target_N65718, '$class'})):isTestingMode(Target_N65718) end)(get(allbinary_java:static_key('URLGLOBALS', urlGlobalsInterface))).
 
 getWebappPath() ->
-        (get({get({get({'URLGLOBALS', 'URLGLOBALS'}), urlGlobalsInterface}), '$class'})):getWebappPath(get({get({'URLGLOBALS', 'URLGLOBALS'}), urlGlobalsInterface})).
+        (fun(Target_N65776) -> (get({Target_N65776, '$class'})):getWebappPath(Target_N65776) end)(get(allbinary_java:static_key('URLGLOBALS', urlGlobalsInterface))).
 
 getTestHtmlPath() ->
-        (get({get({get({'URLGLOBALS', 'URLGLOBALS'}), urlGlobalsInterface}), '$class'})):getTestHtmlPath(get({get({'URLGLOBALS', 'URLGLOBALS'}), urlGlobalsInterface})).
+        (fun(Target_N65838) -> (get({Target_N65838, '$class'})):getTestHtmlPath(Target_N65838) end)(get(allbinary_java:static_key('URLGLOBALS', urlGlobalsInterface))).
 
 % throws Exception
 getMainPath() ->
-        (get({get({get({'URLGLOBALS', 'URLGLOBALS'}), urlGlobalsInterface}), '$class'})):getMainPath(get({get({'URLGLOBALS', 'URLGLOBALS'}), urlGlobalsInterface})).
+        (fun(Target_N65900) -> (get({Target_N65900, '$class'})):getMainPath(Target_N65900) end)(get(allbinary_java:static_key('URLGLOBALS', urlGlobalsInterface))).
 

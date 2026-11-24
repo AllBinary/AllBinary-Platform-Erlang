@@ -19,6 +19,7 @@
 % import org.allbinary.logic.communication.http.request.RequestParams
 
 -module('ItemFactoryUnused').
+-allbinary_package('org.allbinary.business.user.commerce.inventory.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -26,6 +27,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,5 +42,13 @@ getInstance(HashMap) ->
         'Item':new(HashMap)
 % unreachable Java overload getInstance(HttpServletRequest request) has the same guards as an earlier clause
 .
+
+% throws MoneyException
+getInstance__LHashMap_2(HashMap) ->
+        'Item':new(HashMap).
+
+% throws Exception, MoneyException
+getInstance__LHttpServletRequest_2(Request) ->
+        'Item':new((fun(Target_N65902) -> (get({Target_N65902, '$class'})):toHashMap(Target_N65902) end)('RequestParams':new(Request))).
 
 

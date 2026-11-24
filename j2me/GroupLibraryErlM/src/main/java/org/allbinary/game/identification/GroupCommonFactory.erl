@@ -16,8 +16,8 @@
 % import org.allbinary.logic.math.SmallIntegerSingletonFactory
 
 -module('GroupCommonFactory').
+-allbinary_package('org.allbinary.game.identification').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -32,6 +32,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,10 +43,10 @@ new() ->
 
 
 getInstance() ->
-        case (get({'GroupCommonFactory', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('GroupCommonFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'GroupCommonFactory', instance}, 'GroupCommonFactory':new());
+            put(allbinary_java:static_key('GroupCommonFactory', instance), 'GroupCommonFactory':new());
             false -> ok
         end,
-        get({'GroupCommonFactory', instance}).
+        get(allbinary_java:static_key('GroupCommonFactory', instance)).
 

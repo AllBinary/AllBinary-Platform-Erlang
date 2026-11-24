@@ -17,8 +17,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('FeatureResourceInitializationUtil').
+-allbinary_package('org.allbinary.game.resource').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'FeatureResourceInitializationUtil':new()),
@@ -29,6 +29,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,7 +40,7 @@ new() ->
 
 
 getInstance() ->
-        get({'FeatureResourceInitializationUtil', instance}).
+        get(allbinary_java:static_key('FeatureResourceInitializationUtil', instance)).
 
 % throws Exception
 init(This, Level) when is_integer(Level) ->

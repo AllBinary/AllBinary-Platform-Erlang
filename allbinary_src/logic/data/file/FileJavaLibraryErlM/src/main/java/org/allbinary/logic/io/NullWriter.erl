@@ -16,8 +16,9 @@
 % import java.io.Writer
 
 -module('NullWriter').
+-allbinary_package('org.allbinary.logic.io').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['Writer']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Writer', Function, Arguments).
@@ -30,6 +31,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,14 +47,18 @@ write(This, C) when is_integer(C) ->
         ok;
 % throws IOException
 write(This, Str) when (is_list(Str) orelse Str =:= undefined) ->
-        ok.
+        ok;
+write(This, Argument1) ->
+    'Writer':write(This, Argument1).
 
 % throws IOException
 write(This, Cbuf, Off, Len) when (is_tuple(Cbuf) orelse Cbuf =:= undefined), is_integer(Off), is_integer(Len) ->
         ok;
 % throws IOException
 write(This, Str, Off, Len) when (is_list(Str) orelse Str =:= undefined), is_integer(Off), is_integer(Len) ->
-        ok.
+        ok;
+write(This, Argument1, Argument2, Argument3) ->
+    'Writer':write(This, Argument1, Argument2, Argument3).
 
 
 

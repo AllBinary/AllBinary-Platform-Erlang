@@ -33,18 +33,20 @@
 % import org.w3c.dom.NodeList
 
 -module('LogConfig').
+-allbinary_package('org.allbinary.logic.communication.log.config').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, isEnabled}, false),
-    put({This, name}, undefined),
-    put({This, description}, undefined),
-    put({This, path}, undefined),
-    put({This, fileName}, undefined),
+    allbinary_java:init_field(This, isEnabled, false),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, description, undefined),
+    allbinary_java:init_field(This, path, undefined),
+    allbinary_java:init_field(This, fileName, undefined),
     ok.
 
 
 new(AName, ADescription, APath, AFileName) when (is_list(AName) orelse AName =:= undefined), (is_list(ADescription) orelse ADescription =:= undefined), (is_list(APath) orelse APath =:= undefined), (is_list(AFileName) orelse AFileName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AName, ADescription, APath, AFileName),
@@ -59,6 +61,7 @@ new(AName, ADescription, APath, AFileName) when (is_list(AName) orelse AName =:=
         put({This, fileName}, AFileName).
 
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
@@ -110,8 +113,8 @@ setFileName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
 % throws Exception
 getDoc(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'LogConfig', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'LogConfig', 'URLGLOBALS'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'LogConfig', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'LogConfig', 'PATH_GLOBALS'})), 'INIT_PATH'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getFileName(This)),
         File = 'AbFile':createAbFile((get({StringBuffer, '$class'})):toString(StringBuffer)),
         Document = 'DomDocumentHelper':create('AbFileLocalInputStream':new(File)),

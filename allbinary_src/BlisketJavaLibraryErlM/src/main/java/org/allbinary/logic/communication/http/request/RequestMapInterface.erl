@@ -15,6 +15,7 @@
 % import java.util.HashMap
 
 -module('RequestMapInterface').
+-allbinary_package('org.allbinary.logic.communication.http.request').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

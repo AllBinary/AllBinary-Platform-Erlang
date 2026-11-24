@@ -30,9 +30,11 @@
 % import org.w3c.dom.NodeList
 
 -module('GenericProfileActionScript').
+-allbinary_package('org.allbinary.input.automation.module.generic.configuration.profile.actions.script').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements ProfileActionScriptNodeInterface
+-allbinary_super(['DefaultMutableTreeNode']).
+-allbinary_implements(['ProfileActionScriptNodeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('DefaultMutableTreeNode', Function, Arguments).
@@ -44,29 +46,30 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, genericProfileActionJPanel}, undefined),
-    put({This, profileActionConditionInterfaceVector}, undefined),
+    allbinary_java:init_field(This, genericProfileActionJPanel, undefined),
+    allbinary_java:init_field(This, profileActionConditionInterfaceVector, undefined),
     ok.
 
 
 new(GenericProfileActionJPanel, Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GenericProfileActionJPanel, Node),
     This.
 
 '$init'(This, GenericProfileActionJPanel, Node) ->
-        'DefaultMutableTreeNode':'$init'(This, get({'GenericProfileActionScript', 'NAME'})),
+        'DefaultMutableTreeNode':'$init'(This, get(allbinary_java:static_key('GenericProfileActionScript', 'NAME'))),
         init_fields(This),
         put({This, genericProfileActionJPanel}, GenericProfileActionJPanel),
         (get({This, '$class'})):setProfileActionConditionInterfaceVector(This, 'BasicArrayListD':new()),
-        ActionScriptNode = 'DomSearchHelper':getNode(get({'GenericProfileActionData', 'SCRIPT'}), (get({Node, '$class'})):getChildNodes(Node)),
+        ActionScriptNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('GenericProfileActionData', 'SCRIPT')), (get({Node, '$class'})):getChildNodes(Node)),
         case (ActionScriptNode =/= undefined) of
             true ->
             NodeList = (get({ActionScriptNode, '$class'})):getChildNodes(ActionScriptNode),
             lists:foreach(fun(Index) ->
                 ActionConditionNode = (get({NodeList, '$class'})):item(NodeList, Index),
-                case ((get({ActionConditionNode, '$class'})):getNodeType(ActionConditionNode) =:= get({'Node', 'ELEMENT_NODE'})) of
+                case ((get({ActionConditionNode, '$class'})):getNodeType(ActionConditionNode) =:= get(allbinary_java:static_key('Node', 'ELEMENT_NODE'))) of
                     true ->
                     (get({This, '$class'})):addCondition(This, 'ProfileActionScriptConditionFactory':getInstance(ActionConditionNode));
                     false -> ok
@@ -77,6 +80,7 @@ new(GenericProfileActionJPanel, Node) ->
         end.
 
 new(GenericProfileActionJPanel) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GenericProfileActionJPanel),
@@ -100,7 +104,7 @@ removeCondition(This, ProfileActionScriptNodeInterface) ->
 
 toHashMap(This) ->
         HashMap = (fun(Target_N67362) -> (get({Target_N67362, '$class'})):createHashMap(Target_N67362) end)('StdUtil':getInstance()),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
         HashMap.
 
 getProfileActionConditionInterfaceVector(This) ->
@@ -111,7 +115,7 @@ setProfileActionConditionInterfaceVector(This, ProfileActionConditionInterfaceVe
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'GenericProfileActionData', 'SCRIPT'})),
+        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('GenericProfileActionData', 'SCRIPT'))),
         Vector = (get({This, '$class'})):getProfileActionConditionInterfaceVector(This),
         Size = (get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->

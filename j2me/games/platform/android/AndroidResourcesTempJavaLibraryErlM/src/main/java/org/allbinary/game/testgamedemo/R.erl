@@ -7,12 +7,14 @@
 % package org.allbinary.game.testgamedemo
 
 -module('R').
+-allbinary_package('org.allbinary.game.testgamedemo').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -26,5 +28,5 @@ new() ->
 % Java nested class id: move it to its own module 'id'
 % Java nested class layout: move it to its own module 'layout'
 % Java nested class raw: move it to its own module 'raw'
-% Java nested class string: move it to its own module 'string'
+% Java nested class Jstring: move it to its own module 'Jstring'
 

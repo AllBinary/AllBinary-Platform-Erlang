@@ -19,6 +19,7 @@
 % import org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface
 
 -module('AdvertisementSearchInterface').
+-allbinary_package('org.allbinary.business.advertisement.search').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

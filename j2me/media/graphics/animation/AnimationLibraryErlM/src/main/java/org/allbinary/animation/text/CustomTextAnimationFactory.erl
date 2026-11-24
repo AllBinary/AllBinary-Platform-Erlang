@@ -22,19 +22,21 @@
 % import org.allbinary.media.ScaleProperties
 
 -module('CustomTextAnimationFactory').
+-allbinary_package('org.allbinary.animation.text').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AnimationInterfaceFactoryInterface
+-allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, animationBehaviorFactory}, undefined),
+    allbinary_java:init_field(This, animationBehaviorFactory, undefined),
     put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'BLACK'})),
-    put({This, text}, undefined),
-    put({This, initScaleHeight}, 0),
+    allbinary_java:init_field(This, text, undefined),
+    allbinary_java:init_field(This, initScaleHeight, 0),
     put({This, dx}, 0),
     put({This, dy}, 0),
-    put({This, font}, undefined),
-    put({This, scaleProperties}, undefined),
+    allbinary_java:init_field(This, font, undefined),
+    allbinary_java:init_field(This, scaleProperties, undefined),
     ok.
 
 
@@ -45,6 +47,7 @@ createDXY(Text, FontSize, Dx, Dy, AnimationBehaviorFactory) when (is_list(Text) 
         CustomTextAnimationFactory.
 
 new(Text, FontSize, AnimationBehaviorFactory) when (is_list(Text) orelse Text =:= undefined), is_integer(FontSize) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Text, FontSize, AnimationBehaviorFactory),
@@ -57,7 +60,7 @@ new(Text, FontSize, AnimationBehaviorFactory) when (is_list(Text) orelse Text =:
         put({get({This, scaleProperties}), scaleHeight}, (FontSize - ((FontSize div 4)))),
         put({This, initScaleHeight}, get({get({This, scaleProperties}), scaleHeight})),
         put({This, animationBehaviorFactory}, AnimationBehaviorFactory),
-        put({This, font}, 'Font':getFont(get({'Font', 'FACE_SYSTEM'}), get({'Font', 'STYLE_PLAIN'}), get({This, initScaleHeight}))).
+        put({This, font}, 'Font':getFont(get(allbinary_java:static_key('Font', 'FACE_SYSTEM')), get(allbinary_java:static_key('Font', 'STYLE_PLAIN')), get({This, initScaleHeight}))).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->

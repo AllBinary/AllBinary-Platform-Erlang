@@ -15,18 +15,22 @@
 % import org.allbinary.thirdparty.store.LongArrayIdentifierInterface
 
 -module('StoreAppClientInformation').
+-allbinary_package('org.allbinary.logic.system.security.licensing').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements LongArrayIdentifierInterface
+-allbinary_super(['AbeClientInformation']).
+-allbinary_implements(['LongArrayIdentifierInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbeClientInformation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, longArrayIdentifier}, undefined),
+    allbinary_java:init_field(This, longArrayIdentifier, undefined),
     ok.
 
 
 new(Name, Version, SpecialName, ShortName, LongArrayIdentifier) when (is_list(Name) orelse Name =:= undefined), (is_list(Version) orelse Version =:= undefined), (is_list(SpecialName) orelse SpecialName =:= undefined), (is_list(ShortName) orelse ShortName =:= undefined), (is_tuple(LongArrayIdentifier) orelse LongArrayIdentifier =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Version, SpecialName, ShortName, LongArrayIdentifier),

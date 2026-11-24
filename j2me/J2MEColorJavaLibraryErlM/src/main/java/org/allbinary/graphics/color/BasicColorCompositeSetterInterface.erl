@@ -16,6 +16,7 @@
 % import jsinterop.annotations.JsMethod
 
 -module('BasicColorCompositeSetterInterface').
+-allbinary_package('org.allbinary.graphics.color').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

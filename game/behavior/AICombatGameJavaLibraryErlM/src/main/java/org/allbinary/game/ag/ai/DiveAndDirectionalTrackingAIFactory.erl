@@ -22,13 +22,16 @@
 % import org.allbinary.util.ABHashtable
 
 -module('DiveAndDirectionalTrackingAIFactory').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ArtificialIntelligenceInterfaceFactoryInterface
+-allbinary_implements(['ArtificialIntelligenceInterfaceFactoryInterface']).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,14 +43,14 @@ new() ->
 
 % throws Exception
 getInstance(This, Hashtable, OwnerLayerInterface, GameInput) ->
-        put({local, visitorCanBeNull}, (get({Hashtable, '$class'})):get(Hashtable, get({'BasicAI', 'AI_VISITOR'}))),
+        put({local, visitorCanBeNull}, (get({Hashtable, '$class'})):get(Hashtable, get(allbinary_java:static_key('BasicAI', 'AI_VISITOR')))),
         case (get({local, visitorCanBeNull}) =:= undefined) of
             true ->
             put({local, visitorCanBeNull}, 'ThrustAIVisitorFactory':getInstance());
             false -> ok
         end,
         Hashtable2 = (fun(Target_N65999) -> (get({Target_N65999, '$class'})):getInstance(Target_N65999) end)('BasicProbabilityAIDataFactory':new()),
-        (get({Hashtable2, '$class'})):put(Hashtable2, get({'BasicAI', 'AI_VISITOR'}), 'LastKeyAIVisitorFactory':getInstance()),
+        (get({Hashtable2, '$class'})):put(Hashtable2, get(allbinary_java:static_key('BasicAI', 'AI_VISITOR')), 'LastKeyAIVisitorFactory':getInstance()),
         ArtificialIntelligenceInterface = (fun(Target_N66127) -> (get({Target_N66127, '$class'})):getInstance(Target_N66127, Hashtable2, OwnerLayerInterface, GameInput) end)('BasicRandomAIFactory':new()),
         'DiveAndDirectionalTrackingAI':new(OwnerLayerInterface, ArtificialIntelligenceInterface, GameInput, get({local, visitorCanBeNull})).
 

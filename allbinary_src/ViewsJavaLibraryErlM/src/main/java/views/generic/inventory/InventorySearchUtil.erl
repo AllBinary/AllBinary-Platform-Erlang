@@ -43,10 +43,12 @@
 % import org.allbinary.util.BasicArrayList
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('InventorySearchUtil').
+-allbinary_package('views.generic.inventory').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'InventorySearchUtil':new()),
@@ -60,6 +62,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -70,17 +73,17 @@ new() ->
 
 
 getInstance() ->
-        get({'InventorySearchUtil', instance}).
+        get(allbinary_java:static_key('InventorySearchUtil', instance)).
 
 % throws Exception
 getBasicItemIdColumn(This, SearchRequest) ->
-        InventoryEntityInterface = (fun(Target_N67014) -> (get({Target_N67014, '$class'})):getInventoryEntityInstance(Target_N67014) end)('InventoryEntityFactory':getInstance()),
+        InventoryEntityInterface = (fun(Target_N67104) -> (get({Target_N67104, '$class'})):getInventoryEntityInstance(Target_N67104) end)('InventoryEntityFactory':getInstance()),
         StoreFrontInterface = (get({SearchRequest, '$class'})):getStoreFront(SearchRequest),
         InventorySearchUtil = 'InventoryColumnUtil':getInstance(),
         Column = (get({InventorySearchUtil, '$class'})):getColumnWhereLike(InventorySearchUtil, InventoryEntityInterface, (get({StoreFrontInterface, '$class'})):getCategoryPath(StoreFrontInterface), get({get({This, basicItemData}), 'ID'})),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRODUCTSEARCHLOGGING'})) of
+        case (fun(Target_N67319) -> (get({Target_N67319, '$class'})):contains(Target_N67319, get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Number Of Items Found: ", (get({Column, '$class'})):size(Column)]), This, "search");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Number Of Items Found: ", (get({Column, '$class'})):size(Column)]), This, "search");
             false -> ok
         end,
         SubStoreVector = (get({StoreFrontInterface, '$class'})):getSubStores(StoreFrontInterface),
@@ -90,21 +93,21 @@ getBasicItemIdColumn(This, SearchRequest) ->
             SubstoreIdColumn = (get({InventorySearchUtil, '$class'})):getColumnWhereLike(InventorySearchUtil, InventoryEntityInterface, SubStore, get({get({This, basicItemData}), 'ID'})),
             (get({Column, '$class'})):addAllList(Column, SubstoreIdColumn)
         end, lists:seq(0, Size - 1)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRODUCTSEARCHLOGGING'})) of
+        case (fun(Target_N67770) -> (get({Target_N67770, '$class'})):contains(Target_N67770, get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Number Of Items Found Including SubStores: ", (get({Column, '$class'})):size(Column)]), This, "search");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Number Of Items Found Including SubStores: ", (get({Column, '$class'})):size(Column)]), This, "search");
             false -> ok
         end,
         Column.
 
 % throws Exception
 getNoResults(This, ViewDocumentInterface, InventoryNode) ->
-        (get({InventoryNode, '$class'})):appendChild(InventoryNode, 'ModDomHelper':createNameValueNodes((get({ViewDocumentInterface, '$class'})):getDoc(ViewDocumentInterface), get({'SearchData', 'TOTAL_NUMBER_PAGES'}), get({get({This, commonPhoneStrings}), 'ZERO'}))),
-        (get({InventoryNode, '$class'})):appendChild(InventoryNode, 'ModDomHelper':createNameValueNodes((get({ViewDocumentInterface, '$class'})):getDoc(ViewDocumentInterface), get({'SearchData', 'TOTAL_NUMBER_ITEMS'}), get({get({This, commonPhoneStrings}), 'ZERO'}))),
+        (get({InventoryNode, '$class'})):appendChild(InventoryNode, 'ModDomHelper':createNameValueNodes((get({ViewDocumentInterface, '$class'})):getDoc(ViewDocumentInterface), get(allbinary_java:static_key('SearchData', 'TOTAL_NUMBER_PAGES')), get({get({This, commonPhoneStrings}), 'ZERO'}))),
+        (get({InventoryNode, '$class'})):appendChild(InventoryNode, 'ModDomHelper':createNameValueNodes((get({ViewDocumentInterface, '$class'})):getDoc(ViewDocumentInterface), get(allbinary_java:static_key('SearchData', 'TOTAL_NUMBER_ITEMS')), get({get({This, commonPhoneStrings}), 'ZERO'}))),
         Success = 'XmlDocumentHelper':toString((get({ViewDocumentInterface, '$class'})):getDoc(ViewDocumentInterface)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRODUCTSEARCHLOGGING'})) of
+        case (fun(Target_N68215) -> (get({Target_N68215, '$class'})):contains(Target_N68215, get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["No Results Xml: ", Success]), This, "search");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["No Results Xml: ", Success]), This, "search");
             false -> ok
         end,
         Success.
@@ -112,15 +115,15 @@ getNoResults(This, ViewDocumentInterface, InventoryNode) ->
 search(This, AbeClientInformation, SearchRequest, Column) ->
         try
         try
-            InventoryEntityInterface = (fun(Target_N68679) -> (get({Target_N68679, '$class'})):getInventoryEntityInstance(Target_N68679) end)('InventoryEntityFactory':getInstance()),
+            InventoryEntityInterface = (fun(Target_N68433) -> (get({Target_N68433, '$class'})):getInventoryEntityInstance(Target_N68433) end)('InventoryEntityFactory':getInstance()),
             SearchParams = (get({SearchRequest, '$class'})):getParams(SearchRequest),
-            StartPage = (fun(Target_N68773) -> (get({Target_N68773, '$class'})):intValue(Target_N68773) end)((get({SearchParams, '$class'})):getStartPageInt(SearchParams)),
-            put({local, endPage}, (fun(Target_N68820) -> (get({Target_N68820, '$class'})):intValue(Target_N68820) end)((get({SearchParams, '$class'})):getEndPageInt(SearchParams))),
-            put({local, pageLength}, (fun(Target_N68867) -> (get({Target_N68867, '$class'})):intValue(Target_N68867) end)((get({SearchParams, '$class'})):getLengthInt(SearchParams))),
+            StartPage = (fun(Target_N68527) -> (get({Target_N68527, '$class'})):intValue(Target_N68527) end)((get({SearchParams, '$class'})):getStartPageInt(SearchParams)),
+            put({local, endPage}, (fun(Target_N68574) -> (get({Target_N68574, '$class'})):intValue(Target_N68574) end)((get({SearchParams, '$class'})):getEndPageInt(SearchParams))),
+            put({local, pageLength}, (fun(Target_N68621) -> (get({Target_N68621, '$class'})):intValue(Target_N68621) end)((get({SearchParams, '$class'})):getLengthInt(SearchParams))),
             put({local, savedPagesInRange}, 0),
             ColumnValueHashMap = (get({SearchParams, '$class'})):get(SearchParams),
-            put({local, keyword}, (fun(Target_N68988) -> (get({Target_N68988, '$class'})):all(Target_N68988, (get({ColumnValueHashMap, '$class'})):get(ColumnValueHashMap, get({get({This, basicItemData}), 'KEYWORDS'}))) end)('Replace':new("-", get({'CommonSeps':getInstance(), 'SPACE'})))),
-            case (fun(Target_N69108) -> (get({Target_N69108, '$class'})):isEmpty(Target_N69108, get({local, keyword})) end)('StringValidationUtil':getInstance()) of
+            put({local, keyword}, (fun(Target_N68742) -> (get({Target_N68742, '$class'})):all(Target_N68742, (get({ColumnValueHashMap, '$class'})):get(ColumnValueHashMap, get({get({This, basicItemData}), 'KEYWORDS'}))) end)('Replace':new("-", get({'CommonSeps':getInstance(), 'SPACE'})))),
+            case (fun(Target_N68862) -> (get({Target_N68862, '$class'})):isEmpty(Target_N68862, get({local, keyword})) end)('StringValidationUtil':getInstance()) of
                 true ->
                 throw({'$return', undefined});
                 false -> ok
@@ -130,7 +133,7 @@ search(This, AbeClientInformation, SearchRequest, Column) ->
                 true ->
                 case (get({local, pageLength}) =:= 0) of
                     true ->
-                    put({local, pageLength}, get({'SearchData', 'DEFAULT_PAGE_LENGTH'}));
+                    put({local, pageLength}, get(allbinary_java:static_key('SearchData', 'DEFAULT_PAGE_LENGTH')));
                     false -> ok
                 end,
                 MAXPAGES = 100,
@@ -142,9 +145,9 @@ search(This, AbeClientInformation, SearchRequest, Column) ->
                 put({local, numberOfResultsOnCurrentPage}, 0),
                 put({local, numberOfResults}, 0),
                 put({local, viewDocumentInterface}, 'TransformStoreDocumentFactory':getInstance(SearchRequest)),
-                put({local, inventoryNode}, (fun(Target_N69717) -> (get({Target_N69717, '$class'})):createElement(Target_N69717, get({'InventoryData', 'INVENTORY'})) end)((get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface})))),
-                (fun(Target_N69779) -> (get({Target_N69779, '$class'})):appendChild(Target_N69779, get({local, inventoryNode})) end)((get({get({local, viewDocumentInterface}), '$class'})):getBaseNode(get({local, viewDocumentInterface}))),
-                (get({get({local, inventoryNode}), '$class'})):appendChild(get({local, inventoryNode}), 'ModDomHelper':createNameValueNodes((get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface})), get({'SearchData', 'PAGE'}), (get({StartPage, '$class'})):toString(StartPage))),
+                put({local, inventoryNode}, (fun(Target_N69471) -> (get({Target_N69471, '$class'})):createElement(Target_N69471, get(allbinary_java:static_key('InventoryData', 'INVENTORY'))) end)((get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface})))),
+                (fun(Target_N69533) -> (get({Target_N69533, '$class'})):appendChild(Target_N69533, get({local, inventoryNode})) end)((get({get({local, viewDocumentInterface}), '$class'})):getBaseNode(get({local, viewDocumentInterface}))),
+                (get({get({local, inventoryNode}), '$class'})):appendChild(get({local, inventoryNode}), 'ModDomHelper':createNameValueNodes((get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface})), get(allbinary_java:static_key('SearchData', 'PAGE')), (get({StartPage, '$class'})):toString(StartPage))),
                 case ((get({SearchRequest, '$class'})):getFileBaseName(SearchRequest) =/= undefined) of
                     true ->
                     (get({get({local, inventoryNode}), '$class'})):appendChild(get({local, inventoryNode}), (get({SearchRequest, '$class'})):getFileBaseNameNode(SearchRequest, (get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface}))));
@@ -152,7 +155,7 @@ search(This, AbeClientInformation, SearchRequest, Column) ->
                 end,
                 put({local, currentPage}, (-1)),
                 Size = (get({Column, '$class'})):size(Column),
-                lists:foreach(fun(Index) ->
+                try lists:foreach(fun(Index) ->
                     Product = allbinary_java:to_string((get({Column, '$class'})):get(Column, Index)),
                     ItemInterface = (get({InventoryEntityInterface, '$class'})):getItem(InventoryEntityInterface, Product),
                     put({local, keywords}, (get({ItemInterface, '$class'})):getKeywords(ItemInterface)),
@@ -161,8 +164,8 @@ search(This, AbeClientInformation, SearchRequest, Column) ->
                         true ->
                         case (((get({local, currentPage}) + 1) >= StartPage) andalso ((get({local, currentPage}) + 1) =< get({local, endPage}))) of
                             true ->
-                            ItemNode = (fun(Target_N70447) -> (get({Target_N70447, '$class'})):toXmlNode(Target_N70447, (get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface}))) end)('BasicItemView':new(ItemInterface, 'BasicArrayListD':new())),
-                            (get({ItemNode, '$class'})):appendChild(ItemNode, 'ModDomHelper':createNameValueNodes((get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface})), get({'BasketData', 'ITEMTOTALINBASKET'}), get({get({This, commonPhoneStrings}), 'ONE'}))),
+                            ItemNode = (fun(Target_N70201) -> (get({Target_N70201, '$class'})):toXmlNode(Target_N70201, (get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface}))) end)('BasicItemView':new(ItemInterface, 'BasicArrayListD':new())),
+                            (get({ItemNode, '$class'})):appendChild(ItemNode, 'ModDomHelper':createNameValueNodes((get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface})), get(allbinary_java:static_key('BasketData', 'ITEMTOTALINBASKET')), get({get({This, commonPhoneStrings}), 'ONE'}))),
                             (get({get({local, inventoryNode}), '$class'})):appendChild(get({local, inventoryNode}), (get({ItemNode, '$class'})):cloneNode(ItemNode, true));
                             false -> ok
                         end,
@@ -172,14 +175,14 @@ search(This, AbeClientInformation, SearchRequest, Column) ->
                             true ->
                             case ((get({local, currentPage}) >= StartPage) andalso (get({local, currentPage}) =< get({local, endPage}))) of
                                 true ->
-                                (get({get({local, inventoryNode}), '$class'})):appendChild(get({local, inventoryNode}), 'ModDomHelper':createNameValueNodes((get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface})), get({'SearchData', 'TOTAL_NUMBER_ITEMS_ON_THIS_PAGE'}), (get({get({local, numberOfResultsOnCurrentPage}), '$class'})):toString(get({local, numberOfResultsOnCurrentPage})))),
+                                (get({get({local, inventoryNode}), '$class'})):appendChild(get({local, inventoryNode}), 'ModDomHelper':createNameValueNodes((get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface})), get(allbinary_java:static_key('SearchData', 'TOTAL_NUMBER_ITEMS_ON_THIS_PAGE')), (get({get({local, numberOfResultsOnCurrentPage}), '$class'})):toString(get({local, numberOfResultsOnCurrentPage})))),
                                 array:set(get({local, currentPage}), (get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface})), Documents),
                                 array:set(get({local, currentPage}), get({local, inventoryNode}), InventoryNodes),
                                 put({local, savedPagesInRange}, get({local, savedPagesInRange}) + 1),
                                 put({local, viewDocumentInterface}, 'TransformStoreDocumentFactory':getInstance(SearchRequest)),
-                                put({local, inventoryNode}, (fun(Target_N71111) -> (get({Target_N71111, '$class'})):createElement(Target_N71111, get({'InventoryData', 'INVENTORY'})) end)((get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface})))),
-                                (fun(Target_N71159) -> (get({Target_N71159, '$class'})):appendChild(Target_N71159, get({local, inventoryNode})) end)((get({get({local, viewDocumentInterface}), '$class'})):getBaseNode(get({local, viewDocumentInterface}))),
-                                (get({get({local, inventoryNode}), '$class'})):appendChild(get({local, inventoryNode}), 'ModDomHelper':createNameValueNodes((get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface})), get({'SearchData', 'PAGE'}), (get({(get({local, currentPage}) + 1), '$class'})):toString((get({local, currentPage}) + 1)))),
+                                put({local, inventoryNode}, (fun(Target_N70865) -> (get({Target_N70865, '$class'})):createElement(Target_N70865, get(allbinary_java:static_key('InventoryData', 'INVENTORY'))) end)((get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface})))),
+                                (fun(Target_N70913) -> (get({Target_N70913, '$class'})):appendChild(Target_N70913, get({local, inventoryNode})) end)((get({get({local, viewDocumentInterface}), '$class'})):getBaseNode(get({local, viewDocumentInterface}))),
+                                (get({get({local, inventoryNode}), '$class'})):appendChild(get({local, inventoryNode}), 'ModDomHelper':createNameValueNodes((get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface})), get(allbinary_java:static_key('SearchData', 'PAGE')), (get({(get({local, currentPage}) + 1), '$class'})):toString((get({local, currentPage}) + 1)))),
                                 case ((get({SearchRequest, '$class'})):getFileBaseName(SearchRequest) =/= undefined) of
                                     true ->
                                     (get({get({local, inventoryNode}), '$class'})):appendChild(get({local, inventoryNode}), (get({SearchRequest, '$class'})):getFileBaseNameNode(SearchRequest, (get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface}))));
@@ -199,10 +202,10 @@ search(This, AbeClientInformation, SearchRequest, Column) ->
                         end;
                         false -> ok
                     end
-                end, lists:seq(0, Size - 1)),
+                end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end,
                 case ((get({local, numberOfResultsOnCurrentPage}) > 0) andalso ((((get({local, currentPage}) + 1) >= StartPage) andalso ((get({local, currentPage}) + 1) =< get({local, endPage}))))) of
                     true ->
-                    (get({get({local, inventoryNode}), '$class'})):appendChild(get({local, inventoryNode}), 'ModDomHelper':createNameValueNodes((get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface})), get({'SearchData', 'TOTAL_NUMBER_ITEMS_ON_THIS_PAGE'}), (get({(get({local, numberOfResultsOnCurrentPage}) - 1), '$class'})):toString((get({local, numberOfResultsOnCurrentPage}) - 1)))),
+                    (get({get({local, inventoryNode}), '$class'})):appendChild(get({local, inventoryNode}), 'ModDomHelper':createNameValueNodes((get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface})), get(allbinary_java:static_key('SearchData', 'TOTAL_NUMBER_ITEMS_ON_THIS_PAGE')), (get({(get({local, numberOfResultsOnCurrentPage}) - 1), '$class'})):toString((get({local, numberOfResultsOnCurrentPage}) - 1)))),
                     array:set((get({local, lastPage}) + 1), (get({get({local, viewDocumentInterface}), '$class'})):getDoc(get({local, viewDocumentInterface})), Documents),
                     array:set((get({local, lastPage}) + 1), get({local, inventoryNode}), InventoryNodes),
                     put({local, savedPagesInRange}, get({local, savedPagesInRange}) + 1);
@@ -222,8 +225,8 @@ search(This, AbeClientInformation, SearchRequest, Column) ->
                     case (Index =< get({local, lastPage})) of
                         true ->
                         TempDocument = array:get(Index, Documents),
-                        (fun(Target_N72144) -> (get({Target_N72144, '$class'})):appendChild(Target_N72144, 'ModDomHelper':createNameValueNodes(TempDocument, get({'SearchData', 'TOTAL_NUMBER_PAGES'}), (get({(get({local, lastPage}) + 1), '$class'})):toString((get({local, lastPage}) + 1)))) end)(array:get(Index, InventoryNodes)),
-                        (fun(Target_N72266) -> (get({Target_N72266, '$class'})):appendChild(Target_N72266, 'ModDomHelper':createNameValueNodes(TempDocument, get({'SearchData', 'TOTAL_NUMBER_ITEMS'}), (get({get({local, numberOfResults}), '$class'})):toString(get({local, numberOfResults})))) end)(array:get(Index, InventoryNodes)),
+                        (fun(Target_N71898) -> (get({Target_N71898, '$class'})):appendChild(Target_N71898, 'ModDomHelper':createNameValueNodes(TempDocument, get(allbinary_java:static_key('SearchData', 'TOTAL_NUMBER_PAGES')), (get({(get({local, lastPage}) + 1), '$class'})):toString((get({local, lastPage}) + 1)))) end)(array:get(Index, InventoryNodes)),
+                        (fun(Target_N72020) -> (get({Target_N72020, '$class'})):appendChild(Target_N72020, 'ModDomHelper':createNameValueNodes(TempDocument, get(allbinary_java:static_key('SearchData', 'TOTAL_NUMBER_ITEMS')), (get({get({local, numberOfResults}), '$class'})):toString(get({local, numberOfResults})))) end)(array:get(Index, InventoryNodes)),
                         lists:foreach(fun(PageIndex) ->
                             (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
                             (get({StringBuffer, '$class'})):append(StringBuffer, (get({SearchRequest, '$class'})):getFileBaseName(SearchRequest)),
@@ -234,20 +237,20 @@ search(This, AbeClientInformation, SearchRequest, Column) ->
                                     (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:to_string(PageIndex));
                                     false -> ok
                                 end,
-                                (fun(Target_N72708) -> (get({Target_N72708, '$class'})):appendChild(Target_N72708, 'ModDomHelper':createNameValueNodes(TempDocument, get({'SearchData', 'PAGE_INFO'}), allbinary_java:to_string(PageIndex), (get({StringBuffer, '$class'})):toString(StringBuffer))) end)(array:get(Index, InventoryNodes));
+                                (fun(Target_N72462) -> (get({Target_N72462, '$class'})):appendChild(Target_N72462, 'ModDomHelper':createNameValueNodes(TempDocument, get(allbinary_java:static_key('SearchData', 'PAGE_INFO')), allbinary_java:to_string(PageIndex), (get({StringBuffer, '$class'})):toString(StringBuffer))) end)(array:get(Index, InventoryNodes));
                                 false ->
-                                (fun(Target_N72502) -> (get({Target_N72502, '$class'})):appendChild(Target_N72502, 'ModDomHelper':createNameValueNodes(TempDocument, get({'SearchData', 'PAGE_INFO'}), allbinary_java:to_string(PageIndex), get({'SearchData', 'SEARCH'}))) end)(array:get(Index, InventoryNodes))
+                                (fun(Target_N72256) -> (get({Target_N72256, '$class'})):appendChild(Target_N72256, 'ModDomHelper':createNameValueNodes(TempDocument, get(allbinary_java:static_key('SearchData', 'PAGE_INFO')), allbinary_java:to_string(PageIndex), get(allbinary_java:static_key('SearchData', 'SEARCH')))) end)(array:get(Index, InventoryNodes))
                             end
                         end, lists:seq(0, get({local, lastPage}))),
                         Success = 'XmlDocumentHelper':toString(TempDocument),
-                        array:set(Index, (fun(Target_N72980) -> (get({Target_N72980, '$class'})):translate(Target_N72980, Success) end)('StoreTransformer':new(AbeClientInformation, 'TransformInfoHttpSearch':new(SearchRequest))), ProductListingPages);
+                        array:set(Index, (fun(Target_N72734) -> (get({Target_N72734, '$class'})):translate(Target_N72734, Success) end)('StoreTransformer':new(AbeClientInformation, 'TransformInfoHttpSearch':new(SearchRequest))), ProductListingPages);
                         false -> ok
                     end
                 end, lists:seq(StartPage, get({local, endPage}))),
                 case (get({local, savedPagesInRange}) =:= 0) of
                     true ->
                     Result = (get({This, '$class'})):getNoResults(This, get({local, viewDocumentInterface}), get({local, inventoryNode})),
-                    array:set(0, (fun(Target_N73241) -> (get({Target_N73241, '$class'})):translate(Target_N73241, Result) end)('StoreTransformer':new(AbeClientInformation, 'TransformInfoHttpSearch':new(SearchRequest))), ProductListingPages);
+                    array:set(0, (fun(Target_N72995) -> (get({Target_N72995, '$class'})):translate(Target_N72995, Result) end)('StoreTransformer':new(AbeClientInformation, 'TransformInfoHttpSearch':new(SearchRequest))), ProductListingPages);
                     false -> ok
                 end,
                 throw({'$return', ProductListingPages});
@@ -255,12 +258,12 @@ search(This, AbeClientInformation, SearchRequest, Column) ->
                 throw({'$return', undefined})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRODUCTSEARCHLOGGINGERROR'})) of
+            case (fun(Target_N73103) -> (get({Target_N73103, '$class'})):contains(Target_N73103, get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "search", E);
                 false -> ok
             end,
-            undefined
+            throw({'$return', undefined})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

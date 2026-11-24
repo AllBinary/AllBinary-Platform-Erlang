@@ -24,19 +24,24 @@
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
 % import org.w3c.dom.NodeList
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('UserEmailConfigurationView').
+-allbinary_package('org.allbinary.logic.communication.smtp.configuration.user').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, userEmailConfigurationInterface}, undefined),
+    allbinary_java:init_field(This, userEmailConfigurationInterface, undefined),
     ok.
 
 
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
@@ -44,14 +49,14 @@ new(Node) ->
 
 '$init'(This, Node) ->
     init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
+        case (fun(Target_N66250) -> (get({Target_N66250, '$class'})):contains(Target_N66250, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'CONSTRUCTOR'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
             false -> ok
         end,
         put({This, userEmailConfigurationInterface}, 'UserEmailConfiguration':new()),
         ChildNodeList = (get({Node, '$class'})):getChildNodes(Node),
-        UserEmailEventsConfigurationNode = 'DomSearchHelper':getNodeNoThrow(get({'UserEmailEventsConfigurationData', 'NAME'}), ChildNodeList),
+        UserEmailEventsConfigurationNode = 'DomSearchHelper':getNodeNoThrow(get(allbinary_java:static_key('UserEmailEventsConfigurationData', 'NAME')), ChildNodeList),
         UserEmailEventsConfigurationView = 'UserEmailEventsConfigurationView':new(UserEmailEventsConfigurationNode),
         (get({get({This, userEmailConfigurationInterface}), '$class'})):setUserEmailEventsConfigurationInterface(get({This, userEmailConfigurationInterface}), (get({UserEmailEventsConfigurationView, '$class'})):getUserEmailEventsConfigurationInterface(UserEmailEventsConfigurationView))
 % unreachable Java constructor overload with the same guards as an earlier clause
@@ -65,7 +70,7 @@ getEmailConfigurationInterface(This) ->
 toXmlNode(This, Document) ->
         EmailConfigurationMapping = 'UserEmailConfigurationMapping':new(get({This, userEmailConfigurationInterface})),
         HashMap = (get({EmailConfigurationMapping, '$class'})):toHashMap(EmailConfigurationMapping),
-        Node = 'ModDomHelper':createNameValueNodes(Document, get({'UserEmailConfigurationData', 'NAME'}), HashMap),
+        Node = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('UserEmailConfigurationData', 'NAME')), HashMap),
         UserEmailConfigurationInterface = (get({This, '$class'})):getEmailConfigurationInterface(This),
         UserEmailEventsConfigurationInterface = (get({UserEmailConfigurationInterface, '$class'})):getUserEmailEventsConfigurationInterface(UserEmailConfigurationInterface),
         UserEmailEventsConfigurationView = 'UserEmailEventsConfigurationView':new(UserEmailEventsConfigurationInterface),

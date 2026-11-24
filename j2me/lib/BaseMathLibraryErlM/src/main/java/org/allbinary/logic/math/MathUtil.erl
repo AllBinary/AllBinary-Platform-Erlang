@@ -3,8 +3,8 @@
 % import jsinterop.annotations.JsType
 
 -module('MathUtil').
+-allbinary_package('org.allbinary.logic.math').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'MathUtil':new()),
@@ -15,6 +15,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -25,7 +26,7 @@ new() ->
 
 
 getInstance() ->
-        get({'MathUtil', instance}).
+        get(allbinary_java:static_key('MathUtil', instance)).
 
 getTotalDigits(This, Digits) when is_integer(Digits) ->
         put({local, digits}, Digits),

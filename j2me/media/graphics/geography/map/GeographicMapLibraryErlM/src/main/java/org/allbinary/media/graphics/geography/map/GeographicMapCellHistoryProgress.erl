@@ -15,18 +15,21 @@
 % import org.allbinary.logic.NullUtil
 
 -module('GeographicMapCellHistoryProgress').
+-allbinary_package('org.allbinary.media.graphics.geography.map').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GeographicMapCellHistoryProgressBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GeographicMapCellHistoryProgressBase', Function, Arguments).
 
 init_fields(This) ->
     put({This, totalVisitedArray}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
-    put({This, geographicMapCellHistoryArray}, get({'GeographicMapCellHistory', 'NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY'})),
+    put({This, geographicMapCellHistoryArray}, get(allbinary_java:static_key('GeographicMapCellHistory', 'NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY'))),
     ok.
 
 
 new(GeographicMapCellHistoryArray) when (is_tuple(GeographicMapCellHistoryArray) orelse GeographicMapCellHistoryArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GeographicMapCellHistoryArray),

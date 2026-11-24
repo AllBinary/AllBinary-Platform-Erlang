@@ -14,13 +14,16 @@
 % package org.allbinary.ai
 
 -module('ArtificialIntelligenceFactory').
+-allbinary_package('org.allbinary.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ArtificialIntelligenceFactoryInterface
+-allbinary_implements(['ArtificialIntelligenceFactoryInterface']).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -17,16 +17,18 @@
 % import org.allbinary.string.CommonLabels
 
 -module('TimeDelayHelper').
+-allbinary_package('org.allbinary.time').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, startTime}, (-1)),
-    put({This, elapsedTimeAtPause}, get({'Long', 'MIN_VALUE'})),
-    put({This, delay}, 0),
+    put({This, elapsedTimeAtPause}, 'Long':'MIN_VALUE'()),
+    allbinary_java:init_field(This, delay, 0),
     ok.
 
 
 new(Delay) when is_integer(Delay) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Delay),
@@ -130,14 +132,14 @@ setStartTimeTNT(This) ->
 
 pause(This) ->
         put({This, elapsedTimeAtPause}, (get({This, '$class'})):getElapsedTNT(This)),
-        put({This, startTime}, get({'Long', 'MAX_VALUE'})).
+        put({This, startTime}, 'Long':'MAX_VALUE'()).
 
 resume(This) ->
         try
-        case (get({This, elapsedTimeAtPause}) =/= get({'Long', 'MIN_VALUE'})) of
+        case (get({This, elapsedTimeAtPause}) =/= 'Long':'MIN_VALUE'()) of
             true ->
             put({This, startTime}, (erlang:system_time(millisecond) + get({This, elapsedTimeAtPause}))),
-            put({This, elapsedTimeAtPause}, get({'Long', 'MIN_VALUE'})),
+            put({This, elapsedTimeAtPause}, 'Long':'MIN_VALUE'()),
             (get({This, '$class'})):setStartTimeTNT(This),
             throw({'$return', true});
             false -> ok

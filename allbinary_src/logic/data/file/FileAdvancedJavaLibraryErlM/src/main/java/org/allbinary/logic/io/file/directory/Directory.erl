@@ -22,8 +22,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('Directory').
+-allbinary_package('org.allbinary.logic.io.file.directory').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'Directory':new()),
@@ -34,9 +34,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'Directory', instance}).
+        get(allbinary_java:static_key('Directory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -52,7 +53,7 @@ create(This, Directory) when (is_list(Directory) orelse Directory =:= undefined)
             DirectoryFile = (fun(Target_N66186) -> (get({Target_N66186, '$class'})):getInstance(Target_N66186, Directory) end)('FileFactory':getInstance()),
             case (not (get({DirectoryFile, '$class'})):isDirectory(DirectoryFile)) of
                 true ->
-                'PreLogUtil':put(lists:concat(["Creating Directories: ", Directory]), This, "create"),
+                'PreLogUtil':put(allbinary_java:string_concat(["Creating Directories: ", Directory]), This, "create"),
                 case (not (get({DirectoryFile, '$class'})):mkdirs(DirectoryFile)) of
                     true ->
                     throw({'$return', false});
@@ -60,10 +61,10 @@ create(This, Directory) when (is_list(Directory) orelse Directory =:= undefined)
                 end;
                 false -> ok
             end,
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'PreLogUtil':putOE(lists:concat(["Error Creating Directories: ", Directory]), This, "create", E),
-            false
+            'PreLogUtil':putOE(allbinary_java:string_concat(["Error Creating Directories: ", Directory]), This, "create", E),
+            throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 create(This, DirectoryAbPath) ->
@@ -76,16 +77,16 @@ remove(This, ExistingDirectory) when (is_list(ExistingDirectory) orelse Existing
             true ->
             case (array:size((get({ExistingDirectoryFile, '$class'})):list(ExistingDirectoryFile)) > 0) of
                 true ->
-                erlang:error({'Exception', lists:concat([lists:concat(["Did not remove category: ", ExistingDirectory]), " because files exist"])});
+                erlang:error({'Exception', allbinary_java:string_concat([allbinary_java:string_concat(["Did not remove category: ", ExistingDirectory]), " because files exist"])});
                 false ->
                 case (get({ExistingDirectoryFile, '$class'})):delete(ExistingDirectoryFile) of
                 true ->
-                'PreLogUtil':put(lists:concat(["Successfully Removed: ", ExistingDirectory]), "Directory", "remove");
+                'PreLogUtil':put(allbinary_java:string_concat(["Successfully Removed: ", ExistingDirectory]), "Directory", "remove");
                 false -> ok
             end
             end;
             false ->
-            erlang:error({'Exception', lists:concat(["Category Directory Is Missing:", ExistingDirectory])})
+            erlang:error({'Exception', allbinary_java:string_concat(["Category Directory Is Missing:", ExistingDirectory])})
         end;
 % throws Exception
 remove(This, ExistingDirectoryAbPath) ->

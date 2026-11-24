@@ -23,19 +23,21 @@
 % import org.allbinary.media.graphics.geography.pathfinding.GeographicMapCellPathHistoryInfo
 
 -module('BasicAIProcessor').
+-allbinary_package('org.allbinary.game.ai.path').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, geographicMapCellHistory}, undefined),
-    put({This, geographicMapCellPositionBasicArrayList}, undefined),
-    put({This, geographicMapCellPathHistoryInfo}, undefined),
-    put({This, basicAI}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, geographicMapCellHistory, undefined),
+    allbinary_java:init_field(This, geographicMapCellPositionBasicArrayList, undefined),
+    allbinary_java:init_field(This, geographicMapCellPathHistoryInfo, undefined),
+    allbinary_java:init_field(This, basicAI, undefined),
     put({This, geographicMapDirectionUtil}, 'GeographicMapDirectionUtil':getInstance()),
     ok.
 
 
 new(Name, GeographicMapCellHistory, GeographicMapCellPathHistoryInfo, ChosenPathList, AngleInfo, Seed) when (is_list(Name) orelse Name =:= undefined), is_integer(Seed) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, GeographicMapCellHistory, GeographicMapCellPathHistoryInfo, ChosenPathList, AngleInfo, Seed),

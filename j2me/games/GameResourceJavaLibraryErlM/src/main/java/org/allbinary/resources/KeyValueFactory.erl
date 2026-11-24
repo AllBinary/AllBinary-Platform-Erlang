@@ -16,8 +16,8 @@
 % import org.allbinary.util.ABHashtable
 
 -module('KeyValueFactory').
+-allbinary_package('org.allbinary.resources').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'KeyValueFactory':new()),
@@ -28,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,16 +39,15 @@ new() ->
 
 
 getInstance() ->
-        get({'KeyValueFactory', instance}).
+        get(allbinary_java:static_key('KeyValueFactory', instance)).
 
 get(This, Key) when (is_list(Key) orelse Key =:= undefined) ->
         try
-        Value = (get({get({This, 'MAP'}), '$class'})):get(get({This, 'MAP'}), Key),
-        case (Value =:= undefined) of
+        case (not (get({get({This, 'MAP'}), '$class'})):containsKey(get({This, 'MAP'}), Key)) of
             true ->
             throw({'$return', Key});
             false -> ok
         end,
-        Value
+        (get({get({This, 'MAP'}), '$class'})):get(get({This, 'MAP'}), Key)
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

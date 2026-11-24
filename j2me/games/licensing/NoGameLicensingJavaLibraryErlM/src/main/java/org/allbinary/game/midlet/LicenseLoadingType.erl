@@ -14,6 +14,7 @@
 % package org.allbinary.game.midlet
 
 -module('LicenseLoadingType').
+-allbinary_package('org.allbinary.game.midlet').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -21,6 +22,7 @@ init_fields(This) ->
 
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name),

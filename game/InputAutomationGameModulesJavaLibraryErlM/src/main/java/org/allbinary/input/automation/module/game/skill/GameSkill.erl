@@ -20,18 +20,18 @@
 % import org.allbinary.string.CommonSeps
 
 -module('GameSkill').
+-allbinary_package('org.allbinary.input.automation.module.game.skill').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, hashMap}, (fun(Target_N65767) -> (get({Target_N65767, '$class'})):createHashMap(Target_N65767) end)('StdUtil':getInstance())),
     ok.
 
 init_fields(This) ->
-    put({This, gameSkillType}, undefined),
-    put({This, extra}, undefined),
-    put({This, time}, 0),
-    put({This, vector}, undefined),
+    allbinary_java:init_field(This, gameSkillType, undefined),
+    allbinary_java:init_field(This, extra, undefined),
+    allbinary_java:init_field(This, time, 0),
+    allbinary_java:init_field(This, vector, undefined),
     put({This, 'GAME_SKILL_LABEL'}, "GameSkill: "),
     put({This, 'EXTRA_LABEL'}, "Extra: "),
     put({This, 'TIME_LABEL'}, "Time: "),
@@ -39,6 +39,7 @@ init_fields(This) ->
 
 
 new(GameSkillType, Extra, Time) when (is_list(Extra) orelse Extra =:= undefined), is_integer(Time) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameSkillType, Extra, Time),
@@ -50,7 +51,7 @@ new(GameSkillType, Extra, Time) when (is_list(Extra) orelse Extra =:= undefined)
         (get({This, '$class'})):setExtra(This, Extra),
         (get({This, '$class'})):setTime(This, Time),
         put({This, vector}, 'BasicArrayListD':new()),
-        (get({get({'GameSkill', hashMap}), '$class'})):put(get({'GameSkill', hashMap}), (fun(Target_N66182) -> (get({Target_N66182, '$class'})):toString(Target_N66182) end)((fun(Target_N66189) -> (get({Target_N66189, '$class'})):append(Target_N66189, Extra) end)((fun(Target_N66196) -> (get({Target_N66196, '$class'})):append(Target_N66196, get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N66203) -> (get({Target_N66203, '$class'})):append(Target_N66203, (fun(Target_N66224) -> (get({Target_N66224, '$class'})):getName(Target_N66224) end)((get({This, '$class'})):getGameSkillType(This))) end)('StringMaker':new())))), This).
+        (fun(Target_N66157) -> (get({Target_N66157, '$class'})):put(Target_N66157, (fun(Target_N66182) -> (get({Target_N66182, '$class'})):toString(Target_N66182) end)((fun(Target_N66189) -> (get({Target_N66189, '$class'})):append(Target_N66189, Extra) end)((fun(Target_N66196) -> (get({Target_N66196, '$class'})):append(Target_N66196, get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N66203) -> (get({Target_N66203, '$class'})):append(Target_N66203, (fun(Target_N66224) -> (get({Target_N66224, '$class'})):getName(Target_N66224) end)((get({This, '$class'})):getGameSkillType(This))) end)('StringMaker':new())))), This) end)(get(allbinary_java:static_key('GameSkill', hashMap))).
 
 getGameSkillType(This) ->
         get({This, gameSkillType}).
@@ -77,7 +78,7 @@ getProperties(This) ->
         get({This, vector}).
 
 getInstance(GameSkillType, Extra) when (is_list(Extra) orelse Extra =:= undefined) ->
-        (get({get({'GameSkill', hashMap}), '$class'})):get(get({'GameSkill', hashMap}), (fun(Target_N66865) -> (get({Target_N66865, '$class'})):toString(Target_N66865) end)((fun(Target_N66872) -> (get({Target_N66872, '$class'})):append(Target_N66872, Extra) end)((fun(Target_N66879) -> (get({Target_N66879, '$class'})):append(Target_N66879, get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N66886) -> (get({Target_N66886, '$class'})):append(Target_N66886, (get({GameSkillType, '$class'})):getName(GameSkillType)) end)('StringMaker':new()))))).
+        (fun(Target_N66840) -> (get({Target_N66840, '$class'})):get(Target_N66840, (fun(Target_N66865) -> (get({Target_N66865, '$class'})):toString(Target_N66865) end)((fun(Target_N66872) -> (get({Target_N66872, '$class'})):append(Target_N66872, Extra) end)((fun(Target_N66879) -> (get({Target_N66879, '$class'})):append(Target_N66879, get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N66886) -> (get({Target_N66886, '$class'})):append(Target_N66886, (get({GameSkillType, '$class'})):getName(GameSkillType)) end)('StringMaker':new()))))) end)(get(allbinary_java:static_key('GameSkill', hashMap))).
 
 toString(This) ->
         CommonSeps = 'CommonSeps':getInstance(),

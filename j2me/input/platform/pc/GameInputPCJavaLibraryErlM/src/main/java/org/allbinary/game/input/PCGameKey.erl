@@ -15,7 +15,9 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('PCGameKey').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Input']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Input', Function, Arguments).
@@ -25,6 +27,7 @@ init_fields(This) ->
 
 
 new(KeyCode, Name) when is_integer(KeyCode), (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, KeyCode, Name),
@@ -40,7 +43,7 @@ new(KeyCode, Name) when is_integer(KeyCode), (is_list(Name) orelse Name =:= unde
         end.
 
 toString(This) ->
-        lists:concat(["PCGameKey: ", 'Input':toString(This)]).
+        allbinary_java:string_concat(["PCGameKey: ", 'Input':toString(This)]).
 
 getString(KeyCode) when is_integer(KeyCode) ->
         try
@@ -51,5 +54,7 @@ getString(KeyCode) when is_integer(KeyCode) ->
             false ->
             throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getString(Argument1) ->
+    'Input':getString(Argument1).
 

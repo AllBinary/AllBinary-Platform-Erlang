@@ -19,8 +19,9 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('AllMotionRecognizer').
+-allbinary_package('org.allbinary.input.motion').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['MotionRecognizer']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MotionRecognizer', Function, Arguments).
@@ -32,16 +33,17 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, motionGestureRecognizer}, undefined),
+    allbinary_java:init_field(This, motionGestureRecognizer, undefined),
     put({This, touchButtonProcessing}, false),
-    put({This, touchButtonRecognizer}, undefined),
-    put({This, id}, 0),
-    put({This, lastX}, 0),
-    put({This, lastY}, 0),
+    allbinary_java:init_field(This, touchButtonRecognizer, undefined),
+    allbinary_java:init_field(This, id, 0),
+    allbinary_java:init_field(This, lastX, 0),
+    allbinary_java:init_field(This, lastY, 0),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -50,7 +52,7 @@ new() ->
 '$init'(This) ->
     'MotionRecognizer':'$init'(This),
     init_fields(This),
-        put({This, id}, allbinary_java:first(get({'AllMotionRecognizer', index}), put({'AllMotionRecognizer', index}, get({'AllMotionRecognizer', index}) + 1))),
+        put({This, id}, allbinary_java:first(get(allbinary_java:static_key('AllMotionRecognizer', index)), put(allbinary_java:static_key('AllMotionRecognizer', index), get(allbinary_java:static_key('AllMotionRecognizer', index)) + 1))),
         put({This, motionGestureRecognizer}, 'MotionGestureRecognizer':new(get({This, id}))),
         put({This, touchButtonRecognizer}, 'TouchButtonRecognizer':new()).
 
@@ -63,12 +65,14 @@ processStartMotionEvent(This, X, Y, DeviceId, Modifiers) when is_integer(X), is_
         end,
         case (not get({This, touchButtonProcessing})) of
             true ->
-            Point = (get({get({'AllMotionRecognizer', pointCircularPool}), '$class'})):getNextInstance(get({'AllMotionRecognizer', pointCircularPool})),
+            Point = (fun(Target_N66301) -> (get({Target_N66301, '$class'})):getNextInstance(Target_N66301) end)(get(allbinary_java:static_key('AllMotionRecognizer', pointCircularPool))),
             (get({Point, '$class'})):setX(Point, X),
             (get({Point, '$class'})):setY(Point, Y),
             (get({get({This, motionGestureRecognizer}), '$class'})):processPressedMotionEvent(get({This, motionGestureRecognizer}), Point, DeviceId, Modifiers);
             false -> ok
-        end.
+        end;
+processStartMotionEvent(This, Argument1, Argument2, Argument3, Argument4) ->
+    'MotionRecognizer':processStartMotionEvent(This, Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 processEndMotionEvent(This, X, Y, DeviceId, Modifiers) when is_integer(X), is_integer(Y), is_integer(DeviceId), is_integer(Modifiers) ->
@@ -79,7 +83,7 @@ processEndMotionEvent(This, X, Y, DeviceId, Modifiers) when is_integer(X), is_in
         end,
         case (not get({This, touchButtonProcessing})) of
             true ->
-            Point = (get({get({'AllMotionRecognizer', pointCircularPool}), '$class'})):getNextInstance(get({'AllMotionRecognizer', pointCircularPool})),
+            Point = (fun(Target_N66701) -> (get({Target_N66701, '$class'})):getNextInstance(Target_N66701) end)(get(allbinary_java:static_key('AllMotionRecognizer', pointCircularPool))),
             (get({Point, '$class'})):setX(Point, X),
             (get({Point, '$class'})):setY(Point, Y),
             (get({get({This, motionGestureRecognizer}), '$class'})):processReleasedMotionEvent(get({This, motionGestureRecognizer}), Point, DeviceId, Modifiers);
@@ -89,7 +93,9 @@ processEndMotionEvent(This, X, Y, DeviceId, Modifiers) when is_integer(X), is_in
             true ->
             put({This, touchButtonProcessing}, false);
             false -> ok
-        end.
+        end;
+processEndMotionEvent(This, Argument1, Argument2, Argument3, Argument4) ->
+    'MotionRecognizer':processEndMotionEvent(This, Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 processDraggedMotionEvent(This, X, Y, DeviceId, Modifiers) when is_integer(X), is_integer(Y), is_integer(DeviceId), is_integer(Modifiers) ->
@@ -100,12 +106,14 @@ processDraggedMotionEvent(This, X, Y, DeviceId, Modifiers) when is_integer(X), i
         end,
         case (not get({This, touchButtonProcessing})) of
             true ->
-            Point = (get({get({'AllMotionRecognizer', pointCircularPool}), '$class'})):getNextInstance(get({'AllMotionRecognizer', pointCircularPool})),
+            Point = (fun(Target_N67166) -> (get({Target_N67166, '$class'})):getNextInstance(Target_N67166) end)(get(allbinary_java:static_key('AllMotionRecognizer', pointCircularPool))),
             (get({Point, '$class'})):setX(Point, X),
             (get({Point, '$class'})):setY(Point, Y),
             (get({get({This, motionGestureRecognizer}), '$class'})):processDraggedMotionEvent(get({This, motionGestureRecognizer}), Point, DeviceId, Modifiers);
             false -> ok
-        end.
+        end;
+processDraggedMotionEvent(This, Argument1, Argument2, Argument3, Argument4) ->
+    'MotionRecognizer':processDraggedMotionEvent(This, Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 processMovedMotionEvent(This, X, Y, DeviceId, Modifiers) when is_integer(X), is_integer(Y), is_integer(DeviceId), is_integer(Modifiers) ->
@@ -113,19 +121,23 @@ processMovedMotionEvent(This, X, Y, DeviceId, Modifiers) when is_integer(X), is_
             true ->
             put({This, lastX}, X),
             put({This, lastY}, Y),
-            Point = (get({get({'AllMotionRecognizer', pointCircularPool}), '$class'})):getNextInstance(get({'AllMotionRecognizer', pointCircularPool})),
+            Point = (fun(Target_N67650) -> (get({Target_N67650, '$class'})):getNextInstance(Target_N67650) end)(get(allbinary_java:static_key('AllMotionRecognizer', pointCircularPool))),
             (get({Point, '$class'})):setX(Point, X),
             (get({Point, '$class'})):setY(Point, Y),
             (get({get({This, motionGestureRecognizer}), '$class'})):processMovedMotionEvent(get({This, motionGestureRecognizer}), Point, DeviceId, Modifiers);
             false -> ok
-        end.
+        end;
+processMovedMotionEvent(This, Argument1, Argument2, Argument3, Argument4) ->
+    'MotionRecognizer':processMovedMotionEvent(This, Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 processScrolledMotionEvent(This, X, Y, DeviceId, Modifiers) when is_integer(X), is_integer(Y), is_integer(DeviceId), is_integer(Modifiers) ->
-        Point = (get({get({'AllMotionRecognizer', pointCircularPool}), '$class'})):getNextInstance(get({'AllMotionRecognizer', pointCircularPool})),
+        Point = (fun(Target_N67954) -> (get({Target_N67954, '$class'})):getNextInstance(Target_N67954) end)(get(allbinary_java:static_key('AllMotionRecognizer', pointCircularPool))),
         (get({Point, '$class'})):setX(Point, X),
         (get({Point, '$class'})):setY(Point, Y),
-        (get({get({This, motionGestureRecognizer}), '$class'})):processScrolledMotionEvent(get({This, motionGestureRecognizer}), Point, DeviceId, Modifiers).
+        (get({get({This, motionGestureRecognizer}), '$class'})):processScrolledMotionEvent(get({This, motionGestureRecognizer}), Point, DeviceId, Modifiers);
+processScrolledMotionEvent(This, Argument1, Argument2, Argument3, Argument4) ->
+    'MotionRecognizer':processScrolledMotionEvent(This, Argument1, Argument2, Argument3, Argument4).
 
 getMotionGestureRecognizer(This) ->
         get({This, motionGestureRecognizer}).

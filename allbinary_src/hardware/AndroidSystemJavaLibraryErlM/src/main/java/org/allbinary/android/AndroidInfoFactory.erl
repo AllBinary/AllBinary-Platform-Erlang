@@ -15,18 +15,19 @@
 % import android.os.Build
 
 -module('AndroidInfoFactory').
+-allbinary_package('org.allbinary.android').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AndroidInfoFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, version}, list_to_integer(get({get({'Build', 'VERSION'}), 'SDK'}))),
+    put({This, version}, list_to_integer(get({get(allbinary_java:static_key('Build', 'VERSION')), 'SDK'}))),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,7 +38,7 @@ new() ->
 
 
 getInstance() ->
-        get({'AndroidInfoFactory', instance}).
+        get(allbinary_java:static_key('AndroidInfoFactory', instance)).
 
 getVersion(This) ->
         get({This, version}).

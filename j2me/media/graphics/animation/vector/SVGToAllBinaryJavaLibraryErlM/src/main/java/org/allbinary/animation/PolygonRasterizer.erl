@@ -2,8 +2,8 @@
 % package org.allbinary.animation
 
 -module('PolygonRasterizer').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PolygonRasterizer':new()),
@@ -13,6 +13,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -23,7 +24,7 @@ new() ->
 
 
 getInstance() ->
-        get({'PolygonRasterizer', instance}).
+        get(allbinary_java:static_key('PolygonRasterizer', instance)).
 
 getPixelBuffer(This, SvgPath, PathX, PathY, PixelBuffer, Width, Height) when (is_list(SvgPath) orelse SvgPath =:= undefined), (is_tuple(PathX) orelse PathX =:= undefined), (is_tuple(PathY) orelse PathY =:= undefined), (is_tuple(PixelBuffer) orelse PixelBuffer =:= undefined), is_integer(Width), is_integer(Height) ->
         PointCount = 'PathParser':parsePath(SvgPath, PathX, PathY, array:size(PathX)),
@@ -34,9 +35,10 @@ getPixelBuffer(This, SvgPath, PathX, PathY, PixelBuffer, Width, Height) when (is
         PixelBuffer.
 
 fillPolygon(This, PolyX, PolyY, NumPoints, Buffer, Width, Height, ColorRGB) when (is_tuple(PolyX) orelse PolyX =:= undefined), (is_tuple(PolyY) orelse PolyY =:= undefined), is_integer(NumPoints), (is_tuple(Buffer) orelse Buffer =:= undefined), is_integer(Width), is_integer(Height), is_integer(ColorRGB) ->
+        try
         case (NumPoints < 3) of
             true ->
-            ok;
+            throw({'$return', ok});
             false -> ok
         end,
         FixedPoint = 'FixedPoint':getInstance(),
@@ -99,7 +101,7 @@ fillPolygon(This, PolyX, PolyY, NumPoints, Buffer, Width, Height, ColorRGB) when
                     end
                 end, lists:seq((I + 1), get({local, intersectCount}) - 1))
             end, lists:seq(0, (get({local, intersectCount}) - 1) - 1)),
-            lists:foreach(fun(I) ->
+            try lists:foreach(fun(I) ->
                 case ((I + 1) >= get({local, intersectCount})) of
                     true ->
                     throw('$break');
@@ -121,8 +123,9 @@ fillPolygon(This, PolyX, PolyY, NumPoints, Buffer, Width, Height, ColorRGB) when
                 lists:foreach(fun(PixelX) ->
                     array:set((RowOffset + PixelX), ColorRGB, Buffer)
                 end, lists:seq(get({local, startX}), get({local, endX})))
-            end, lists:seq(0, get({local, intersectCount}) - 1, 2))
-        end, lists:seq(get({local, minY}), get({local, maxY}))).
+            end, lists:seq(0, get({local, intersectCount}) - 1, 2)) catch throw:'$break' -> ok end
+        end, lists:seq(get({local, minY}), get({local, maxY})))
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 main(This, Args) when (is_tuple(Args) orelse Args =:= undefined) ->
         Width = 100,

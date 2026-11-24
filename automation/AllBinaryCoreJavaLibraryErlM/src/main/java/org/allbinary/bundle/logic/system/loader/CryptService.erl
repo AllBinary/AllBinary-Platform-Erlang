@@ -29,6 +29,7 @@
 % import org.allbinary.string.CommonStrings
 
 -module('CryptService').
+-allbinary_package('org.allbinary.bundle.logic.system.loader').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -39,6 +40,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -47,17 +49,19 @@ new() ->
 '$init'(This) ->
     init_fields(This),
         (fun(Target_N66234) -> (get({Target_N66234, '$class'})):init(Target_N66234, (get({get({This, '$class'}), '$class'})):getClassLoader(get({This, '$class'})), "./") end)('Globals':getInstance()),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Set Globals: ", (get({get({'CryptService', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'CryptService', 'URLGLOBALS'}))]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Set Globals: ", 'URLGLOBALS':getWebappPath()]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
 
 getDecryptedInputStream(This, AbeClientInformation, Name, InputStream) when (is_list(Name) orelse Name =:= undefined) ->
         try
+        try
             Key = (fun(Target_N66406) -> (get({Target_N66406, '$class'})):getKey(Target_N66406, AbeClientInformation, Name) end)('AbKeys':getInstance()),
             Decrypted = (get({get({This, abCryptUtil}), '$class'})):decrypt(get({This, abCryptUtil}), InputStream, Key),
-            'ByteArrayInputStream':new(Decrypted)
+            throw({'$return', 'ByteArrayInputStream':new(Decrypted)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({This, '$class'})):showLicenseDialog(This, AbeClientInformation, E)
         end,
-        undefined.
+        undefined
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 showLicenseDialog(This, AbeClientInformation, E) ->
         try

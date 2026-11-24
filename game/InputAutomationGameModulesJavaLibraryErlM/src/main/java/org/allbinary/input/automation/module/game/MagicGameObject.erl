@@ -17,8 +17,11 @@
 % import org.allbinary.string.CommonSeps
 
 -module('MagicGameObject').
+-allbinary_package('org.allbinary.input.automation.module.game').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements MagicGameObjectInterface
+-allbinary_super(['MeteredGameObject']).
+-allbinary_implements(['MagicGameObjectInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MeteredGameObject', Function, Arguments).
@@ -29,6 +32,7 @@ init_fields(This) ->
 
 
 new(BufferedImage, MinX, MaxX, Y) when (is_tuple(BufferedImage) orelse BufferedImage =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BufferedImage, MinX, MaxX, Y),

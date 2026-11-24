@@ -16,7 +16,9 @@
 % import org.allbinary.media.graphics.geography.map.BasicGeographicMap
 
 -module('PathFinderGraphHackVisitor').
+-allbinary_package('org.allbinary.game.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasePathFinderGraphVisitor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasePathFinderGraphVisitor', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new(GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight),

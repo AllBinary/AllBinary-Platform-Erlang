@@ -12,7 +12,8 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.j2me.workarea.tools
-% import java.awt
+% import java.awt.Color
+% import java.awt.Graphics
 % import java.util.HashMap
 % import javax.swing.tree.MutableTreeNode
 % import org.allbinary.graphics.GPoint
@@ -25,11 +26,14 @@
 % import org.allbinary.math.RectangleCollisionPointUtil
 % import org.allbinary.string.CommonStrings
 % import org.w3c.dom.Node
+% import java.awt.event.KeyEvent
+% import java.awt.event.MouseEvent
 
 -module('SelectionTool').
+-allbinary_package('org.allbinary.graphics.j2me.workarea.tools').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements GraphicItemInterface
+-allbinary_implements(['GraphicItemInterface']).
 
 static_init() ->
     put({?MODULE, 'NAME'}, "Selection Tool"),
@@ -38,16 +42,17 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, canvasJPanel}, undefined),
+    allbinary_java:init_field(This, canvasJPanel, undefined),
     put({This, active}, true),
-    put({This, controlIdDown}, false),
-    put({This, rectColor}, 'Color':new((fun(Target_N67744) -> (get({Target_N67744, '$class'})):intValue(Target_N67744) end)(get({'BasicColorFactory':getInstance(), 'RED'})))),
+    allbinary_java:init_field(This, controlIdDown, false),
+    put({This, rectColor}, 'Color':new((fun(Target_N67810) -> (get({Target_N67810, '$class'})):intValue(Target_N67810) end)(get({'BasicColorFactory':getInstance(), 'RED'})))),
     put({This, startPoint}, get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
     put({This, endPoint}, get({This, startPoint})),
     ok.
 
 
 new(CanvasJPanel) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CanvasJPanel),
@@ -109,20 +114,20 @@ makeSelection(This) ->
         YRect = (get({This, '$class'})):getYRect(This),
         YRect2 = (erlang:abs(((get({get({This, endPoint}), '$class'})):getY(get({This, endPoint})) - (get({get({This, startPoint}), '$class'})):getY(get({This, startPoint})))) + YRect),
         HashMap = (get({get({This, canvasJPanel}), '$class'})):getGraphicItemHashMap(get({This, canvasJPanel})),
-        GraphicItemArray = (fun(Target_N67135) -> (get({Target_N67135, '$class'})):toArray(Target_N67135) end)((get({HashMap, '$class'})):keySet(HashMap)),
+        GraphicItemArray = (fun(Target_N67201) -> (get({Target_N67201, '$class'})):toArray(Target_N67201) end)((get({HashMap, '$class'})):keySet(HashMap)),
         Size = array:size(GraphicItemArray),
         lists:foreach(fun(Index) ->
             Item = (get({HashMap, '$class'})):get(HashMap, array:get(Index, GraphicItemArray)),
             case ((get({Item, '$class'})):getName(Item) =:= 'LinesGraphicItem':getStaticName()) of
                 true ->
-                case 'RectangleCollisionPointUtil':allPointsInsideCell(XRect, YRect, XRect2, YRect2, (fun(Target_N67409) -> (get({Target_N67409, '$class'})):getPoints(Target_N67409) end)((get({Item, '$class'})):getPointsInterface(Item)), (get({get({This, canvasJPanel}), '$class'})):getXPixelsPerWorkAreaPixel(get({This, canvasJPanel})), (get({get({This, canvasJPanel}), '$class'})):getYPixelsPerWorkAreaPixel(get({This, canvasJPanel}))) of
+                case 'RectangleCollisionPointUtil':allPointsInsideCell(XRect, YRect, XRect2, YRect2, (fun(Target_N67475) -> (get({Target_N67475, '$class'})):getPoints(Target_N67475) end)((get({Item, '$class'})):getPointsInterface(Item)), (get({get({This, canvasJPanel}), '$class'})):getXPixelsPerWorkAreaPixel(get({This, canvasJPanel})), (get({get({This, canvasJPanel}), '$class'})):getYPixelsPerWorkAreaPixel(get({This, canvasJPanel}))) of
                     true ->
-                    (get({Item, '$class'})):setColor(Item, get({'Color', 'YELLOW'})),
+                    (get({Item, '$class'})):setColor(Item, get(allbinary_java:static_key('Color', 'YELLOW'))),
                     (get({Item, '$class'})):activate(Item);
                     false ->
                     case (not get({This, controlIdDown})) of
                     true ->
-                    (get({Item, '$class'})):setColor(Item, get({'Color', 'WHITE'})),
+                    (get({Item, '$class'})):setColor(Item, get(allbinary_java:static_key('Color', 'WHITE'))),
                     (get({Item, '$class'})):deactivate(Item);
                     false -> ok
                 end
@@ -170,10 +175,10 @@ addPoint(This, Point) ->
         ok.
 
 getName(This) ->
-        get({'SelectionTool', 'NAME'}).
+        get(allbinary_java:static_key('SelectionTool', 'NAME')).
 
 getStaticName() ->
-        get({'SelectionTool', 'NAME'}).
+        get(allbinary_java:static_key('SelectionTool', 'NAME')).
 
 mouseClicked(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
         ok.
@@ -189,17 +194,17 @@ mouseExited(This, MouseEvent) ->
 
 mousePressed(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({'MouseStrings':getInstance(), 'MOUSE_PRESSED'})),
-        put({This, startPoint}, (fun(Target_N69450) -> (get({Target_N69450, '$class'})):createXY(Target_N69450, (get({MouseEvent, '$class'})):getX(MouseEvent), (get({MouseEvent, '$class'})):getY(MouseEvent)) end)('PointFactory':getInstance())),
+        put({This, startPoint}, (fun(Target_N69420) -> (get({Target_N69420, '$class'})):createXY(Target_N69420, (get({MouseEvent, '$class'})):getX(MouseEvent), (get({MouseEvent, '$class'})):getY(MouseEvent)) end)('PointFactory':getInstance())),
         put({This, endPoint}, get({This, startPoint})).
 
 mouseReleased(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({'MouseStrings':getInstance(), 'MOUSE_RELEASED'})),
-        put({This, endPoint}, (fun(Target_N69727) -> (get({Target_N69727, '$class'})):createXY(Target_N69727, (get({MouseEvent, '$class'})):getX(MouseEvent), (get({MouseEvent, '$class'})):getY(MouseEvent)) end)('PointFactory':getInstance())),
+        put({This, endPoint}, (fun(Target_N69673) -> (get({Target_N69673, '$class'})):createXY(Target_N69673, (get({MouseEvent, '$class'})):getX(MouseEvent), (get({MouseEvent, '$class'})):getY(MouseEvent)) end)('PointFactory':getInstance())),
         put({This, active}, false),
         (get({This, '$class'})):makeSelection(This).
 
 mouseDragged(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-        put({This, endPoint}, (fun(Target_N69940) -> (get({Target_N69940, '$class'})):createXY(Target_N69940, (get({MouseEvent, '$class'})):getX(MouseEvent), (get({MouseEvent, '$class'})):getY(MouseEvent)) end)('PointFactory':getInstance())).
+        put({This, endPoint}, (fun(Target_N69862) -> (get({Target_N69862, '$class'})):createXY(Target_N69862, (get({MouseEvent, '$class'})):getX(MouseEvent), (get({MouseEvent, '$class'})):getY(MouseEvent)) end)('PointFactory':getInstance())).
 
 keyPressed(This, KeyEvent) ->
         case ((get({KeyEvent, '$class'})):getKeyCode(KeyEvent) =:= get({KeyEvent, 'VK_CONTROL'})) of

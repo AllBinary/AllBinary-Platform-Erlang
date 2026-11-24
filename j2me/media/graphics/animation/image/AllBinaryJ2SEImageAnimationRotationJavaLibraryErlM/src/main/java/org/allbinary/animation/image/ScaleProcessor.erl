@@ -18,8 +18,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ScaleProcessor').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['ScaleBaseProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ScaleBaseProcessor', Function, Arguments).
@@ -35,6 +36,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -46,12 +48,14 @@ new() ->
 
 
 getInstance() ->
-        get({'ScaleProcessor', instanceC}).
+        get(allbinary_java:static_key('ScaleProcessor', instanceC)).
 
 update(This, OriginalImage, OriginalImageArray, XimageToShowArray, Unused, ScaleX, ScaleY, MaxScaleX, MaxScaleY) when (is_tuple(OriginalImageArray) orelse OriginalImageArray =:= undefined), (is_tuple(XimageToShowArray) orelse XimageToShowArray =:= undefined), is_integer(Unused), is_number(ScaleX), is_number(ScaleY), is_number(MaxScaleX), is_number(MaxScaleY) ->
         try
             (get({get({This, imageScaleUtil}), '$class'})):scale2(get({This, imageScaleUtil}), OriginalImage, OriginalImageArray, XimageToShowArray, Unused, ScaleX, ScaleY, MaxScaleX, MaxScaleY)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'UPDATE'}), E)
-        end.
+        end;
+update(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8) ->
+    'ScaleBaseProcessor':update(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8).
 

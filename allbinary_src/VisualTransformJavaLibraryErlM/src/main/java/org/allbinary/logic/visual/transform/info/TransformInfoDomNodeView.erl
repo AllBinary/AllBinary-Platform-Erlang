@@ -19,8 +19,11 @@
 % import org.w3c.dom.Node
 
 -module('TransformInfoDomNodeView').
+-allbinary_package('org.allbinary.logic.visual.transform.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_super(['TransformInfoDomNode']).
+-allbinary_implements(['DomNodeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TransformInfoDomNode', Function, Arguments).
@@ -30,11 +33,13 @@ init_fields(This) ->
 
 
 new(Name, MappedName) when (is_list(Name) orelse Name =:= undefined), (is_list(MappedName) orelse MappedName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, MappedName),
     This;
 new(TransformInfoInterface, Mapping) when (is_list(Mapping) orelse Mapping =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, Mapping),
@@ -46,11 +51,13 @@ new(TransformInfoInterface, Mapping) when (is_list(Mapping) orelse Mapping =:= u
         'TransformInfoDomNode':'$init'(This, TransformInfoInterface, Mapping).
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This;
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),

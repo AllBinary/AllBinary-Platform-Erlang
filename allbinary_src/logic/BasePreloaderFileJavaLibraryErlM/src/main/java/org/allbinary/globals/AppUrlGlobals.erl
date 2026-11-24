@@ -15,8 +15,9 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('AppUrlGlobals').
+-allbinary_package('org.allbinary.globals').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['UrlGlobalsInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('UrlGlobalsInterface', Function, Arguments).
@@ -30,6 +31,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,11 +50,13 @@ getWebappPath(This) ->
 
 setWebappPath(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         put({This, path}, Path),
-        case (not ((lists:suffix("\\", get({This, path})) orelse lists:suffix("/", get({This, path}))))) of
+        case (not (lists:suffix("\\", get({This, path})) orelse lists:suffix("/", get({This, path})))) of
             true ->
-            put({This, path}, lists:concat([get({This, path}), "\\"]));
+            put({This, path}, allbinary_java:string_concat([get({This, path}), "\\"]));
             false -> ok
-        end.
+        end;
+setWebappPath(This, Argument1) ->
+    'UrlGlobalsInterface':setWebappPath(This, Argument1).
 
 getTestHtmlPath(This) ->
         get({'StringUtil':getInstance(), 'EMPTY_STRING'}).

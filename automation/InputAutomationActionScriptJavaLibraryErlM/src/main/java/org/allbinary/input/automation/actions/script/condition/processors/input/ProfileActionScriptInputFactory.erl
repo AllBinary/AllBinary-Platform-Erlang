@@ -16,6 +16,7 @@
 % import org.w3c.dom.Node
 
 -module('ProfileActionScriptInputFactory').
+-allbinary_package('org.allbinary.input.automation.actions.script.condition.processors.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -23,6 +24,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -35,11 +37,11 @@ new() ->
 % throws Exception
 getInstance(Node) ->
         put({local, profileActionScriptInputInterface}, undefined),
-        case ('DomSearchHelper':getNodeNoThrow(get({'KeyboardActionScriptInputData', 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)) =/= undefined) of
+        case ('DomSearchHelper':getNodeNoThrow(get(allbinary_java:static_key('KeyboardActionScriptInputData', 'NAME')), (get({Node, '$class'})):getChildNodes(Node)) =/= undefined) of
             true ->
             put({local, profileActionScriptInputInterface}, 'KeyboardActionScriptInput':new(Node));
             false ->
-            case ('DomSearchHelper':getNodeNoThrow(get({'MouseActionScriptInputData', 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)) =/= undefined) of
+            case ('DomSearchHelper':getNodeNoThrow(get(allbinary_java:static_key('MouseActionScriptInputData', 'NAME')), (get({Node, '$class'})):getChildNodes(Node)) =/= undefined) of
             true ->
             put({local, profileActionScriptInputInterface}, 'MouseActionScriptInput':new(Node));
             false ->

@@ -20,9 +20,10 @@
 % import org.allbinary.string.CommonStrings
 
 -module('InputAutomationServiceFactory').
+-allbinary_package('org.allbinary.input.automation.osgi').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements ServiceFactory
+-allbinary_implements(['ServiceFactory']).
 
 static_init() ->
     put({?MODULE, inputAutomationServiceFactory}, 'InputAutomationServiceFactory':new()),
@@ -35,6 +36,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,7 +47,7 @@ new() ->
         ok.
 
 getInstance() ->
-        get({'InputAutomationServiceFactory', inputAutomationServiceFactory}).
+        get(allbinary_java:static_key('InputAutomationServiceFactory', inputAutomationServiceFactory)).
 
 getService(This, Bundle, Registration) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "getService"),

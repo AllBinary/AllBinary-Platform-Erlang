@@ -22,8 +22,9 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('TimedFireAI').
+-allbinary_package('org.allbinary.game.ag.ai.scroller').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BasicAI']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicAI', Function, Arguments).
@@ -34,11 +35,12 @@ static_init() ->
 
 init_fields(This) ->
     put({This, maxFireDelayTimeHelper}, 'TimeDelayHelper':new(0)),
-    put({This, delay}, 0),
+    allbinary_java:init_field(This, delay, 0),
     ok.
 
 
 new(Delay, OwnerLayerInterface, GameInput) when is_integer(Delay) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Delay, OwnerLayerInterface, GameInput),
@@ -54,7 +56,7 @@ processAI(This, AllBinaryLayerManager) ->
         TimeFiredInterface = (get({This, '$class'})):getOwnerLayerInterface(This),
         case ((get({get({This, maxFireDelayTimeHelper}), '$class'})):isTime(get({This, maxFireDelayTimeHelper}), get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) andalso (((get({TimeFiredInterface, '$class'})):getLastFireTime(TimeFiredInterface) + get({get({This, maxFireDelayTimeHelper}), delay})) < (get({get({This, maxFireDelayTimeHelper}), '$class'})):getStartTime(get({This, maxFireDelayTimeHelper})))) of
             true ->
-            'BasicAI':processKeyAI(This, get({'Canvas', 'KEY_NUM1'})),
+            'BasicAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'KEY_NUM1'))),
             put({get({This, maxFireDelayTimeHelper}), delay}, get({This, delay}));
             false -> ok
         end.

@@ -23,8 +23,8 @@
 % import org.allbinary.media.image.comparison.pixel.PixelDelta
 
 -module('ChangedPixelsUtil').
+-allbinary_package('org.allbinary.media.image.comparison').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'START_X'}, 0),
@@ -39,6 +39,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -58,7 +59,7 @@ generateBufferedImageChacheables(ImageComparisonInfo) ->
         lists:foreach(fun(Index) ->
             BufferedImageCacheable = (get({PoolInterface, '$class'})):remove(PoolInterface, BufferedImageInfo),
             put({local, bufferedImageCacheables}, array:set(Index, BufferedImageCacheable, get({local, bufferedImageCacheables}))),
-            (fun(Target_N66501) -> (get({Target_N66501, '$class'})):setRGB(Target_N66501, get({'ChangedPixelsUtil', 'START_X'}), get({'ChangedPixelsUtil', 'START_Y'}), (get({BufferedImageInfo, '$class'})):getWidth(BufferedImageInfo), (get({BufferedImageInfo, '$class'})):getHeight(BufferedImageInfo), get({'ChangedPixelsUtil', 'CLEAR_INT_ARRAY'}), get({'ChangedPixelsUtil', 'OFFSET'}), get({'ChangedPixelsUtil', 'SCAN_SIZE'})) end)((fun(Target_N66508) -> (get({Target_N66508, '$class'})):getBufferedImage(Target_N66508) end)(array:get(Index, get({local, bufferedImageCacheables}))))
+            (fun(Target_N66501) -> (get({Target_N66501, '$class'})):setRGB(Target_N66501, get(allbinary_java:static_key('ChangedPixelsUtil', 'START_X')), get(allbinary_java:static_key('ChangedPixelsUtil', 'START_Y')), (get({BufferedImageInfo, '$class'})):getWidth(BufferedImageInfo), (get({BufferedImageInfo, '$class'})):getHeight(BufferedImageInfo), get(allbinary_java:static_key('ChangedPixelsUtil', 'CLEAR_INT_ARRAY')), get(allbinary_java:static_key('ChangedPixelsUtil', 'OFFSET')), get(allbinary_java:static_key('ChangedPixelsUtil', 'SCAN_SIZE'))) end)((fun(Target_N66508) -> (get({Target_N66508, '$class'})):getBufferedImage(Target_N66508) end)(array:get(Index, get({local, bufferedImageCacheables}))))
         end, lists:seq(0, array:size(get({local, bufferedImageCacheables})) - 1)),
         Vector = (get({ImageComparisonInfo, '$class'})):getNonMatchingPixelVector(ImageComparisonInfo),
         Size = (get({Vector, '$class'})):size(Vector),

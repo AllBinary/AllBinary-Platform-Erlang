@@ -30,20 +30,24 @@
 % import org.w3c.dom.Node
 
 -module('BasicProfileActionScriptInput').
+-allbinary_package('org.allbinary.input.automation.actions.script.condition.processors.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ProfileActionScriptInputInterface
+-allbinary_super(['BasicProfileActionScriptProcessor']).
+-allbinary_implements(['ProfileActionScriptInputInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicProfileActionScriptProcessor', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, inputRobotInterface}, undefined),
-    put({This, time}, 0),
+    allbinary_java:init_field(This, inputRobotInterface, undefined),
+    allbinary_java:init_field(This, time, 0),
     ok.
 
 
 new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Node),
@@ -52,10 +56,10 @@ new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
 '$init'(This, Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
         'BasicProfileActionScriptProcessor':'$init'(This, Label, Node),
         init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({get({This, commonStrings}), 'START'}), Label]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        ActionNode = 'DomSearchHelper':getNode(get({'GenericProfileActionScriptInputData', 'TYPE'}), (get({Node, '$class'})):getChildNodes(Node)),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({get({This, commonStrings}), 'START'}), Label]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
+        ActionNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'TYPE')), (get({Node, '$class'})):getChildNodes(Node)),
         InputTypeString = 'DomNodeHelper':getTextNodeValue(ActionNode),
-        TimeNode = 'DomSearchHelper':getNodeNoThrow(get({'GenericProfileActionScriptInputData', 'DELAY'}), (get({Node, '$class'})):getChildNodes(Node)),
+        TimeNode = 'DomSearchHelper':getNodeNoThrow(get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'DELAY')), (get({Node, '$class'})):getChildNodes(Node)),
         case (TimeNode =/= undefined) of
             true ->
             DelayString = 'DomNodeHelper':getTextNodeValue(TimeNode),
@@ -66,6 +70,7 @@ new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
         (get({This, '$class'})):setInputRobotInterface(This, (fun(Target_N66744) -> (get({Target_N66744, '$class'})):get(Target_N66744, InputTypeString) end)('InputRobotFactory':getInstance())).
 
 new(Label) when (is_list(Label) orelse Label =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label),
@@ -74,7 +79,7 @@ new(Label) when (is_list(Label) orelse Label =:= undefined) ->
 '$init'(This, Label) when (is_list(Label) orelse Label =:= undefined) ->
         'BasicProfileActionScriptProcessor':'$init'(This, Label),
         init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({get({This, commonStrings}), 'START'}), Label]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({get({This, commonStrings}), 'START'}), Label]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
         InputRobotFactory = 'InputRobotFactory':getInstance(),
         Hashtable = (get({InputRobotFactory, '$class'})):get(InputRobotFactory),
         Set = (get({Hashtable, '$class'})):keySet(Hashtable),
@@ -86,18 +91,20 @@ getTime(This) ->
         get({This, time}).
 
 setTime(This, Time) when is_integer(Time) ->
-        put({This, time}, Time).
+        put({This, time}, Time);
+setTime(This, Argument1) ->
+    'BasicProfileActionScriptProcessor':setTime(This, Argument1).
 
 'BasicProfileActionScriptInput_toHashMap'(This) ->
         HashMap = (fun(Target_N67480) -> (get({Target_N67480, '$class'})):createHashMap(Target_N67480) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'GenericProfileActionScriptInputData', 'TYPE'}), (fun(Target_N67556) -> (get({Target_N67556, '$class'})):getName(Target_N67556) end)((get({This, '$class'})):getInputRobotInterface(This))),
-        (get({HashMap, '$class'})):put(HashMap, get({'GenericProfileActionScriptInputData', 'DELAY'}), allbinary_java:to_string((get({This, '$class'})):getTime(This))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'TYPE')), (fun(Target_N67556) -> (get({Target_N67556, '$class'})):getName(Target_N67556) end)((get({This, '$class'})):getInputRobotInterface(This))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'DELAY')), allbinary_java:to_string((get({This, '$class'})):getTime(This))),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = 'ModDomHelper':createNodeWithValueNodes(Document, get({'GenericProfileActionScriptInputData', 'NAME'}), (get({This, '$class'})):'BasicProfileActionScriptInput_toHashMap'(This)),
+        Node = 'ModDomHelper':createNodeWithValueNodes(Document, get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'NAME')), (get({This, '$class'})):'BasicProfileActionScriptInput_toHashMap'(This)),
         Node.
 
 setInputRobotInterface(This, InputRobotInterface) ->

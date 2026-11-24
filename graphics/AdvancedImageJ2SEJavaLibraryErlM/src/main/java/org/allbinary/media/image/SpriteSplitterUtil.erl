@@ -19,8 +19,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('SpriteSplitterUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'SpriteSplitterUtil':new()),
@@ -39,6 +39,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -49,7 +50,7 @@ new() ->
 
 
 getInstance() ->
-        get({'SpriteSplitterUtil', instance}).
+        get(allbinary_java:static_key('SpriteSplitterUtil', instance)).
 
 % throws Exception
 process(This, ImageProcessorInput, TotalFrames, TotalAnimations, WidthReduction, HeightReduction, IncreaseWidth, IncreaseHeight, SpriteType, Visitor) when is_integer(TotalFrames), is_integer(TotalAnimations), is_integer(WidthReduction), is_integer(HeightReduction), is_integer(IncreaseWidth), is_integer(IncreaseHeight), (is_list(SpriteType) orelse SpriteType =:= undefined) ->
@@ -66,8 +67,8 @@ process(This, ImageProcessorInput, TotalFrames, TotalAnimations, WidthReduction,
                 put({local, columns}, TotalFrames),
                 put({local, rows}, TotalAnimations),
                 put({local, generatedBufferedImageArray}, array:new(get({local, rows}), {default, array:new(get({local, columns}), {default, undefined})})),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Processing Individual Cells columns: ", get({local, columns})]), " rows: "]), get({local, rows})]), This, get({get({This, commonStrings}), 'RUN'})),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Processing Individual Cells cellHeight: ", get({local, cellHeight})]), " cellWidth: "]), get({local, cellWidth})]), This, get({get({This, commonStrings}), 'RUN'})),
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Processing Individual Cells columns: ", get({local, columns})]), " rows: "]), get({local, rows})]), This, get({get({This, commonStrings}), 'RUN'})),
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Processing Individual Cells cellHeight: ", get({local, cellHeight})]), " cellWidth: "]), get({local, cellWidth})]), This, get({get({This, commonStrings}), 'RUN'})),
                 ImageUtil = 'ImageUtil':getInstance(),
                 put({local, nameEnding}, undefined),
                 put({local, x}, 0),

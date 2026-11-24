@@ -25,6 +25,7 @@
 % import org.allbinary.string.CommonSeps
 
 -module('BasePathFindingInfoFactory').
+-allbinary_package('org.allbinary.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -32,6 +33,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,7 +47,7 @@ new() ->
 init(This, GeographicMapInterface, PathFindingInfo, MapArray) when (is_tuple(MapArray) orelse MapArray =:= undefined) ->
         ok % Java nested type RaceTrackGeographicMapCellPositionFactoryInitVisitor: move it to its own module
 ,
-        (fun(Target_N67691) -> (get({Target_N67691, '$class'})):visit(Target_N67691, 'RaceTrackGeographicMapCellPositionFactoryInitVisitor':new(This)) end)((get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface)).
+        (fun(Target_N67991) -> (get({Target_N67991, '$class'})):visit(Target_N67991, 'RaceTrackGeographicMapCellPositionFactoryInitVisitor':new(This, get({local, geographicMapInterface}), get({local, pathFindingInfo}), get({local, mapArray}))) end)((get({get({local, geographicMapInterface}), '$class'})):getGeographicMapCellPositionFactory(get({local, geographicMapInterface}))).
 
 % throws Exception
 addStartPathFindingNode(This, PathFindingInfo, StartGeographicMapCellPosition) ->

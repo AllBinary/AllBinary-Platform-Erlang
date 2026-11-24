@@ -28,18 +28,21 @@
 % import org.allbinary.vector.VectorInfo
 
 -module('VectorToImageArrayRotationAnimationFactory').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BaseImageAnimationFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseImageAnimationFactory', Function, Arguments).
 
 init_fields(This) ->
-    put({This, imageArray}, get({'NullImage', 'NULL_IMAGE_ARRAY'})),
-    put({This, angleIncrement}, 0),
+    put({This, imageArray}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE_ARRAY'))),
+    allbinary_java:init_field(This, angleIncrement, 0),
     ok.
 
 
 new(VectorInfo, BasicColor, AnimationBehaviorFactory) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, VectorInfo, BasicColor, AnimationBehaviorFactory),
@@ -65,7 +68,9 @@ getInstance(This, InstanceId) when is_integer(InstanceId) ->
             false ->
             throw({'$return', 'AdjustedImageArrayRotationAnimation':createAnimation(get({This, imageArray}), 'AngleInfo':getInstance(get({This, angleIncrement})), trunc(get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'})), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getInstance(This, Argument1) ->
+    'BaseImageAnimationFactory':getInstance(This, Argument1).
 
 getAngleIncrement(This) ->
         get({This, angleIncrement}).

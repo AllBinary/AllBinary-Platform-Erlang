@@ -14,10 +14,11 @@
 % package org.allbinary.image
 % import java.io.InputStream
 % import javax.microedition.lcdui.Image
+% import org.allbinary.MIDPUtil
 
 -module('ImageFactory').
+-allbinary_package('org.allbinary.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImageFactory':new()),
@@ -27,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,7 +39,7 @@ new() ->
 
 
 getInstance() ->
-        get({'ImageFactory', instance}).
+        get(allbinary_java:static_key('ImageFactory', instance)).
 
 % throws Exception
 createImageUrl(This, Url) when (is_list(Url) orelse Url =:= undefined) ->
@@ -45,14 +47,14 @@ createImageUrl(This, Url) when (is_list(Url) orelse Url =:= undefined) ->
 
 % throws Exception
 createImage(This, Caller, Width, Height) when (is_list(Caller) orelse Caller =:= undefined), is_integer(Width), is_integer(Height) ->
-        'Image':createImage(Width, Height).
+        (fun(Target_N65865) -> (get({Target_N65865, '$class'})):createImageWH(Target_N65865, Width, Height) end)('MIDPUtil':getInstance()).
 
 % throws Exception
 createImageFromInputStream(This, Key, InputStream) ->
-        Image = 'Image':createImage(InputStream),
+        Image = (fun(Target_N66035) -> (get({Target_N66035, '$class'})):createImageFromInputStream(Target_N66035, InputStream) end)('MIDPUtil':getInstance()),
         Image.
 
 % throws Exception
 createImageFromInputStream(This, InputStream) ->
-        'Image':createImage(InputStream).
+        (fun(Target_N66197) -> (get({Target_N66197, '$class'})):createImageFromInputStream(Target_N66197, InputStream) end)('MIDPUtil':getInstance()).
 

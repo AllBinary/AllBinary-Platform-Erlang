@@ -21,18 +21,21 @@
 % import org.allbinary.media.ScaleProperties
 
 -module('ImageArrayAnimationFactory').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AnimationInterfaceFactoryInterface
+-allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
     put({This, dx}, 0),
     put({This, dy}, 0),
-    put({This, imageArray}, undefined),
-    put({This, animationBehaviorFactory}, undefined),
+    allbinary_java:init_field(This, imageArray, undefined),
+    allbinary_java:init_field(This, animationBehaviorFactory, undefined),
     ok.
 
 
 new(ImageArray, Dx, Dy, AnimationBehaviorFactory) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(Dx), is_integer(Dy) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ImageArray, Dx, Dy, AnimationBehaviorFactory),

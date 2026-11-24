@@ -17,18 +17,19 @@
 % import org.allbinary.TsUtil
 
 -module('NotificationUtil').
+-allbinary_package('org.allbinary.content').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'NotificationUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, notificationManager}, (fun(Target_N65721) -> (get({Target_N65721, '$class'})):getSystemService(Target_N65721, get({'Context', 'NOTIFICATION_SERVICE'})) end)((fun(Target_N65728) -> (get({Target_N65728, '$class'})):getContext(Target_N65728) end)('ResourceUtil':getInstance()))),
+    put({This, notificationManager}, (fun(Target_N65721) -> (get({Target_N65721, '$class'})):getSystemService(Target_N65721, get(allbinary_java:static_key('Context', 'NOTIFICATION_SERVICE'))) end)((fun(Target_N65728) -> (get({Target_N65728, '$class'})):getContext(Target_N65728) end)('ResourceUtil':getInstance()))),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,7 +40,7 @@ new() ->
 
 
 getInstance() ->
-        get({'NotificationUtil', 'SINGLETON'}).
+        get(allbinary_java:static_key('NotificationUtil', 'SINGLETON')).
 
 notify(This, Command, Resource, Message) when (is_list(Resource) orelse Resource =:= undefined), (is_list(Message) orelse Message =:= undefined) ->
         Context = (fun(Target_N65869) -> (get({Target_N65869, '$class'})):getContext(Target_N65869) end)('ResourceUtil':getInstance()),

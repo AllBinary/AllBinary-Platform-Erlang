@@ -20,16 +20,18 @@
 % import org.apache.commons.fileupload.FileItem
 
 -module('LogoImageFileUtil').
+-allbinary_package('org.allbinary.logic.visual.transform.template.customizer.widgets.logo').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, directory}, 'Directory':getInstance()),
-    put({This, fileName}, undefined),
-    put({This, imageFileAbPath}, undefined),
+    allbinary_java:init_field(This, fileName, undefined),
+    allbinary_java:init_field(This, imageFileAbPath, undefined),
     ok.
 
 
 new(ImageAbPath, ImageFile) when (is_list(ImageFile) orelse ImageFile =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ImageAbPath, ImageFile),
@@ -52,7 +54,7 @@ saveFiles(This, FileItem) ->
             erlang:error({'Exception', "Unable to save file to non creatable directory"});
             false -> ok
         end,
-        OriginalImageFile = 'AbFile':createAbFile(lists:concat([(get({get({This, imageFileAbPath}), '$class'})):toString(get({This, imageFileAbPath})), get({This, fileName})])),
+        OriginalImageFile = 'AbFile':createAbFile(allbinary_java:string_concat([(get({get({This, imageFileAbPath}), '$class'})):toString(get({This, imageFileAbPath})), get({This, fileName})])),
         (get({OriginalImageFile, '$class'})):createNewFile(OriginalImageFile),
         (fun(Target_N66298) -> (get({Target_N66298, '$class'})):write(Target_N66298, 'ByteArrayInputStream':new((get({FileItem, '$class'})):get(FileItem)), OriginalImageFile) end)('FileUtil':getInstance()).
 

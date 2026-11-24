@@ -21,20 +21,23 @@
 % import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory
 
 -module('CustomMapGenerator').
+-allbinary_package('org.allbinary.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CustomMapGeneratorBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CustomMapGeneratorBase', Function, Arguments).
 
 init_fields(This) ->
-    put({This, customMapArray}, undefined),
-    put({This, raceTrackGeographicMap}, undefined),
-    put({This, geographicMapCellTypeFactory}, undefined),
+    allbinary_java:init_field(This, customMapArray, undefined),
+    allbinary_java:init_field(This, raceTrackGeographicMap, undefined),
+    allbinary_java:init_field(This, geographicMapCellTypeFactory, undefined),
     put({This, dropCellPositionHistory}, 'DropCellPositionHistory':getInstance()),
     ok.
 
 
 new(RaceTrackGeographicMap) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RaceTrackGeographicMap),
@@ -73,13 +76,13 @@ getCustomType(This, Column, Row, CurrentType) when is_integer(Column), is_intege
         case (get({get({This, dropCellPositionHistory}), '$class'})):isCellPositionWithDrop(get({This, dropCellPositionHistory}), CellPosition) of
             true ->
             Layer = (get({get({This, dropCellPositionHistory}), '$class'})):getLayerInterface(get({This, dropCellPositionHistory}), CellPosition),
-            case (Layer =:= get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'})) of
+            case (Layer =:= get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))) of
                 true ->
                 throw({'$return', EmptyType});
                 false -> ok
             end,
             RtsLayer = Layer,
-            case (not (((get({RtsLayer, '$class'})):getType(RtsLayer) =:= 'WaypointLayer':getStaticType()))) of
+            case (not ((get({RtsLayer, '$class'})):getType(RtsLayer) =:= 'WaypointLayer':getStaticType())) of
                 true ->
                 throw({'$return', EmptyType});
                 false -> ok
@@ -87,7 +90,9 @@ getCustomType(This, Column, Row, CurrentType) when is_integer(Column), is_intege
             false -> ok
         end,
         CurrentType
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getCustomType(This, Argument1, Argument2, Argument3) ->
+    'CustomMapGeneratorBase':getCustomType(This, Argument1, Argument2, Argument3).
 
 getCustomMapArray(This) ->
         get({This, customMapArray}).

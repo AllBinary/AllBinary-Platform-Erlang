@@ -17,9 +17,10 @@
 % import org.allbinary.string.CommonStrings
 
 -module('AllBinarySensor').
+-allbinary_package('org.allbinary.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements AllBinarySensorListener
+-allbinary_implements(['AllBinarySensorListener']).
 
 static_init() ->
     put({?MODULE, 'NULL_ALLBINARY_SENSOR'}, 'AllBinarySensor':new()),
@@ -33,6 +34,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -50,10 +52,10 @@ update(This) ->
         ok.
 
 setMax(Max) when is_integer(Max) ->
-        put({'AllBinarySensor', max}, Max).
+        put(allbinary_java:static_key('AllBinarySensor', max), Max).
 
 getMax() ->
-        get({'AllBinarySensor', max}).
+        get(allbinary_java:static_key('AllBinarySensor', max)).
 
 getId(This) ->
         'AllBinarySensor':getMax().

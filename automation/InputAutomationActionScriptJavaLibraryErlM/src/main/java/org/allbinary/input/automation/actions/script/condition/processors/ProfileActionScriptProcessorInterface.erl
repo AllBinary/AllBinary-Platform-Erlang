@@ -18,7 +18,9 @@
 % import org.allbinary.input.automation.actions.script.condition.CustomTreeNodeInterface
 
 -module('ProfileActionScriptProcessorInterface').
+-allbinary_package('org.allbinary.input.automation.actions.script.condition.processors').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CustomTreeNodeInterface', 'DomNodeInterface', 'MutableTreeNode', 'ProfileActionScriptItemInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

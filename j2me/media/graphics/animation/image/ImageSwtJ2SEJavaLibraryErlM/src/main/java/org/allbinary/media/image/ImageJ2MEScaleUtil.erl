@@ -15,8 +15,8 @@
 % import javax.microedition.lcdui.Image
 
 -module('ImageJ2MEScaleUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImageJ2MEScaleUtil':new()),
@@ -27,9 +27,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'ImageJ2MEScaleUtil', instance}).
+        get(allbinary_java:static_key('ImageJ2MEScaleUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

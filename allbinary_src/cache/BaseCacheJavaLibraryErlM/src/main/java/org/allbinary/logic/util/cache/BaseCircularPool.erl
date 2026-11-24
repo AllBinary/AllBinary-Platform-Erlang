@@ -19,14 +19,16 @@
 % import jsinterop.annotations.JsProperty
 
 -module('BaseCircularPool').
+-allbinary_package('org.allbinary.logic.util.cache').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, circularIndexUtil}, get({'CircularIndexUtil', 'NULL_CIRCULAR_INDEX_UTIL'})),
+    put({This, circularIndexUtil}, get(allbinary_java:static_key('CircularIndexUtil', 'NULL_CIRCULAR_INDEX_UTIL'))),
     put({This, 'OBJECT_ARRAY'}, get({'NullUtil':getInstance(), 'NULL_OBJECT_ARRAY'})),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -20,8 +20,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('BufferedImagePoolSingleton').
+-allbinary_package('org.allbinary.media.image.cache').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, poolInterface}, undefined),
@@ -31,7 +31,7 @@ static_init() ->
         Instance = "BufferedImagePoolSingleton",
         try
             (get({LogUtil, '$class'})):putF(LogUtil, get({CommonStrings, 'START'}), Instance, STATIC_BLOCK),
-            put({'BufferedImagePoolSingleton', poolInterface}, 'PoolInterfaceFactory':getInstance('BufferedImageCacheableFactory':new(), get({'PoolTypeFactory':getInstance(), 'VECTOR_POOL'}), get({'CachePolicyFactory':getInstance(), 'MAX_TIME_THOUSAND_MAX'}))),
+            put(allbinary_java:static_key('BufferedImagePoolSingleton', poolInterface), 'PoolInterfaceFactory':getInstance('BufferedImageCacheableFactory':new(), get({'PoolTypeFactory':getInstance(), 'VECTOR_POOL'}), get({'CachePolicyFactory':getInstance(), 'MAX_TIME_THOUSAND_MAX'}))),
             (get({LogUtil, '$class'})):putF(LogUtil, get({CommonStrings, 'END'}), Instance, STATIC_BLOCK)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), Instance, STATIC_BLOCK, E)
@@ -44,6 +44,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -54,5 +55,5 @@ new() ->
         ok.
 
 getInstance() ->
-        get({'BufferedImagePoolSingleton', poolInterface}).
+        get(allbinary_java:static_key('BufferedImagePoolSingleton', poolInterface)).
 

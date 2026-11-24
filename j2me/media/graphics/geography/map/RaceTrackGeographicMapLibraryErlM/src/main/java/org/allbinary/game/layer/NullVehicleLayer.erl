@@ -14,16 +14,17 @@
 % package org.allbinary.game.layer
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.animation.RotationAnimation
-% import org.allbinary.game.identification.Group
+% import org.allbinary.game.identification.JGroup
 % import org.allbinary.logic.math.BasicDecimal
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking
 % import org.allbinary.util.BasicArrayList
 
 -module('NullVehicleLayer').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements VehicleLayerInterface
+-allbinary_implements(['VehicleLayerInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_VEHICLE_LAYER'}, 'NullVehicleLayer':new()),
@@ -33,6 +34,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

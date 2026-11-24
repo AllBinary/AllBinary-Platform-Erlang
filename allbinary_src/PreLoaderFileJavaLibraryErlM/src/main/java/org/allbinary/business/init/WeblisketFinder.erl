@@ -23,8 +23,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('WeblisketFinder').
+-allbinary_package('org.allbinary.business.init').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'WeblisketFinder':new()),
@@ -39,9 +39,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'WeblisketFinder', instance}).
+        get(allbinary_java:static_key('WeblisketFinder', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -53,42 +54,44 @@ new() ->
 
 findAll(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
+        try
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "findAll"),
-            (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), get({'WeblisketFinder', 'KEY'}), 'AbFile':createAbFile(Path))
+            throw({'$return', (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), get(allbinary_java:static_key('WeblisketFinder', 'KEY')), 'AbFile':createAbFile(Path))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "findAll", E),
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
+            case (fun(Target_N66418) -> (get({Target_N66418, '$class'})):contains(Target_N66418, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "findAll", E);
                 false -> ok
             end,
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getInstallationPath(This, File) ->
         try
         try
             FilePath = (get({File, '$class'})):getPath(File),
-            End = allbinary_java:index_of(FilePath, get({'WeblisketFinder', 'KEY'})),
+            End = allbinary_java:index_of(FilePath, get(allbinary_java:static_key('WeblisketFinder', 'KEY'))),
             case (End < 0) of
                 true ->
                 throw({'$return', undefined});
                 false -> ok
             end,
-            string:slice(FilePath, 0, (End) - (0))
+            throw({'$return', string:slice(FilePath, 0, (End) - (0))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRELOADERERROR'})) of
+            case (fun(Target_N66810) -> (get({Target_N66810, '$class'})):contains(Target_N66810, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstallationPath", E);
                 false -> ok
             end,
-            undefined
+            throw({'$return', undefined})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
         StringUtil = 'StringUtil':getInstance(),
-        Vector = (fun(Target_N67192) -> (get({Target_N67192, '$class'})):findAll(Target_N67192, get({StringUtil, 'EMPTY_STRING'})) end)('WeblisketFinder':getInstance()),
+        Vector = (fun(Target_N67080) -> (get({Target_N67080, '$class'})):findAll(Target_N67080, get({StringUtil, 'EMPTY_STRING'})) end)('WeblisketFinder':getInstance()),
         io:format("~ts~n", [allbinary_java:to_string((get({Vector, '$class'})):size(Vector))]).
 

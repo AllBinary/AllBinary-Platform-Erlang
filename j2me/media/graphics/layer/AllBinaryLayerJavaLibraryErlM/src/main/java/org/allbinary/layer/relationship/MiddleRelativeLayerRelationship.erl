@@ -17,7 +17,9 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('MiddleRelativeLayerRelationship').
+-allbinary_package('org.allbinary.layer.relationship').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['RelativeLayerRelationship']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RelativeLayerRelationship', Function, Arguments).
@@ -27,6 +29,7 @@ init_fields(This) ->
 
 
 new(Layer) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Layer),

@@ -23,6 +23,7 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('NumberOnOwnGroupSequenceAIFactory').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -30,6 +31,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,7 +45,7 @@ new() ->
 getInstance(This, Hashtable, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput) when (is_tuple(ArtificialIntelligenceInterface) orelse ArtificialIntelligenceInterface =:= undefined) ->
         IntegerArray = get({'NumberInSameGroupSequence':getInstance(), 'NUMBER_ON_SAME_TEAM_SEQUENCE'}),
         List = 'BasicArrayListD':new(),
-        lists:foreach(fun(Index) ->
+        try lists:foreach(fun(Index) ->
             IntegerCanBeNull = (get({Hashtable, '$class'})):get(Hashtable, array:get(Index, IntegerArray)),
             case (IntegerCanBeNull =:= undefined) of
                 true ->
@@ -51,7 +53,7 @@ getInstance(This, Hashtable, ArtificialIntelligenceInterface, OwnerLayerInterfac
                 false -> ok
             end,
             (get({List, '$class'})):add(List, IntegerCanBeNull)
-        end, lists:seq(0, array:size(IntegerArray) - 1)),
+        end, lists:seq(0, array:size(IntegerArray) - 1)) catch throw:'$break' -> ok end,
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, "Total AI Properties: "),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({List, '$class'})):size(List)),

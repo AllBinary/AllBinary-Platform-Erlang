@@ -19,10 +19,12 @@
 % import org.allbinary.logic.string.StringUtil
 % import org.allbinary.logic.string.StringValidationUtil
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('UserName').
+-allbinary_package('org.allbinary.business.user.username').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'UserName':new()),
@@ -30,14 +32,15 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, userName}, undefined),
+    allbinary_java:init_field(This, userName, undefined),
     ok.
 
 
 getInstance() ->
-        get({'UserName', instance}).
+        get(allbinary_java:static_key('UserName', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,6 +51,7 @@ new() ->
         ok.
 
 new(HashMap) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),
@@ -55,36 +59,39 @@ new(HashMap) ->
 
 '$init'(This, HashMap) ->
     init_fields(This),
-        put({This, userName}, (get({HashMap, '$class'})):get(HashMap, get({'UserData', 'USERNAME'}))).
+        put({This, userName}, (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('UserData', 'USERNAME')))).
 
 isValid(This) ->
         try
-            (get({This, '$class'})):isValid(This, get({This, userName}))
+        try
+            throw({'$return', (get({This, '$class'})):isValid(This, get({This, userName}))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N66258) -> (get({Target_N66258, '$class'})):contains(Target_N66258, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, "isUserNameValid()", E);
                 false -> ok
             end,
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 get(This) ->
         get({This, userName}).
 
 isValid(This, AUserName) when (is_list(AUserName) orelse AUserName =:= undefined) ->
+        try
         CommonStrings = 'CommonStrings':getInstance(),
         try
             BooleanFactory = 'BooleanFactory':getInstance(),
             put({local, valid}, get({BooleanFactory, 'TRUE'})),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VALIDATION'})) of
+            case (fun(Target_N66637) -> (get({Target_N66637, '$class'})):contains(Target_N66637, get({'LogConfigTypeFactory':getInstance(), 'VALIDATION'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["UserName: ", AUserName]), This, get({CommonStrings, 'IS_VALID'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["UserName: ", AUserName]), This, get({CommonStrings, 'IS_VALID'}));
                 false -> ok
             end,
-            case (not (fun(Target_N66899) -> (get({Target_N66899, '$class'})):isValidRequired(Target_N66899, AUserName, 5, get({'UserData', 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
+            case (not (fun(Target_N66765) -> (get({Target_N66765, '$class'})):isValidRequired(Target_N66765, AUserName, 5, get(allbinary_java:static_key('UserData', 'MAXLEN'))) end)('StringValidationUtil':getInstance())) of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VALIDATION'})) of
+                case (fun(Target_N66829) -> (get({Target_N66829, '$class'})):contains(Target_N66829, get({'LogConfigTypeFactory':getInstance(), 'VALIDATION'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "UserName is invalid", This, get({CommonStrings, 'IS_VALID'}));
                     false -> ok
@@ -92,19 +99,20 @@ isValid(This, AUserName) when (is_list(AUserName) orelse AUserName =:= undefined
                 put({local, valid}, get({BooleanFactory, 'FALSE'}));
                 false -> ok
             end,
-            get({local, valid})
+            throw({'$return', get({local, valid})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N67000) -> (get({Target_N67000, '$class'})):contains(Target_N67000, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({CommonStrings, 'IS_VALID'}), E);
                 false -> ok
             end,
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getValidationInfo(AUserName) when (is_list(AUserName) orelse AUserName =:= undefined) ->
         try
-        case (not (fun(Target_N67573) -> (get({Target_N67573, '$class'})):isValidRequired(Target_N67573, AUserName, 5, get({'UserData', 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
+        case (not (fun(Target_N67215) -> (get({Target_N67215, '$class'})):isValidRequired(Target_N67215, AUserName, 5, get(allbinary_java:static_key('UserData', 'MAXLEN'))) end)('StringValidationUtil':getInstance())) of
             true ->
             throw({'$return', "Please enter a User Name with more than 5 characters.<br/>"});
             false -> ok

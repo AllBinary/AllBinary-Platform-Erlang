@@ -16,12 +16,14 @@
 % import org.allbinary.logic.communication.log.PreLogUtil
 
 -module('FileWrapperUtil').
+-allbinary_package('org.allbinary.logic.io.file').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -33,21 +35,25 @@ new() ->
 
 wrapFiles(Files) when (is_tuple(Files) orelse Files =:= undefined) ->
         try
+        try
             AbFileArray = array:new(array:size(Files), {default, undefined}),
             lists:foreach(fun(Index) ->
                 array:set(Index, 'AbFile':new(array:get(Index, Files)), AbFileArray)
             end, lists:seq((array:size(Files) - 1), 0, -1)),
-            AbFileArray
+            throw({'$return', AbFileArray})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'PreLogUtil':putSE("Exception Wrapping Files", "FileWrapperUtil", "wrapFiles", E),
-            array:new(0, {default, undefined})
-        end.
+            throw({'$return', array:new(0, {default, undefined})})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 wrapFile(File) ->
         try
-            'AbFile':new(File)
+        try
+            throw({'$return', 'AbFile':new(File)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'PreLogUtil':putSE("Exception Wrapping File", "FileWrapperUtil", "wrapFile", E),
-            get({'AbFile', 'NULL_FILE'})
-        end.
+            throw({'$return', get(allbinary_java:static_key('AbFile', 'NULL_FILE'))})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

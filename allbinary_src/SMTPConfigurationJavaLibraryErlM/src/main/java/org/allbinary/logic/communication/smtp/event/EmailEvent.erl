@@ -17,19 +17,22 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('EmailEvent').
+-allbinary_package('org.allbinary.logic.communication.smtp.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['EventObject']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('EventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, emailInfo}, undefined),
-    put({This, userEmailEventNameData}, undefined),
-    put({This, attempts}, 0),
+    allbinary_java:init_field(This, emailInfo, undefined),
+    allbinary_java:init_field(This, userEmailEventNameData, undefined),
+    allbinary_java:init_field(This, attempts, 0),
     ok.
 
 
 new(EmailEventHandler, UserEmailEventNameData, EmailInfo, Attempts) when is_integer(Attempts) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, EmailEventHandler, UserEmailEventNameData, EmailInfo, Attempts),
@@ -48,7 +51,9 @@ getAttempts(This) ->
         get({This, attempts}).
 
 setAttempts(This, Attempts) when is_integer(Attempts) ->
-        put({This, attempts}, Attempts).
+        put({This, attempts}, Attempts);
+setAttempts(This, Argument1) ->
+    'EventObject':setAttempts(This, Argument1).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),

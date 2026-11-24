@@ -21,8 +21,8 @@
 % import org.apache.batik.ext.awt.image.codec.png.PNGImageWriter
 
 -module('ImagePersistanceUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImagePersistanceUtil':new()),
@@ -34,6 +34,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -44,7 +45,7 @@ new() ->
 
 
 getInstance() ->
-        get({'ImagePersistanceUtil', instance}).
+        get(allbinary_java:static_key('ImagePersistanceUtil', instance)).
 
 % throws Exception
 saveWithBatik(This, File, BufferedImage) ->
@@ -56,10 +57,10 @@ saveWithBatik(This, File, BufferedImage) ->
             (get({FileOutputStream, '$class'})):flush(FileOutputStream),
             (fun(Target_N66332) -> (get({Target_N66332, '$class'})):close(Target_N66332, FileOutputStream) end)('StreamUtil':getInstance())
         end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Wrote Image: ", (get({File, '$class'})):getAbsolutePath(File)]), This, get({get({This, commonStrings}), 'SAVE'})).
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Wrote Image: ", (get({File, '$class'})):getAbsolutePath(File)]), This, get({get({This, commonStrings}), 'SAVE'})).
 
 saveWithImageIO(This, FilePath, BufferedImage) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        (get({This, '$class'})):saveWithImageIO(This, 'File':new(FilePath), BufferedImage);
+        (get({This, '$class'})):saveWithImageIO(This, 'JavaFile':new(FilePath), BufferedImage);
 saveWithImageIO(This, File, BufferedImage) ->
         try
         put({local, writer}, undefined),
@@ -76,10 +77,10 @@ saveWithImageIO(This, File, BufferedImage) ->
             put({local, ios}, 'ImageIO':createImageOutputStream(File)),
             (get({get({local, writer}), '$class'})):setOutput(get({local, writer}), get({local, ios})),
             Iwp = (get({get({local, writer}), '$class'})):getDefaultWriteParam(get({local, writer})),
-            (get({Iwp, '$class'})):setCompressionMode(Iwp, get({'ImageWriteParam', 'MODE_EXPLICIT'})),
+            (get({Iwp, '$class'})):setCompressionMode(Iwp, get(allbinary_java:static_key('ImageWriteParam', 'MODE_EXPLICIT'))),
             (get({Iwp, '$class'})):setCompressionQuality(Iwp, 0.95),
             (get({get({local, writer}), '$class'})):write(get({local, writer}), undefined, 'IIOImage':new(BufferedImage, undefined, undefined), Iwp),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Wrote Image: ", (get({File, '$class'})):getAbsolutePath(File)]), This, get({get({This, commonStrings}), 'SAVE'}))
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Wrote Image: ", (get({File, '$class'})):getAbsolutePath(File)]), This, get({get({This, commonStrings}), 'SAVE'}))
         catch _:E_N67776 when E_N67776 =/= '$break', E_N67776 =/= '$continue', (not is_tuple(E_N67776) orelse element(1, E_N67776) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'SAVE'}), E_N67776)
         after

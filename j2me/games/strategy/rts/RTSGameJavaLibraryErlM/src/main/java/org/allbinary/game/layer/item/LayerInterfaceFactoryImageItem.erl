@@ -20,18 +20,21 @@
 % import org.allbinary.layer.LayerInterfaceFactoryInterface
 
 -module('LayerInterfaceFactoryImageItem').
+-allbinary_package('org.allbinary.game.layer.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ABCustomImageItem']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ABCustomImageItem', Function, Arguments).
 
 init_fields(This) ->
-    put({This, animationArray}, undefined),
-    put({This, layerInterfaceFactoryInterface}, undefined),
+    allbinary_java:init_field(This, animationArray, undefined),
+    allbinary_java:init_field(This, layerInterfaceFactoryInterface, undefined),
     ok.
 
 
 new(Label, Img, Layout, AltText, BasicColor, AnimationArray, LayerInterfaceFactoryInterface) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined), (is_tuple(AnimationArray) orelse AnimationArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Img, Layout, AltText, BasicColor, AnimationArray, LayerInterfaceFactoryInterface),
@@ -52,5 +55,7 @@ paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
             (fun(Target_N66211) -> (get({Target_N66211, '$class'})):paintXY(Target_N66211, Graphics, X, Y) end)(array:get(get({local, index}), get({This, animationArray}))),
             Loop();
-        false -> ok end end)().
+        false -> ok end end)();
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'ABCustomImageItem':paintXY(This, Argument1, Argument2, Argument3).
 

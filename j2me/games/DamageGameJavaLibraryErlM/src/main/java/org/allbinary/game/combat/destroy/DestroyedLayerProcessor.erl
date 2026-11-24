@@ -24,14 +24,15 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('DestroyedLayerProcessor').
+-allbinary_package('org.allbinary.game.combat.destroy').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BasicLayerProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicLayerProcessor', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'DESTROYED_LAYER_PROCESSOR'}, get({'BasicLayerProcessor', 'NULL_LAYER_PROCESSOR'})),
+    put({?MODULE, 'DESTROYED_LAYER_PROCESSOR'}, get(allbinary_java:static_key('BasicLayerProcessor', 'NULL_LAYER_PROCESSOR'))),
     ok.
 
 init_fields(This) ->
@@ -39,6 +40,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -50,10 +52,10 @@ new() ->
         ok.
 
 init() ->
-        put({'DestroyedLayerProcessor', 'DESTROYED_LAYER_PROCESSOR'}, 'DestroyedLayerProcessor':new()).
+        put(allbinary_java:static_key('DestroyedLayerProcessor', 'DESTROYED_LAYER_PROCESSOR'), 'DestroyedLayerProcessor':new()).
 
 getInstance() ->
-        get({'DestroyedLayerProcessor', 'DESTROYED_LAYER_PROCESSOR'}).
+        get(allbinary_java:static_key('DestroyedLayerProcessor', 'DESTROYED_LAYER_PROCESSOR')).
 
 % throws Exception
 process(This, AllBinaryLayerManager) ->

@@ -16,7 +16,9 @@
 % import org.allbinary.input.automation.module.osgi.InputAutomationModuleBundleActivator
 
 -module('InputAutomationGenericModuleBundleActivator').
+-allbinary_package('bundle.input.automation.module.generic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['InputAutomationModuleBundleActivator']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('InputAutomationModuleBundleActivator', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -25,14 +25,15 @@
 % import org.allbinary.util.ABHashtable
 
 -module('MineCountedPickedUpLayerInterfaceFactory').
+-allbinary_package('org.allbinary.game.ag.layer.weapon.mine').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['CountedPickedUpLayerInterfaceFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CountedPickedUpLayerInterfaceFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, pickedUpLayerInterfaceFactoryInterface}, get({'CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'})),
+    put({?MODULE, pickedUpLayerInterfaceFactoryInterface}, get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'))),
     ok.
 
 init_fields(This) ->
@@ -44,9 +45,10 @@ init_fields(This) ->
 
 % throws Exception
 init() ->
-        put({'MineCountedPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface}, 'MineCountedPickedUpLayerInterfaceFactory':new()).
+        put(allbinary_java:static_key('MineCountedPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface), 'MineCountedPickedUpLayerInterfaceFactory':new()).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -57,7 +59,7 @@ new() ->
         init_fields(This).
 
 getInstance() ->
-        get({'MineCountedPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface}).
+        get(allbinary_java:static_key('MineCountedPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface)).
 
 getTotal(This) ->
         3.
@@ -67,5 +69,7 @@ getNextInstance(This, Hashtable, X, Y, Z) when is_integer(X), is_integer(Y), is_
         SourceLayerInterface = (get({Hashtable, '$class'})):get(Hashtable, (get({get({This, smallIntegerSingletonFactory}), '$class'})):getAt(get({This, smallIntegerSingletonFactory}), 0)),
         Angle = (get({Hashtable, '$class'})):get(Hashtable, (get({get({This, smallIntegerSingletonFactory}), '$class'})):getAt(get({This, smallIntegerSingletonFactory}), 1)),
         ScoreableInterface = SourceLayerInterface,
-        (get({get({This, weaponLayerCircularStaticPool}), '$class'})):getInstanceWeaponLayer(get({This, weaponLayerCircularStaticPool}), SourceLayerInterface, X, Y, Z, trunc((get({Angle, '$class'})):intValue(Angle)), 0, get({This, weaponProperties}), ScoreableInterface).
+        (get({get({This, weaponLayerCircularStaticPool}), '$class'})):getInstanceWeaponLayer(get({This, weaponLayerCircularStaticPool}), SourceLayerInterface, X, Y, Z, trunc((get({Angle, '$class'})):intValue(Angle)), 0, get({This, weaponProperties}), ScoreableInterface);
+getNextInstance(This, Argument1, Argument2, Argument3, Argument4) ->
+    'CountedPickedUpLayerInterfaceFactory':getNextInstance(This, Argument1, Argument2, Argument3, Argument4).
 

@@ -26,9 +26,13 @@
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.string.StringMaker
 % import org.allbinary.string.CommonSeps
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('BasicGroupItemsRequestHelper').
+-allbinary_package('admin.taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ModifyTable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ModifyTable', Function, Arguments).
@@ -36,24 +40,25 @@
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, basicItemData}, 'BasicItemData':getInstance()),
-    put({This, request}, undefined),
-    put({This, id}, undefined),
-    put({This, itemOne}, undefined),
-    put({This, itemTwo}, undefined),
-    put({This, itemThree}, undefined),
-    put({This, itemFour}, undefined),
-    put({This, itemFive}, undefined),
-    put({This, itemSix}, undefined),
-    put({This, itemSeven}, undefined),
-    put({This, itemEight}, undefined),
-    put({This, itemNine}, undefined),
-    put({This, itemTen}, undefined),
-    put({This, timeEntered}, undefined),
-    put({This, lastModified}, undefined),
+    allbinary_java:init_field(This, request, undefined),
+    allbinary_java:init_field(This, id, undefined),
+    allbinary_java:init_field(This, itemOne, undefined),
+    allbinary_java:init_field(This, itemTwo, undefined),
+    allbinary_java:init_field(This, itemThree, undefined),
+    allbinary_java:init_field(This, itemFour, undefined),
+    allbinary_java:init_field(This, itemFive, undefined),
+    allbinary_java:init_field(This, itemSix, undefined),
+    allbinary_java:init_field(This, itemSeven, undefined),
+    allbinary_java:init_field(This, itemEight, undefined),
+    allbinary_java:init_field(This, itemNine, undefined),
+    allbinary_java:init_field(This, itemTen, undefined),
+    allbinary_java:init_field(This, timeEntered, undefined),
+    allbinary_java:init_field(This, lastModified, undefined),
     ok.
 
 
 new(HashMap, PageContext) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
@@ -67,41 +72,42 @@ new(HashMap, PageContext) ->
 
 getFormData(This) ->
         put({This, id}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({get({This, basicItemData}), 'ID'}))),
-        put({This, itemOne}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicGroupItemData', 'ITEM_ONE'}))),
-        put({This, itemTwo}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicGroupItemData', 'ITEM_TWO'}))),
-        put({This, itemThree}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicGroupItemData', 'ITEM_THREE'}))),
-        put({This, itemFour}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicGroupItemData', 'ITEM_FOUR'}))),
-        put({This, itemFive}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicGroupItemData', 'ITEM_FIVE'}))),
-        put({This, itemSix}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicGroupItemData', 'ITEM_SIX'}))),
-        put({This, itemSeven}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicGroupItemData', 'ITEM_SEVEN'}))),
-        put({This, itemEight}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicGroupItemData', 'ITEM_EIGHT'}))),
-        put({This, itemNine}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicGroupItemData', 'ITEM_NINE'}))),
-        put({This, itemTen}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicGroupItemData', 'ITEM_TEN'}))),
+        put({This, itemOne}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_ONE')))),
+        put({This, itemTwo}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_TWO')))),
+        put({This, itemThree}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_THREE')))),
+        put({This, itemFour}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_FOUR')))),
+        put({This, itemFive}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_FIVE')))),
+        put({This, itemSix}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_SIX')))),
+        put({This, itemSeven}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_SEVEN')))),
+        put({This, itemEight}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_EIGHT')))),
+        put({This, itemNine}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_NINE')))),
+        put({This, itemTen}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_TEN')))),
         put({This, timeEntered}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'EntryData':getInstance(), 'TIMECREATED'}))),
         put({This, lastModified}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'EntryData':getInstance(), 'LASTMODIFIED'}))).
 
 getHashMap(This) ->
-        Values = (fun(Target_N67475) -> (get({Target_N67475, '$class'})):createHashMap(Target_N67475) end)('StdUtil':getInstance()),
+        Values = (fun(Target_N67565) -> (get({Target_N67565, '$class'})):createHashMap(Target_N67565) end)('StdUtil':getInstance()),
         (get({Values, '$class'})):put(Values, get({get({This, basicItemData}), 'ID'}), get({This, id})),
-        (get({Values, '$class'})):put(Values, get({'BasicGroupItemData', 'ITEM_ONE'}), get({This, itemOne})),
-        (get({Values, '$class'})):put(Values, get({'BasicGroupItemData', 'ITEM_TWO'}), get({This, itemTwo})),
-        (get({Values, '$class'})):put(Values, get({'BasicGroupItemData', 'ITEM_THREE'}), get({This, itemThree})),
-        (get({Values, '$class'})):put(Values, get({'BasicGroupItemData', 'ITEM_FOUR'}), get({This, itemFour})),
-        (get({Values, '$class'})):put(Values, get({'BasicGroupItemData', 'ITEM_FIVE'}), get({This, itemFive})),
-        (get({Values, '$class'})):put(Values, get({'BasicGroupItemData', 'ITEM_SIX'}), get({This, itemSix})),
-        (get({Values, '$class'})):put(Values, get({'BasicGroupItemData', 'ITEM_SEVEN'}), get({This, itemSeven})),
-        (get({Values, '$class'})):put(Values, get({'BasicGroupItemData', 'ITEM_EIGHT'}), get({This, itemEight})),
-        (get({Values, '$class'})):put(Values, get({'BasicGroupItemData', 'ITEM_NINE'}), get({This, itemNine})),
-        (get({Values, '$class'})):put(Values, get({'BasicGroupItemData', 'ITEM_TEN'}), get({This, itemTen})),
-        Calendar = 'Calendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N68129) -> (get({Target_N68129, '$class'})):toString(Target_N68129) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_ONE')), get({This, itemOne})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_TWO')), get({This, itemTwo})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_THREE')), get({This, itemThree})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_FOUR')), get({This, itemFour})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_FIVE')), get({This, itemFive})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_SIX')), get({This, itemSix})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_SEVEN')), get({This, itemSeven})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_EIGHT')), get({This, itemEight})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_NINE')), get({This, itemNine})),
+        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_TEN')), get({This, itemTen})),
+        Calendar = 'JavaCalendar':getInstance(),
+        Time = allbinary_java:to_string((fun(Target_N68219) -> (get({Target_N68219, '$class'})):toString(Target_N68219) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
         (get({Values, '$class'})):put(Values, get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
         Values.
 
 insert(This) ->
         try
-            Calendar = 'Calendar':getInstance(),
-            Time = allbinary_java:to_string((fun(Target_N68358) -> (get({Target_N68358, '$class'})):toString(Target_N68358) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+        try
+            Calendar = 'JavaCalendar':getInstance(),
+            Time = allbinary_java:to_string((fun(Target_N68448) -> (get({Target_N68448, '$class'})):toString(Target_N68448) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
             Values = 'BasicArrayListD':new(),
             (get({Values, '$class'})):add(Values, get({This, id})),
             (get({Values, '$class'})):add(Values, get({This, itemOne})),
@@ -116,62 +122,67 @@ insert(This) ->
             (get({Values, '$class'})):add(Values, get({This, itemTen})),
             (get({Values, '$class'})):add(Values, Time),
             (get({Values, '$class'})):add(Values, Time),
-            (fun(Target_N68893) -> (get({Target_N68893, '$class'})):insert(Target_N68893, Values) end)((fun(Target_N68900) -> (get({Target_N68900, '$class'})):getBasicGroupItemsEntityInstance(Target_N68900) end)('BasicGroupItemsEntityFactory':getInstance())),
-            Success = lists:concat([lists:concat(["Successfully inserted ", get({This, id})]), " into items table"]),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+            (fun(Target_N68983) -> (get({Target_N68983, '$class'})):insert(Target_N68983, Values) end)((fun(Target_N68990) -> (get({Target_N68990, '$class'})):getBasicGroupItemsEntityInstance(Target_N68990) end)('BasicGroupItemsEntityFactory':getInstance())),
+            Success = allbinary_java:string_concat([allbinary_java:string_concat(["Successfully inserted ", get({This, id})]), " into items table"]),
+            case (fun(Target_N69086) -> (get({Target_N69086, '$class'})):contains(Target_N69086, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "insert()");
                 false -> ok
             end,
-            Success
+            throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = lists:concat([lists:concat(["Failed to insert ", get({This, id})]), " into items table"]),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            Error = allbinary_java:string_concat([allbinary_java:string_concat(["Failed to insert ", get({This, id})]), " into items table"]),
+            case (fun(Target_N69269) -> (get({Target_N69269, '$class'})):contains(Target_N69269, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "inserts()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 delete(This) ->
         try
-            (fun(Target_N69597) -> (get({Target_N69597, '$class'})):delete(Target_N69597, get({This, id})) end)((fun(Target_N69604) -> (get({Target_N69604, '$class'})):getBasicGroupItemsEntityInstance(Target_N69604) end)('BasicGroupItemsEntityFactory':getInstance())),
+        try
+            (fun(Target_N69463) -> (get({Target_N69463, '$class'})):delete(Target_N69463, get({This, id})) end)((fun(Target_N69470) -> (get({Target_N69470, '$class'})):getBasicGroupItemsEntityInstance(Target_N69470) end)('BasicGroupItemsEntityFactory':getInstance())),
             Success = "Successfully deleted",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+            case (fun(Target_N69544) -> (get({Target_N69544, '$class'})):contains(Target_N69544, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "delete()");
                 false -> ok
             end,
-            Success
+            throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to delete",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N69702) -> (get({Target_N69702, '$class'})):contains(Target_N69702, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 update(This) ->
         try
+        try
             Success = "Update Pricing Successful",
             Values = (get({This, '$class'})):getHashMap(This),
-            (fun(Target_N70323) -> (get({Target_N70323, '$class'})):update(Target_N70323, Values) end)((fun(Target_N70330) -> (get({Target_N70330, '$class'})):getBasicGroupItemsEntityInstance(Target_N70330) end)('BasicGroupItemsEntityFactory':getInstance())),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+            (fun(Target_N69965) -> (get({Target_N69965, '$class'})):update(Target_N69965, Values) end)((fun(Target_N69972) -> (get({Target_N69972, '$class'})):getBasicGroupItemsEntityInstance(Target_N69972) end)('BasicGroupItemsEntityFactory':getInstance())),
+            case (fun(Target_N70012) -> (get({Target_N70012, '$class'})):contains(Target_N70012, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N70561) -> (get({Target_N70561, '$class'})):toString(Target_N70561) end)((fun(Target_N70568) -> (get({Target_N70568, '$class'})):append(Target_N70568, Success) end)((fun(Target_N70575) -> (get({Target_N70575, '$class'})):append(Target_N70575, get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N70582) -> (get({Target_N70582, '$class'})):append(Target_N70582, get({This, id})) end)('StringMaker':new())))), This, "update()");
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N70091) -> (get({Target_N70091, '$class'})):toString(Target_N70091) end)((fun(Target_N70098) -> (get({Target_N70098, '$class'})):append(Target_N70098, Success) end)((fun(Target_N70105) -> (get({Target_N70105, '$class'})):append(Target_N70105, get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N70112) -> (get({Target_N70112, '$class'})):append(Target_N70112, get({This, id})) end)('StringMaker':new())))), This, "update()");
                 false -> ok
             end,
-            Success
+            throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = lists:concat(["Failed to update: ", get({This, id})]),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            Error = allbinary_java:string_concat(["Failed to update: ", get({This, id})]),
+            case (fun(Target_N70274) -> (get({Target_N70274, '$class'})):contains(Target_N70274, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

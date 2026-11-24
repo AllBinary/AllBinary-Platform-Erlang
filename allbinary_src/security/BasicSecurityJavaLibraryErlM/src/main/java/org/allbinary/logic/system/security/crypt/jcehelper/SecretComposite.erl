@@ -17,20 +17,23 @@
 % import org.allbinary.logic.java.byteutil.ByteUtil
 
 -module('SecretComposite').
+-allbinary_package('org.allbinary.logic.system.security.crypt.jcehelper').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BaseSecretComposite']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseSecretComposite', Function, Arguments).
 
 init_fields(This) ->
     put({This, byteUtil}, 'ByteUtil':getInstance()),
-    put({This, cipher}, undefined),
-    put({This, secretKey}, undefined),
-    put({This, key}, undefined),
+    allbinary_java:init_field(This, cipher, undefined),
+    allbinary_java:init_field(This, secretKey, undefined),
+    allbinary_java:init_field(This, key, undefined),
     ok.
 
 
 new(SecretKey, Cipher, Key) when (is_tuple(Key) orelse Key =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, SecretKey, Cipher, Key),
@@ -47,13 +50,17 @@ new(SecretKey, Cipher, Key) when (is_tuple(Key) orelse Key =:= undefined) ->
 encrypt(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
         put({local, array}, Array),
         put({local, array}, (get({This, '$class'})):mutilate(This, get({local, array}))),
-        (get({get({This, cipher}), '$class'})):init(get({This, cipher}), get({'Cipher', 'ENCRYPT_MODE'}), get({This, secretKey})),
-        (get({get({This, cipher}), '$class'})):doFinal(get({This, cipher}), get({local, array})).
+        (get({get({This, cipher}), '$class'})):init(get({This, cipher}), get(allbinary_java:static_key('Cipher', 'ENCRYPT_MODE')), get({This, secretKey})),
+        (get({get({This, cipher}), '$class'})):doFinal(get({This, cipher}), get({local, array}));
+encrypt(This, Argument1) ->
+    'BaseSecretComposite':encrypt(This, Argument1).
 
 % throws Exception
 decrypt(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
-        (get({get({This, cipher}), '$class'})):init(get({This, cipher}), get({'Cipher', 'DECRYPT_MODE'}), get({This, secretKey})),
-        (get({This, '$class'})):mutilate(This, (get({get({This, cipher}), '$class'})):doFinal(get({This, cipher}), Array)).
+        (get({get({This, cipher}), '$class'})):init(get({This, cipher}), get(allbinary_java:static_key('Cipher', 'DECRYPT_MODE')), get({This, secretKey})),
+        (get({This, '$class'})):mutilate(This, (get({get({This, cipher}), '$class'})):doFinal(get({This, cipher}), Array));
+decrypt(This, Argument1) ->
+    'BaseSecretComposite':decrypt(This, Argument1).
 
 mutilate(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
         put({local, array}, Array),
@@ -65,5 +72,7 @@ mutilate(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
                 false -> ok
             end
         end, lists:seq(0, array:size(get({This, key})) - 1)),
-        get({local, array}).
+        get({local, array});
+mutilate(This, Argument1) ->
+    'BaseSecretComposite':mutilate(This, Argument1).
 

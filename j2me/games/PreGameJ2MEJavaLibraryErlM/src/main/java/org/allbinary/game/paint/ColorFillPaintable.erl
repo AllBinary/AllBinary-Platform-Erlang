@@ -17,7 +17,9 @@
 % import org.allbinary.graphics.displayable.DisplayInfoSingleton
 
 -module('ColorFillPaintable').
+-allbinary_package('org.allbinary.game.paint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ColorFillBasePaintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ColorFillBasePaintable', Function, Arguments).
@@ -28,6 +30,7 @@ init_fields(This) ->
 
 
 new(BasicColor) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasicColor),

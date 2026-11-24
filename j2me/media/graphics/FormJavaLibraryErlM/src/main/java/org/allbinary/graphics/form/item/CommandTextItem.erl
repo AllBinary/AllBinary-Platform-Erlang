@@ -16,17 +16,20 @@
 % import org.allbinary.graphics.color.BasicColor
 
 -module('CommandTextItem').
+-allbinary_package('org.allbinary.graphics.form.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ABTextItem']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ABTextItem', Function, Arguments).
 
 init_fields(This) ->
-    put({This, command}, undefined),
+    allbinary_java:init_field(This, command, undefined),
     ok.
 
 
 new(Command, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor) when is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Command, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor),

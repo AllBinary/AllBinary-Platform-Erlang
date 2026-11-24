@@ -18,8 +18,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('ThreadPool').
+-allbinary_package('org.allbinary.thread').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NORMAL_PRIORITY'}, 5),
@@ -31,15 +31,16 @@ init_fields(This) ->
     put({This, 'NULL_RUNNABLE'}, 'NullRunnable':getInstance()),
     put({This, threadPoolStrings}, 'ThreadPoolStrings':getInstance()),
     put({This, threadObjectUtil}, 'ThreadObjectUtil':getInstance()),
-    put({This, isAlive}, false),
+    allbinary_java:init_field(This, isAlive, false),
     put({This, taskQueue}, 'BasicArrayListD':new()),
-    put({This, numThreads}, 0),
-    put({This, runningTask}, false),
+    allbinary_java:init_field(This, numThreads, 0),
+    allbinary_java:init_field(This, runningTask, false),
     put({This, currentPriorityRunnable}, get({get({This, threadObjectUtil}), 'NULL_PRIORITY_RUNNABLE'})),
     ok.
 
 
 new(PoolName, NumThreads, Priority) when (is_list(PoolName) orelse PoolName =:= undefined), is_integer(NumThreads), is_integer(Priority) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PoolName, NumThreads, Priority),
@@ -63,7 +64,7 @@ runAPriorityTask(This) ->
                 false -> ok
             end,
             put({This, currentPriorityRunnable}, Runnable),
-            case (not ((get({This, currentPriorityRunnable}) =:= get({get({This, threadObjectUtil}), 'NULL_PRIORITY_RUNNABLE'})))) of
+            case (not (get({This, currentPriorityRunnable}) =:= get({get({This, threadObjectUtil}), 'NULL_PRIORITY_RUNNABLE'}))) of
                 true ->
                 (get({get({This, currentPriorityRunnable}), '$class'})):reset(get({This, currentPriorityRunnable})),
                 (get({get({This, currentPriorityRunnable}), '$class'})):run(get({This, currentPriorityRunnable}));
@@ -100,7 +101,7 @@ runTaskWithPriority(This, Task) ->
             Size = (get({get({This, taskQueue}), '$class'})):size(get({This, taskQueue})),
             put({local, runnable}, undefined),
             put({local, lowerPriorityRunnable}, get({get({This, threadObjectUtil}), 'NULL_PRIORITY_RUNNABLE'})),
-            lists:foreach(fun(Index) ->
+            try lists:foreach(fun(Index) ->
                 put({local, runnable}, (get({get({This, taskQueue}), '$class'})):get(get({This, taskQueue}), Index)),
                 case ((get({get({local, runnable}), '$class'})):getPriority(get({local, runnable})) > (get({Task, '$class'})):getPriority(Task)) of
                     true ->
@@ -108,7 +109,7 @@ runTaskWithPriority(This, Task) ->
                     throw('$break');
                     false -> ok
                 end
-            end, lists:seq(0, Size - 1)),
+            end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end,
             case (get({local, lowerPriorityRunnable}) =:= get({get({This, threadObjectUtil}), 'NULL_PRIORITY_RUNNABLE'})) of
                 true ->
                 (get({get({This, taskQueue}), '$class'})):add(get({This, taskQueue}), Task);

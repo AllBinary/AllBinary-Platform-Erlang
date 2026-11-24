@@ -14,8 +14,9 @@
 % package org.allbinary.time
 
 -module('NoTimeDelayHelper').
+-allbinary_package('org.allbinary.time').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['TimeDelayHelper']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TimeDelayHelper', Function, Arguments).
@@ -29,6 +30,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,11 +43,17 @@ isTimeTNT(This) ->
         true.
 
 isTimeSinceTNT(This, Delay) when is_integer(Delay) ->
-        true.
+        true;
+isTimeSinceTNT(This, Argument1) ->
+    'TimeDelayHelper':isTimeSinceTNT(This, Argument1).
 
 isTime(This, CurrentTime) when is_integer(CurrentTime) ->
-        true.
+        true;
+isTime(This, Argument1) ->
+    'TimeDelayHelper':isTime(This, Argument1).
 
 isTimeSince(This, Delay, CurrentTime) when is_integer(Delay), is_integer(CurrentTime) ->
-        true.
+        true;
+isTimeSince(This, Argument1, Argument2) ->
+    'TimeDelayHelper':isTimeSince(This, Argument1, Argument2).
 

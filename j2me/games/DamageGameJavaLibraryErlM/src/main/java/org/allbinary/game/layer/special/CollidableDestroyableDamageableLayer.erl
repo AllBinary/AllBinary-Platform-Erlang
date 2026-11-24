@@ -18,7 +18,7 @@
 % import org.allbinary.game.combat.destroy.DestroyableInterface
 % import org.allbinary.game.combat.destroy.event.DestroyedEvent
 % import org.allbinary.game.identification.BasicGroupFactory
-% import org.allbinary.game.identification.Group
+% import org.allbinary.game.identification.JGroup
 % import org.allbinary.game.input.event.GameKeyEvent
 % import org.allbinary.game.layer.AllBinaryGameLayerManager
 % import org.allbinary.game.layer.CollidableCompositeLayer
@@ -38,12 +38,14 @@
 % import org.allbinary.view.ViewPositionBase
 
 -module('CollidableDestroyableDamageableLayer').
+-allbinary_package('org.allbinary.game.layer.special').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements DestroyableInterface
 % implements DamageableInterface
 % implements PickupCompositeInterface
 % implements SpecialGameInputInterface
+-allbinary_super(['CollidableCompositeLayer']).
+-allbinary_implements(['DestroyableInterface', 'DamageableInterface', 'PickupCompositeInterface', 'SpecialGameInputInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CollidableCompositeLayer', Function, Arguments).
@@ -54,15 +56,15 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, groupInterface}, undefined),
-    put({This, readyForExplosion}, false),
-    put({This, initWidth}, 0),
-    put({This, initHeight}, 0),
-    put({This, initX}, 0),
-    put({This, initY}, 0),
-    put({This, initZ}, 0),
+    allbinary_java:init_field(This, groupInterface, undefined),
+    allbinary_java:init_field(This, readyForExplosion, false),
+    allbinary_java:init_field(This, initWidth, 0),
+    allbinary_java:init_field(This, initHeight, 0),
+    allbinary_java:init_field(This, initX, 0),
+    allbinary_java:init_field(This, initY, 0),
+    allbinary_java:init_field(This, initZ, 0),
     put({This, partInterfaceArrayP}, 'PartInterfaceUtil':getZeroArray()),
-    put({This, pickupBehavior}, undefined),
+    allbinary_java:init_field(This, pickupBehavior, undefined),
     put({This, allBinaryGameLayerManagerP}, 'AllBinaryGameLayerManager':getNullInstance()),
     put({This, isDraggable}, false),
     put({This, isDragged}, false),
@@ -71,14 +73,15 @@ init_fields(This) ->
 
 
 getNullInstance() ->
-        case (get({'CollidableDestroyableDamageableLayer', 'NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER'}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('CollidableDestroyableDamageableLayer', 'NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'CollidableDestroyableDamageableLayer', 'NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER'}, 'CollidableDestroyableDamageableLayer':new(get({'BasicGroupFactory':getInstance(), 'NONE_ARRAY'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'RectangleFactory', 'SINGLETON'}), get({'ViewPositionBase', 'NULL_VIEW_POSITION'})));
+            put(allbinary_java:static_key('CollidableDestroyableDamageableLayer', 'NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER'), 'CollidableDestroyableDamageableLayer':new(get({'BasicGroupFactory':getInstance(), 'NONE_ARRAY'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), get(allbinary_java:static_key('ViewPositionBase', 'NULL_VIEW_POSITION'))));
             false -> ok
         end,
-        get({'CollidableDestroyableDamageableLayer', 'NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER'}).
+        get(allbinary_java:static_key('CollidableDestroyableDamageableLayer', 'NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER')).
 
 new(GroupInterface, Name, LayerInfo, ViewPosition) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GroupInterface, Name, LayerInfo, ViewPosition),
@@ -100,18 +103,24 @@ initPosition(This) ->
 initPositionXYZ(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         put({This, initX}, X),
         put({This, initY}, Y),
-        put({This, initZ}, Z).
+        put({This, initZ}, Z);
+initPositionXYZ(This, Argument1, Argument2, Argument3) ->
+    'CollidableCompositeLayer':initPositionXYZ(This, Argument1, Argument2, Argument3).
 
 paint(This, Graphics) ->
         'CollidableCompositeLayer':paint(This, Graphics).
 
 % throws Exception
 damage(This, Damage, DamageType) when is_integer(Damage), is_integer(DamageType) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})});
+damage(This, Argument1, Argument2) ->
+    'CollidableCompositeLayer':damage(This, Argument1, Argument2).
 
 % throws Exception
 getDamage(This, DamageType) when is_integer(DamageType) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})});
+getDamage(This, Argument1) ->
+    'CollidableCompositeLayer':getDamage(This, Argument1).
 
 % throws Exception
 isDestroyed(This) ->
@@ -121,7 +130,9 @@ getGroupInterface(This) ->
         get({This, groupInterface}).
 
 setGroupInterface(This, TeamInterface) when (is_tuple(TeamInterface) orelse TeamInterface =:= undefined) ->
-        put({This, groupInterface}, TeamInterface).
+        put({This, groupInterface}, TeamInterface);
+setGroupInterface(This, Argument1) ->
+    'CollidableCompositeLayer':setGroupInterface(This, Argument1).
 
 % throws Exception
 setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager) ->
@@ -136,7 +147,9 @@ isReadyForExplosion(This) ->
         get({This, readyForExplosion}).
 
 setReadyForExplosion(This, IsReadyForExplosion) when is_boolean(IsReadyForExplosion) ->
-        put({This, readyForExplosion}, IsReadyForExplosion).
+        put({This, readyForExplosion}, IsReadyForExplosion);
+setReadyForExplosion(This, Argument1) ->
+    'CollidableCompositeLayer':setReadyForExplosion(This, Argument1).
 
 getInitWidth(This) ->
         get({This, initWidth}).
@@ -200,27 +213,39 @@ special5(This, LayerManager, GameKeyEvent) ->
 
 % throws Exception
 upAnalog(This, YAnalogValue) when is_integer(YAnalogValue) ->
-        ok.
+        ok;
+upAnalog(This, Argument1) ->
+    'CollidableCompositeLayer':upAnalog(This, Argument1).
 
 % throws Exception
 downAnalog(This, YAnalogValue) when is_integer(YAnalogValue) ->
-        ok.
+        ok;
+downAnalog(This, Argument1) ->
+    'CollidableCompositeLayer':downAnalog(This, Argument1).
 
 % throws Exception
 rightAnalog(This, XAnalogValue) when is_integer(XAnalogValue) ->
-        ok.
+        ok;
+rightAnalog(This, Argument1) ->
+    'CollidableCompositeLayer':rightAnalog(This, Argument1).
 
 % throws Exception
 leftAnalog(This, XAnalogValue) when is_integer(XAnalogValue) ->
-        ok.
+        ok;
+leftAnalog(This, Argument1) ->
+    'CollidableCompositeLayer':leftAnalog(This, Argument1).
 
 % throws Exception
 rightTrigger(This, LayerManager, GameKeyEvent, XAnalogValue) when is_integer(XAnalogValue) ->
-        ok.
+        ok;
+rightTrigger(This, Argument1, Argument2, Argument3) ->
+    'CollidableCompositeLayer':rightTrigger(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 leftTrigger(This, LayerManager, GameKeyEvent, XAnalogValue) when is_integer(XAnalogValue) ->
-        ok.
+        ok;
+leftTrigger(This, Argument1, Argument2, Argument3) ->
+    'CollidableCompositeLayer':leftTrigger(This, Argument1, Argument2, Argument3).
 
 onDestroyed(This, DestroyedEvent) ->
         ok.
@@ -236,7 +261,9 @@ addPart(This, PickedUpLayerInterfaceFactoryInterface) ->
         ok.
 
 setPartInterfaceArray(This, PartInterfaceArray) when (is_tuple(PartInterfaceArray) orelse PartInterfaceArray =:= undefined) ->
-        put({This, partInterfaceArrayP}, PartInterfaceArray).
+        put({This, partInterfaceArrayP}, PartInterfaceArray);
+setPartInterfaceArray(This, Argument1) ->
+    'CollidableCompositeLayer':setPartInterfaceArray(This, Argument1).
 
 getPartInterfaceArray(This) ->
         get({This, partInterfaceArrayP}).
@@ -249,7 +276,7 @@ toStringAppend(This, StringBuffer) ->
         GroupInterfaceArray = (get({This, '$class'})):getGroupInterface(This),
         Size = array:size(GroupInterfaceArray),
         lists:foreach(fun(Index) ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70634) -> (get({Target_N70634, '$class'})):toString(Target_N70634) end)(array:get(Index, GroupInterfaceArray))),
+            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70640) -> (get({Target_N70640, '$class'})):toString(Target_N70640) end)(array:get(Index, GroupInterfaceArray))),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'COMMA'}))
         end, lists:seq(0, Size - 1)),
         PickupBehavior = (get({This, '$class'})):getPickupBehavior(This),
@@ -260,7 +287,7 @@ toStringAppend(This, StringBuffer) ->
             false -> ok
         end,
         (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CollidableDestroyableDamageableLayer', 'READYFOREXPLOSION'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('CollidableDestroyableDamageableLayer', 'READYFOREXPLOSION'))),
         (get({StringBuffer, '$class'})):appendboolean(StringBuffer, get({This, readyForExplosion})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonStrings}), 'INIT'})),

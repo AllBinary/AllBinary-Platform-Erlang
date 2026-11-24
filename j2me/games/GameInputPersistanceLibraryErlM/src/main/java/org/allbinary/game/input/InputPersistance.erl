@@ -35,7 +35,9 @@
 % import org.allbinary.util.ABHashtable
 
 -module('InputPersistance').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicPersitance']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicPersitance', Function, Arguments).
@@ -47,6 +49,7 @@ init_fields(This) ->
 
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
@@ -58,10 +61,10 @@ new(Name) when (is_list(Name) orelse Name =:= undefined) ->
 
 % throws Exception
 loadAll(This, AbeClientInformation) ->
-        put({local, recordStore}, get({'NullRecordStore', 'NULL_RECORD_STORE'})),
+        put({local, recordStore}, get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
         try
             put({local, recordStore}, 'RecordStore':openRecordStore((get({This, '$class'})):getRecordId(This, AbeClientInformation), true)),
-            RecordEnum = (get({get({local, recordStore}), '$class'})):enumerateRecords(get({local, recordStore}), get({'NullRecordFilter', 'NULL_RECORD_FILTER'}), get({'NullRecordComparator', 'NULL_RECORD_COMPARATOR'}), true),
+            RecordEnum = (get({get({local, recordStore}), '$class'})):enumerateRecords(get({local, recordStore}), get(allbinary_java:static_key('NullRecordFilter', 'NULL_RECORD_FILTER')), get(allbinary_java:static_key('NullRecordComparator', 'NULL_RECORD_COMPARATOR')), true),
             put({local, gameActionInputId}, 0),
             put({local, inputId}, 0),
             put({local, gameActionInput}, undefined),
@@ -143,7 +146,7 @@ loadAll(This, AbeClientInformation) ->
 
 % throws Exception
 save(This, AbeClientInformation, Hashtable) ->
-        put({local, recordStore}, get({'NullRecordStore', 'NULL_RECORD_STORE'})),
+        put({local, recordStore}, get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
         try
             StringBuffer = 'StringMaker':new(),
             'PreLogUtil':put((fun(Target_N69104) -> (get({Target_N69104, '$class'})):toString(Target_N69104) end)((fun(Target_N69111) -> (get({Target_N69111, '$class'})):append(Target_N69111, (fun(Target_N69158) -> (get({Target_N69158, '$class'})):toString(Target_N69158, Hashtable) end)('StringUtil':getInstance())) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, persistanceStrings}), 'SAVING'})))), This, get({get({This, commonStrings}), 'SAVE'})),

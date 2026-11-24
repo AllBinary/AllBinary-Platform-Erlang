@@ -26,9 +26,11 @@
 % import org.allbinary.string.CommonStrings
 
 -module('BasicAI').
+-allbinary_package('org.allbinary.game.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements GameKeyEventSourceInterface
+-allbinary_super(['ArtificialIntelligence']).
+-allbinary_implements(['GameKeyEventSourceInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ArtificialIntelligence', Function, Arguments).
@@ -42,13 +44,14 @@ init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, gameKeyEventFactory}, 'GameKeyEventFactory':getInstance()),
-    put({This, ownerLayerInterface}, undefined),
-    put({This, gameInput}, undefined),
+    allbinary_java:init_field(This, ownerLayerInterface, undefined),
+    allbinary_java:init_field(This, gameInput, undefined),
     put({This, lastKey}, (-1)),
     ok.
 
 
 new(OwnerLayerInterface, GameInput) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayerInterface, GameInput),
@@ -70,10 +73,14 @@ processKeyAI(This, Key) when is_integer(Key) ->
             true ->
             (get({get({This, gameInput}), '$class'})):add(get({This, gameInput}), (get({get({This, gameKeyEventFactory}), '$class'})):getInstanceForKey(get({This, gameKeyEventFactory}), This, Key));
             false -> ok
-        end.
+        end;
+processKeyAI(This, Argument1) ->
+    'ArtificialIntelligence':processKeyAI(This, Argument1).
 
 setLastKey(This, LastKey) when is_integer(LastKey) ->
-        put({This, lastKey}, LastKey).
+        put({This, lastKey}, LastKey);
+setLastKey(This, Argument1) ->
+    'ArtificialIntelligence':setLastKey(This, Argument1).
 
 getLastKey(This) ->
         get({This, lastKey}).

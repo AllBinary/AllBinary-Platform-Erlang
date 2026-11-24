@@ -17,17 +17,20 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('DirectoryOrIncludeFileExtensionBooleanFileVisitor').
+-allbinary_package('org.allbinary.logic.io.file.directory').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['IncludeFileExtensionsBooleanFileVisitor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('IncludeFileExtensionsBooleanFileVisitor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, includesString}, undefined),
+    allbinary_java:init_field(This, includesString, undefined),
     ok.
 
 
 new(FilterStringBasicArrayList) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, FilterStringBasicArrayList),
@@ -39,6 +42,7 @@ new(FilterStringBasicArrayList) ->
         put({This, includesString}, undefined).
 
 new(FilterStringBasicArrayList, IncludesString) when (is_list(IncludesString) orelse IncludesString =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, FilterStringBasicArrayList, IncludesString),

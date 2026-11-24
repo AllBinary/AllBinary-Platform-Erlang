@@ -24,8 +24,9 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('Waypoint2SelectedLogHelper').
+-allbinary_package('org.allbinary.game.layer.waypoint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['Waypoint2LogHelper']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Waypoint2LogHelper', Function, Arguments).
@@ -50,6 +51,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -61,7 +63,7 @@ new() ->
 
 
 getInstance() ->
-        get({'Waypoint2SelectedLogHelper', instanceC}).
+        get(allbinary_java:static_key('Waypoint2SelectedLogHelper', instanceC)).
 
 initRange(This, AssociatedAdvancedRTSGameLayer, CloseRange, SensorRange) when is_integer(CloseRange), is_integer(SensorRange) ->
         StringBuffer = 'StringMaker':new(),
@@ -70,7 +72,9 @@ initRange(This, AssociatedAdvancedRTSGameLayer, CloseRange, SensorRange) when is
         (get({StringBuffer, '$class'})):appendint(StringBuffer, CloseRange),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'SENSOR_RANGE'})),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, SensorRange),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: initRange").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: initRange");
+initRange(This, Argument1, Argument2, Argument3) ->
+    'Waypoint2LogHelper':initRange(This, Argument1, Argument2, Argument3).
 
 processPossibleTarget(This, AssociatedAdvancedRTSGameLayer, WaypointBehaviorBase, LayerInterface, AnotherTargetDistance, IsShorterThanCurrentTargetDistance, IsCurrentTargetDestroyed) when is_integer(AnotherTargetDistance), is_boolean(IsShorterThanCurrentTargetDistance), is_boolean(IsCurrentTargetDestroyed) ->
         case ((get({WaypointBehaviorBase, '$class'})):isWaypointListEmptyOrOnlyTargets(WaypointBehaviorBase) andalso (get({WaypointBehaviorBase, '$class'})):isInSensorRange(WaypointBehaviorBase, LayerInterface, AnotherTargetDistance)) of
@@ -87,7 +91,9 @@ processPossibleTarget(This, AssociatedAdvancedRTSGameLayer, WaypointBehaviorBase
             (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (((get({WaypointBehaviorBase, '$class'})):getCurrentTargetLayerInterface(WaypointBehaviorBase) =:= undefined))),
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({This, 'PROCESS_POSSIBLE_TARGET'}));
             false -> ok
-        end.
+        end;
+processPossibleTarget(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6) ->
+    'Waypoint2LogHelper':processPossibleTarget(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6).
 
 processSetTarget(This, AssociatedAdvancedRTSGameLayer, WaypointBehaviorBase, LayerInterface, AnotherTargetDistance) when is_integer(AnotherTargetDistance) ->
         StringBuffer = 'StringMaker':new(),
@@ -98,7 +104,9 @@ processSetTarget(This, AssociatedAdvancedRTSGameLayer, WaypointBehaviorBase, Lay
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({LayerInterface, '$class'})):getName(LayerInterface)),
         (get({StringBuffer, '$class'})):append(StringBuffer, " anotherTargetDistance: "),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, AnotherTargetDistance),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processPossibleTarget2").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processPossibleTarget2");
+processSetTarget(This, Argument1, Argument2, Argument3, Argument4) ->
+    'Waypoint2LogHelper':processSetTarget(This, Argument1, Argument2, Argument3, Argument4).
 
 processPossibleTargetCloser(This, AssociatedAdvancedRTSGameLayer, WaypointBehaviorBase, LayerInterface, AnotherTargetDistance) when is_integer(AnotherTargetDistance) ->
         StringBuffer = 'StringMaker':new(),
@@ -109,7 +117,9 @@ processPossibleTargetCloser(This, AssociatedAdvancedRTSGameLayer, WaypointBehavi
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({LayerInterface, '$class'})):getName(LayerInterface)),
         (get({StringBuffer, '$class'})):append(StringBuffer, " anotherTargetDistance: "),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, AnotherTargetDistance),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processPossibleTarget3").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processPossibleTarget3");
+processPossibleTargetCloser(This, Argument1, Argument2, Argument3, Argument4) ->
+    'Waypoint2LogHelper':processPossibleTargetCloser(This, Argument1, Argument2, Argument3, Argument4).
 
 setTarget(This, AssociatedAdvancedRTSGameLayer, WaypointBehaviorBase, LayerInterface, AnotherTargetDistance) when is_integer(AnotherTargetDistance) ->
         StringBuffer = 'StringMaker':new(),
@@ -122,7 +132,9 @@ setTarget(This, AssociatedAdvancedRTSGameLayer, WaypointBehaviorBase, LayerInter
         (get({StringBuffer, '$class'})):appendint(StringBuffer, AnotherTargetDistance),
         (get({StringBuffer, '$class'})):append(StringBuffer, " instead of: "),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({WaypointBehaviorBase, '$class'})):getCurrentTargetingStateString(WaypointBehaviorBase)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: setTarget").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: setTarget");
+setTarget(This, Argument1, Argument2, Argument3, Argument4) ->
+    'Waypoint2LogHelper':setTarget(This, Argument1, Argument2, Argument3, Argument4).
 
 setTargetPath(This, AssociatedAdvancedRTSGameLayer) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Target Destroyed", This, "selected: setTargetPath").
@@ -149,7 +161,9 @@ processWaypoint(This, AssociatedAdvancedRTSGameLayer, WaypointBehaviorBase, Targ
         (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({WaypointBehaviorBase, '$class'})):isTrackingWaypoint(WaypointBehaviorBase)),
         (get({StringBuffer, '$class'})):append(StringBuffer, " WaypointOverridesAttacking: "),
         (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({WaypointBehaviorBase, '$class'})):isWaypointOverridesAttacking(WaypointBehaviorBase)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processWaypoint").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processWaypoint");
+processWaypoint(This, Argument1, Argument2, Argument3, Argument4) ->
+    'Waypoint2LogHelper':processWaypoint(This, Argument1, Argument2, Argument3, Argument4).
 
 processWaypointTracked(This, AssociatedAdvancedRTSGameLayer, WaypointBehaviorBase) ->
         StringBuffer = 'StringMaker':new(),
@@ -170,7 +184,9 @@ processWaypointTrackedVisit(This, AssociatedAdvancedRTSGameLayer, GeographicMapC
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processWaypoint").
 
 processWaypointTrackedWithoutProgress(This, AssociatedAdvancedRTSGameLayer, Reason) when (is_list(Reason) orelse Reason =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N70992) -> (get({Target_N70992, '$class'})):toString(Target_N70992) end)((fun(Target_N70999) -> (get({Target_N70999, '$class'})):append(Target_N70999, Reason) end)((fun(Target_N71006) -> (get({Target_N71006, '$class'})):append(Target_N71006, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new()))), This, "turnTo").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N70992) -> (get({Target_N70992, '$class'})):toString(Target_N70992) end)((fun(Target_N70999) -> (get({Target_N70999, '$class'})):append(Target_N70999, Reason) end)((fun(Target_N71006) -> (get({Target_N71006, '$class'})):append(Target_N71006, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new()))), This, "turnTo");
+processWaypointTrackedWithoutProgress(This, Argument1, Argument2) ->
+    'Waypoint2LogHelper':processWaypointTrackedWithoutProgress(This, Argument1, Argument2).
 
 wander(This, AssociatedAdvancedRTSGameLayer) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer), This, "wander").
@@ -187,7 +203,9 @@ processTargeting(This, AssociatedAdvancedRTSGameLayer, Dx, Dy) when is_integer(D
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, positionStrings}), 'DY_LABEL'})),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, Dy),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processTargeting").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processTargeting");
+processTargeting(This, Argument1, Argument2, Argument3) ->
+    'Waypoint2LogHelper':processTargeting(This, Argument1, Argument2, Argument3).
 
 processTargetingNonWayPoint(This, AssociatedAdvancedRTSGameLayer, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
         StringBuffer = 'StringMaker':new(),
@@ -198,7 +216,9 @@ processTargetingNonWayPoint(This, AssociatedAdvancedRTSGameLayer, Dx, Dy) when i
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, positionStrings}), 'DY_LABEL'})),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, Dy),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processTargeting").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processTargeting");
+processTargetingNonWayPoint(This, Argument1, Argument2, Argument3) ->
+    'Waypoint2LogHelper':processTargetingNonWayPoint(This, Argument1, Argument2, Argument3).
 
 removeWaypoint(This, AssociatedAdvancedRTSGameLayer, UnitWaypointBehavior2, WaypointLayer, Reason) when (is_list(Reason) orelse Reason =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
@@ -209,7 +229,9 @@ removeWaypoint(This, AssociatedAdvancedRTSGameLayer, UnitWaypointBehavior2, Wayp
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({WaypointLayer, '$class'})):getName(WaypointLayer)),
         (get({StringBuffer, '$class'})):append(StringBuffer, " because: "),
         (get({StringBuffer, '$class'})):append(StringBuffer, Reason),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: removeWaypoint").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: removeWaypoint");
+removeWaypoint(This, Argument1, Argument2, Argument3, Argument4) ->
+    'Waypoint2LogHelper':removeWaypoint(This, Argument1, Argument2, Argument3, Argument4).
 
 removeWaypointList(This, AssociatedAdvancedRTSGameLayer, UnitWaypointBehavior2, List) ->
         StringBuffer = 'StringMaker':new(),

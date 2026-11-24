@@ -21,18 +21,22 @@
 % import org.w3c.dom.Node
 
 -module('EditValidationView').
+-allbinary_package('views.generic.address.shipping').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ValidationComponentInterface
+-allbinary_super(['ShippingAddressView']).
+-allbinary_implements(['ValidationComponentInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ShippingAddressView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, value}, undefined),
+    allbinary_java:init_field(This, value, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -42,7 +46,7 @@ new(TransformInfoInterface) ->
         'ShippingAddressView':'$init'(This, TransformInfoInterface),
         init_fields(This),
         HttpTransformInfoInterface = (get({This, '$class'})):getTransformInfoInterface(This),
-        put({This, value}, (fun(Target_N65972) -> (get({Target_N65972, '$class'})):getParameter(Target_N65972, get({'StreetAddressData', 'ID'})) end)((fun(Target_N65979) -> (get({Target_N65979, '$class'})):getRequest(Target_N65979) end)((get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface)))).
+        put({This, value}, (fun(Target_N65972) -> (get({Target_N65972, '$class'})):getParameter(Target_N65972, get(allbinary_java:static_key('StreetAddressData', 'ID'))) end)((fun(Target_N65979) -> (get({Target_N65979, '$class'})):getRequest(Target_N65979) end)((get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface)))).
 
 isValid(This) ->
         try

@@ -14,6 +14,7 @@
 % package org.allbinary.logic.visual.transform.template
 
 -module('TransformTemplateInterface').
+-allbinary_package('org.allbinary.logic.visual.transform.template').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

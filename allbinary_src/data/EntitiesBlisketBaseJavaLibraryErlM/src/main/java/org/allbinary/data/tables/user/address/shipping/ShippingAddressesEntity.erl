@@ -15,7 +15,9 @@
 % import org.allbinary.data.tables.user.address.StreetAddressesEntity
 
 -module('ShippingAddressesEntity').
+-allbinary_package('org.allbinary.data.tables.user.address.shipping').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['StreetAddressesEntity']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('StreetAddressesEntity', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new(UserName) when (is_list(UserName) orelse UserName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, UserName),

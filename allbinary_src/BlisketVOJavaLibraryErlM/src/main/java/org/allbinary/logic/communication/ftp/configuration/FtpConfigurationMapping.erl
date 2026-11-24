@@ -19,15 +19,18 @@
 % import org.allbinary.logic.StdUtil
 
 -module('FtpConfigurationMapping').
+-allbinary_package('org.allbinary.logic.communication.ftp.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TableMappingInterface
+-allbinary_implements(['TableMappingInterface']).
 
 init_fields(This) ->
-    put({This, ftpConfigurationInterface}, undefined),
+    allbinary_java:init_field(This, ftpConfigurationInterface, undefined),
     ok.
 
 
 new(FtpConfigurationInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, FtpConfigurationInterface),
@@ -39,15 +42,15 @@ new(FtpConfigurationInterface) ->
 
 toHashMap(This) ->
         HashMap = (fun(Target_N65848) -> (get({Target_N65848, '$class'})):createHashMap(Target_N65848) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'FtpConfigurationData', 'SERVER'}), (get({get({This, ftpConfigurationInterface}), '$class'})):getServer(get({This, ftpConfigurationInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get({'FtpConfigurationData', 'USERNAME'}), (get({get({This, ftpConfigurationInterface}), '$class'})):getUserName(get({This, ftpConfigurationInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get({'FtpConfigurationData', 'PASSWORD'}), (get({get({This, ftpConfigurationInterface}), '$class'})):getPassword(get({This, ftpConfigurationInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get({'FtpConfigurationData', 'PATH'}), (get({get({This, ftpConfigurationInterface}), '$class'})):getPath(get({This, ftpConfigurationInterface}))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('FtpConfigurationData', 'SERVER')), (get({get({This, ftpConfigurationInterface}), '$class'})):getServer(get({This, ftpConfigurationInterface}))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('FtpConfigurationData', 'USERNAME')), (get({get({This, ftpConfigurationInterface}), '$class'})):getUserName(get({This, ftpConfigurationInterface}))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('FtpConfigurationData', 'PASSWORD')), (get({get({This, ftpConfigurationInterface}), '$class'})):getPassword(get({This, ftpConfigurationInterface}))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('FtpConfigurationData', 'PATH')), (get({get({This, ftpConfigurationInterface}), '$class'})):getPath(get({This, ftpConfigurationInterface}))),
         HashMap.
 
 % throws Exception
 getKey(This) ->
-        get({'FtpConfigurationData', 'NAME'}).
+        get(allbinary_java:static_key('FtpConfigurationData', 'NAME')).
 
 % throws Exception
 toVector(This) ->

@@ -23,7 +23,9 @@
 % import org.allbinary.media.image.ImageModifierUtil
 
 -module('AllBinaryNoFlickerAndroidImageRotationAnimation').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ImageBaseRotationAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ImageBaseRotationAnimation', Function, Arguments).
@@ -32,17 +34,18 @@ init_fields(This) ->
     put({This, imageModifierUtil}, 'ImageModifierUtil':getInstanceOrCreate()),
     put({This, androidImageUtil}, 'AndroidImageUtil':getInstance()),
     put({This, matrix}, 'Matrix':new()),
-    put({This, halfWidth}, 0),
-    put({This, halfHeight}, 0),
-    put({This, increment}, 0),
-    put({This, originalImage}, undefined),
+    allbinary_java:init_field(This, halfWidth, 0),
+    allbinary_java:init_field(This, halfHeight, 0),
+    allbinary_java:init_field(This, increment, 0),
+    allbinary_java:init_field(This, originalImage, undefined),
     put({This, twoImages}, array:new(2, {default, undefined})),
-    put({This, imageToShow}, undefined),
-    put({This, bufferedImageIndex}, 0),
+    allbinary_java:init_field(This, imageToShow, undefined),
+    allbinary_java:init_field(This, bufferedImageIndex, 0),
     ok.
 
 
 new(OriginalImage, Image, AngleInfo, TotalAngle, AnimationBehavior) when is_integer(TotalAngle) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OriginalImage, Image, AngleInfo, TotalAngle, AnimationBehavior),
@@ -92,7 +95,9 @@ setAlpha(This, Alpha) when is_integer(Alpha) ->
             (get({get({This, matrix}), '$class'})):setRotate(get({This, matrix}), 0.0, float(get({This, halfWidth})), float(get({This, halfHeight}))),
             (get({This, '$class'})):updateImage(This);
             false -> ok
-        end.
+        end;
+setAlpha(This, Argument1) ->
+    'ImageBaseRotationAnimation':setAlpha(This, Argument1).
 
 nextRotation(This) ->
         'ImageBaseRotationAnimation':nextRotation(This),
@@ -114,7 +119,9 @@ setFrame(This, Index) when is_integer(Index) ->
         NewFrame = (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})),
         (get({get({This, angleInfo}), '$class'})):adjustAngle(get({This, angleInfo}), NewFrame),
         (get({get({This, matrix}), '$class'})):setRotate(get({This, matrix}), (float(((NewFrame - CurrentFrame))) * float(get({This, increment}))), float(get({This, halfWidth})), float(get({This, halfHeight}))),
-        (get({This, '$class'})):updateImage(This).
+        (get({This, '$class'})):updateImage(This);
+setFrame(This, Argument1) ->
+    'ImageBaseRotationAnimation':setFrame(This, Argument1).
 
 swap(This) ->
         put({This, imageToShow}, array:get(get({This, bufferedImageIndex}), get({This, twoImages}))),
@@ -126,5 +133,7 @@ swap(This) ->
         end.
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({Graphics, '$class'})):drawImage(Graphics, get({This, imageToShow}), X, Y, get({This, anchor})).
+        (get({Graphics, '$class'})):drawImage(Graphics, get({This, imageToShow}), X, Y, get({This, anchor}));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'ImageBaseRotationAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

@@ -28,10 +28,15 @@
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
 % import views.business.context.modules.storefront.HttpStoreComponentView
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('InventoryView').
+-allbinary_package('views.generic.inventory').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_super(['HttpStoreComponentView']).
+-allbinary_implements(['DomNodeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HttpStoreComponentView', Function, Arguments).
@@ -42,6 +47,7 @@ init_fields(This) ->
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -54,50 +60,54 @@ new(TransformInfoInterface) ->
 % throws Exception
 toXmlNode(This, Document) ->
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        try
+            case (fun(Target_N66413) -> (get({Target_N66413, '$class'})):contains(Target_N66413, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Starting", This, "toXmlNode");
                 false -> ok
             end,
-            InventoryEntityInterface = (fun(Target_N66542) -> (get({Target_N66542, '$class'})):getInventoryEntityInstance(Target_N66542) end)('InventoryEntityFactory':getInstance()),
-            InventoryNode = (get({Document, '$class'})):createElement(Document, get({'InventoryData', 'INVENTORY'})),
-            ItemVector = (get({InventoryEntityInterface, '$class'})):getItems(InventoryEntityInterface, 'StoreFrontFactory':getInstance((fun(Target_N66689) -> (get({Target_N66689, '$class'})):getStoreName(Target_N66689) end)((get({This, '$class'})):getTransformInfoInterface(This)))),
-            (get({InventoryNode, '$class'})):appendChild(InventoryNode, 'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'TOTAL_NUMBER_ITEMS_ON_THIS_PAGE'}), (fun(Target_N66789) -> (get({Target_N66789, '$class'})):toString(Target_N66789) end)((get({ItemVector, '$class'})):size(ItemVector)))),
+            InventoryEntityInterface = (fun(Target_N66520) -> (get({Target_N66520, '$class'})):getInventoryEntityInstance(Target_N66520) end)('InventoryEntityFactory':getInstance()),
+            InventoryNode = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('InventoryData', 'INVENTORY'))),
+            ItemVector = (get({InventoryEntityInterface, '$class'})):getItems(InventoryEntityInterface, 'StoreFrontFactory':getInstance((fun(Target_N66667) -> (get({Target_N66667, '$class'})):getStoreName(Target_N66667) end)((get({This, '$class'})):getTransformInfoInterface(This)))),
+            (get({InventoryNode, '$class'})):appendChild(InventoryNode, 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('SearchData', 'TOTAL_NUMBER_ITEMS_ON_THIS_PAGE')), (fun(Target_N66767) -> (get({Target_N66767, '$class'})):toString(Target_N66767) end)((get({ItemVector, '$class'})):size(ItemVector)))),
             Size = (get({ItemVector, '$class'})):size(ItemVector),
             lists:foreach(fun(Index) ->
                 ItemInterface = (get({ItemVector, '$class'})):get(ItemVector, Index),
                 case (ItemInterface =/= undefined) of
                     true ->
-                    Node = (fun(Target_N67036) -> (get({Target_N67036, '$class'})):toXmlNode(Target_N67036, Document) end)('BasicItemView':new(ItemInterface, 'BasicArrayListD':new())),
+                    Node = (fun(Target_N67014) -> (get({Target_N67014, '$class'})):toXmlNode(Target_N67014, Document) end)('BasicItemView':new(ItemInterface, 'BasicArrayListD':new())),
                     (get({InventoryNode, '$class'})):appendChild(InventoryNode, Node);
                     false ->
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Inventory", This, "toXmlNode")
                 end
             end, lists:seq(0, Size - 1)),
-            InventoryNode
+            throw({'$return', InventoryNode})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N67211) -> (get({Target_N67211, '$class'})):contains(Target_N67211, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 addDomNodeInterfaces(This) ->
         (get({This, '$class'})):addDomNodeInterface(This, This).
 
 view(This) ->
         try
+        try
             (get({This, '$class'})):addDomNodeInterfaces(This),
-            'HttpStoreComponentView':view(This)
+            throw({'$return', 'HttpStoreComponentView':view(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to view Inventory",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
+            case (fun(Target_N67567) -> (get({Target_N67567, '$class'})):contains(Target_N67567, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

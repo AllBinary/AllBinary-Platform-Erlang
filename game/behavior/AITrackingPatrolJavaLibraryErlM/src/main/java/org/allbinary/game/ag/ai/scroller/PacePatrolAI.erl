@@ -31,20 +31,24 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('PacePatrolAI').
+-allbinary_package('org.allbinary.game.ag.ai.scroller').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TrackingEventListenerInterface
+-allbinary_super(['BasePatrolAI']).
+-allbinary_implements(['TrackingEventListenerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasePatrolAI', Function, Arguments).
 
 init_fields(This) ->
-    put({This, trackingList}, undefined),
-    put({This, firingDistance}, 0),
+    allbinary_java:init_field(This, trackingList, undefined),
+    allbinary_java:init_field(This, firingDistance, 0),
     put({This, isFollowLimitedByTerrain}, false),
     ok.
 
 
 new(Hashtable, OwnerLayerInterface, GameInput) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Hashtable, OwnerLayerInterface, GameInput),
@@ -65,25 +69,25 @@ processAI(This, AllBinaryLayerManager) ->
             true ->
             case ((get({This, lastKeyDirection}) =/= get({This, keyDirection})) orelse (not get({This, isFollowLimitedByTerrain}))) of
                 true ->
-                'BasePatrolAI':processKeyAI(This, get({'Canvas', 'LEFT'}));
+                'BasePatrolAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'LEFT')));
                 false -> ok
             end,
-            put({This, keyDirection}, get({'Canvas', 'LEFT'})),
+            put({This, keyDirection}, get(allbinary_java:static_key('Canvas', 'LEFT'))),
             put({This, lastKeyDirection}, get({This, keyDirection})),
             put({This, xTotalDistance}, 0),
-            'BasePatrolAI':processKeyAI(This, get({'Canvas', 'KEY_NUM1'}));
+            'BasePatrolAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'KEY_NUM1')));
             false ->
             case (Direction =:= get({DirectionFactory, 'RIGHT'})) of
             true ->
             case ((get({This, lastKeyDirection}) =/= get({This, keyDirection})) orelse (not get({This, isFollowLimitedByTerrain}))) of
                 true ->
-                'BasePatrolAI':processKeyAI(This, get({'Canvas', 'RIGHT'}));
+                'BasePatrolAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'RIGHT')));
                 false -> ok
             end,
-            put({This, keyDirection}, get({'Canvas', 'RIGHT'})),
+            put({This, keyDirection}, get(allbinary_java:static_key('Canvas', 'RIGHT'))),
             put({This, lastKeyDirection}, get({This, keyDirection})),
             put({This, xTotalDistance}, 0),
-            'BasePatrolAI':processKeyAI(This, get({'Canvas', 'KEY_NUM1'}));
+            'BasePatrolAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'KEY_NUM1')));
             false ->
             'BasePatrolAI':processKeyAI(This, get({This, keyDirection}))
         end
@@ -142,5 +146,7 @@ getFiringDistance(This) ->
         get({This, firingDistance}).
 
 setFiringDistance(This, FiringDistance) when is_integer(FiringDistance) ->
-        put({This, firingDistance}, FiringDistance).
+        put({This, firingDistance}, FiringDistance);
+setFiringDistance(This, Argument1) ->
+    'BasePatrolAI':setFiringDistance(This, Argument1).
 

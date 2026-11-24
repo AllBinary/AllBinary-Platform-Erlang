@@ -15,8 +15,9 @@
 % import org.allbinary.input.motion.button.TouchButtonResource
 
 -module('TouchButtonUpgradeResource').
+-allbinary_package('org.allbinary.game.input.resource').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['TouchButtonResource']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TouchButtonResource', Function, Arguments).
@@ -30,9 +31,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'TouchButtonUpgradeResource', instance}).
+        get(allbinary_java:static_key('TouchButtonUpgradeResource', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

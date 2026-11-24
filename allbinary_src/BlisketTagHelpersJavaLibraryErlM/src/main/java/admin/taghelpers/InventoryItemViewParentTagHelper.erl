@@ -21,8 +21,8 @@
 % import views.admin.inventory.download.DownloadableInventoryItemView
 
 -module('InventoryItemViewParentTagHelper').
+-allbinary_package('admin.taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'InventoryItemViewParentTagHelper':new()),
@@ -32,6 +32,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,7 +43,7 @@ new() ->
 
 
 getInstance() ->
-        get({'InventoryItemViewParentTagHelper', instance}).
+        get(allbinary_java:static_key('InventoryItemViewParentTagHelper', instance)).
 
 % throws Exception
 getInventoryItemView(This, InventoryTag) ->
@@ -52,7 +53,7 @@ getInventoryItemView(This, InventoryTag) ->
             (get({This, '$class'})):checkForValidationViewHelper(This, (get({InventoryTag, '$class'})):getHelper(InventoryTag)),
             ValidationViewHelper = (get({InventoryTag, '$class'})):getHelper(InventoryTag),
             ViewObject = (get({ValidationViewHelper, '$class'})):getViewObject(ValidationViewHelper),
-            case ((get({ViewObject, '$class'})):getTypeId(ViewObject) =/= get({'InventoryItemView', 'TYPE_ID'})) of
+            case ((get({ViewObject, '$class'})):getTypeId(ViewObject) =/= get(allbinary_java:static_key('InventoryItemView', 'TYPE_ID'))) of
                 true ->
                 StringBuffer = 'StringMaker':new(),
                 (get({StringBuffer, '$class'})):append(StringBuffer, "Must have "),
@@ -75,7 +76,7 @@ getDownloadableInventoryItemView(This, InventoryTag) ->
             (get({This, '$class'})):checkForValidationViewHelper(This, (get({InventoryTag, '$class'})):getHelper(InventoryTag)),
             ValidationViewHelper = (get({InventoryTag, '$class'})):getHelper(InventoryTag),
             ViewObject = (get({ValidationViewHelper, '$class'})):getViewObject(ValidationViewHelper),
-            case ((get({ViewObject, '$class'})):getTypeId(ViewObject) =/= get({'DownloadableInventoryItemView', 'TYPE_ID'})) of
+            case ((get({ViewObject, '$class'})):getTypeId(ViewObject) =/= get(allbinary_java:static_key('DownloadableInventoryItemView', 'TYPE_ID'))) of
                 true ->
                 StringBuffer = 'StringMaker':new(),
                 (get({StringBuffer, '$class'})):append(StringBuffer, "Must have "),
@@ -98,7 +99,7 @@ getRequestMapInterface(This, InventoryTag) ->
             (get({This, '$class'})):checkForValidationViewHelper(This, (get({InventoryTag, '$class'})):getHelper(InventoryTag)),
             ValidationViewHelper = (get({InventoryTag, '$class'})):getHelper(InventoryTag),
             ViewObject = (get({ValidationViewHelper, '$class'})):getViewObject(ValidationViewHelper),
-            case (((get({ViewObject, '$class'})):getTypeId(ViewObject) =/= get({'InventoryItemView', 'TYPE_ID'})) andalso ((get({ViewObject, '$class'})):getTypeId(ViewObject) =/= get({'DownloadableInventoryItemView', 'TYPE_ID'}))) of
+            case (((get({ViewObject, '$class'})):getTypeId(ViewObject) =/= get(allbinary_java:static_key('InventoryItemView', 'TYPE_ID'))) andalso ((get({ViewObject, '$class'})):getTypeId(ViewObject) =/= get(allbinary_java:static_key('DownloadableInventoryItemView', 'TYPE_ID')))) of
                 true ->
                 StringBuffer = 'StringMaker':new(),
                 (get({StringBuffer, '$class'})):append(StringBuffer, "Must have "),
@@ -115,7 +116,7 @@ getRequestMapInterface(This, InventoryTag) ->
 
 % throws Exception
 checkForValidationViewHelper(This, HelperObject) ->
-        case (not (allbinary_java:instance_of(HelperObject, 'ValidationViewHelper'))) of
+        case (not allbinary_java:instance_of(HelperObject, 'ValidationViewHelper')) of
             true ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, "Must have "),

@@ -14,19 +14,22 @@
 % package org.allbinary.input.automation.module
 % import org.allbinary.util.BasicArrayList
 % import org.allbinary.util.BasicArrayListD
-% import javax.swing
+% import javax.swing.DefaultListModel
+% import javax.swing.ListModel
 % import org.allbinary.logic.StdUtil
 
 -module('DefaultListModelHelper').
+-allbinary_package('org.allbinary.input.automation.module').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, defaultListModel}, undefined),
-    put({This, vector}, undefined),
+    allbinary_java:init_field(This, defaultListModel, undefined),
+    allbinary_java:init_field(This, vector, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

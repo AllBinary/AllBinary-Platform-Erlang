@@ -18,8 +18,11 @@
 % import org.allbinary.logic.util.cache.CacheableInterface
 
 -module('ImageArrayRotationAnimationCacheable').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CacheableInterface
+-allbinary_super(['AdjustedImageArrayRotationAnimation']).
+-allbinary_implements(['CacheableInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AdjustedImageArrayRotationAnimation', Function, Arguments).
@@ -29,6 +32,7 @@ init_fields(This) ->
 
 
 new(AnyType, AnimationBehavior) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType, AnimationBehavior),

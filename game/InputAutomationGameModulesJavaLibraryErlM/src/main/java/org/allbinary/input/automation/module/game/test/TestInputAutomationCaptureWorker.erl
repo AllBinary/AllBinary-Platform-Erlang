@@ -28,14 +28,16 @@
 % import org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface
 
 -module('TestInputAutomationCaptureWorker').
+-allbinary_package('org.allbinary.input.automation.module.game.test').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AbstractInputAutomationWorker']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbstractInputAutomationWorker', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, genericProfileActions}, undefined),
+    allbinary_java:init_field(This, genericProfileActions, undefined),
     put({This, 'MESSAGE'}, "GenericInputAutomationCaptureWorker"),
     put({This, 'PROCESS_DATA_WORKER_RESULTS'}, "processDataWorkerResults"),
     put({This, 'IMAGE_AVAILABLE_SO_PROCESSING'}, "Image Available so processing"),
@@ -44,6 +46,7 @@ init_fields(This) ->
 
 
 new(InputAutomationActionInterface, GenericProfileActions, ImageComparatorConstraintsInterface, MotionRectangleConstraintsInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, InputAutomationActionInterface, GenericProfileActions, ImageComparatorConstraintsInterface, MotionRectangleConstraintsInterface),

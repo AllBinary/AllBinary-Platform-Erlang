@@ -18,23 +18,24 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('GameConfigurationSingleton').
+-allbinary_package('org.allbinary.game.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'GameConfigurationSingleton':new()),
     ok.
 
 init_fields(This) ->
-    put({This, list}, undefined),
-    put({This, hashtable}, undefined),
+    allbinary_java:init_field(This, list, undefined),
+    allbinary_java:init_field(This, hashtable, undefined),
     ok.
 
 
 getInstance() ->
-        get({'GameConfigurationSingleton', 'SINGLETON'}).
+        get(allbinary_java:static_key('GameConfigurationSingleton', 'SINGLETON')).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

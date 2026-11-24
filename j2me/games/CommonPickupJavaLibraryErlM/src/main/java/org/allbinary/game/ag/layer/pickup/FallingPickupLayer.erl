@@ -23,9 +23,11 @@
 % import org.allbinary.view.ViewPosition
 
 -module('FallingPickupLayer').
+-allbinary_package('org.allbinary.game.ag.layer.pickup').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements TickableInterface
+-allbinary_super(['PickupLayer']).
+-allbinary_implements(['TickableInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PickupLayer', Function, Arguments).
@@ -39,13 +41,14 @@ init_fields(This) ->
 
 
 new(RemoteInfo) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RemoteInfo),
     This.
 
 '$init'(This, RemoteInfo) ->
-        'PickupLayer':'$init'(This, get({'FallingPickupLayer', 'NAME'}), RemoteInfo, 0, get({'CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'}), (fun(Target_N65975) -> (get({Target_N65975, '$class'})):getInstance(Target_N65975, 0) end)('NullAnimationFactory':getFactoryInstance()), 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()).
+        'PickupLayer':'$init'(This, get(allbinary_java:static_key('FallingPickupLayer', 'NAME')), RemoteInfo, 0, get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')), (fun(Target_N65975) -> (get({Target_N65975, '$class'})):getInstance(Target_N65975, 0) end)('NullAnimationFactory':getFactoryInstance()), 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()).
 
 processTick(This, AllBinaryLayerManager) ->
         (get({This, '$class'})):setPosition(This, get({This, x}), (get({This, y}) + 1), get({This, z})).

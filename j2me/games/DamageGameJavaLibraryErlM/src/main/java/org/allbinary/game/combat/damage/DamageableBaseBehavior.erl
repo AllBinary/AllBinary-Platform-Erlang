@@ -14,9 +14,10 @@
 % package org.allbinary.game.combat.damage
 
 -module('DamageableBaseBehavior').
+-allbinary_package('org.allbinary.game.combat.damage').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements DamageableInterface
+-allbinary_implements(['DamageableInterface']).
 
 static_init() ->
     put({?MODULE, instance}, 'DamageableBaseBehavior':new()),
@@ -26,6 +27,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -36,7 +38,7 @@ new() ->
 
 
 getInstance() ->
-        get({'DamageableBaseBehavior', instance}).
+        get(allbinary_java:static_key('DamageableBaseBehavior', instance)).
 
 getName(This) ->
         atom_to_list(get({This, '$class'})).

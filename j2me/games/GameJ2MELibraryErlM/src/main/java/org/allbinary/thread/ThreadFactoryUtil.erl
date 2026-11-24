@@ -25,8 +25,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ThreadFactoryUtil').
+-allbinary_package('org.allbinary.thread').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ThreadFactoryUtil':new()),
@@ -37,6 +37,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -47,7 +48,7 @@ new() ->
 
 
 getInstance() ->
-        get({'ThreadFactoryUtil', instance}).
+        get(allbinary_java:static_key('ThreadFactoryUtil', instance)).
 
 getInstanceGameCanvasRunnable(This, Runnable) ->
         (get({This, '$class'})):getInstanceType(This, Runnable, (get({Runnable, '$class'})):getType(Runnable)).
@@ -59,7 +60,7 @@ getInstanceType(This, Runnable, Type) when is_integer(Type) ->
         CommonStrings = 'CommonStrings':getInstance(),
         case 'J2MEUtil':isHTML() of
             true ->
-            case ((Type =:= get({'DemoCanvas', 'TYPE'})) orelse (Type =:= get({'AllBinaryGameCanvas', 'TYPE'}))) of
+            case ((Type =:= get(allbinary_java:static_key('DemoCanvas', 'TYPE'))) orelse (Type =:= get(allbinary_java:static_key('AllBinaryGameCanvas', 'TYPE')))) of
                 true ->
                 DemoGameSingleThreadStartRunnable = 'RunnableCanvasSingleThreadStartRunnable':new(Runnable),
                 'PreLogUtil':put((fun(Target_N66720) -> (get({Target_N66720, '$class'})):toString(Target_N66720) end)((fun(Target_N66727) -> (get({Target_N66727, '$class'})):append(Target_N66727, (fun(Target_N66763) -> (get({Target_N66763, '$class'})):toString(Target_N66763, Runnable) end)('StringUtil':getInstance())) end)((fun(Target_N66734) -> (get({Target_N66734, '$class'})):append(Target_N66734, "Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ") end)('StringMaker':new()))), This, get({CommonStrings, 'CONSTRUCTOR'})),

@@ -24,18 +24,22 @@
 % import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface
 
 -module('TransformInfoBasic').
+-allbinary_package('org.allbinary.logic.visual.transform.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TransformInfoHttpInterface
+-allbinary_super(['AbContext']).
+-allbinary_implements(['TransformInfoHttpInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbContext', Function, Arguments).
 
 init_fields(This) ->
-    put({This, storeFrontInterface}, undefined),
+    allbinary_java:init_field(This, storeFrontInterface, undefined),
     ok.
 
 
 new(StoreFrontInterface, PropertiesHashMap, PageContext) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFrontInterface, PropertiesHashMap, PageContext),
@@ -90,31 +94,47 @@ getDataDocument(This) ->
         erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 setName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        ok.
+        ok;
+setName(This, Argument1) ->
+    'AbContext':setName(This, Argument1).
 
 setStoreName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        ok.
+        ok;
+setStoreName(This, Argument1) ->
+    'AbContext':setStoreName(This, Argument1).
 
 setObjectFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        ok.
+        ok;
+setObjectFile(This, Argument1) ->
+    'AbContext':setObjectFile(This, Argument1).
 
 setObject(This, AnyType) ->
         ok.
 
 setObjectConfigFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        ok.
+        ok;
+setObjectConfigFile(This, Argument1) ->
+    'AbContext':setObjectConfigFile(This, Argument1).
 
 setTemplateFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        ok.
+        ok;
+setTemplateFile(This, Argument1) ->
+    'AbContext':setTemplateFile(This, Argument1).
 
 setTemplate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        ok.
+        ok;
+setTemplate(This, Argument1) ->
+    'AbContext':setTemplate(This, Argument1).
 
 setDataFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        ok.
+        ok;
+setDataFile(This, Argument1) ->
+    'AbContext':setDataFile(This, Argument1).
 
 setData(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        ok.
+        ok;
+setData(This, Argument1) ->
+    'AbContext':setData(This, Argument1).
 
 setChild(This) ->
         ok.
@@ -126,7 +146,9 @@ getImportUriPath(This) ->
         undefined.
 
 setImportUriPath(This, ImportUriPath) when (is_list(ImportUriPath) orelse ImportUriPath =:= undefined) ->
-        ok.
+        ok;
+setImportUriPath(This, Argument1) ->
+    'AbContext':setImportUriPath(This, Argument1).
 
 % throws Exception
 getKey(This) ->

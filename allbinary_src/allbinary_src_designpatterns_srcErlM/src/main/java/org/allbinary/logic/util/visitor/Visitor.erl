@@ -15,9 +15,10 @@
 % import org.allbinary.logic.NullUtil
 
 -module('Visitor').
+-allbinary_package('org.allbinary.logic.util.visitor').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements VisitorInterface
+-allbinary_implements(['VisitorInterface']).
 
 static_init() ->
     put({?MODULE, instance}, 'Visitor':new()),
@@ -28,6 +29,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,5 +43,5 @@ visit(This, AnyType) ->
         get({get({This, nullUtil}), 'NULL_OBJECT'}).
 
 getInstance() ->
-        get({'Visitor', instance}).
+        get(allbinary_java:static_key('Visitor', instance)).
 

@@ -22,18 +22,21 @@
 % import org.allbinary.util.CircularIndexUtil
 
 -module('HackRotationSpriteIndexedAnimation').
+-allbinary_package('org.allbinary.animation.image.sprite').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['RotationAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RotationAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, sprite}, undefined),
-    put({This, image}, undefined),
+    allbinary_java:init_field(This, sprite, undefined),
+    allbinary_java:init_field(This, image, undefined),
     ok.
 
 
 new(Sprite, Image, AngleInfo, AnimationBehavior) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Sprite, Image, AngleInfo, AnimationBehavior),
@@ -51,11 +54,15 @@ getAnimationSize(This) ->
 
 paintFrame(This, G, Frame, X, Y) when is_integer(Frame), is_integer(X), is_integer(Y) ->
         (get({This, '$class'})):setFrame(This, Frame),
-        (get({This, '$class'})):paintXY(This, G, X, Y).
+        (get({This, '$class'})):paintXY(This, G, X, Y);
+paintFrame(This, Argument1, Argument2, Argument3, Argument4) ->
+    'RotationAnimation':paintFrame(This, Argument1, Argument2, Argument3, Argument4).
 
 paintXY(This, G, X, Y) when is_integer(X), is_integer(Y) ->
         (get({get({This, sprite}), '$class'})):setPosition(get({This, sprite}), X, Y),
-        (get({This, '$class'})):paint(This, G).
+        (get({This, '$class'})):paint(This, G);
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'RotationAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 paint(This, G) ->
         (get({get({This, sprite}), '$class'})):paint(get({This, sprite}), G).
@@ -70,13 +77,17 @@ getSize(This) ->
         (get({get({This, sprite}), '$class'})):getRawFrameCount(get({This, sprite})).
 
 setFrame(This, Frame) when is_integer(Frame) ->
-        (get({get({This, sprite}), '$class'})):setFrame(get({This, sprite}), Frame).
+        (get({get({This, sprite}), '$class'})):setFrame(get({This, sprite}), Frame);
+setFrame(This, Argument1) ->
+    'RotationAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
         (get({get({This, sprite}), '$class'})):getFrame(get({This, sprite})).
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
-        ok.
+        ok;
+setSequence(This, Argument1) ->
+    'RotationAnimation':setSequence(This, Argument1).
 
 getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().

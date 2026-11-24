@@ -23,8 +23,10 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('ResolveCompleteMotionGestureListener').
+-allbinary_package('org.allbinary.input.motion.gesture.observer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CompleteMotionGestureListenerInterface
+-allbinary_implements(['CompleteMotionGestureListenerInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
@@ -32,6 +34,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,7 +51,7 @@ onMotionGestureCompleted(This, List) ->
         Configuration = 'MotionGestureConfigurationFactory':getInstance(),
         CommandActionsList = (get({Configuration, '$class'})):getAssociateCommandActionsList(Configuration),
         Size = (get({CommandActionsList, '$class'})):size(CommandActionsList),
-        lists:foreach(fun(Index) ->
+        try lists:foreach(fun(Index) ->
             Association = array:get(Index, get({CommandActionsList, objectArray})),
             case ((get({Association, '$class'})):isMotionGestureArrayEquals(Association, List) =:= true) of
                 true ->
@@ -57,5 +60,5 @@ onMotionGestureCompleted(This, List) ->
                 throw('$break');
                 false -> ok
             end
-        end, lists:seq((Size - 1), 0, -1)).
+        end, lists:seq((Size - 1), 0, -1)) catch throw:'$break' -> ok end.
 

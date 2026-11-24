@@ -8,8 +8,9 @@
 % import org.allbinary.platform.graphics.PlatformBitmapBase
 
 -module('OpenGLBitmapFactory').
+-allbinary_package('org.allbinary.graphics').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['PlatformBitmapBaseFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PlatformBitmapBaseFactory', Function, Arguments).
@@ -19,10 +20,11 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, 'ARGB_8888'}, 'Config':new(undefined)),
+    put({This, 'ARGB_8888'}, 'OpenGLBitmapConfig':new(undefined)),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -34,16 +36,17 @@ new() ->
 
 
 getInstance() ->
-        get({'OpenGLBitmapFactory', instance}).
+        get(allbinary_java:static_key('OpenGLBitmapFactory', instance)).
 
 createBitmap(This, Width, Height, Config) when is_integer(Width), is_integer(Height) ->
-        'OpenGLBitmap':new('Image':createImage(Width, Height)).
+        'OpenGLBitmap':new('Image':createImage(Width, Height));
+createBitmap(This, Argument1, Argument2, Argument3) ->
+    'PlatformBitmapBaseFactory':createBitmap(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 decodeStream(This, InputStream) ->
-        'OpenGLBitmap':new((fun(Target_N66195) -> (get({Target_N66195, '$class'})):createImageFromInputStream(Target_N66195, InputStream) end)('ImageFactory':getInstance())).
+        'OpenGLBitmap':new((fun(Target_N66057) -> (get({Target_N66057, '$class'})):createImageFromInputStream(Target_N66057, InputStream) end)('ImageFactory':getInstance())).
 
 createBitmap(This, Image) ->
         'OpenGLBitmap':new(Image).
-% Java nested class Config: move it to its own module 'Config'
 

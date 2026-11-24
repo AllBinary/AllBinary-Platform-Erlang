@@ -12,7 +12,9 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.input.automation.robot
-% import java.awt
+% import java.awt.Point
+% import java.awt.Rectangle
+% import java.awt.Color
 % import java.awt.image.BufferedImage
 % import javax.help.HelpSet
 % import org.allbinary.input.automation.AbstractInputRobot
@@ -20,9 +22,11 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('NullInputRobot').
+-allbinary_package('org.allbinary.input.automation.robot').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements InputRobotInterface
+-allbinary_super(['AbstractInputRobot']).
+-allbinary_implements(['InputRobotInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbstractInputRobot', Function, Arguments).
@@ -38,6 +42,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,7 +53,7 @@ new() ->
         init_fields(This).
 
 getName(This) ->
-        get({'NullInputRobot', 'NAME'}).
+        get(allbinary_java:static_key('NullInputRobot', 'NAME')).
 
 getHelpSet(This) ->
         undefined.
@@ -57,19 +62,19 @@ getMousePoint(This) ->
         'PointFactory':getInstance(0, 0).
 
 keyPress(This, Keycode) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["KeyCode: ", Keycode]), This, "keyPress").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["KeyCode: ", Keycode]), This, "keyPress").
 
 keyRelease(This, Keycode) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["KeyCode: ", Keycode]), This, "keyRelease").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["KeyCode: ", Keycode]), This, "keyRelease").
 
 mouseMove(This, X, Y) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["X: ", X]), " Y: "]), Y]), This, "mouseMove").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["X: ", X]), " Y: "]), Y]), This, "mouseMove").
 
 mousePress(This, Buttons) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Buttons: ", Buttons]), This, "mousePress").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Buttons: ", Buttons]), This, "mousePress").
 
 mouseRelease(This, Buttons) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Buttons: ", Buttons]), This, "mouseRelease").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Buttons: ", Buttons]), This, "mouseRelease").
 
 createScreenCapture(This, ScreenRect) ->
         undefined.
@@ -93,7 +98,9 @@ setAutoDelay(This, Ms) ->
         ok.
 
 setAutoWaitForIdle(This, IsOn) when is_boolean(IsOn) ->
-        ok.
+        ok;
+setAutoWaitForIdle(This, Argument1) ->
+    'AbstractInputRobot':setAutoWaitForIdle(This, Argument1).
 
 toString(This) ->
         "DirectXWindowsInputRobot".

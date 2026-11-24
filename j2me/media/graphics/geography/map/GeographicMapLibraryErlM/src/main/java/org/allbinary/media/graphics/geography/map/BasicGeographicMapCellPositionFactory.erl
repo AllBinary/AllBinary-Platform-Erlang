@@ -18,20 +18,22 @@
 % import org.allbinary.string.CommonSeps
 
 -module('BasicGeographicMapCellPositionFactory').
+-allbinary_package('org.allbinary.media.graphics.geography.map').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, geographicMapCellPositionArray}, undefined),
-    put({This, geographicMapInterface}, undefined),
-    put({This, geographicMapCellPositionFactoryInterface}, undefined),
-    put({This, columns}, 0),
-    put({This, rows}, 0),
-    put({This, tiledLayer}, undefined),
+    allbinary_java:init_field(This, geographicMapCellPositionArray, undefined),
+    allbinary_java:init_field(This, geographicMapInterface, undefined),
+    allbinary_java:init_field(This, geographicMapCellPositionFactoryInterface, undefined),
+    allbinary_java:init_field(This, columns, 0),
+    allbinary_java:init_field(This, rows, 0),
+    allbinary_java:init_field(This, tiledLayer, undefined),
     ok.
 
 
 new(GeographicMapInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GeographicMapInterface),

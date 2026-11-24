@@ -19,8 +19,8 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('BasicCryptUtil').
+-allbinary_package('org.allbinary.init.crypt.jcehelper').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'BasicCryptUtil':new()),
@@ -33,6 +33,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,13 +44,13 @@ new() ->
 
 
 getInstance() ->
-        get({'BasicCryptUtil', instance}).
+        get(allbinary_java:static_key('BasicCryptUtil', instance)).
 
 % throws Exception
 getDecryptedInputStream(This, InputStream, CryptInterface) ->
         Buffer = 'ByteArrayOutputStream':new(),
         put({local, ch}, 0),
-        (fun Loop() -> case true of true ->
+        try (fun Loop() -> case true of true ->
             put({local, ch}, (get({InputStream, '$class'})):read(InputStream)),
             case (get({local, ch}) =:= (-1)) of
                 true ->
@@ -58,7 +59,7 @@ getDecryptedInputStream(This, InputStream, CryptInterface) ->
             end,
             (get({Buffer, '$class'})):write(Buffer, get({local, ch})),
             Loop();
-        false -> ok end end)(),
+        false -> ok end end)() catch throw:'$break' -> ok end,
         Decrypted = (get({CryptInterface, '$class'})):decrypt(CryptInterface, (get({Buffer, '$class'})):toByteArray(Buffer)),
         put({local, decryptedString}, allbinary_java:to_string(Decrypted)),
         Index = allbinary_java:index_of(get({local, decryptedString}), get({This, 'XML_START'})),

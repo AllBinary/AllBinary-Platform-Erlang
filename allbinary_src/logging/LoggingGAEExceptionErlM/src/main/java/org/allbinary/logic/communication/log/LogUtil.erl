@@ -18,8 +18,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('LogUtil').
+-allbinary_package('org.allbinary.logic.communication.log').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'LogUtil':new()),
@@ -32,9 +32,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'LogUtil', instance}).
+        get(allbinary_java:static_key('LogUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -57,13 +58,13 @@ putL(This, Log) ->
                 FunctionName = (get({Log, '$class'})):getFunctionName(Log),
                 put({local, className}, get({'CommonStrings':getInstance(), 'EMPTY'})),
                 Clazz = get({AnyType, '$class'}),
-                case ((get({Clazz, '$class'})):getName(Clazz) =/= undefined) of
+                case ('Class':getName(Clazz) =/= undefined) of
                     true ->
-                    put({local, className}, (get({Clazz, '$class'})):getName(Clazz));
+                    put({local, className}, 'Class':getName(Clazz));
                     false -> ok
                 end,
                 Message = (get({get({This, logFormatUtil}), '$class'})):get(get({This, logFormatUtil}), get({local, className}), FunctionName, SpecialMessage, Exception),
-                (get({get({This, logger}), '$class'})):log(get({This, logger}), get({'Level', 'INFO'}), Message);
+                (get({get({This, logger}), '$class'})):log(get({This, logger}), get(allbinary_java:static_key('Level', 'INFO')), Message);
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
@@ -74,17 +75,17 @@ put(This, SpecialMessage, AnyType, FunctionName, Exception) when (is_list(Specia
         try
             put({local, className}, get({'CommonStrings':getInstance(), 'EMPTY'})),
             Clazz = get({AnyType, '$class'}),
-            case ((get({Clazz, '$class'})):getName(Clazz) =/= undefined) of
+            case ('Class':getName(Clazz) =/= undefined) of
                 true ->
-                put({local, className}, (get({Clazz, '$class'})):getName(Clazz));
+                put({local, className}, 'Class':getName(Clazz));
                 false -> ok
             end,
             Message = (get({get({This, logFormatUtil}), '$class'})):getS(get({This, logFormatUtil}), get({local, className}), FunctionName, SpecialMessage),
             case (Exception =/= undefined) of
                 true ->
-                (get({get({This, logger}), '$class'})):log(get({This, logger}), get({'Level', 'SEVERE'}), Message, Exception);
+                (get({get({This, logger}), '$class'})):log(get({This, logger}), get(allbinary_java:static_key('Level', 'SEVERE')), Message, Exception);
                 false ->
-                (get({get({This, logger}), '$class'})):log(get({This, logger}), get({'Level', 'INFO'}), Message)
+                (get({get({This, logger}), '$class'})):log(get({This, logger}), get(allbinary_java:static_key('Level', 'INFO')), Message)
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             ok

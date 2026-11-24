@@ -20,7 +20,9 @@
 % import org.allbinary.string.CommonStrings
 
 -module('TextItemUserIdentifierVisitor').
+-allbinary_package('org.allbinary.graphics.form.item.validation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Visitor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Visitor', Function, Arguments).
@@ -31,6 +33,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -72,5 +75,7 @@ visit(This, AnyType) ->
 
 isLetter(This, CharValue) when is_integer(CharValue) ->
         Value = CharValue,
-        ((((Value > 64) andalso (Value < 91))) orelse (((Value > 96) andalso (Value < 123)))).
+        ((((Value > 64) andalso (Value < 91))) orelse (((Value > 96) andalso (Value < 123))));
+isLetter(This, Argument1) ->
+    'Visitor':isLetter(This, Argument1).
 

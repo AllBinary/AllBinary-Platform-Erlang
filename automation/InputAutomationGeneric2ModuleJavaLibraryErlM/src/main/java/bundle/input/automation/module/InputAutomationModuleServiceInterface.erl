@@ -16,7 +16,9 @@
 % import org.allbinary.osgi.OSGIServiceInterface
 
 -module('InputAutomationModuleServiceInterface').
+-allbinary_package('bundle.input.automation.module').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['OSGIServiceInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

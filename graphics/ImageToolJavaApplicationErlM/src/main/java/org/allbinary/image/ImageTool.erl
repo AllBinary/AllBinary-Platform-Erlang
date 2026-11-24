@@ -16,8 +16,10 @@
 % import org.allbinary.image.gui.ImageToolJFrame
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonStrings
+% import java.awt.EventQueue
 
 -module('ImageTool').
+-allbinary_package('org.allbinary.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -36,7 +39,7 @@ new() ->
         ok.
 
 main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
-        (get({get({get({'java', awt}), 'EventQueue'}), '$class'})):invokeLater(get({get({'java', awt}), 'EventQueue'}), 'ARunnable':new() % Java anonymous class body: implement it as a module
+        'EventQueue':invokeLater('ARunnable':new() % Java anonymous class body: implement it as a module
 %             ok % run
 ).
 

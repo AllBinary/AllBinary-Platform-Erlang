@@ -14,6 +14,7 @@
 % package org.allbinary.logic.communication.smtp.configuration.server
 
 -module('EmailServerConfigurationInterface').
+-allbinary_package('org.allbinary.logic.communication.smtp.configuration.server').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

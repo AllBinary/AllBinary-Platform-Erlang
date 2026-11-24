@@ -16,8 +16,8 @@
 % import org.allbinary.logic.string.regex.replace.Replace
 
 -module('DocumentToNode').
+-allbinary_package('org.allbinary.data.tree.dom.document').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'XMLROOT'}, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"),
@@ -33,6 +33,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,13 +46,13 @@ new() ->
 % throws Exception
 convertDocumentToNodeString(DocumentString) when (is_list(DocumentString) orelse DocumentString =:= undefined) ->
         put({local, documentString}, DocumentString),
-        put({local, documentString}, 'DocumentToNode':remove(get({local, documentString}), get({'DocumentToNode', 'XMLJSPROOTSTART'}), get({'DocumentToNode', 'XMLEND'}))),
-        put({local, documentString}, 'DocumentToNode':remove(get({local, documentString}), get({'DocumentToNode', 'XMLJSPROOTENDSTART'}), get({'DocumentToNode', 'XMLEND'}))),
-        ReplaceXmlRoot = 'Replace':new(get({'DocumentToNode', 'XMLROOT'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        put({local, documentString}, 'DocumentToNode':remove(get({local, documentString}), get(allbinary_java:static_key('DocumentToNode', 'XMLJSPROOTSTART')), get(allbinary_java:static_key('DocumentToNode', 'XMLEND')))),
+        put({local, documentString}, 'DocumentToNode':remove(get({local, documentString}), get(allbinary_java:static_key('DocumentToNode', 'XMLJSPROOTENDSTART')), get(allbinary_java:static_key('DocumentToNode', 'XMLEND')))),
+        ReplaceXmlRoot = 'Replace':new(get(allbinary_java:static_key('DocumentToNode', 'XMLROOT')), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         (get({ReplaceXmlRoot, '$class'})):all(ReplaceXmlRoot, get({local, documentString})).
 
 removeXmlDefinitionFromDocumentString(DocumentString) when (is_list(DocumentString) orelse DocumentString =:= undefined) ->
-        'DocumentToNode':remove(DocumentString, get({'DocumentToNode', 'XMLROOTSTART'}), get({'DocumentToNode', 'XMLROOTEND'})).
+        'DocumentToNode':remove(DocumentString, get(allbinary_java:static_key('DocumentToNode', 'XMLROOTSTART')), get(allbinary_java:static_key('DocumentToNode', 'XMLROOTEND'))).
 
 remove(DocumentString, Start, End) when (is_list(DocumentString) orelse DocumentString =:= undefined), (is_list(Start) orelse Start =:= undefined), (is_list(End) orelse End =:= undefined) ->
         try
@@ -64,7 +65,7 @@ remove(DocumentString, Start, End) when (is_list(DocumentString) orelse Document
                     true ->
                     StartString = string:slice(DocumentString, 0, (get({local, startIndex})) - (0)),
                     ResultString = string:slice(DocumentString, (EndIndex + 1)),
-                    throw({'$return', lists:concat([StartString, ResultString])});
+                    throw({'$return', allbinary_java:string_concat([StartString, ResultString])});
                     false -> ok
                 end;
                 false -> ok

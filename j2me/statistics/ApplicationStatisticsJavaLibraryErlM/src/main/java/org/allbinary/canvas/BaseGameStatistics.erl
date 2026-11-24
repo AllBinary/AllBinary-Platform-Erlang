@@ -22,13 +22,14 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('BaseGameStatistics').
+-allbinary_package('org.allbinary.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, timeDelayHelper}, 'TimeDelayHelper':new(get({'Integer', 'MAX_VALUE'}))),
+    put({This, timeDelayHelper}, 'TimeDelayHelper':new('Integer':'MAX_VALUE'())),
     put({This, updateDelayHelper}, 'TimeDelayHelper':new(2000)),
-    put({This, totalRefreshes}, 0),
-    put({This, totalFrames}, 0),
+    allbinary_java:init_field(This, totalRefreshes, 0),
+    allbinary_java:init_field(This, totalFrames, 0),
     put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
     put({This, 'DEFAULT_SCALE_FACTOR'}, get({'ScaleFactorFactory':getInstance(), 'DEFAULT_SCALE_FACTOR'})),
     put({This, 'NOT'}, "Not enough Time to Calculate"),
@@ -43,6 +44,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

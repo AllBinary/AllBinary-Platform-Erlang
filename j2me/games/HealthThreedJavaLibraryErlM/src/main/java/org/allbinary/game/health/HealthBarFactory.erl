@@ -17,12 +17,14 @@
 % import org.allbinary.layer.AllBinaryLayer
 
 -module('HealthBarFactory').
+-allbinary_package('org.allbinary.game.health').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,7 +40,7 @@ getInstance(This, LayerInterface, HealthInterface, Location, Direction) when is_
         case (fun(Target_N65674) -> (get({Target_N65674, '$class'})):isAnyThreed(Target_N65674) end)('OpenGLFeatureUtil':getInstance()) of
             true ->
             FeaturedAnimationInterfaceFactoryInterfaceFactory = 'FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance(),
-            HealthBarAnimationInterfaceFactory = (get({FeaturedAnimationInterfaceFactoryInterfaceFactory, '$class'})):get(FeaturedAnimationInterfaceFactoryInterfaceFactory, get({'Health', 'NAME'})),
+            HealthBarAnimationInterfaceFactory = (get({FeaturedAnimationInterfaceFactoryInterfaceFactory, '$class'})):get(FeaturedAnimationInterfaceFactoryInterfaceFactory, get(allbinary_java:static_key('Health', 'NAME'))),
             throw({'$return', 'HealthBar':new(LayerInterface, HealthInterface, (get({HealthBarAnimationInterfaceFactory, '$class'})):getInstanceByLocation(HealthBarAnimationInterfaceFactory, LayerInterface, Location), Direction)});
             false ->
             throw({'$return', 'HealthBar':new(LayerInterface, HealthInterface, 'HealthBarTwodAnimation':new(LayerInterface, Location), Direction)})

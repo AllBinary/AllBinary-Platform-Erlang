@@ -23,8 +23,9 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('SequenceAI').
+-allbinary_package('org.allbinary.game.ag.ai.sequence').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['ArrayAI']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ArrayAI', Function, Arguments).
@@ -34,11 +35,12 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, index}, 0),
+    allbinary_java:init_field(This, index, 0),
     ok.
 
 
 new(ArtificialIntelligenceInterfaceArray, OwnerLayerInterface, GameInput) when (is_tuple(ArtificialIntelligenceInterfaceArray) orelse ArtificialIntelligenceInterfaceArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ArtificialIntelligenceInterfaceArray, OwnerLayerInterface, GameInput),
@@ -55,7 +57,7 @@ processAI(This, AllBinaryLayerManager) ->
 next(This) ->
         put({This, index}, get({This, index}) + 1),
         ArtificialIntelligenceInterface = (get({This, '$class'})):getSelectedArtificialIntelligenceInterface(This),
-        case ((get({ArtificialIntelligenceInterface, '$class'})):getId(ArtificialIntelligenceInterface) =:= get({'ArtificialIntelligence', 'AI_ID'})) of
+        case ((get({ArtificialIntelligenceInterface, '$class'})):getId(ArtificialIntelligenceInterface) =:= get(allbinary_java:static_key('ArtificialIntelligence', 'AI_ID'))) of
             true ->
             ArtificialIntelligenceTransitionInterface = ArtificialIntelligenceInterface,
             (get({ArtificialIntelligenceTransitionInterface, '$class'})):transition(ArtificialIntelligenceTransitionInterface);
@@ -66,13 +68,15 @@ getIndex(This) ->
         get({This, index}).
 
 setIndex(This, Index) when is_integer(Index) ->
-        put({This, index}, Index).
+        put({This, index}, Index);
+setIndex(This, Argument1) ->
+    'ArrayAI':setIndex(This, Argument1).
 
 getSelectedArtificialIntelligenceInterface(This) ->
         array:get(get({This, index}), (get({This, '$class'})):getArtificialIntelligenceInterface(This)).
 
 getName(This) ->
-        get({'SequenceAI', 'SEQUENCE_AI'}).
+        get(allbinary_java:static_key('SequenceAI', 'SEQUENCE_AI')).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),

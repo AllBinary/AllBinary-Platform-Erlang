@@ -22,8 +22,9 @@
 % import org.allbinary.view.ViewPosition
 
 -module('IconLayer').
+-allbinary_package('org.allbinary.game.layer.pickup').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['AllBinaryLayer']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryLayer', Function, Arguments).
@@ -33,11 +34,12 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, animationInterface}, undefined),
+    allbinary_java:init_field(This, animationInterface, undefined),
     ok.
 
 
 new(AnimationInterface, Width, Height) when is_integer(Width), is_integer(Height) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterface, Width, Height),

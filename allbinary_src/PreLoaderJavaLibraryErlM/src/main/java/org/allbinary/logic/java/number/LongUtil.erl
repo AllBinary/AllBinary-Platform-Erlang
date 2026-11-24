@@ -16,6 +16,7 @@
 % import org.allbinary.string.CommonPhoneStrings
 
 -module('LongUtil').
+-allbinary_package('org.allbinary.logic.java.number').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -23,6 +24,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -34,10 +36,10 @@ new() ->
 
 fillIn(End) when (is_list(End) orelse End =:= undefined) ->
         FrameStringBuffer = 'StringMaker':new(),
-        case ((get({FrameStringBuffer, '$class'})):length(FrameStringBuffer) < get({'LongData', 'MAX_LONG_LENGTH'})) of
+        case ((get({FrameStringBuffer, '$class'})):length(FrameStringBuffer) < get(allbinary_java:static_key('LongData', 'MAX_LONG_LENGTH'))) of
             true ->
             CommonPhoneStrings = 'CommonPhoneStrings':getInstance(),
-            Size = (get({'LongData', 'MAX_LONG_LENGTH'}) - (get({FrameStringBuffer, '$class'})):length(FrameStringBuffer)),
+            Size = (get(allbinary_java:static_key('LongData', 'MAX_LONG_LENGTH')) - (get({FrameStringBuffer, '$class'})):length(FrameStringBuffer)),
             lists:foreach(fun(Index) ->
                 (get({FrameStringBuffer, '$class'})):append(FrameStringBuffer, get({CommonPhoneStrings, 'ZERO'}))
             end, lists:seq(0, Size - 1));

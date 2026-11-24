@@ -20,19 +20,21 @@
 % import org.allbinary.media.image.comparison.motion.TestInputForMotionRectanglesResultsWorker
 
 -module('TestInputAutomationWorker').
+-allbinary_package('org.allbinary.input.automation.module').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, captureWorker}, undefined),
-    put({This, imageComparisonWorker}, undefined),
-    put({This, motionRectanglesWorker}, undefined),
-    put({This, changedPixelsImageComparisonResultsWorker}, undefined),
-    put({This, saveMotionRectanglesAsImagesWorker}, undefined),
-    put({This, moveMouseToFirstMotionRectanglesResultsWorker}, undefined),
+    allbinary_java:init_field(This, captureWorker, undefined),
+    allbinary_java:init_field(This, imageComparisonWorker, undefined),
+    allbinary_java:init_field(This, motionRectanglesWorker, undefined),
+    allbinary_java:init_field(This, changedPixelsImageComparisonResultsWorker, undefined),
+    allbinary_java:init_field(This, saveMotionRectanglesAsImagesWorker, undefined),
+    allbinary_java:init_field(This, moveMouseToFirstMotionRectanglesResultsWorker, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

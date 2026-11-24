@@ -28,18 +28,22 @@
 % import org.w3c.dom.Node
 
 -module('EditValidationView').
+-allbinary_package('views.admin.inventory').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ValidationComponentInterface
+-allbinary_super(['InventoryItemView']).
+-allbinary_implements(['ValidationComponentInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('InventoryItemView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, id}, undefined),
+    allbinary_java:init_field(This, id, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),

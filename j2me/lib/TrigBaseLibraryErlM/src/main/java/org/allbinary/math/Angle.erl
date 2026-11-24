@@ -17,14 +17,16 @@
 % import jsinterop.annotations.JsConstructor
 
 -module('Angle').
+-allbinary_package('org.allbinary.math').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, value}, 0),
+    allbinary_java:init_field(This, value, 0),
     ok.
 
 
 new(Angle) when is_integer(Angle) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Angle),

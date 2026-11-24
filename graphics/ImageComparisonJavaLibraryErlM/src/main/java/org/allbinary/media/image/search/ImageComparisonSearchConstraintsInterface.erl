@@ -16,6 +16,7 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('ImageComparisonSearchConstraintsInterface').
+-allbinary_package('org.allbinary.media.image.search').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

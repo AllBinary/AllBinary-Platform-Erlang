@@ -16,15 +16,17 @@
 % import java.io.File
 
 -module('ImageProcessorInput').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, bufferedImageArray}, undefined),
-    put({This, files}, undefined),
+    allbinary_java:init_field(This, bufferedImageArray, undefined),
+    allbinary_java:init_field(This, files, undefined),
     ok.
 
 
 new(Files, BufferedImageArray) when (is_tuple(Files) orelse Files =:= undefined), (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Files, BufferedImageArray),

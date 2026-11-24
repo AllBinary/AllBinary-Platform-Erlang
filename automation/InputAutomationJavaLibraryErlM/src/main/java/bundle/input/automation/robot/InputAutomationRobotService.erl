@@ -15,15 +15,18 @@
 % import org.allbinary.input.automation.robot.InputRobotInterface
 
 -module('InputAutomationRobotService').
+-allbinary_package('bundle.input.automation.robot').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements InputAutomationRobotServiceInterface
+-allbinary_implements(['InputAutomationRobotServiceInterface']).
 
 init_fields(This) ->
-    put({This, inputRobotInterfaceArray}, undefined),
+    allbinary_java:init_field(This, inputRobotInterfaceArray, undefined),
     ok.
 
 
 new(InputRobotInterfaceArray) when (is_tuple(InputRobotInterfaceArray) orelse InputRobotInterfaceArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, InputRobotInterfaceArray),

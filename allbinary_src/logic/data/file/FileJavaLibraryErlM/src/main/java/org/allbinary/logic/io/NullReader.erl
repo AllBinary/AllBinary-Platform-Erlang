@@ -16,8 +16,9 @@
 % import java.io.Reader
 
 -module('NullReader').
+-allbinary_package('org.allbinary.logic.io').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['Reader']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Reader', Function, Arguments).
@@ -30,6 +31,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -46,7 +48,9 @@ read(This) ->
 
 % throws IOException
 read(This, Cbuf, Off, Len) when (is_tuple(Cbuf) orelse Cbuf =:= undefined), is_integer(Off), is_integer(Len) ->
-        (-1).
+        (-1);
+read(This, Argument1, Argument2, Argument3) ->
+    'Reader':read(This, Argument1, Argument2, Argument3).
 
 % throws IOException
 ready(This) ->
@@ -54,7 +58,9 @@ ready(This) ->
 
 % throws IOException
 skip(This, N) when is_integer(N) ->
-        0.
+        0;
+skip(This, Argument1) ->
+    'Reader':skip(This, Argument1).
 
 close(This) ->
         ok.

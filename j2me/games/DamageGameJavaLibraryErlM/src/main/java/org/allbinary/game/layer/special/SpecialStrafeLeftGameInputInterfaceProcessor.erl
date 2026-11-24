@@ -16,7 +16,9 @@
 % import org.allbinary.layer.AllBinaryLayerManager
 
 -module('SpecialStrafeLeftGameInputInterfaceProcessor').
+-allbinary_package('org.allbinary.game.layer.special').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['SpecialGameInputInterfaceProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('SpecialGameInputInterfaceProcessor', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new(CollidableDestroyableDamageableLayer) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CollidableDestroyableDamageableLayer),

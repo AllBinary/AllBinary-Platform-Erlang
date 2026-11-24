@@ -21,7 +21,9 @@
 % import org.allbinary.logic.StdUtil
 
 -module('TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BaseResourceAnimationInterfaceFactoryInterfaceFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseResourceAnimationInterfaceFactoryInterfaceFactory', Function, Arguments).
@@ -34,6 +36,7 @@ createFactory() ->
         'TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory':new("TouchButton Animations").
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
@@ -44,7 +47,9 @@ new(Name) when (is_list(Name) orelse Name =:= undefined) ->
 
 % throws Exception
 init(This, Level) when is_integer(Level) ->
-        (get({This, '$class'})):initImageCache(This, 'ImageCacheFactory':getInstance(), Level).
+        (get({This, '$class'})):initImageCache(This, 'ImageCacheFactory':getInstance(), Level);
+init(This, Argument1) ->
+    'BaseResourceAnimationInterfaceFactoryInterfaceFactory':init(This, Argument1).
 
 % throws Exception
 initImageCache(This, ImageCache, Level) when is_integer(Level) ->
@@ -55,7 +60,9 @@ initImageCache(This, ImageCache, Level) when is_integer(Level) ->
             false -> ok
         end,
         'BaseResourceAnimationInterfaceFactoryInterfaceFactory':init(This, Level)
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+initImageCache(This, Argument1, Argument2) ->
+    'BaseResourceAnimationInterfaceFactoryInterfaceFactory':initImageCache(This, Argument1, Argument2).
 
 isLoadingLevel(This, Level) when is_integer(Level) ->
         try
@@ -66,7 +73,9 @@ isLoadingLevel(This, Level) when is_integer(Level) ->
             false ->
             throw({'$return', 'BaseResourceAnimationInterfaceFactoryInterfaceFactory':isLoadingLevel(This, Level)})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+isLoadingLevel(This, Argument1) ->
+    'BaseResourceAnimationInterfaceFactoryInterfaceFactory':isLoadingLevel(This, Argument1).
 
 isFeature(This) ->
         try

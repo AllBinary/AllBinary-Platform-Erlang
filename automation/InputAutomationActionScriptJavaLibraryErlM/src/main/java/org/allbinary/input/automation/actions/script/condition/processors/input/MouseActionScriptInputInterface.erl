@@ -12,10 +12,12 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.input.automation.actions.script.condition.processors.input
-% import java.awt
+% import java.awt.Point
 
 -module('MouseActionScriptInputInterface').
+-allbinary_package('org.allbinary.input.automation.actions.script.condition.processors.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ProfileActionScriptInputInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

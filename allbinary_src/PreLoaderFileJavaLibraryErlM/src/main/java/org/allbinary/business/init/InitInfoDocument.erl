@@ -15,14 +15,16 @@
 % import org.w3c.dom.Document
 
 -module('InitInfoDocument').
+-allbinary_package('org.allbinary.business.init').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, initInfoDocument}, undefined),
+    allbinary_java:init_field(This, initInfoDocument, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

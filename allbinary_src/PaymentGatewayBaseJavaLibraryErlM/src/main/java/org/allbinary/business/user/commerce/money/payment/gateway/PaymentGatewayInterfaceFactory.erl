@@ -20,10 +20,14 @@
 % import org.allbinary.logic.communication.http.request.RequestParams
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('PaymentGatewayInterfaceFactory').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.gateway').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements PaymentGatewayInterfaceFactoryInterface
+-allbinary_implements(['PaymentGatewayInterfaceFactoryInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
@@ -31,6 +35,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,26 +47,79 @@ new() ->
 
 % throws Exception
 getInstance(This, HttpServletRequest) ->
+        try
         CommonStrings = 'CommonStrings':getInstance(),
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENT'})) of
+            case (fun(Target_N66111) -> (get({Target_N66111, '$class'})):contains(Target_N66111, get({'LogConfigTypeFactory':getInstance(), 'PAYMENT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Getting", This, get({CommonStrings, 'GET_INSTANCE'}));
                 false -> ok
             end,
-            (get({This, '$class'})):getInstance(This, (fun(Target_N66256) -> (get({Target_N66256, '$class'})):toHashMap(Target_N66256) end)('RequestParams':new(HttpServletRequest)))
+            throw({'$return', (get({This, '$class'})):getInstance(This, (fun(Target_N66234) -> (get({Target_N66234, '$class'})):toHashMap(Target_N66234) end)('RequestParams':new(HttpServletRequest)))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENTERROR'})) of
+            case (fun(Target_N66283) -> (get({Target_N66283, '$class'})):contains(Target_N66283, get({'LogConfigTypeFactory':getInstance(), 'PAYMENTERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "getInstance(HttpServletRequest)", E);
                 false -> ok
             end,
             erlang:error(E)
         end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end
 % unreachable Java overload getInstance(BasicPaymentType paymentType) has the same guards as an earlier clause
 
 % unreachable Java overload getInstance(HashMap hashMap) has the same guards as an earlier clause
 .
+
+% throws Exception
+getInstance__LHttpServletRequest_2(This, HttpServletRequest) ->
+        try
+        CommonStrings = 'CommonStrings':getInstance(),
+        try
+            case (fun(Target_N66111) -> (get({Target_N66111, '$class'})):contains(Target_N66111, get({'LogConfigTypeFactory':getInstance(), 'PAYMENT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                true ->
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Getting", This, get({CommonStrings, 'GET_INSTANCE'}));
+                false -> ok
+            end,
+            throw({'$return', (get({This, '$class'})):getInstance(This, (fun(Target_N66234) -> (get({Target_N66234, '$class'})):toHashMap(Target_N66234) end)('RequestParams':new(HttpServletRequest)))})
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            case (fun(Target_N66283) -> (get({Target_N66283, '$class'})):contains(Target_N66283, get({'LogConfigTypeFactory':getInstance(), 'PAYMENTERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                true ->
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "getInstance(HttpServletRequest)", E);
+                false -> ok
+            end,
+            erlang:error(E)
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+
+% throws Exception
+getInstance__LBasicPaymentType_2(This, PaymentType) ->
+        HashMap = (fun(Target_N66505) -> (get({Target_N66505, '$class'})):createHashMap(Target_N66505) end)('StdUtil':getInstance()),
+        (get({HashMap, '$class'})):put(HashMap, (fun(Target_N66565) -> (get({Target_N66565, '$class'})):toString(Target_N66565) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))), (get({PaymentType, '$class'})):getName(PaymentType)),
+        (get({This, '$class'})):getInstance(This, HashMap).
+
+% throws Exception
+getInstance__LHashMap_2(This, HashMap) ->
+        try
+        CommonStrings = 'CommonStrings':getInstance(),
+        try
+            GatewayName = (get({HashMap, '$class'})):get(HashMap, (fun(Target_N66784) -> (get({Target_N66784, '$class'})):toString(Target_N66784) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME')))),
+            PaymentType = (fun(Target_N66846) -> (get({Target_N66846, '$class'})):get(Target_N66846, GatewayName) end)('BasicPaymentTypeUtil':getInstance()),
+            case (fun(Target_N66900) -> (get({Target_N66900, '$class'})):contains(Target_N66900, get({'LogConfigTypeFactory':getInstance(), 'PAYMENT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                true ->
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Getting PaymentGatewayInterface for PaymentType: ", (get({PaymentType, '$class'})):getName(PaymentType)]), " with: "]), HashMap]), This, get({CommonStrings, 'GET_INSTANCE'}));
+                false -> ok
+            end,
+            PaymentGatewayInterfaceFactoryInterface = (get({PaymentType, '$class'})):getPaymentGatewayInterfaceFactoryInterface(PaymentType),
+            throw({'$return', (get({PaymentGatewayInterfaceFactoryInterface, '$class'})):getInstance(PaymentGatewayInterfaceFactoryInterface, HashMap)})
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            case (fun(Target_N67140) -> (get({Target_N67140, '$class'})):contains(Target_N67140, get({'LogConfigTypeFactory':getInstance(), 'PAYMENTERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                true ->
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E);
+                false -> ok
+            end,
+            erlang:error(E)
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 
 

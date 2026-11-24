@@ -19,8 +19,8 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('PrintLicenseInitInfo').
+-allbinary_package('org.allbinary.logic.system.security.licensing').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'PATH'}, "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"),
@@ -31,6 +31,7 @@ init_fields(This) ->
 
 
 new(Options) when (is_tuple(Options) orelse Options =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Options),
@@ -38,7 +39,7 @@ new(Options) when (is_tuple(Options) orelse Options =:= undefined) ->
 
 '$init'(This, Options) when (is_tuple(Options) orelse Options =:= undefined) ->
     init_fields(This),
-        (fun(Target_N65799) -> (get({Target_N65799, '$class'})):setFilePath(Target_N65799, (get({'PrintLicenseInitInfo', 'PATH'}) + get({(get({get({'PrintLicenseInitInfo', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'PrintLicenseInitInfo', 'PATH_GLOBALS'})), 'INIT_PATH'}))) end)('LicenseInitInfoUtil':getInstance()).
+        (fun(Target_N65799) -> (get({Target_N65799, '$class'})):setFilePath(Target_N65799, allbinary_java:string_concat([get(allbinary_java:static_key('PrintLicenseInitInfo', 'PATH')), get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'})])) end)('LicenseInitInfoUtil':getInstance()).
 
 % throws Exception
 getLicenseInitInfo(This) ->
@@ -48,7 +49,7 @@ getLicenseInitInfo(This) ->
             true ->
             throw({'$return', (get({LicenseInitInfoUtil, '$class'})):read(LicenseInitInfoUtil)});
             false ->
-            io:format("~ts~n", [allbinary_java:to_string(lists:concat(["No Licence File at: ", (get({LicenseInitInfoUtil, '$class'})):getFilePath(LicenseInitInfoUtil)]))]),
+            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat(["No Licence File at: ", (get({LicenseInitInfoUtil, '$class'})):getFilePath(LicenseInitInfoUtil)]))]),
             throw({'$return', 'LicenseInitInfo':new()})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
@@ -56,14 +57,14 @@ getLicenseInitInfo(This) ->
 printInitInfo(This) ->
         try
             LicenseInitInfo = (get({This, '$class'})):getLicenseInitInfo(This),
-            io:format("~ts~n", [allbinary_java:to_string(lists:concat(["License ID: ", (get({LicenseInitInfo, '$class'})):getLicenseId(LicenseInitInfo)]))]),
+            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat(["License ID: ", (get({LicenseInitInfo, '$class'})):getLicenseId(LicenseInitInfo)]))]),
             List = (get({LicenseInitInfo, '$class'})):getServerList(LicenseInitInfo),
             Size = (get({List, '$class'})):size(List),
             lists:foreach(fun(Index) ->
-                io:format("~ts~n", [allbinary_java:to_string(lists:concat(["Lic Serv: ", (get({List, '$class'})):get(List, Index)]))])
+                io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat(["Lic Serv: ", (get({List, '$class'})):get(List, Index)]))])
             end, lists:seq(0, Size - 1))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            io:format("~ts", [allbinary_java:to_string(lists:concat(["Error: ", E]))]),
+            io:format("~ts", [allbinary_java:to_string(allbinary_java:string_concat(["Error: ", E]))]),
             io:format("~p~n", [E])
         end.
 

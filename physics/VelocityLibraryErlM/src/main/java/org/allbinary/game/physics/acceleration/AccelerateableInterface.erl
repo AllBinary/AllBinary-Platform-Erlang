@@ -15,6 +15,7 @@
 % import org.allbinary.logic.math.BasicDecimal
 
 -module('AccelerateableInterface').
+-allbinary_package('org.allbinary.game.physics.acceleration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

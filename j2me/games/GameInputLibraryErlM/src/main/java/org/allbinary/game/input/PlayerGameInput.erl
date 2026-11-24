@@ -23,19 +23,23 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('PlayerGameInput').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements GameKeyEventListenerInterface
+-allbinary_super(['GameInput']).
+-allbinary_implements(['GameKeyEventListenerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GameInput', Function, Arguments).
 
 init_fields(This) ->
     put({This, gameInputStrings}, 'GameInputStrings':getInstance()),
-    put({This, playerInputId}, 0),
+    allbinary_java:init_field(This, playerInputId, 0),
     ok.
 
 
 new(GameKeyEventList, RemovalGameKeyEventList, PlayerInputId) when is_integer(PlayerInputId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameKeyEventList, RemovalGameKeyEventList, PlayerInputId),

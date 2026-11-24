@@ -14,8 +14,8 @@
 % package org.allbinary.logic.math
 
 -module('SmallLongFactory').
+-allbinary_package('org.allbinary.logic.math').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'SmallLongFactory':new()),
@@ -33,7 +33,7 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'SmallLongFactory', instance}).
+        get(allbinary_java:static_key('SmallLongFactory', instance)).
 
 initWithRange(This, Value, NegativeValue) when is_integer(Value), is_integer(NegativeValue) ->
         lists:foreach(fun(Index) ->
@@ -73,6 +73,7 @@ init(This) ->
         end.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -17,8 +17,10 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('NullCompleteMotionGestureReceiver').
+-allbinary_package('org.allbinary.input.motion.gesture.observer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CompleteMotionGestureListenerInterface
+-allbinary_implements(['CompleteMotionGestureListenerInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

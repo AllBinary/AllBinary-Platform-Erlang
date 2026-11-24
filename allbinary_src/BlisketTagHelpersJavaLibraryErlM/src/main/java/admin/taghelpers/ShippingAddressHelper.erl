@@ -26,9 +26,13 @@
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.communication.sql.AbSqlTableUtil
 % import org.allbinary.logic.string.StringUtil
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('ShippingAddressHelper').
+-allbinary_package('admin.taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicTable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicTable', Function, Arguments).
@@ -36,15 +40,16 @@
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, stringUtil}, 'StringUtil':getInstance()),
-    put({This, weblisketSession}, undefined),
-    put({This, request}, undefined),
-    put({This, userName}, undefined),
-    put({This, streetAddress}, undefined),
-    put({This, portion}, undefined),
+    allbinary_java:init_field(This, weblisketSession, undefined),
+    allbinary_java:init_field(This, request, undefined),
+    allbinary_java:init_field(This, userName, undefined),
+    allbinary_java:init_field(This, streetAddress, undefined),
+    allbinary_java:init_field(This, portion, undefined),
     ok.
 
 
 new(HashMap, PageContext) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
@@ -59,191 +64,207 @@ new(HashMap, PageContext) ->
         (get({This, '$class'})):getAddressForm(This).
 
 getAddressForm(This) ->
-        put({This, userName}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'UserData', 'USERNAME'}))),
+        put({This, userName}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('UserData', 'USERNAME')))),
         case (get({This, userName}) =:= undefined) of
             true ->
-            put({This, userName}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'WeblisketSessionData', 'REMOVABLEUSERNAME'})));
+            put({This, userName}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('WeblisketSessionData', 'REMOVABLEUSERNAME'))));
             false -> ok
         end,
         put({This, streetAddress}, 'StreetAddress':new(get({This, request}))).
 
 drop(This) ->
         try
-            Success = (fun(Target_N66788) -> (get({Target_N66788, '$class'})):drop(Target_N66788) end)('ShippingAddressesEntity':new(get({get({This, stringUtil}), 'EMPTY_STRING'}))),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+        try
+            Success = (fun(Target_N66878) -> (get({Target_N66878, '$class'})):drop(Target_N66878) end)('ShippingAddressesEntity':new(get({get({This, stringUtil}), 'EMPTY_STRING'}))),
+            case (fun(Target_N66939) -> (get({Target_N66939, '$class'})):contains(Target_N66939, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, get({get({This, commonStrings}), 'DROP'}));
                 false -> ok
             end,
-            Success
+            throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to drop Admin table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N67112) -> (get({Target_N67112, '$class'})):contains(Target_N67112, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'DROP'}), E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 create(This) ->
         try
-            Success = (fun(Target_N67463) -> (get({Target_N67463, '$class'})):createTable(Target_N67463) end)('ShippingAddressesEntity':new(get({get({This, stringUtil}), 'EMPTY_STRING'}))),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+        try
+            Success = (fun(Target_N67329) -> (get({Target_N67329, '$class'})):createTable(Target_N67329) end)('ShippingAddressesEntity':new(get({get({This, stringUtil}), 'EMPTY_STRING'}))),
+            case (fun(Target_N67390) -> (get({Target_N67390, '$class'})):contains(Target_N67390, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "create()");
                 false -> ok
             end,
-            Success
+            throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to create user table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N67548) -> (get({Target_N67548, '$class'})):contains(Target_N67548, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "create()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 restore(This) ->
         try
+        try
             Success = "Restore Successful",
-            Result = (fun(Target_N68153) -> (get({Target_N68153, '$class'})):restoreTable(Target_N68153, 'ShippingAddressesEntity':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'})), get({This, portion})) end)('AbSqlTableUtil':getInstance()),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+            Result = (fun(Target_N67795) -> (get({Target_N67795, '$class'})):restoreTable(Target_N67795, 'ShippingAddressesEntity':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'})), get({This, portion})) end)('AbSqlTableUtil':getInstance()),
+            case (fun(Target_N67888) -> (get({Target_N67888, '$class'})):contains(Target_N67888, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "restore()");
                 false -> ok
             end,
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to restore backup",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N68046) -> (get({Target_N68046, '$class'})):contains(Target_N68046, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "restore()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 backup(This) ->
         try
+        try
             Success = "Backup Successful",
-            Result = (fun(Target_N68875) -> (get({Target_N68875, '$class'})):backupTable(Target_N68875, 'ShippingAddressesEntity':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}))) end)('AbSqlTableUtil':getInstance()),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+            Result = (fun(Target_N68293) -> (get({Target_N68293, '$class'})):backupTable(Target_N68293, 'ShippingAddressesEntity':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}))) end)('AbSqlTableUtil':getInstance()),
+            case (fun(Target_N68378) -> (get({Target_N68378, '$class'})):contains(Target_N68378, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "backup()");
                 false -> ok
             end,
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to make backup",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N68536) -> (get({Target_N68536, '$class'})):contains(Target_N68536, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "backup()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 insert(This) ->
         try
+        try
             Success = "Successfully Added Shipping Address",
-            (fun(Target_N69567) -> (get({Target_N69567, '$class'})):add(Target_N69567, get({This, streetAddress})) end)((fun(Target_N69574) -> (get({Target_N69574, '$class'})):getInstance(Target_N69574, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))) end)('ShippingAddressesEntityFactory':getInstance())),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+            (fun(Target_N68761) -> (get({Target_N68761, '$class'})):add(Target_N68761, get({This, streetAddress})) end)((fun(Target_N68768) -> (get({Target_N68768, '$class'})):getInstance(Target_N68768, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))) end)('ShippingAddressesEntityFactory':getInstance())),
+            case (fun(Target_N68833) -> (get({Target_N68833, '$class'})):contains(Target_N68833, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "insert");
                 false -> ok
             end,
-            Success
+            throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to add Shipping streetAddress",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N68991) -> (get({Target_N68991, '$class'})):contains(Target_N68991, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "insert", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 update(This) ->
         try
+        try
             Success = "Successfully Updated Shipping Address",
-            (fun(Target_N70246) -> (get({Target_N70246, '$class'})):update(Target_N70246, get({This, streetAddress})) end)((fun(Target_N70253) -> (get({Target_N70253, '$class'})):getInstance(Target_N70253, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))) end)('ShippingAddressesEntityFactory':getInstance())),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+            (fun(Target_N69216) -> (get({Target_N69216, '$class'})):update(Target_N69216, get({This, streetAddress})) end)((fun(Target_N69223) -> (get({Target_N69223, '$class'})):getInstance(Target_N69223, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))) end)('ShippingAddressesEntityFactory':getInstance())),
+            case (fun(Target_N69288) -> (get({Target_N69288, '$class'})):contains(Target_N69288, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Successfull update of a Users Shipping Address table", This, "update()");
                 false -> ok
             end,
-            Success
+            throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed update of a Users Shipping Address Table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N69442) -> (get({Target_N69442, '$class'})):contains(Target_N69442, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "update", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setToBillingAddress(This) ->
         try
         try
-            StreetAddress = (fun(Target_N70898) -> (get({Target_N70898, '$class'})):getDefault(Target_N70898) end)((fun(Target_N70905) -> (get({Target_N70905, '$class'})):getInstance(Target_N70905, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))) end)('BillingAddressesEntityFactory':getInstance())),
+            StreetAddress = (fun(Target_N69644) -> (get({Target_N69644, '$class'})):getDefault(Target_N69644) end)((fun(Target_N69651) -> (get({Target_N69651, '$class'})):getInstance(Target_N69651, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))) end)('BillingAddressesEntityFactory':getInstance())),
             case (StreetAddress =/= undefined) of
                 true ->
-                (fun(Target_N71010) -> (get({Target_N71010, '$class'})):add(Target_N71010, StreetAddress) end)((fun(Target_N71017) -> (get({Target_N71017, '$class'})):getInstance(Target_N71017, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))) end)('ShippingAddressesEntityFactory':getInstance()));
+                (fun(Target_N69756) -> (get({Target_N69756, '$class'})):add(Target_N69756, StreetAddress) end)((fun(Target_N69763) -> (get({Target_N69763, '$class'})):getInstance(Target_N69763, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))) end)('ShippingAddressesEntityFactory':getInstance()));
                 false ->
                 throw({'$return', "No Billing Address"})
             end,
-            get({'StringUtil':getInstance(), 'EMPTY_STRING'})
+            throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed Setting Shipping address to Billing Address",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N69899) -> (get({Target_N69899, '$class'})):contains(Target_N69899, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setToBillingAddress()", E);
                 false -> ok
             end,
-            Error
+            throw({'$return', Error})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 delete(This) ->
         try
+        try
             Success = "Successfully Removed Shipping Address",
-            (fun(Target_N71490) -> (get({Target_N71490, '$class'})):remove(Target_N71490, (get({get({This, streetAddress}), '$class'})):getId(get({This, streetAddress}))) end)((fun(Target_N71497) -> (get({Target_N71497, '$class'})):getInstance(Target_N71497, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))) end)('ShippingAddressesEntityFactory':getInstance())),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+            (fun(Target_N70124) -> (get({Target_N70124, '$class'})):remove(Target_N70124, (get({get({This, streetAddress}), '$class'})):getId(get({This, streetAddress}))) end)((fun(Target_N70131) -> (get({Target_N70131, '$class'})):getInstance(Target_N70131, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))) end)('ShippingAddressesEntityFactory':getInstance())),
+            case (fun(Target_N70219) -> (get({Target_N70219, '$class'})):contains(Target_N70219, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "remove()");
                 false -> ok
             end,
-            Success
+            throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to remove Shipping Address",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N70377) -> (get({Target_N70377, '$class'})):contains(Target_N70377, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "remove()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 set(This) ->
         try
+        try
             Success = "Successfully Set Shipping Address",
-            (fun(Target_N72192) -> (get({Target_N72192, '$class'})):setDefault(Target_N72192, (get({get({This, streetAddress}), '$class'})):getId(get({This, streetAddress}))) end)((fun(Target_N72199) -> (get({Target_N72199, '$class'})):getInstance(Target_N72199, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))) end)('ShippingAddressesEntityFactory':getInstance())),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+            (fun(Target_N70602) -> (get({Target_N70602, '$class'})):setDefault(Target_N70602, (get({get({This, streetAddress}), '$class'})):getId(get({This, streetAddress}))) end)((fun(Target_N70609) -> (get({Target_N70609, '$class'})):getInstance(Target_N70609, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))) end)('ShippingAddressesEntityFactory':getInstance())),
+            case (fun(Target_N70682) -> (get({Target_N70682, '$class'})):contains(Target_N70682, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "set()");
                 false -> ok
             end,
-            Success
+            throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to set Shipping Address",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N70840) -> (get({Target_N70840, '$class'})):contains(Target_N70840, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "set()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

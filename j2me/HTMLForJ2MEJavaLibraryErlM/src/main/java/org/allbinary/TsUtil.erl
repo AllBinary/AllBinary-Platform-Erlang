@@ -21,8 +21,8 @@
 % import org.allbinary.logic.NullUtil
 
 -module('TsUtil').
+-allbinary_package('org.allbinary').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'TsUtil':new()),
@@ -32,6 +32,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,13 +43,13 @@ new() ->
 
 
 getInstance() ->
-        get({'TsUtil', instance}).
+        get(allbinary_java:static_key('TsUtil', instance)).
 
 longBitsToDouble(This, Bits) when is_integer(Bits) ->
-        (get({get({get({'java', lang}), 'Double'}), '$class'})):longBitsToDouble(get({get({'java', lang}), 'Double'}), Bits).
+        'Double':longBitsToDouble(Bits).
 
 intBitsToFloat(This, Bits) when is_integer(Bits) ->
-        (get({get({get({'java', lang}), 'Float'}), '$class'})):intBitsToFloat(get({get({'java', lang}), 'Float'}), Bits).
+        'Float':intBitsToFloat(Bits).
 
 hashCode(This, AnyType) ->
         (get({AnyType, '$class'})):hashCode(AnyType).

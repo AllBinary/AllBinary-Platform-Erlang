@@ -14,6 +14,7 @@
 % package org.allbinary.business.user.commerce.money.payment.types
 
 -module('CheckType').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.types').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -22,6 +23,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

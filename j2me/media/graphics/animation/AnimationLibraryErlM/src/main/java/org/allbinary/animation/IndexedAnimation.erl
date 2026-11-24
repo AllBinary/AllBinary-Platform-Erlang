@@ -17,8 +17,11 @@
 % import org.allbinary.string.CommonStrings
 
 -module('IndexedAnimation').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements IndexedAnimationInterface
+-allbinary_super(['Animation']).
+-allbinary_implements(['IndexedAnimationInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Animation', Function, Arguments).
@@ -26,11 +29,12 @@
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, animationBehaviorP}, undefined),
+    allbinary_java:init_field(This, animationBehaviorP, undefined),
     ok.
 
 
 new(AnimationBehavior) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationBehavior),
@@ -49,7 +53,9 @@ reset(This) ->
         (get({This, '$class'})):setFrame(This, 0).
 
 setFrame(This, Index) when is_integer(Index) ->
-        ok.
+        ok;
+setFrame(This, Argument1) ->
+    'Animation':setFrame(This, Argument1).
 
 getFrame(This) ->
         0.
@@ -75,7 +81,9 @@ isLastFrame(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
-        ok.
+        ok;
+setSequence(This, Argument1) ->
+    'Animation':setSequence(This, Argument1).
 
 getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().

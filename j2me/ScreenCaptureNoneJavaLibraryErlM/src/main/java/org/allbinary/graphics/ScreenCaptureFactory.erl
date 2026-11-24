@@ -14,8 +14,8 @@
 % package org.allbinary.graphics
 
 -module('ScreenCaptureFactory').
+-allbinary_package('org.allbinary.graphics').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ScreenCaptureNoneFactory':getInstance()),
@@ -25,6 +25,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -35,5 +36,5 @@ new() ->
 
 
 getInstance() ->
-        get({'ScreenCaptureFactory', instance}).
+        get(allbinary_java:static_key('ScreenCaptureFactory', instance)).
 

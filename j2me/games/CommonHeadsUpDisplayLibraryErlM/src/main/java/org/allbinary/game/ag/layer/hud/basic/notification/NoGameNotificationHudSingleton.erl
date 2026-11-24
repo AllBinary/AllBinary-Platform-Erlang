@@ -18,8 +18,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('NoGameNotificationHudSingleton').
+-allbinary_package('org.allbinary.game.ag.layer.hud.basic.notification').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'NoGameNotificationHudSingleton':new()),
@@ -27,14 +27,15 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, gameNotificationHud}, get({'GameNotificationHud', 'NULL_GAME_NOTIFICATION'})),
+    put({This, gameNotificationHud}, get(allbinary_java:static_key('GameNotificationHud', 'NULL_GAME_NOTIFICATION'))),
     ok.
 
 
 getInstance() ->
-        get({'NoGameNotificationHudSingleton', instance}).
+        get(allbinary_java:static_key('NoGameNotificationHudSingleton', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -52,5 +53,4 @@ new() ->
 
 getGameNotificationHud(This) ->
         get({This, gameNotificationHud}).
-% Java nested class NoGameGameNotificationHud: move it to its own module 'NoGameGameNotificationHud'
 

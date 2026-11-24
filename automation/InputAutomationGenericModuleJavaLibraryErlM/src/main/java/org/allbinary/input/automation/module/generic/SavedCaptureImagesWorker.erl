@@ -32,9 +32,11 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('SavedCaptureImagesWorker').
+-allbinary_package('org.allbinary.input.automation.module.generic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements CaptureWorkerInterface
+-allbinary_super(['BasicEventHandler']).
+-allbinary_implements(['CaptureWorkerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicEventHandler', Function, Arguments).
@@ -46,13 +48,14 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, running}, false),
-    put({This, screenScavangerRobot}, undefined),
-    put({This, savedCaptureGenericProfileDataWorkerType}, undefined),
+    allbinary_java:init_field(This, running, false),
+    allbinary_java:init_field(This, screenScavangerRobot, undefined),
+    allbinary_java:init_field(This, savedCaptureGenericProfileDataWorkerType, undefined),
     ok.
 
 
 new(SavedCaptureGenericProfileDataWorkerType) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, SavedCaptureGenericProfileDataWorkerType),
@@ -63,7 +66,7 @@ new(SavedCaptureGenericProfileDataWorkerType) ->
     init_fields(This),
         put({This, savedCaptureGenericProfileDataWorkerType}, SavedCaptureGenericProfileDataWorkerType),
         put({This, screenScavangerRobot}, 'ScreenScavangerRobot':new()),
-        put({'SavedCaptureImagesWorker', index}, 'ProcessingFrameIndexFactory':next()).
+        put(allbinary_java:static_key('SavedCaptureImagesWorker', index), 'ProcessingFrameIndexFactory':next()).
 
 % throws Exception
 setThread(This, Thread) ->
@@ -73,7 +76,9 @@ isRunning(This) ->
         get({This, running}).
 
 setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running).
+        put({This, running}, Running);
+setRunning(This, Argument1) ->
+    'BasicEventHandler':setRunning(This, Argument1).
 
 run(This) ->
         try
@@ -82,23 +87,23 @@ run(This) ->
             TimeHelper = 'TimeDelayHelper':new(1000),
             (fun Loop() -> case (get({This, '$class'})):isRunning(This) of true ->
                 (get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
-                Frame = get({'SavedCaptureImagesWorker', index}),
+                Frame = get(allbinary_java:static_key('SavedCaptureImagesWorker', index)),
                 FilePathStringBuffer = 'StringMaker':new(),
                 (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, (get({get({This, savedCaptureGenericProfileDataWorkerType}), '$class'})):getPath(get({This, savedCaptureGenericProfileDataWorkerType}))),
                 (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, 'LongUtil':fillIn((get({Frame, '$class'})):toString(Frame))),
                 (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, (fun(Target_N67143) -> (get({Target_N67143, '$class'})):getExtension(Target_N67143) end)(get({'MediaDataFactory':getInstance(), 'JPG'}))),
                 FilePath = (get({FilePathStringBuffer, '$class'})):toString(FilePathStringBuffer),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Loading Image File Path: ", FilePath]), This, get({get({This, commonStrings}), 'RUN'})),
-                File = 'File':new(FilePath),
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Loading Image File Path: ", FilePath]), This, get({get({This, commonStrings}), 'RUN'})),
+                File = 'JavaFile':new(FilePath),
                 case (get({File, '$class'})):isFile(File) of
                     true ->
                     BufferedImage = 'ImageIO':read(File),
-                    put({'SavedCaptureImagesWorker', index}, get({'SavedCaptureImagesWorker', index}) + 1),
+                    put(allbinary_java:static_key('SavedCaptureImagesWorker', index), get(allbinary_java:static_key('SavedCaptureImagesWorker', index)) + 1),
                     (fun(Target_N67514) -> (get({Target_N67514, '$class'})):add(Target_N67514, 'BufferedImageFrameCacheable':new(BufferedImage, Frame)) end)('CapturedBufferedImagesCacheSingleton':getInstance()),
                     CapturedImageEvent = 'CapturedImageWorkerResultsEvent':new(This, Frame, BufferedImage),
                     (get({This, '$class'})):fireEvent(This, CapturedImageEvent);
                     false ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Could Not Load File: ", FilePath]), This, get({get({This, commonStrings}), 'RUN'}))
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Could Not Load File: ", FilePath]), This, get({get({This, commonStrings}), 'RUN'}))
                 end,
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({'CommonLabels':getInstance(), 'ELAPSED'}) + (get({TimeHelper, '$class'})):getElapsedTNT(TimeHelper)), This, get({get({This, commonStrings}), 'RUN'})),
                 (get({This, '$class'})):setRunning(This, false),

@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer.identification
-% import org.allbinary.game.identification.Group
+% import org.allbinary.game.identification.JGroup
 % import org.allbinary.game.identification.GroupInterfaceCompositeInterface
 % import org.allbinary.layer.AllBinaryLayer
 % import org.allbinary.layer.event.LayerManagerEvent
@@ -29,8 +29,9 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('GroupLayerManagerListener').
+-allbinary_package('org.allbinary.game.layer.identification').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['LayerManagerEventListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('LayerManagerEventListener', Function, Arguments).
@@ -46,9 +47,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'GroupLayerManagerListener', 'SINGLETON'}).
+        get(allbinary_java:static_key('GroupLayerManagerListener', 'SINGLETON')).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -57,7 +59,7 @@ new() ->
 '$init'(This) ->
     'LayerManagerEventListener':'$init'(This),
     init_fields(This),
-        (fun(Target_N66255) -> (get({Target_N66255, '$class'})):addListener(Target_N66255, This) end)('LayerManagerEventHandler':getInstance()).
+        (fun(Target_N66256) -> (get({Target_N66256, '$class'})):addListener(Target_N66256, This) end)('LayerManagerEventHandler':getInstance()).
 
 clear(This) ->
         put({local, groupList}, undefined),
@@ -81,12 +83,16 @@ getList(This, GroupInterface) ->
 
 getListById(This, GroupId) when is_integer(GroupId) ->
         GroupList = array:get(GroupId, get({get({This, list}), objectArray})),
-        GroupList.
+        GroupList;
+getListById(This, Argument1) ->
+    'LayerManagerEventListener':getListById(This, Argument1).
 
 getGroupSizeById(This, GroupId) when is_integer(GroupId) ->
         GroupList = array:get(GroupId, get({get({This, list}), objectArray})),
         Size = (get({GroupList, '$class'})):size(GroupList),
-        Size.
+        Size;
+getGroupSizeById(This, Argument1) ->
+    'LayerManagerEventListener':getGroupSizeById(This, Argument1).
 
 areAllOtherGroupsEmpty(This, GroupInterface) ->
         try
@@ -98,7 +104,7 @@ areAllOtherGroupsEmpty(This, GroupInterface) ->
                 GroupSize = (get({This, '$class'})):getGroupSizeById(This, Index),
                 case (GroupSize =/= 0) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67540) -> (get({Target_N67540, '$class'})):toString(Target_N67540) end)((fun(Target_N67547) -> (get({Target_N67547, '$class'})):appendint(Target_N67547, GroupSize) end)((fun(Target_N67554) -> (get({Target_N67554, '$class'})):append(Target_N67554, "Group Size: ") end)('StringMaker':new()))), This, "areAllOtherGroupsEmpty"),
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67544) -> (get({Target_N67544, '$class'})):toString(Target_N67544) end)((fun(Target_N67551) -> (get({Target_N67551, '$class'})):appendint(Target_N67551, GroupSize) end)((fun(Target_N67558) -> (get({Target_N67558, '$class'})):append(Target_N67558, "Group Size: ") end)('StringMaker':new()))), This, "areAllOtherGroupsEmpty"),
                     throw({'$return', false});
                     false -> ok
                 end;
@@ -128,7 +134,9 @@ isIdInList(This, Id, ExcludeGroupList) when is_integer(Id) ->
             end, lists:seq(0, Size2 - 1))
         end, lists:seq((Size - 1), 0, -1)),
         false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+isIdInList(This, Argument1, Argument2) ->
+    'LayerManagerEventListener':isIdInList(This, Argument1, Argument2).
 
 areAllOtherGroupsLessThan(This, ExcludeGroupList, MaxSize) when is_integer(MaxSize) ->
         try
@@ -146,13 +154,17 @@ areAllOtherGroupsLessThan(This, ExcludeGroupList, MaxSize) when is_integer(MaxSi
             end
         end, lists:seq((Size - 1), 0, -1)),
         true
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+areAllOtherGroupsLessThan(This, Argument1, Argument2) ->
+    'LayerManagerEventListener':areAllOtherGroupsLessThan(This, Argument1, Argument2).
 
 init(This, Total) when is_integer(Total) ->
         (fun Loop() -> case ((get({get({This, list}), '$class'})):size(get({This, list})) =< (Total + 1)) of true ->
             (get({get({This, list}), '$class'})):add(get({This, list}), 'BasicArrayListD':new()),
             Loop();
-        false -> ok end end)().
+        false -> ok end end)();
+init(This, Argument1) ->
+    'LayerManagerEventListener':init(This, Argument1).
 
 onEvent(This, EventObject) ->
         'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
@@ -165,11 +177,11 @@ onCreateLayerManagerEvent(This, LayerManagerEvent) ->
         put({local, id}, 0),
         put({local, groupList}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, id}, trunc((fun(Target_N69177) -> (get({Target_N69177, '$class'})):getGroupId(Target_N69177) end)(array:get(Index, GroupInterfaceArray)))),
+            put({local, id}, trunc((fun(Target_N69186) -> (get({Target_N69186, '$class'})):getGroupId(Target_N69186) end)(array:get(Index, GroupInterfaceArray)))),
             put({local, groupList}, array:get(get({local, id}), get({get({This, list}), objectArray}))),
             case (get({local, groupList}) =:= undefined) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69319) -> (get({Target_N69319, '$class'})):toString(Target_N69319) end)((fun(Target_N69326) -> (get({Target_N69326, '$class'})):appendint(Target_N69326, get({local, id})) end)((fun(Target_N69333) -> (get({Target_N69333, '$class'})):append(Target_N69333, "id: ") end)('StringMaker':new()))), This, "onCreateLayerManagerEvent");
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69328) -> (get({Target_N69328, '$class'})):toString(Target_N69328) end)((fun(Target_N69335) -> (get({Target_N69335, '$class'})):appendint(Target_N69335, get({local, id})) end)((fun(Target_N69342) -> (get({Target_N69342, '$class'})):append(Target_N69342, "id: ") end)('StringMaker':new()))), This, "onCreateLayerManagerEvent");
                 false -> ok
             end,
             case (not (get({get({local, groupList}), '$class'})):contains(get({local, groupList}), LayerInterface)) of
@@ -188,7 +200,7 @@ onDeleteLayerManagerEvent(This, LayerManagerEvent) ->
         put({local, id}, 0),
         put({local, groupList}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, id}, trunc((fun(Target_N69842) -> (get({Target_N69842, '$class'})):getGroupId(Target_N69842) end)(array:get(Index, GroupInterfaceArray)))),
+            put({local, id}, trunc((fun(Target_N69852) -> (get({Target_N69852, '$class'})):getGroupId(Target_N69852) end)(array:get(Index, GroupInterfaceArray)))),
             put({local, groupList}, array:get(get({local, id}), get({get({This, list}), objectArray}))),
             (get({get({local, groupList}), '$class'})):remove(get({local, groupList}), LayerInterface)
         end, lists:seq(0, Size - 1)).

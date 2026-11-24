@@ -37,11 +37,15 @@
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 % import org.apache.commons.fileupload.FileItem
 % import views.business.context.modules.storefront.HttpStoreComponentView
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('DownloadableInventoryItemView').
+-allbinary_package('views.admin.inventory.download').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements RequestMapInterface
+-allbinary_super(['HttpStoreComponentView']).
+-allbinary_implements(['RequestMapInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HttpStoreComponentView', Function, Arguments).
@@ -53,15 +57,16 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, basicItemData}, 'BasicItemData':getInstance()),
-    put({This, request}, undefined),
-    put({This, id}, undefined),
-    put({This, itemInterface}, undefined),
-    put({This, downloadableItem}, undefined),
-    put({This, requestHashMap}, undefined),
+    allbinary_java:init_field(This, request, undefined),
+    allbinary_java:init_field(This, id, undefined),
+    allbinary_java:init_field(This, itemInterface, undefined),
+    allbinary_java:init_field(This, downloadableItem, undefined),
+    allbinary_java:init_field(This, requestHashMap, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -70,10 +75,11 @@ new(TransformInfoInterface) ->
 '$init'(This, TransformInfoInterface) ->
         'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        put({This, request}, (fun(Target_N66779) -> (get({Target_N66779, '$class'})):getRequest(Target_N66779) end)((get({This, '$class'})):getPageContext(This))),
+        put({This, request}, (fun(Target_N66869) -> (get({Target_N66869, '$class'})):getRequest(Target_N66869) end)((get({This, '$class'})):getPageContext(This))),
         (get({This, '$class'})):getFormData(This).
 
 new(TransformInfoInterface, Empty) when (is_list(Empty) orelse Empty =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, Empty),
@@ -82,15 +88,15 @@ new(TransformInfoInterface, Empty) when (is_list(Empty) orelse Empty =:= undefin
 '$init'(This, TransformInfoInterface, Empty) when (is_list(Empty) orelse Empty =:= undefined) ->
         'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        put({This, request}, (fun(Target_N66914) -> (get({Target_N66914, '$class'})):getRequest(Target_N66914) end)((get({This, '$class'})):getPageContext(This))).
+        put({This, request}, (fun(Target_N67004) -> (get({Target_N67004, '$class'})):getRequest(Target_N67004) end)((get({This, '$class'})):getPageContext(This))).
 
 getTypeId(This) ->
-        get({'DownloadableInventoryItemView', 'TYPE_ID'}).
+        get(allbinary_java:static_key('DownloadableInventoryItemView', 'TYPE_ID')).
 
 % throws Exception
 getFormData(This) ->
-        (get({This, '$class'})):setRequestHashMap(This, (fun(Target_N67113) -> (get({Target_N67113, '$class'})):toHashMap(Target_N67113) end)('MultipartRequestParams':new(get({This, request})))),
-        put({This, id}, (fun(Target_N67171) -> (get({Target_N67171, '$class'})):get(Target_N67171, get({get({This, basicItemData}), 'ID'})) end)((get({This, '$class'})):getRequestHashMap(This))).
+        (get({This, '$class'})):setRequestHashMap(This, (fun(Target_N67203) -> (get({Target_N67203, '$class'})):toHashMap(Target_N67203) end)('MultipartRequestParams':new(get({This, request})))),
+        put({This, id}, (fun(Target_N67261) -> (get({Target_N67261, '$class'})):get(Target_N67261, get({get({This, basicItemData}), 'ID'})) end)((get({This, '$class'})):getRequestHashMap(This))).
 
 addDomNodeInterfaces(This) ->
         Vector = 'BasicArrayListD':new(),
@@ -104,16 +110,18 @@ addDomNodeInterfaces(This) ->
 % throws Exception
 view(This) ->
         try
+        try
             (get({This, '$class'})):addDomNodeInterfaces(This),
-            'HttpStoreComponentView':view(This)
+            throw({'$return', 'HttpStoreComponentView':view(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N67594) -> (get({Target_N67594, '$class'})):contains(Target_N67594, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 processFile(This, FileItem) ->
@@ -124,12 +132,12 @@ processFile(This, FileItem) ->
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, FullPath),
         (get({StringBuffer, '$class'})):append(StringBuffer, FileName),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["FileName: ", FileName]), This, "processFile()"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["FileName: ", FileName]), This, "processFile()"),
         File = 'AbFile':createAbFile((get({StringBuffer, '$class'})):toString(StringBuffer)),
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({File, '$class'})):getPath(File), This, "processFiles()"),
         (get({File, '$class'})):createNewFile(File),
         ByteArray = (get({FileItem, '$class'})):get(FileItem),
-        (fun(Target_N68333) -> (get({Target_N68333, '$class'})):write(Target_N68333, 'ByteArrayInputStream':new(ByteArray), File) end)('FileUtil':getInstance()).
+        (fun(Target_N68311) -> (get({Target_N68311, '$class'})):write(Target_N68311, 'ByteArrayInputStream':new(ByteArray), File) end)('FileUtil':getInstance()).
 
 % throws Exception
 unzip(This, FileItem) ->
@@ -138,16 +146,16 @@ unzip(This, FileItem) ->
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, FullPath),
         (get({StringBuffer, '$class'})):append(StringBuffer, FileName),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["FileName: ", FileName]), This, "unzip()"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["FileName: ", FileName]), This, "unzip()"),
         File = 'AbFile':createAbFile((get({StringBuffer, '$class'})):toString(StringBuffer)),
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({File, '$class'})):getPath(File), This, "unzip()"),
-        (fun(Target_N68837) -> (get({Target_N68837, '$class'})):unzip(Target_N68837, FullPath, File, FileName) end)('ZipFileUtil':getInstance()).
+        (fun(Target_N68815) -> (get({Target_N68815, '$class'})):unzip(Target_N68815, FullPath, File, FileName) end)('ZipFileUtil':getInstance()).
 
 getItemFilePath(This) ->
-        StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N68987) -> (get({Target_N68987, '$class'})):getStoreName(Target_N68987) end)((get({This, '$class'})):getWeblisketSession(This))),
+        StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N68965) -> (get({Target_N68965, '$class'})):getStoreName(Target_N68965) end)((get({This, '$class'})):getWeblisketSession(This))),
         FilePathData = 'FilePathData':getInstance(),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'DownloadableInventoryItemView', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'DownloadableInventoryItemView', 'URLGLOBALS'}))),
+        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFrontInterface, '$class'})):getCurrentHostNamePath(StoreFrontInterface)),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, itemInterface}), '$class'})):getCategory(get({This, itemInterface}))),
         (get({StringBuffer, '$class'})):appendchar(StringBuffer, get({FilePathData, 'SEPARATORCHAR'})),

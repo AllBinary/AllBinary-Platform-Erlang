@@ -19,17 +19,20 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('ReverseVelocityBoundsVisitor').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements BoundsVisitorInterface
+-allbinary_implements(['BoundsVisitorInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, velocityInterface}, undefined),
-    put({This, layerInterface}, undefined),
+    allbinary_java:init_field(This, velocityInterface, undefined),
+    allbinary_java:init_field(This, layerInterface, undefined),
     ok.
 
 
 new(LayerInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, LayerInterface),

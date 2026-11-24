@@ -15,7 +15,9 @@
 % import org.allbinary.logic.util.event.BasicEventListenerInterface
 
 -module('ImageComparisonSearchResultsListener').
+-allbinary_package('org.allbinary.media.image.search').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicEventListenerInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

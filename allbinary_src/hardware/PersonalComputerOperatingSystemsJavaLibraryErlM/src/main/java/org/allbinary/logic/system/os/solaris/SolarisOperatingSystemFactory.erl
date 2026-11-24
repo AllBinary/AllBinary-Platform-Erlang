@@ -22,8 +22,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('SolarisOperatingSystemFactory').
+-allbinary_package('org.allbinary.logic.system.os.solaris').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'SolarisOperatingSystemFactory':new()),
@@ -35,9 +35,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'SolarisOperatingSystemFactory', instance}).
+        get(allbinary_java:static_key('SolarisOperatingSystemFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,6 +49,7 @@ new() ->
         ok.
 
 getOperatingSystemInstance(This) ->
+        try
         try
             OperatingSystems = 'OperatingSystems':getInstance(),
             OsName = (fun(Target_N66139) -> (get({Target_N66139, '$class'})):getName(Target_N66139) end)('SystemProperties':getInstance()),
@@ -60,17 +62,18 @@ getOperatingSystemInstance(This) ->
                     true ->
                     put({local, operatingSystemInterface}, 'SolarisOS':new());
                     false ->
-                    erlang:error({'Exception', lists:concat(["Specific Solaris OS Not Supported: ", OsName])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["Specific Solaris OS Not Supported: ", OsName])})
                 end
             end,
-            get({local, operatingSystemInterface})
+            throw({'$return', get({local, operatingSystemInterface})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'FACTORYERROR'})) of
+            case (fun(Target_N66423) -> (get({Target_N66423, '$class'})):contains(Target_N66423, get({'LogConfigTypeFactory':getInstance(), 'FACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E);
                 false -> ok
             end,
-            get({'NoOperatingSystem', 'NO_OPERATING_SYSTEM'})
-        end.
+            throw({'$return', get(allbinary_java:static_key('NoOperatingSystem', 'NO_OPERATING_SYSTEM'))})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

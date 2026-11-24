@@ -20,6 +20,7 @@
 % import org.w3c.dom.Document
 
 -module('DomDocumentHelper').
+-allbinary_package('org.allbinary.data.tree.dom.document').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -27,6 +28,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -47,33 +49,39 @@ init() ->
 
 create() ->
         try
+        try
             Factory = 'DocumentBuilderFactory':newInstance(),
             Builder = (get({Factory, '$class'})):newDocumentBuilder(Factory),
             Document = (get({Builder, '$class'})):newDocument(Builder),
-            Document
+            throw({'$return', Document})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 create(XmlString) when (is_list(XmlString) orelse XmlString =:= undefined) ->
         try
+        try
             Factory = 'DocumentBuilderFactory':newInstance(),
             Builder = (get({Factory, '$class'})):newDocumentBuilder(Factory),
             Document = (get({Builder, '$class'})):parse(Builder, 'StringBufferInputStream':new(XmlString)),
-            Document
+            throw({'$return', Document})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end;
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
 % throws Exception
 create(InputStream) ->
+        try
         try
             Factory = 'DocumentBuilderFactory':newInstance(),
             Builder = (get({Factory, '$class'})):newDocumentBuilder(Factory),
             Document = (get({Builder, '$class'})):parse(Builder, InputStream),
-            Document
+            throw({'$return', Document})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 

@@ -6,14 +6,16 @@
 % import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 
 -module('BasicHighScoresFactory').
+-allbinary_package('org.allbinary.game.score').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['HighScoresBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HighScoresBase', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, abeClientInformation}, undefined),
+    allbinary_java:init_field(This, abeClientInformation, undefined),
     put({This, highScoresArray}, array:new(1, {default, undefined})),
     put({This, 'TOP'}, "Top"),
     put({This, 'SCORES'}, "Scores"),
@@ -23,6 +25,7 @@ init_fields(This) ->
 
 
 new(AbeClientInformation, SoftwareInformation) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, SoftwareInformation),
@@ -43,7 +46,9 @@ fetchHighScoresPreload(This, GameInfo, HighScoresResultsListener, Preload) when 
             (get({HighScoresResultsListener, '$class'})):setHighScoresArray(HighScoresResultsListener, get({This, highScoresArray}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({This, 'FETCH'}), E)
-        end.
+        end;
+fetchHighScoresPreload(This, Argument1, Argument2, Argument3) ->
+    'HighScoresBase':fetchHighScoresPreload(This, Argument1, Argument2, Argument3).
 
 createHighScoresHelper(This) ->
         'HighScoresHelper2':new().
@@ -56,5 +61,7 @@ loaded(Index2) when is_integer(Index2) ->
             false -> ok
         end,
         false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+loaded(Argument1) ->
+    'HighScoresBase':loaded(Argument1).
 

@@ -14,8 +14,9 @@
 % package org.allbinary.canvas
 
 -module('GameStatisticsFactory').
+-allbinary_package('org.allbinary.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BaseGameStatistics']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseGameStatistics', Function, Arguments).
@@ -28,6 +29,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,10 +41,12 @@ new() ->
 
 
 getInstance() ->
-        get({'GameStatisticsFactory', instance}).
+        get(allbinary_java:static_key('GameStatisticsFactory', instance)).
 
 add(This, String) when (is_list(String) orelse String =:= undefined) ->
-        ok.
+        ok;
+add(This, Argument1) ->
+    'BaseGameStatistics':add(This, Argument1).
 
 toString(This) ->
         erlang:error({'RuntimeException'}).

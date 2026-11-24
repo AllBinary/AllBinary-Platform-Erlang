@@ -14,17 +14,21 @@
 % package org.allbinary.logic.java.proxy
 % import java.lang.reflect.Method
 % import java.lang.reflect.Proxy
+% import java.lang.reflect.InvocationHandler
 
 -module('InterfaceCastProxy').
+-allbinary_package('org.allbinary.logic.java.proxy').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements InvocationHandler
+-allbinary_implements(['InvocationHandler']).
 
 init_fields(This) ->
-    put({This, anyType}, undefined),
+    allbinary_java:init_field(This, anyType, undefined),
     ok.
 
 
 new(AnyType) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType),

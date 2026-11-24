@@ -14,8 +14,8 @@
 % package org.allbinary.business.user.commerce.inventory.item.option
 
 -module('XmlOptionItemData').
+-allbinary_package('org.allbinary.business.user.commerce.inventory.item.option').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'XML_FILE_STATUS'}, "XMLOPTIONITEM_XML_FILE_STATUS"),
@@ -26,6 +26,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -31,10 +31,13 @@
 % import org.allbinary.string.CommonSeps
 % import org.allbinary.string.CommonStrings
 % import org.allbinary.logic.string.StringUtil
+% import org.allbinary.globals.URLGLOBALS
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('AbSqlTableUtil').
+-allbinary_package('org.allbinary.logic.communication.sql').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AbSqlTableUtil':new()),
@@ -70,6 +73,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -80,14 +84,15 @@ new() ->
 
 
 getInstance() ->
-        get({'AbSqlTableUtil', instance}).
+        get(allbinary_java:static_key('AbSqlTableUtil', instance)).
 
 getOutputStream(This, BackupPath, TableName) when (is_list(BackupPath) orelse BackupPath =:= undefined), (is_list(TableName) orelse TableName =:= undefined) ->
         try
-            FileName = lists:concat([TableName, get({This, 'EXTENSION'})]),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+        try
+            FileName = allbinary_java:string_concat([TableName, get({This, 'EXTENSION'})]),
+            case (fun(Target_N67491) -> (get({Target_N67491, '$class'})):contains(Target_N67491, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'SAVING'}), TableName]), This, get({This, 'METHOD_GET_OUTPUT_STREAM'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'SAVING'}), TableName]), This, get({This, 'METHOD_GET_OUTPUT_STREAM'}));
                 false -> ok
             end,
             BackupFilePath = 'AbPath':new(BackupPath, FileName),
@@ -100,28 +105,30 @@ getOutputStream(This, BackupPath, TableName) when (is_list(BackupPath) orelse Ba
             end,
             (get({BackupFile, '$class'})):createNewFile(BackupFile),
             OutputStream = 'AbFileOutputStream':new(BackupFile),
-            OutputStream
+            throw({'$return', OutputStream})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
+            case (fun(Target_N67912) -> (get({Target_N67912, '$class'})):contains(Target_N67912, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Create File", This, get({This, 'METHOD_GET_OUTPUT_STREAM'}), E);
                 false -> ok
             end,
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 backupFile(This, Path, BackupPath, TableName) when (is_list(BackupPath) orelse BackupPath =:= undefined), (is_list(TableName) orelse TableName =:= undefined) ->
         try
-            Calendar = 'Calendar':getInstance(),
+        try
+            Calendar = 'JavaCalendar':getInstance(),
             TimeLong = (get({Calendar, '$class'})):getTimeInMillis(Calendar),
             Time = (get({TimeLong, '$class'})):toString(TimeLong),
             StringBuffer = 'StringMaker':new(),
-            FileName = lists:concat([TableName, get({This, 'EXTENSION'})]),
+            FileName = allbinary_java:string_concat([TableName, get({This, 'EXTENSION'})]),
             (get({StringBuffer, '$class'})):append(StringBuffer, BackupPath),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
             (get({StringBuffer, '$class'})):append(StringBuffer, Time),
             BackupAbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer)),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N68542) -> (get({Target_N68542, '$class'})):contains(Target_N68542, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
                 (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'SAVING_BACKUP_PATH'})),
@@ -134,22 +141,23 @@ backupFile(This, Path, BackupPath, TableName) when (is_list(BackupPath) orelse B
             'Directory':create(BackupAbPath),
             BackupFileBak = 'AbFile':createAbFile((get({BackupAbPath, '$class'})):toFileSystemString(BackupAbPath)),
             (get({BackupFileBak, '$class'})):createNewFile(BackupFileBak),
-            (fun(Target_N69175) -> (get({Target_N69175, '$class'})):copy(Target_N69175, Path, BackupAbPath) end)('FileUtil':getInstance()),
-            true
+            (fun(Target_N68954) -> (get({Target_N68954, '$class'})):copy(Target_N68954, Path, BackupAbPath) end)('FileUtil':getInstance()),
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
+            case (fun(Target_N69021) -> (get({Target_N69021, '$class'})):contains(Target_N69021, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({This, 'METHOD_BACKUP_FILE'}), E);
                 false -> ok
             end,
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 convertNewLines(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
         put({local, index}, 0),
         put({local, lastIndex}, 0),
-        (fun Loop() -> case (get({local, index}) < string:length(Value)) of true ->
+        try (fun Loop() -> case (get({local, index}) < string:length(Value)) of true ->
             put({local, index}, (get({Value, '$class'})):indexOf(Value, array:get(0, get({This, specialCharArray})), get({local, lastIndex}))),
             case (get({local, index}) =/= (-1)) of
                 true ->
@@ -161,7 +169,7 @@ convertNewLines(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
                 throw('$break')
             end,
             Loop();
-        false -> ok end end)(),
+        false -> ok end end)() catch throw:'$break' -> ok end,
         case (get({local, lastIndex}) < string:length(Value)) of
             true ->
             (get({StringBuffer, '$class'})):append(StringBuffer, string:slice(Value, get({local, lastIndex}), (string:length(Value)) - (get({local, lastIndex}))));
@@ -170,16 +178,17 @@ convertNewLines(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         (get({StringBuffer, '$class'})):toString(StringBuffer).
 
 backupTable(This, AbSqlTable) ->
+        try
         TableName = (get({AbSqlTable, '$class'})):getTableName(AbSqlTable),
         try
             Count = 0,
-            SqlStatement = lists:concat([get({get({This, sqlStrings}), 'SELECT_ALL_FROM'}), TableName]),
-            Path = ((get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):getMainPath(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) + get({(get({get({'AbSqlTableUtil', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'AbSqlTableUtil', 'PATH_GLOBALS'})), 'BACKUP_PATH'})),
+            SqlStatement = allbinary_java:string_concat([get({get({This, sqlStrings}), 'SELECT_ALL_FROM'}), TableName]),
+            Path = ('URLGLOBALS':getMainPath() + get({'PATH_GLOBALS':getInstance(), 'BACKUP_PATH'})),
             case (not 'Directory':create('AbPath':new(Path))) of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+                case (fun(Target_N70125) -> (get({Target_N70125, '$class'})):contains(Target_N70125, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'ERROR_CREATING'}), Path]), This, get({This, 'METHOD_BACKUP_TABLE'}));
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'ERROR_CREATING'}), Path]), This, get({This, 'METHOD_BACKUP_TABLE'}));
                     false -> ok
                 end;
                 false -> ok
@@ -187,7 +196,7 @@ backupTable(This, AbSqlTable) ->
             Rset = (get({AbSqlTable, '$class'})):executeSQLStatement(AbSqlTable, SqlStatement),
             Rsmd = (get({Rset, '$class'})):getMetaData(Rset),
             ColNum = (get({Rsmd, '$class'})):getColumnCount(Rsmd),
-            QUERY_START = (fun(Target_N70871) -> (get({Target_N70871, '$class'})):toString(Target_N70871) end)((fun(Target_N70878) -> (get({Target_N70878, '$class'})):append(Target_N70878, get({get({This, sqlStrings}), 'VALUES'})) end)((fun(Target_N70885) -> (get({Target_N70885, '$class'})):append(Target_N70885, TableName) end)((fun(Target_N70892) -> (get({Target_N70892, '$class'})):append(Target_N70892, get({get({This, sqlStrings}), 'INSERT_INTO'})) end)('StringBuilder':new())))),
+            QUERY_START = (fun(Target_N70402) -> (get({Target_N70402, '$class'})):toString(Target_N70402) end)((fun(Target_N70409) -> (get({Target_N70409, '$class'})):append(Target_N70409, get({get({This, sqlStrings}), 'VALUES'})) end)((fun(Target_N70416) -> (get({Target_N70416, '$class'})):append(Target_N70416, TableName) end)((fun(Target_N70423) -> (get({Target_N70423, '$class'})):append(Target_N70423, get({get({This, sqlStrings}), 'INSERT_INTO'})) end)('StringBuilder':new())))),
             StringBuffer = 'StringMaker':new(),
             OutputStream = (get({This, '$class'})):getOutputStream(This, Path, TableName),
             (fun Loop() -> case (get({Rset, '$class'})):next(Rset) of true ->
@@ -201,47 +210,49 @@ backupTable(This, AbSqlTable) ->
                 (get({StringBuffer, '$class'})):append(StringBuffer, (get({Rset, '$class'})):getString(Rset, ColNum)),
                 (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'END'})),
                 SqlStatementLine = (get({StringBuffer, '$class'})):toString(StringBuffer),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+                case (fun(Target_N71048) -> (get({Target_N71048, '$class'})):contains(Target_N71048, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'APPENDING'}), SqlStatementLine]), This, get({This, 'METHOD_BACKUP_TABLE'}));
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'APPENDING'}), SqlStatementLine]), This, get({This, 'METHOD_BACKUP_TABLE'}));
                     false -> ok
                 end,
                 (get({OutputStream, '$class'})):write(OutputStream, (get({SqlStatementLine, '$class'})):getBytes(SqlStatementLine)),
                 Loop();
             false -> ok end end)(),
-            (fun(Target_N71813) -> (get({Target_N71813, '$class'})):close(Target_N71813, OutputStream) end)('StreamUtil':getInstance()),
-            lists:concat([lists:concat([get({This, 'TABLE_LABEL'}), TableName]), get({This, 'BACKUP_SUCCESS'})])
+            (fun(Target_N71232) -> (get({Target_N71232, '$class'})):close(Target_N71232, OutputStream) end)('StreamUtil':getInstance()),
+            throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat([get({This, 'TABLE_LABEL'}), TableName]), get({This, 'BACKUP_SUCCESS'})])})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
+            case (fun(Target_N71327) -> (get({Target_N71327, '$class'})):contains(Target_N71327, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Backup Table Failed\nSQL Statement", This, get({This, 'METHOD_BACKUP_TABLE'}), E);
                 false -> ok
             end,
-            lists:concat([lists:concat([get({This, 'TABLE_LABEL'}), TableName]), " Backup Failed"])
-        end.
+            throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat([get({This, 'TABLE_LABEL'}), TableName]), " Backup Failed"])})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 restoreTable(This, AbSqlTable, Portion) ->
+        try
         TableName = (get({AbSqlTable, '$class'})):getTableName(AbSqlTable),
         try
-            Path = ((get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):getMainPath(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) + get({(get({get({'AbSqlTableUtil', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'AbSqlTableUtil', 'PATH_GLOBALS'})), 'BACKUP_PATH'})),
-            Current = (fun(Target_N72413) -> (get({Target_N72413, '$class'})):intValue(Target_N72413) end)((get({Portion, '$class'})):getCurrent(Portion)),
+            Path = ('URLGLOBALS':getMainPath() + get({'PATH_GLOBALS':getInstance(), 'BACKUP_PATH'})),
+            Current = (fun(Target_N71696) -> (get({Target_N71696, '$class'})):intValue(Target_N71696) end)((get({Portion, '$class'})):getCurrent(Portion)),
             case (Current =:= 0) of
                 true ->
                 case 'Directory':create('AbPath':new(Path)) of
                     true ->
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+                    case (fun(Target_N71810) -> (get({Target_N71810, '$class'})):contains(Target_N71810, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                         true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'ERROR_CREATING'}), Path]), This, get({This, 'METHOD_RESTORE_TABLE'}));
+                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'ERROR_CREATING'}), Path]), This, get({This, 'METHOD_RESTORE_TABLE'}));
                         false -> ok
                     end;
                     false -> ok
                 end;
                 false -> ok
             end,
-            BackupFile = 'AbFile':createAbFile(Path, lists:concat([TableName, get({This, 'EXTENSION'})])),
+            BackupFile = 'AbFile':createAbFile(Path, allbinary_java:string_concat([TableName, get({This, 'EXTENSION'})])),
             BufferedLineReader = 'BufferedLineReader':new(BackupFile),
             Size = (get({BufferedLineReader, '$class'})):getSize(BufferedLineReader),
-            Section = ((Size / (fun(Target_N72962) -> (get({Target_N72962, '$class'})):intValue(Target_N72962) end)((get({Portion, '$class'})):getTotal(Portion))) + 1),
+            Section = ((Size / (fun(Target_N72133) -> (get({Target_N72133, '$class'})):intValue(Target_N72133) end)((get({Portion, '$class'})):getTotal(Portion))) + 1),
             Start = (Section * Current),
             put({local, 'end'}, (Start + Section)),
             case (get({local, 'end'}) > Size) of
@@ -256,14 +267,15 @@ restoreTable(This, AbSqlTable, Portion) ->
             (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), Start),
             (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'DASH'})),
             (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({local, 'end'})),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N72568) -> (get({Target_N72568, '$class'})):contains(Target_N72568, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({This, 'METHOD_RESTORE_TABLE'}));
                 false -> ok
             end,
             (get({BufferedLineReader, '$class'})):readUpToLines(BufferedLineReader, Start),
             put({local, line}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-            (fun Loop() -> case (((get({BufferedLineReader, '$class'})):getCurrent(BufferedLineReader) < get({local, 'end'})) andalso ((begin put({local, line}, (get({BufferedLineReader, '$class'})):readLine(BufferedLineReader)), get({local, line}) end) =/= undefined)) of true ->
+            (fun Loop() -> case (((get({BufferedLineReader, '$class'})):getCurrent(BufferedLineReader) < get({local, 'end'})) andalso (get({BufferedLineReader, '$class'})):ready(BufferedLineReader)) of true ->
+                put({local, line}, (get({BufferedLineReader, '$class'})):readLine(BufferedLineReader)),
                 case (string:length(get({local, line})) > 1) of
                     true ->
                     (get({AbSqlTable, '$class'})):executeSQLStatement(AbSqlTable, get({local, line}));
@@ -275,9 +287,9 @@ restoreTable(This, AbSqlTable, Portion) ->
             (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'TABLE_LABEL'})),
             (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), TableName),
             (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'PORTION_RESTORED'})),
-            (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer}))
+            throw({'$return', (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer}))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
+            case (fun(Target_N73105) -> (get({Target_N73105, '$class'})):contains(Target_N73105, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Restore Table Failed\nSQL Statement", This, get({This, 'METHOD_RESTORE_TABLE'}), E);
                 false -> ok
@@ -286,6 +298,7 @@ restoreTable(This, AbSqlTable, Portion) ->
             (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'TABLE_LABEL'})),
             (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), TableName),
             (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " Restoration Failed"),
-            (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer}))
-        end.
+            throw({'$return', (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer}))})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

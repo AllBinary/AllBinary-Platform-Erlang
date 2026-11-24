@@ -65,11 +65,13 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('GameCommandCanvas').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements MenuListener
 % implements DisplayChangeEventListener
 % implements UpdateMyFontInterface
+-allbinary_super(['MyCanvas']).
+-allbinary_implements(['MenuListener', 'DisplayChangeEventListener', 'UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MyCanvas', Function, Arguments).
@@ -81,18 +83,18 @@ static_init() ->
 init_fields(This) ->
     put({This, repaintProcessor}, (fun(Target_N67235) -> (get({Target_N67235, '$class'})):create(Target_N67235, This) end)('ScreenRepaintProcessorFactory':getInstance())),
     put({This, gameInputStrings}, 'GameInputStrings':getInstance()),
-    put({This, foregroundBasicColor}, undefined),
-    put({This, backgroundBasicColor}, undefined),
+    allbinary_java:init_field(This, foregroundBasicColor, undefined),
+    allbinary_java:init_field(This, backgroundBasicColor, undefined),
     put({This, inputToGameKeyMapping}, (fun(Target_N67455) -> (get({Target_N67455, '$class'})):getInputMapping(Target_N67455) end)((fun(Target_N67462) -> (get({Target_N67462, '$class'})):getPersistentInputMappingInstance(Target_N67462) end)('PlatformInputMappingFactory':getInstance()))),
     put({This, gameKeyFactory}, 'GameKeyFactory':getInstance()),
     put({This, gameKeyEventFactory}, 'GameKeyEventFactory':getInstance()),
     put({This, downGameKeyEventHandler}, 'DownGameKeyEventHandler':getInstance()),
     put({This, upGameKeyEventHandler}, 'UpGameKeyEventHandler':getInstance()),
-    put({This, repaintBehavior}, undefined),
+    allbinary_java:init_field(This, repaintBehavior, undefined),
     put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
-    put({This, foregroundColor}, 0),
-    put({This, backgroundColor}, 0),
+    allbinary_java:init_field(This, foregroundColor, 0),
+    allbinary_java:init_field(This, backgroundColor, 0),
     put({This, menuInputProcessor}, 'NoMenuInputProcessor':getInstance()),
     put({This, menuPaintable}, 'NullPaintable':getInstance()),
     put({This, menuForm}, 'PaintableForm':getNullPaintableForm()),
@@ -102,6 +104,7 @@ init_fields(This) ->
 
 
 new(CmdListener, Name, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CmdListener, Name, BackgroundBasicColor, ForegroundBasicColor),
@@ -116,7 +119,7 @@ new(CmdListener, Name, BackgroundBasicColor, ForegroundBasicColor) when (is_list
         put({This, foregroundColor}, (get({get({This, foregroundBasicColor}), '$class'})):intValue(get({This, foregroundBasicColor}))),
         put({This, backgroundColor}, (get({get({This, backgroundBasicColor}), '$class'})):intValue(get({This, backgroundBasicColor}))),
         (get({This, '$class'})):initCommands(This, CmdListener),
-        case (CmdListener =/= get({'NullCommandListener', 'NULL_COMMAND_LISTENER'})) of
+        case (CmdListener =/= get(allbinary_java:static_key('NullCommandListener', 'NULL_COMMAND_LISTENER'))) of
             true ->
             try
                 (get({This, '$class'})):initMenu(This),
@@ -175,7 +178,9 @@ createRectangle(This, Size) when is_integer(Size) ->
         StartY = (((((get({get({This, displayInfo}), '$class'})):getLastHeight(get({This, displayInfo})) * 2) / 3)) - Height),
         PointFactory = 'PointFactory':getInstance(),
         Rectangle = 'Rectangle':new((get({PointFactory, '$class'})):createXY(PointFactory, 30, StartY), ((get({get({This, displayInfo}), '$class'})):getLastWidth(get({This, displayInfo})) - 30), StartY),
-        Rectangle.
+        Rectangle;
+createRectangle(This, Argument1) ->
+    'MyCanvas':createRectangle(This, Argument1).
 
 open(This) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "open"),
@@ -195,30 +200,42 @@ update(This) ->
         (get({get({This, repaintProcessor}), '$class'})):process(get({This, repaintProcessor})).
 
 getSourceId(This) ->
-        get({'GameCommandCanvas', id}).
+        get(allbinary_java:static_key('GameCommandCanvas', id)).
 
 keyPressed(This, KeyCode) when is_integer(KeyCode) ->
-        (get({This, '$class'})):keyPressedByDevice(This, KeyCode, 0).
+        (get({This, '$class'})):keyPressedByDevice(This, KeyCode, 0);
+keyPressed(This, Argument1) ->
+    'MyCanvas':keyPressed(This, Argument1).
 
 keyReleased(This, KeyCode) when is_integer(KeyCode) ->
-        (get({This, '$class'})):keyReleasedByDevice(This, KeyCode, 0).
+        (get({This, '$class'})):keyReleasedByDevice(This, KeyCode, 0);
+keyReleased(This, Argument1) ->
+    'MyCanvas':keyReleased(This, Argument1).
 
 keyRepeated(This, KeyCode) when is_integer(KeyCode) ->
-        (get({This, '$class'})):keyRepeatedByDevice(This, KeyCode, 0).
+        (get({This, '$class'})):keyRepeatedByDevice(This, KeyCode, 0);
+keyRepeated(This, Argument1) ->
+    'MyCanvas':keyRepeated(This, Argument1).
 
 keyPressedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N71626) -> (get({Target_N71626, '$class'})):toString(Target_N71626) end)((fun(Target_N71633) -> (get({Target_N71633, '$class'})):appendint(Target_N71633, KeyCode) end)((fun(Target_N71640) -> (get({Target_N71640, '$class'})):append(Target_N71640, get({'CommonSeps':getInstance(), 'SPACE'})) end)('StringMaker':new()))), This, get({get({This, gameInputStrings}), 'KEY_PRESSED'})),
-        (get({This, '$class'})):addGameKeyEvent(This, KeyCode, 0, false).
+        (get({This, '$class'})):addGameKeyEvent(This, KeyCode, 0, false);
+keyPressedByDevice(This, Argument1, Argument2) ->
+    'MyCanvas':keyPressedByDevice(This, Argument1, Argument2).
 
 keyReleasedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
-        (get({This, '$class'})):removeGameKeyEvent(This, KeyCode, DeviceId, false).
+        (get({This, '$class'})):removeGameKeyEvent(This, KeyCode, DeviceId, false);
+keyReleasedByDevice(This, Argument1, Argument2) ->
+    'MyCanvas':keyReleasedByDevice(This, Argument1, Argument2).
 
 keyRepeatedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
         case get({This, isSingleKeyRepeatableProcessing}) of
             true ->
             (get({This, '$class'})):addGameKeyEvent(This, KeyCode, DeviceId, true);
             false -> ok
-        end.
+        end;
+keyRepeatedByDevice(This, Argument1, Argument2) ->
+    'MyCanvas':keyRepeatedByDevice(This, Argument1, Argument2).
 
 addGameKeyEvent(This, KeyCode, DeviceId, Repeated) when is_integer(KeyCode), is_integer(DeviceId), is_boolean(Repeated) ->
         try
@@ -233,7 +250,9 @@ addGameKeyEvent(This, KeyCode, DeviceId, Repeated) when is_integer(KeyCode), is_
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Key Event Error", This, get({get({This, gameInputStrings}), 'ADD_KEY_EVENT'}), E)
-        end.
+        end;
+addGameKeyEvent(This, Argument1, Argument2, Argument3) ->
+    'MyCanvas':addGameKeyEvent(This, Argument1, Argument2, Argument3).
 
 removeGameKeyEvent(This, KeyCode, DeviceId, Repeated) when is_integer(KeyCode), is_integer(DeviceId), is_boolean(Repeated) ->
         try
@@ -248,7 +267,9 @@ removeGameKeyEvent(This, KeyCode, DeviceId, Repeated) when is_integer(KeyCode), 
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Key Event Error", This, get({get({This, gameInputStrings}), 'REMOVE_KEY_EVENT'}), E)
-        end.
+        end;
+removeGameKeyEvent(This, Argument1, Argument2, Argument3) ->
+    'MyCanvas':removeGameKeyEvent(This, Argument1, Argument2, Argument3).
 
 paint(This, Graphics) ->
         (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),

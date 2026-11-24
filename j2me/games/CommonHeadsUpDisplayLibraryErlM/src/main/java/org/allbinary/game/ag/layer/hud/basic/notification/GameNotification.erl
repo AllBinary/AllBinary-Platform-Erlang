@@ -22,8 +22,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('GameNotification').
+-allbinary_package('org.allbinary.game.ag.layer.hud.basic.notification').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NULL_GAME_NOTIFICATION_EVENT'}, 'GameNotificationEvent':new(get({'NullUtil':getInstance(), 'NULL_OBJECT'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 0, get({'BasicColorFactory':getInstance(), 'RED'}), get({'BooleanFactory':getInstance(), 'FALSE'}))),
@@ -36,6 +36,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

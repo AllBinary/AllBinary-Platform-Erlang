@@ -16,6 +16,7 @@
 % import javax.microedition.khronos.opengles.GL10
 
 -module('Renderer').
+-allbinary_package('min3d.core').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

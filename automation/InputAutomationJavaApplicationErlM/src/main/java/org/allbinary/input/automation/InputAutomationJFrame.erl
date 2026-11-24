@@ -46,13 +46,37 @@
 % import org.allbinary.logic.system.security.licensing.InputAutomationClientInformationFactory
 % import org.allbinary.string.CommonStrings
 % import org.allbinary.thread.RunnableInterface
+% import java.awt.Dimension
+% import java.awt.EventQueue
+% import java.awt.event.ActionEvent
+% import java.awt.event.ActionListener
+% import java.awt.event.FocusAdapter
+% import java.awt.event.FocusEvent
+% import java.awt.event.WindowEvent
+% import java.awt.event.WindowFocusListener
+% import javax.swing.GroupLayout
+% import javax.swing.JCheckBoxMenuItem
+% import javax.swing.JFrame
+% import javax.swing.JLabel
+% import javax.swing.JList
+% import javax.swing.JMenu
+% import javax.swing.JMenuBar
+% import javax.swing.JMenuItem
+% import javax.swing.JPanel
+% import javax.swing.JScrollPane
+% import javax.swing.JTabbedPane
+% import javax.swing.WindowConstants
+% import javax.swing.event.ListSelectionEvent
+% import javax.swing.event.ListSelectionListener
 
 -module('InputAutomationJFrame').
+-allbinary_package('org.allbinary.input.automation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements InputAutomationConfigurationModuleChangeListener
 % implements InputAutomationRobotChangeListener
 % implements HelpSetListener
+-allbinary_super(['JFrame']).
+-allbinary_implements(['InputAutomationConfigurationModuleChangeListener', 'InputAutomationRobotChangeListener', 'HelpSetListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('JFrame', Function, Arguments).
@@ -65,35 +89,36 @@ init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, inputAutomationModuleConfigurations}, 'InputAutomationModuleConfigurations':new()),
-    put({This, inputAutomationModuleFactory}, undefined),
-    put({This, inputAutomationModuleInterface}, undefined),
-    put({This, runnableInterface}, undefined),
-    put({This, thread}, undefined),
-    put({This, helpSet}, undefined),
+    allbinary_java:init_field(This, inputAutomationModuleFactory, undefined),
+    allbinary_java:init_field(This, inputAutomationModuleInterface, undefined),
+    allbinary_java:init_field(This, runnableInterface, undefined),
+    allbinary_java:init_field(This, thread, undefined),
+    allbinary_java:init_field(This, helpSet, undefined),
     put({This, uri}, 'URI':new("http://geocities.com/allbinary/")),
-    put({This, aboutJMenuItem}, undefined),
-    put({This, automationModuleConfigurationJPanel}, undefined),
-    put({This, gameRobotJTabbedPane}, undefined),
-    put({This, helpJMenuItem}, undefined),
-    put({This, inputAutomationModuleJList}, undefined),
-    put({This, inputAutomationModuleJPanel}, undefined),
-    put({This, jScrollPane1}, undefined),
-    put({This, mainJMenuBar}, undefined),
-    put({This, modulesJMenuItem}, undefined),
-    put({This, noModuleSelectedJDialog}, undefined),
-    put({This, noModuleSelectedJLabel}, undefined),
-    put({This, optionsJMenu}, undefined),
-    put({This, processingJMenu}, undefined),
-    put({This, startJMenuItem}, undefined),
-    put({This, stopJMenuItem}, undefined),
-    put({This, stopOnFocusJCheckBoxMenuItem}, undefined),
-    put({This, subscriptionJMenuItem}, undefined),
-    put({This, toolsJMenu}, undefined),
-    put({This, updatesJMenuItem}, undefined),
+    allbinary_java:init_field(This, aboutJMenuItem, undefined),
+    allbinary_java:init_field(This, automationModuleConfigurationJPanel, undefined),
+    allbinary_java:init_field(This, gameRobotJTabbedPane, undefined),
+    allbinary_java:init_field(This, helpJMenuItem, undefined),
+    allbinary_java:init_field(This, inputAutomationModuleJList, undefined),
+    allbinary_java:init_field(This, inputAutomationModuleJPanel, undefined),
+    allbinary_java:init_field(This, jScrollPane1, undefined),
+    allbinary_java:init_field(This, mainJMenuBar, undefined),
+    allbinary_java:init_field(This, modulesJMenuItem, undefined),
+    allbinary_java:init_field(This, noModuleSelectedJDialog, undefined),
+    allbinary_java:init_field(This, noModuleSelectedJLabel, undefined),
+    allbinary_java:init_field(This, optionsJMenu, undefined),
+    allbinary_java:init_field(This, processingJMenu, undefined),
+    allbinary_java:init_field(This, startJMenuItem, undefined),
+    allbinary_java:init_field(This, stopJMenuItem, undefined),
+    allbinary_java:init_field(This, stopOnFocusJCheckBoxMenuItem, undefined),
+    allbinary_java:init_field(This, subscriptionJMenuItem, undefined),
+    allbinary_java:init_field(This, toolsJMenu, undefined),
+    allbinary_java:init_field(This, updatesJMenuItem, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -104,8 +129,8 @@ new() ->
     init_fields(This),
         (get({This, '$class'})):initComponents(This),
         put({local, url}, (get({get({This, '$class'}), '$class'})):getResource(get({This, '$class'}), "/help/Help.hs")),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["URL: ", get({local, url})]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({This, helpSet}, (fun(Target_N67170) -> (get({Target_N67170, '$class'})):getHelpSet(Target_N67170, get({local, url})) end)('JavaHelpUtil':getInstance())),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["URL: ", get({local, url})]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
+        put({This, helpSet}, (fun(Target_N67634) -> (get({Target_N67634, '$class'})):getHelpSet(Target_N67634, get({local, url})) end)('JavaHelpUtil':getInstance())),
         put({local, url}, (get({get({This, '$class'}), '$class'})):getResource(get({This, '$class'}), "/resources/allbinaryicon8bit.jpg")),
         ImageIcon = 'ImageIcon':new(get({local, url})),
         (get({This, '$class'})):setIconImage(This, (get({ImageIcon, '$class'})):getImage(ImageIcon)),
@@ -129,7 +154,7 @@ init(This) ->
             put({This, inputAutomationModuleConfigurations}, 'InputAutomationModuleConfigurations':new(InputAutomationModuleConfigurationList))
         end,
         put({This, inputAutomationModuleFactory}, 'InputAutomationModuleFactoryFactory':new(get({This, inputAutomationModuleConfigurations}), This)),
-        (fun(Target_N67857) -> (get({Target_N67857, '$class'})):execute(Target_N67857) end)(('JListSwingWorker':new(get({This, inputAutomationModuleJList}), (get({get({This, inputAutomationModuleFactory}), '$class'})):getListModel(get({This, inputAutomationModuleFactory}))))),
+        (fun(Target_N68321) -> (get({Target_N68321, '$class'})):execute(Target_N68321) end)(('JListSwingWorker':new(get({This, inputAutomationModuleJList}), (get({get({This, inputAutomationModuleFactory}), '$class'})):getListModel(get({This, inputAutomationModuleFactory}))))),
         (get({get({This, gameRobotJTabbedPane}), '$class'})):setEnabledAt(get({This, gameRobotJTabbedPane}), 1, false),
         (get({get({This, gameRobotJTabbedPane}), '$class'})):setSelectedIndex(get({This, gameRobotJTabbedPane}), 0).
 
@@ -156,10 +181,10 @@ initComponents(This) ->
         (get({get({This, noModuleSelectedJDialog}), '$class'})):setMinimumSize(get({This, noModuleSelectedJDialog}), 'Dimension':new(200, 100)),
         (get({get({This, noModuleSelectedJLabel}), '$class'})):setText(get({This, noModuleSelectedJLabel}), "Please Select A Module"),
         NoModuleSelectedJDialogLayout = 'GroupLayout':new((get({get({This, noModuleSelectedJDialog}), '$class'})):getContentPane(get({This, noModuleSelectedJDialog}))),
-        (fun(Target_N69118) -> (get({Target_N69118, '$class'})):setLayout(Target_N69118, NoModuleSelectedJDialogLayout) end)((get({get({This, noModuleSelectedJDialog}), '$class'})):getContentPane(get({This, noModuleSelectedJDialog}))),
-        (get({NoModuleSelectedJDialogLayout, '$class'})):setHorizontalGroup(NoModuleSelectedJDialogLayout, (fun(Target_N69177) -> (get({Target_N69177, '$class'})):addGroup(Target_N69177, (fun(Target_N69245) -> (get({Target_N69245, '$class'})):addContainerGap(Target_N69245, get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((fun(Target_N69252) -> (get({Target_N69252, '$class'})):addComponent(Target_N69252, get({This, noModuleSelectedJLabel})) end)((fun(Target_N69259) -> (get({Target_N69259, '$class'})):addContainerGap(Target_N69259) end)((get({NoModuleSelectedJDialogLayout, '$class'})):createSequentialGroup(NoModuleSelectedJDialogLayout))))) end)((get({NoModuleSelectedJDialogLayout, '$class'})):createParallelGroup(NoModuleSelectedJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({NoModuleSelectedJDialogLayout, '$class'})):setVerticalGroup(NoModuleSelectedJDialogLayout, (fun(Target_N69372) -> (get({Target_N69372, '$class'})):addComponent(Target_N69372, get({This, noModuleSelectedJLabel}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 48, get({'Short', 'MAX_VALUE'})) end)((get({NoModuleSelectedJDialogLayout, '$class'})):createParallelGroup(NoModuleSelectedJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({This, '$class'})):setDefaultCloseOperation(This, get({get({get({'javax', swing}), 'WindowConstants'}), 'EXIT_ON_CLOSE'})),
+        (fun(Target_N69230) -> (get({Target_N69230, '$class'})):setLayout(Target_N69230, NoModuleSelectedJDialogLayout) end)((get({get({This, noModuleSelectedJDialog}), '$class'})):getContentPane(get({This, noModuleSelectedJDialog}))),
+        (get({NoModuleSelectedJDialogLayout, '$class'})):setHorizontalGroup(NoModuleSelectedJDialogLayout, (fun(Target_N69289) -> (get({Target_N69289, '$class'})):addGroup(Target_N69289, (fun(Target_N69341) -> (get({Target_N69341, '$class'})):addContainerGap(Target_N69341, get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 'Short':'MAX_VALUE'()) end)((fun(Target_N69348) -> (get({Target_N69348, '$class'})):addComponent(Target_N69348, get({This, noModuleSelectedJLabel})) end)((fun(Target_N69355) -> (get({Target_N69355, '$class'})):addContainerGap(Target_N69355) end)((get({NoModuleSelectedJDialogLayout, '$class'})):createSequentialGroup(NoModuleSelectedJDialogLayout))))) end)((get({NoModuleSelectedJDialogLayout, '$class'})):createParallelGroup(NoModuleSelectedJDialogLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (get({NoModuleSelectedJDialogLayout, '$class'})):setVerticalGroup(NoModuleSelectedJDialogLayout, (fun(Target_N69452) -> (get({Target_N69452, '$class'})):addComponent(Target_N69452, get({This, noModuleSelectedJLabel}), get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'TRAILING'}), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 48, 'Short':'MAX_VALUE'()) end)((get({NoModuleSelectedJDialogLayout, '$class'})):createParallelGroup(NoModuleSelectedJDialogLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (get({This, '$class'})):setDefaultCloseOperation(This, get(allbinary_java:static_key('WindowConstants', 'EXIT_ON_CLOSE'))),
         (get({This, '$class'})):setMinimumSize(This, 'Dimension':new(325, 215)),
         (get({This, '$class'})):setResizable(This, false),
         (get({This, '$class'})):addWindowFocusListener(This, 'WindowFocusListener':new() % Java anonymous class body: implement it as a module
@@ -178,13 +203,13 @@ initComponents(This) ->
         (get({get({This, jScrollPane1}), '$class'})):setViewportView(get({This, jScrollPane1}), get({This, inputAutomationModuleJList})),
         InputAutomationModuleJPanelLayout = 'GroupLayout':new(get({This, inputAutomationModuleJPanel})),
         (get({get({This, inputAutomationModuleJPanel}), '$class'})):setLayout(get({This, inputAutomationModuleJPanel}), InputAutomationModuleJPanelLayout),
-        (get({InputAutomationModuleJPanelLayout, '$class'})):setHorizontalGroup(InputAutomationModuleJPanelLayout, (fun(Target_N70607) -> (get({Target_N70607, '$class'})):addGroup(Target_N70607, (fun(Target_N70675) -> (get({Target_N70675, '$class'})):addContainerGap(Target_N70675, 367, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N70682) -> (get({Target_N70682, '$class'})):addComponent(Target_N70682, get({This, jScrollPane1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 199, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({InputAutomationModuleJPanelLayout, '$class'})):createSequentialGroup(InputAutomationModuleJPanelLayout)))) end)((get({InputAutomationModuleJPanelLayout, '$class'})):createParallelGroup(InputAutomationModuleJPanelLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({InputAutomationModuleJPanelLayout, '$class'})):setVerticalGroup(InputAutomationModuleJPanelLayout, (fun(Target_N70834) -> (get({Target_N70834, '$class'})):addGroup(Target_N70834, (fun(Target_N70902) -> (get({Target_N70902, '$class'})):addContainerGap(Target_N70902, get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((fun(Target_N70909) -> (get({Target_N70909, '$class'})):addComponent(Target_N70909, get({This, jScrollPane1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 330, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({InputAutomationModuleJPanelLayout, '$class'})):createSequentialGroup(InputAutomationModuleJPanelLayout)))) end)((get({InputAutomationModuleJPanelLayout, '$class'})):createParallelGroup(InputAutomationModuleJPanelLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
+        (get({InputAutomationModuleJPanelLayout, '$class'})):setHorizontalGroup(InputAutomationModuleJPanelLayout, (fun(Target_N70351) -> (get({Target_N70351, '$class'})):addGroup(Target_N70351, (fun(Target_N70403) -> (get({Target_N70403, '$class'})):addContainerGap(Target_N70403, 367, 'Short':'MAX_VALUE'()) end)((fun(Target_N70410) -> (get({Target_N70410, '$class'})):addComponent(Target_N70410, get({This, jScrollPane1}), get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE')), 199, get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE'))) end)((get({InputAutomationModuleJPanelLayout, '$class'})):createSequentialGroup(InputAutomationModuleJPanelLayout)))) end)((get({InputAutomationModuleJPanelLayout, '$class'})):createParallelGroup(InputAutomationModuleJPanelLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (get({InputAutomationModuleJPanelLayout, '$class'})):setVerticalGroup(InputAutomationModuleJPanelLayout, (fun(Target_N70530) -> (get({Target_N70530, '$class'})):addGroup(Target_N70530, (fun(Target_N70582) -> (get({Target_N70582, '$class'})):addContainerGap(Target_N70582, get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 'Short':'MAX_VALUE'()) end)((fun(Target_N70589) -> (get({Target_N70589, '$class'})):addComponent(Target_N70589, get({This, jScrollPane1}), get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE')), 330, get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE'))) end)((get({InputAutomationModuleJPanelLayout, '$class'})):createSequentialGroup(InputAutomationModuleJPanelLayout)))) end)((get({InputAutomationModuleJPanelLayout, '$class'})):createParallelGroup(InputAutomationModuleJPanelLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
         (get({get({This, gameRobotJTabbedPane}), '$class'})):addTab(get({This, gameRobotJTabbedPane}), "Modules", get({This, inputAutomationModuleJPanel})),
         AutomationModuleConfigurationJPanelLayout = 'GroupLayout':new(get({This, automationModuleConfigurationJPanel})),
         (get({get({This, automationModuleConfigurationJPanel}), '$class'})):setLayout(get({This, automationModuleConfigurationJPanel}), AutomationModuleConfigurationJPanelLayout),
-        (get({AutomationModuleConfigurationJPanelLayout, '$class'})):setHorizontalGroup(AutomationModuleConfigurationJPanelLayout, (fun(Target_N71246) -> (get({Target_N71246, '$class'})):addGap(Target_N71246, 0, 566, get({'Short', 'MAX_VALUE'})) end)((get({AutomationModuleConfigurationJPanelLayout, '$class'})):createParallelGroup(AutomationModuleConfigurationJPanelLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({AutomationModuleConfigurationJPanelLayout, '$class'})):setVerticalGroup(AutomationModuleConfigurationJPanelLayout, (fun(Target_N71363) -> (get({Target_N71363, '$class'})):addGap(Target_N71363, 0, 334, get({'Short', 'MAX_VALUE'})) end)((get({AutomationModuleConfigurationJPanelLayout, '$class'})):createParallelGroup(AutomationModuleConfigurationJPanelLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
+        (get({AutomationModuleConfigurationJPanelLayout, '$class'})):setHorizontalGroup(AutomationModuleConfigurationJPanelLayout, (fun(Target_N70846) -> (get({Target_N70846, '$class'})):addGap(Target_N70846, 0, 566, 'Short':'MAX_VALUE'()) end)((get({AutomationModuleConfigurationJPanelLayout, '$class'})):createParallelGroup(AutomationModuleConfigurationJPanelLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (get({AutomationModuleConfigurationJPanelLayout, '$class'})):setVerticalGroup(AutomationModuleConfigurationJPanelLayout, (fun(Target_N70947) -> (get({Target_N70947, '$class'})):addGap(Target_N70947, 0, 334, 'Short':'MAX_VALUE'()) end)((get({AutomationModuleConfigurationJPanelLayout, '$class'})):createParallelGroup(AutomationModuleConfigurationJPanelLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
         (get({get({This, gameRobotJTabbedPane}), '$class'})):addTab(get({This, gameRobotJTabbedPane}), "Configuration", get({This, automationModuleConfigurationJPanel})),
         (get({get({This, processingJMenu}), '$class'})):setText(get({This, processingJMenu}), "Processing"),
         (get({get({This, processingJMenu}), '$class'})):setToolTipText(get({This, processingJMenu}), "Set module processing state"),
@@ -240,21 +265,21 @@ initComponents(This) ->
         (get({get({This, mainJMenuBar}), '$class'})):add(get({This, mainJMenuBar}), get({This, toolsJMenu})),
         (get({This, '$class'})):setJMenuBar(This, get({This, mainJMenuBar})),
         Layout = 'GroupLayout':new((get({This, '$class'})):getContentPane(This)),
-        (fun(Target_N73864) -> (get({Target_N73864, '$class'})):setLayout(Target_N73864, Layout) end)((get({This, '$class'})):getContentPane(This)),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N73912) -> (get({Target_N73912, '$class'})):addComponent(Target_N73912, get({This, gameRobotJTabbedPane}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 571, get({'Short', 'MAX_VALUE'})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N74105) -> (get({Target_N74105, '$class'})):addComponent(Target_N74105, get({This, gameRobotJTabbedPane}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 359, get({'Short', 'MAX_VALUE'})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
+        (fun(Target_N72968) -> (get({Target_N72968, '$class'})):setLayout(Target_N72968, Layout) end)((get({This, '$class'})):getContentPane(This)),
+        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N73016) -> (get({Target_N73016, '$class'})):addComponent(Target_N73016, get({This, gameRobotJTabbedPane}), get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'TRAILING'}), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 571, 'Short':'MAX_VALUE'()) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N73161) -> (get({Target_N73161, '$class'})):addComponent(Target_N73161, get({This, gameRobotJTabbedPane}), get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'TRAILING'}), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 359, 'Short':'MAX_VALUE'()) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
         (get({This, '$class'})):pack(This).
 
 subscriptionJMenuItemActionPerformed(This, Evt) ->
         try
-            (fun(Target_N74330) -> (get({Target_N74330, '$class'})):browse(Target_N74330, get({This, uri})) end)('Desktop':getDesktop())
+            (fun(Target_N73338) -> (get({Target_N73338, '$class'})):browse(Target_N73338, get({This, uri})) end)('Desktop':getDesktop())
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "subscriptionJMenuItemActionPerformed", E)
         end.
 
 updatesJMenuItemActionPerformed(This, Evt) ->
         try
-            (fun(Target_N74565) -> (get({Target_N74565, '$class'})):browse(Target_N74565, get({This, uri})) end)('Desktop':getDesktop())
+            (fun(Target_N73549) -> (get({Target_N73549, '$class'})):browse(Target_N73549, get({This, uri})) end)('Desktop':getDesktop())
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "updatesJMenuItemActionPerformed", E)
         end.
@@ -266,13 +291,13 @@ aboutJMenuItemActionPerformed(This, Evt) ->
 
 modulesJMenuItemActionPerformed(This, Evt) ->
         try
-            (fun(Target_N74990) -> (get({Target_N74990, '$class'})):start(Target_N74990) end)('DesktopBundle':new())
+            (fun(Target_N73926) -> (get({Target_N73926, '$class'})):start(Target_N73926) end)('DesktopBundle':new())
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "modulesJMenuItemActionPerformed", E)
         end.
 
 helpJMenuItemActionPerformed(This, Evt) ->
-        (fun(Target_N75199) -> (get({Target_N75199, '$class'})):show(Target_N75199, get({This, helpSet})) end)('JavaHelpUtil':getInstance()).
+        (fun(Target_N74111) -> (get({Target_N74111, '$class'})):show(Target_N74111, get({This, helpSet})) end)('JavaHelpUtil':getInstance()).
 
 stopOnFocusJCheckBoxMenuItemActionPerformed(This, Evt) ->
         ok.
@@ -307,12 +332,12 @@ inputAutomationModuleJListValueChanged(This, Evt) ->
             case (GameAutomationRobotModuleNameString =/= undefined) of
                 true ->
                 put({This, inputAutomationModuleInterface}, (get({get({This, inputAutomationModuleFactory}), '$class'})):getInstance(get({This, inputAutomationModuleFactory}), GameAutomationRobotModuleNameString)),
-                (fun(Target_N76228) -> (get({Target_N76228, '$class'})):removeAll(Target_N76228) end)((get({This, '$class'})):getAutomationModuleConfigurationJPanel(This)),
-                Layout = (fun(Target_N76262) -> (get({Target_N76262, '$class'})):getLayout(Target_N76262) end)((get({This, '$class'})):getAutomationModuleConfigurationJPanel(This)),
-                (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N76358) -> (get({Target_N76358, '$class'})):addComponent(Target_N76358, (get({get({This, inputAutomationModuleInterface}), '$class'})):getConfigurationJPanel(get({This, inputAutomationModuleInterface})), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N76365) -> (get({Target_N76365, '$class'})):addGap(Target_N76365, 0, 395, get({'Short', 'MAX_VALUE'})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))),
-                (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N76601) -> (get({Target_N76601, '$class'})):addComponent(Target_N76601, (get({get({This, inputAutomationModuleInterface}), '$class'})):getConfigurationJPanel(get({This, inputAutomationModuleInterface})), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N76608) -> (get({Target_N76608, '$class'})):addGap(Target_N76608, 0, 256, get({'Short', 'MAX_VALUE'})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))),
+                (fun(Target_N74972) -> (get({Target_N74972, '$class'})):removeAll(Target_N74972) end)((get({This, '$class'})):getAutomationModuleConfigurationJPanel(This)),
+                Layout = (fun(Target_N75006) -> (get({Target_N75006, '$class'})):getLayout(Target_N75006) end)((get({This, '$class'})):getAutomationModuleConfigurationJPanel(This)),
+                (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N75070) -> (get({Target_N75070, '$class'})):addComponent(Target_N75070, (get({get({This, inputAutomationModuleInterface}), '$class'})):getConfigurationJPanel(get({This, inputAutomationModuleInterface})), get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE')), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE'))) end)((fun(Target_N75077) -> (get({Target_N75077, '$class'})):addGap(Target_N75077, 0, 395, 'Short':'MAX_VALUE'()) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'}))))),
+                (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N75249) -> (get({Target_N75249, '$class'})):addComponent(Target_N75249, (get({get({This, inputAutomationModuleInterface}), '$class'})):getConfigurationJPanel(get({This, inputAutomationModuleInterface})), get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE')), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE'))) end)((fun(Target_N75256) -> (get({Target_N75256, '$class'})):addGap(Target_N75256, 0, 256, 'Short':'MAX_VALUE'()) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'}))))),
                 (get({get({This, gameRobotJTabbedPane}), '$class'})):setEnabledAt(get({This, gameRobotJTabbedPane}), 1, true),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat(["Setting Module: ", GameAutomationRobotModuleNameString]), " and Configuration JPanel"]), This, "gameAutomationRobotModuleJListValueChanged");
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat(["Setting Module: ", GameAutomationRobotModuleNameString]), " and Configuration JPanel"]), This, "gameAutomationRobotModuleJListValueChanged");
                 false ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Module name was null", This, "gameAutomationRobotModuleJListValueChanged"),
                 (get({get({This, gameRobotJTabbedPane}), '$class'})):setEnabledAt(get({This, gameRobotJTabbedPane}), 1, false)
@@ -339,7 +364,7 @@ startJMenuItemActionPerformed(This, Evt) ->
                 case (get({This, runnableInterface}) =/= undefined) of
                     true ->
                     put({This, thread}, 'Thread':new(get({This, runnableInterface}))),
-                    (get({get({This, thread}), '$class'})):setPriority(get({This, thread}), (get({'Thread', 'MIN_PRIORITY'}) + 1)),
+                    (get({get({This, thread}), '$class'})):setPriority(get({This, thread}), ('Thread':'MIN_PRIORITY'() + 1)),
                     (get({get({This, thread}), '$class'})):start(get({This, thread}));
                     false ->
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Runnnable was null", This, "startJMenuItemActionPerformed"),
@@ -356,24 +381,26 @@ startJMenuItemActionPerformed(This, Evt) ->
         end.
 
 getInstance() ->
-        get({'InputAutomationJFrame', 'INPUTAUTOMATION_JFRAME'}).
+        get(allbinary_java:static_key('InputAutomationJFrame', 'INPUTAUTOMATION_JFRAME')).
 
 destroy() ->
-        (get({get({'InputAutomationJFrame', 'INPUTAUTOMATION_JFRAME'}), '$class'})):setVisible(get({'InputAutomationJFrame', 'INPUTAUTOMATION_JFRAME'}), false).
+        (fun(Target_N76584) -> (get({Target_N76584, '$class'})):setVisible(Target_N76584, false) end)(get(allbinary_java:static_key('InputAutomationJFrame', 'INPUTAUTOMATION_JFRAME'))).
 
 create(InputAutomationBundleActivatorListenerInterface) ->
         'LogConfigTypeFactory':getInstance(),
         AppUrlGlobals = 'AppUrlGlobals':new(),
         (get({AppUrlGlobals, '$class'})):setWebappPath(AppUrlGlobals, "G:/mnt/bc/mydev/work_automation/automation/run/"),
-        (get({get({'InputAutomationJFrame', 'URLGLOBALS'}), '$class'})):init(get({'InputAutomationJFrame', 'URLGLOBALS'}), AppUrlGlobals),
+        'URLGLOBALS':init(AppUrlGlobals),
         'WebappClassLoaderInfo':setLoader((get({get({AppUrlGlobals, '$class'}), '$class'})):getClassLoader(get({AppUrlGlobals, '$class'}))),
-        (get({get({get({'java', awt}), 'EventQueue'}), '$class'})):invokeLater(get({get({'java', awt}), 'EventQueue'}), 'ARunnable':new() % Java anonymous class body: implement it as a module
+        'EventQueue':invokeLater('ARunnable':new() % Java anonymous class body: implement it as a module
 %             ok % run
 ).
 
 % throws Exception
 main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
-        'InputAutomationJFrame':create(undefined).
+        'InputAutomationJFrame':create(undefined);
+main(Argument1) ->
+    'JFrame':main(Argument1).
 
 getAutomationModuleConfigurationJPanel(This) ->
         get({This, automationModuleConfigurationJPanel}).
@@ -384,22 +411,67 @@ setAutomationModuleConfigurationJPanel(This, AutomationModuleConfigurationJPanel
 onAdd(This, InputAutomationRobotChangeEvent) ->
         try
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "onAdd"),
-            (fun(Target_N79181) -> (get({Target_N79181, '$class'})):add(Target_N79181, (fun(Target_N79206) -> (get({Target_N79206, '$class'})):getInputRobotInterface(Target_N79206) end)((get({InputAutomationRobotChangeEvent, '$class'})):getInputAutomationRobotInterfaceWrapper(InputAutomationRobotChangeEvent))) end)('InputRobotFactory':getInstance())
+            (fun(Target_N77645) -> (get({Target_N77645, '$class'})):add(Target_N77645, (fun(Target_N77670) -> (get({Target_N77670, '$class'})):getInputRobotInterface(Target_N77670) end)((get({InputAutomationRobotChangeEvent, '$class'})):getInputAutomationRobotInterfaceWrapper(InputAutomationRobotChangeEvent))) end)('InputRobotFactory':getInstance())
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "onAdd", E)
         end
 % unreachable Java overload onAdd(InputAutomationConfigurationModuleChangeEvent inputAutomationConfigurationChangeEvent) has the same guards as an earlier clause
 .
 
+onAdd__LInputAutomationRobotChangeEvent_2(This, InputAutomationRobotChangeEvent) ->
+        try
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "onAdd"),
+            (fun(Target_N77645) -> (get({Target_N77645, '$class'})):add(Target_N77645, (fun(Target_N77670) -> (get({Target_N77670, '$class'})):getInputRobotInterface(Target_N77670) end)((get({InputAutomationRobotChangeEvent, '$class'})):getInputAutomationRobotInterfaceWrapper(InputAutomationRobotChangeEvent))) end)('InputRobotFactory':getInstance())
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "onAdd", E)
+        end.
+
+onAdd__LInputAutomationConfigurationModuleChangeEvent_2(This, InputAutomationConfigurationChangeEvent) ->
+        try
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "onAdd"),
+            (get({get({This, inputAutomationModuleConfigurations}), '$class'})):add(get({This, inputAutomationModuleConfigurations}), (get({InputAutomationConfigurationChangeEvent, '$class'})):getInputAutomationModuleConfiguration(InputAutomationConfigurationChangeEvent)),
+            (get({This, '$class'})):init(This)
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "onAdd", E)
+        end.
+
 onRemove(This, InputAutomationRobotChangeEvent) ->
         try
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "onRemove"),
-            (fun(Target_N79442) -> (get({Target_N79442, '$class'})):add(Target_N79442, (fun(Target_N79467) -> (get({Target_N79467, '$class'})):getInputRobotInterface(Target_N79467) end)((get({InputAutomationRobotChangeEvent, '$class'})):getInputAutomationRobotInterfaceWrapper(InputAutomationRobotChangeEvent))) end)('InputRobotFactory':getInstance())
+            (fun(Target_N77906) -> (get({Target_N77906, '$class'})):add(Target_N77906, (fun(Target_N77931) -> (get({Target_N77931, '$class'})):getInputRobotInterface(Target_N77931) end)((get({InputAutomationRobotChangeEvent, '$class'})):getInputAutomationRobotInterfaceWrapper(InputAutomationRobotChangeEvent))) end)('InputRobotFactory':getInstance())
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "onRemove", E)
         end
 % unreachable Java overload onRemove(InputAutomationConfigurationModuleChangeEvent inputAutomationConfigurationChangeEvent) has the same guards as an earlier clause
 .
+
+onRemove__LInputAutomationRobotChangeEvent_2(This, InputAutomationRobotChangeEvent) ->
+        try
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "onRemove"),
+            (fun(Target_N77906) -> (get({Target_N77906, '$class'})):add(Target_N77906, (fun(Target_N77931) -> (get({Target_N77931, '$class'})):getInputRobotInterface(Target_N77931) end)((get({InputAutomationRobotChangeEvent, '$class'})):getInputAutomationRobotInterfaceWrapper(InputAutomationRobotChangeEvent))) end)('InputRobotFactory':getInstance())
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "onRemove", E)
+        end.
+
+onRemove__LInputAutomationConfigurationModuleChangeEvent_2(This, InputAutomationConfigurationChangeEvent) ->
+        try
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "onRemove"),
+            InputAutomationConfiguration = get({'InputAutomationConfigurationFactory':getInstance(), inputAutomationConfiguration}),
+            InputAutomationModuleConfigurationList = (get({InputAutomationConfiguration, '$class'})):getInputAutomationModuleConfigurationList(InputAutomationConfiguration),
+            case (InputAutomationModuleConfigurationList =:= undefined) of
+                true ->
+                LogUtil = 'LogUtil':getInstance(),
+                CommonStrings = 'CommonStrings':getInstance(),
+                (get({LogUtil, '$class'})):putF(LogUtil, allbinary_java:string_concat(["inputAutomationModuleConfigurationList: ", InputAutomationModuleConfigurationList]), This, get({CommonStrings, 'INIT'})),
+                erlang:error({'Exception'});
+                false -> ok
+            end,
+            InputAutomationModuleConfigurations = 'InputAutomationModuleConfigurations':new((get({InputAutomationConfiguration, '$class'})):getInputAutomationModuleConfigurationList(InputAutomationConfiguration)),
+            (get({InputAutomationModuleConfigurations, '$class'})):remove(InputAutomationModuleConfigurations, (get({InputAutomationConfigurationChangeEvent, '$class'})):getInputAutomationModuleConfiguration(InputAutomationConfigurationChangeEvent)),
+            (get({This, '$class'})):init(This)
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "onRemove", E)
+        end.
 
 
 

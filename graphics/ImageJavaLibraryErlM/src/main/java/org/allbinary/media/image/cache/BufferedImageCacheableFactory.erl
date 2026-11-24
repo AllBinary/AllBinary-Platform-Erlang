@@ -16,14 +16,17 @@
 % import org.allbinary.logic.util.cache.CacheableInterfaceFactoryInterface
 
 -module('BufferedImageCacheableFactory').
+-allbinary_package('org.allbinary.media.image.cache').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CacheableInterfaceFactoryInterface
+-allbinary_implements(['CacheableInterfaceFactoryInterface']).
 
 init_fields(This) ->
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

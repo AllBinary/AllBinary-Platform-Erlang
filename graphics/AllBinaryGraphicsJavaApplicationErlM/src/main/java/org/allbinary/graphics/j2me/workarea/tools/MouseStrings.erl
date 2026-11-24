@@ -15,8 +15,8 @@
 % import org.allbinary.string.CommonSeps
 
 -module('MouseStrings').
+-allbinary_package('org.allbinary.graphics.j2me.workarea.tools').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'MouseStrings':new()),
@@ -28,14 +28,15 @@ init_fields(This) ->
     put({This, 'MOUSE_CLICKED'}, "mouseClicked"),
     put({This, 'MOUSE_DRAGGED'}, "mouseDragged"),
     put({This, 'MOUSE_MOVED'}, "mouseMoved"),
-    put({This, 'MOUSE_PRESSED_LABEL'}, lists:concat(["MousePressed", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
-    put({This, 'MOUSE_RELEASED_LABEL'}, lists:concat(["MouseReleased", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
-    put({This, 'MOUSE_CLICKED_LABEL'}, lists:concat(["MouseClicked", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
-    put({This, 'MOUSE_DRAGGED_LABEL'}, lists:concat(["MouseDragged", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
-    put({This, 'MOUSE_MOVED_LABEL'}, lists:concat(["MouseMoved", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
+    put({This, 'MOUSE_PRESSED_LABEL'}, allbinary_java:string_concat(["MousePressed", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
+    put({This, 'MOUSE_RELEASED_LABEL'}, allbinary_java:string_concat(["MouseReleased", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
+    put({This, 'MOUSE_CLICKED_LABEL'}, allbinary_java:string_concat(["MouseClicked", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
+    put({This, 'MOUSE_DRAGGED_LABEL'}, allbinary_java:string_concat(["MouseDragged", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
+    put({This, 'MOUSE_MOVED_LABEL'}, allbinary_java:string_concat(["MouseMoved", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -46,5 +47,5 @@ new() ->
 
 
 getInstance() ->
-        get({'MouseStrings', instance}).
+        get(allbinary_java:static_key('MouseStrings', instance)).
 

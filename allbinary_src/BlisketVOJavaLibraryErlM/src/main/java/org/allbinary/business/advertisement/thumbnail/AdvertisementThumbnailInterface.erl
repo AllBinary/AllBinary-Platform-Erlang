@@ -15,7 +15,9 @@
 % import org.allbinary.business.advertisement.image.AdvertisementImageInterface
 
 -module('AdvertisementThumbnailInterface').
+-allbinary_package('org.allbinary.business.advertisement.thumbnail').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AdvertisementImageInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

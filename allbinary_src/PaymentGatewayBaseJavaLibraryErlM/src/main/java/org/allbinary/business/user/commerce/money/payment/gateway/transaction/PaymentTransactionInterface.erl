@@ -17,7 +17,9 @@
 % import org.allbinary.data.tree.dom.DomNodeInterface
 
 -module('PaymentTransactionInterface').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.gateway.transaction').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TableMappingInterface', 'DomNodeInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

@@ -17,15 +17,18 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObjectFactoryInterface
 
 -module('DestroyEventFactory').
+-allbinary_package('org.allbinary.game.combat.destroy.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AllBinaryEventObjectFactoryInterface
+-allbinary_implements(['AllBinaryEventObjectFactoryInterface']).
 
 init_fields(This) ->
-    put({This, combatGameCanvas}, undefined),
+    allbinary_java:init_field(This, combatGameCanvas, undefined),
     ok.
 
 
 new(CombatGameCanvas) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CombatGameCanvas),

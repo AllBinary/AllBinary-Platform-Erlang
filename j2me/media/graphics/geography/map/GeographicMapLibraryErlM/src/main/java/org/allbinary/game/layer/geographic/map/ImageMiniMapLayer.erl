@@ -21,18 +21,21 @@
 % import org.allbinary.view.ViewPositionBase
 
 -module('ImageMiniMapLayer').
+-allbinary_package('org.allbinary.game.layer.geographic.map').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['MiniMapLayer']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MiniMapLayer', Function, Arguments).
 
 init_fields(This) ->
-    put({This, image}, get({'NullImage', 'NULL_IMAGE'})),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
+    put({This, image}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(GeographicMapInterface, ViewPosition) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GeographicMapInterface, ViewPosition),

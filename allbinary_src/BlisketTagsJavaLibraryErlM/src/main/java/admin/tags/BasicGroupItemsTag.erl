@@ -17,17 +17,20 @@
 % import admin.taghelpers.BasicGroupItemsRequestHelperFactory
 
 -module('BasicGroupItemsTag').
+-allbinary_package('admin.tags').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TableTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TableTag', Function, Arguments).
 
 init_fields(This) ->
-    put({This, propertiesHashMap}, undefined),
+    allbinary_java:init_field(This, propertiesHashMap, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

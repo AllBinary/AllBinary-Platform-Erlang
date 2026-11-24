@@ -22,6 +22,7 @@
 % import org.allbinary.game.combat.destroy.event.DestroyedEvent
 % import org.allbinary.game.combat.destroy.event.DestroyedEventHandler
 % import org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface
+% import org.allbinary.game.identification.JGroup
 % import org.allbinary.game.input.GameInput
 % import org.allbinary.game.physics.velocity.BasicVelocityProperties
 % import org.allbinary.game.physics.velocity.VelocityInterfaceCompositeInterface
@@ -44,9 +45,12 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('DiveAndDirectionalTrackingAI').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TrackingEventListenerInterface
 % implements DestroyedEventListenerInterface
+-allbinary_super(['BasicAI']).
+-allbinary_implements(['TrackingEventListenerInterface', 'DestroyedEventListenerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicAI', Function, Arguments).
@@ -57,21 +61,22 @@ init_fields(This) ->
     put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
     put({This, timeDelayHelper}, 'TimeDelayHelper':new(500)),
     put({This, list}, 'BasicArrayListD':new()),
-    put({This, directionalInterface}, undefined),
-    put({This, velocityInterface}, undefined),
-    put({This, directionToKeyMap}, array:from_list([get({'Canvas', 'LEFT'}), get({'Canvas', 'DOWN'}), get({'Canvas', 'UP'}), get({'Canvas', 'RIGHT'})])),
-    put({This, initialDropped}, false),
-    put({This, diveP}, false),
+    allbinary_java:init_field(This, directionalInterface, undefined),
+    allbinary_java:init_field(This, velocityInterface, undefined),
+    put({This, directionToKeyMap}, array:from_list([get(allbinary_java:static_key('Canvas', 'LEFT')), get(allbinary_java:static_key('Canvas', 'DOWN')), get(allbinary_java:static_key('Canvas', 'UP')), get(allbinary_java:static_key('Canvas', 'RIGHT'))])),
+    allbinary_java:init_field(This, initialDropped, false),
+    allbinary_java:init_field(This, diveP, false),
     put({This, directionOfTarget}, 'Direction':getInstance(0)),
     put({This, 'MIN_DISTANCE'}, 40),
-    put({This, lastTrackingLayerInterface}, get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'})),
-    put({This, artificialIntelligenceInterface}, undefined),
-    put({This, aiVistor}, undefined),
+    put({This, lastTrackingLayerInterface}, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
+    allbinary_java:init_field(This, artificialIntelligenceInterface, undefined),
+    allbinary_java:init_field(This, aiVistor, undefined),
     put({This, lastDirection}, get({'DirectionFactory':getInstance(), 'NO_DIRECTION'})),
     ok.
 
 
 new(OwnerLayerInterface, ArtificialIntelligenceInterface, GameInput, Visitor) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayerInterface, ArtificialIntelligenceInterface, GameInput, Visitor),
@@ -86,7 +91,7 @@ new(OwnerLayerInterface, ArtificialIntelligenceInterface, GameInput, Visitor) ->
         put({This, directionalInterface}, (get({DirectionalCompositeInterface, '$class'})):getDirectionalInterface(DirectionalCompositeInterface)),
         VelocityInterfaceCompositeInterface = (get({This, '$class'})):getOwnerLayerInterface(This),
         put({This, velocityInterface}, (get({VelocityInterfaceCompositeInterface, '$class'})):getVelocityProperties(VelocityInterfaceCompositeInterface)),
-        (fun(Target_N67530) -> (get({Target_N67530, '$class'})):addListenerInterface(Target_N67530, This) end)('DestroyedEventHandler':getInstance()),
+        (fun(Target_N67561) -> (get({Target_N67561, '$class'})):addListenerInterface(Target_N67561, This) end)('DestroyedEventHandler':getInstance()),
         (get({This, '$class'})):init(This).
 
 % throws Exception
@@ -109,7 +114,7 @@ processAI(This, AllBinaryLayerManager) ->
 init(This) ->
         put({This, diveP}, false),
         put({This, directionOfTarget}, get({'DirectionFactory':getInstance(), 'NOT_BORDERED_WITH'})),
-        (fun(Target_N67988) -> (get({Target_N67988, '$class'})):addListenerInterface(Target_N67988, This) end)('TrackingEventHandler':getInstance()).
+        (fun(Target_N68019) -> (get({Target_N68019, '$class'})):addListenerInterface(Target_N68019, This) end)('TrackingEventHandler':getInstance()).
 
 % throws Exception
 target(This, AllBinaryLayerManager) ->
@@ -123,7 +128,9 @@ target(This, AllBinaryLayerManager) ->
         put({This, lastTrackingLayerInterface}, (get({LastTrackingEvent, '$class'})):getLayerInterface(LastTrackingEvent)),
         LayerInterface = get({This, lastTrackingLayerInterface}),
         OwnerLayerInterface = (get({This, '$class'})):getOwnerLayerInterface(This),
-        case ((get({LayerInterface, '$class'})):getGroupInterface(LayerInterface) =:= (get({OwnerLayerInterface, '$class'})):getGroupInterface(OwnerLayerInterface)) of
+        GroupArray = (get({LayerInterface, '$class'})):getGroupInterface(LayerInterface),
+        OwnerGroupArray = (get({OwnerLayerInterface, '$class'})):getGroupInterface(OwnerLayerInterface),
+        case (GroupArray =:= OwnerGroupArray) of
             true ->
             throw({'$return', ok});
             false -> ok
@@ -196,7 +203,9 @@ verticalTargeting(This, X) when is_integer(X) ->
             true ->
             (get({This, '$class'})):setDive(This);
             false -> ok
-        end.
+        end;
+verticalTargeting(This, Argument1) ->
+    'BasicAI':verticalTargeting(This, Argument1).
 
 % throws Exception
 horizontalTargeting(This, Y) when is_integer(Y) ->
@@ -215,12 +224,14 @@ horizontalTargeting(This, Y) when is_integer(Y) ->
             true ->
             (get({This, '$class'})):setDive(This);
             false -> ok
-        end.
+        end;
+horizontalTargeting(This, Argument1) ->
+    'BasicAI':horizontalTargeting(This, Argument1).
 
 setDive(This) ->
         put({This, diveP}, true),
         (get({get({This, velocityInterface}), '$class'})):zero(get({This, velocityInterface})),
-        (fun(Target_N70065) -> (get({Target_N70065, '$class'})):removeListener(Target_N70065, This) end)('TrackingEventHandler':getInstance()).
+        (fun(Target_N70192) -> (get({Target_N70192, '$class'})):removeListener(Target_N70192, This) end)('TrackingEventHandler':getInstance()).
 
 % throws Exception
 moveRight(This) ->
@@ -253,7 +264,7 @@ dive(This) ->
 
 % throws Exception
 attack(This) ->
-        'BasicAI':processKeyAI(This, get({'Canvas', 'KEY_NUM1'})).
+        'BasicAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'KEY_NUM1'))).
 
 % throws Exception
 drop(This) ->
@@ -268,7 +279,7 @@ isBeyondTarget(This) ->
         try
         case (get({This, directionOfTarget}) =:= get({get({This, directionFactory}), 'DOWN'})) of
             true ->
-            case ((fun(Target_N71476) -> (get({Target_N71476, '$class'})):getYP(Target_N71476) end)((get({This, '$class'})):getOwnerLayerInterface(This)) > ((get({get({This, lastTrackingLayerInterface}), '$class'})):getYP(get({This, lastTrackingLayerInterface})) + get({This, 'MIN_DISTANCE'}))) of
+            case ((fun(Target_N71603) -> (get({Target_N71603, '$class'})):getYP(Target_N71603) end)((get({This, '$class'})):getOwnerLayerInterface(This)) > ((get({get({This, lastTrackingLayerInterface}), '$class'})):getYP(get({This, lastTrackingLayerInterface})) + get({This, 'MIN_DISTANCE'}))) of
                 true ->
                 throw({'$return', true});
                 false ->
@@ -277,7 +288,7 @@ isBeyondTarget(This) ->
             false ->
             case (get({This, directionOfTarget}) =:= get({get({This, directionFactory}), 'UP'})) of
             true ->
-            case ((fun(Target_N71375) -> (get({Target_N71375, '$class'})):getYP(Target_N71375) end)((get({This, '$class'})):getOwnerLayerInterface(This)) < ((get({get({This, lastTrackingLayerInterface}), '$class'})):getYP(get({This, lastTrackingLayerInterface})) + get({This, 'MIN_DISTANCE'}))) of
+            case ((fun(Target_N71502) -> (get({Target_N71502, '$class'})):getYP(Target_N71502) end)((get({This, '$class'})):getOwnerLayerInterface(This)) < ((get({get({This, lastTrackingLayerInterface}), '$class'})):getYP(get({This, lastTrackingLayerInterface})) + get({This, 'MIN_DISTANCE'}))) of
                 true ->
                 throw({'$return', true});
                 false ->
@@ -286,7 +297,7 @@ isBeyondTarget(This) ->
             false ->
             case (get({This, directionOfTarget}) =:= get({get({This, directionFactory}), 'RIGHT'})) of
             true ->
-            case ((fun(Target_N71274) -> (get({Target_N71274, '$class'})):getXP(Target_N71274) end)((get({This, '$class'})):getOwnerLayerInterface(This)) > ((get({get({This, lastTrackingLayerInterface}), '$class'})):getXP(get({This, lastTrackingLayerInterface})) + get({This, 'MIN_DISTANCE'}))) of
+            case ((fun(Target_N71401) -> (get({Target_N71401, '$class'})):getXP(Target_N71401) end)((get({This, '$class'})):getOwnerLayerInterface(This)) > ((get({get({This, lastTrackingLayerInterface}), '$class'})):getXP(get({This, lastTrackingLayerInterface})) + get({This, 'MIN_DISTANCE'}))) of
                 true ->
                 throw({'$return', true});
                 false ->
@@ -295,7 +306,7 @@ isBeyondTarget(This) ->
             false ->
             case (get({This, directionOfTarget}) =:= get({get({This, directionFactory}), 'LEFT'})) of
             true ->
-            case ((fun(Target_N71173) -> (get({Target_N71173, '$class'})):getXP(Target_N71173) end)((get({This, '$class'})):getOwnerLayerInterface(This)) < ((get({get({This, lastTrackingLayerInterface}), '$class'})):getXP(get({This, lastTrackingLayerInterface})) + get({This, 'MIN_DISTANCE'}))) of
+            case ((fun(Target_N71300) -> (get({Target_N71300, '$class'})):getXP(Target_N71300) end)((get({This, '$class'})):getOwnerLayerInterface(This)) < ((get({get({This, lastTrackingLayerInterface}), '$class'})):getXP(get({This, lastTrackingLayerInterface})) + get({This, 'MIN_DISTANCE'}))) of
                 true ->
                 throw({'$return', true});
                 false ->
@@ -318,14 +329,14 @@ onMovement(This, TrackingEvent) ->
 onDestroyed(This, DestroyedEvent) ->
         case ((get({This, '$class'})):getOwnerLayerInterface(This) =:= (get({DestroyedEvent, '$class'})):getLayerInterface(DestroyedEvent)) of
             true ->
-            (fun(Target_N71830) -> (get({Target_N71830, '$class'})):removeListener(Target_N71830, This) end)('TrackingEventHandler':getInstance()),
-            (fun(Target_N71864) -> (get({Target_N71864, '$class'})):removeListener(Target_N71864, This) end)('DestroyedEventHandler':getInstance());
+            (fun(Target_N71957) -> (get({Target_N71957, '$class'})):removeListener(Target_N71957, This) end)('TrackingEventHandler':getInstance()),
+            (fun(Target_N71991) -> (get({Target_N71991, '$class'})):removeListener(Target_N71991, This) end)('DestroyedEventHandler':getInstance());
             false -> ok
         end.
 
 setLastDirection(This, LastDirection) ->
         put({This, lastDirection}, LastDirection),
-        Value = (fun(Target_N71993) -> (get({Target_N71993, '$class'})):getValue(Target_N71993) end)((get({This, '$class'})):getLastDirection(This)),
+        Value = (fun(Target_N72120) -> (get({Target_N72120, '$class'})):getValue(Target_N72120) end)((get({This, '$class'})):getLastDirection(This)),
         case (Value < 4) of
             true ->
             'BasicAI':setLastKey(This, array:get(Value, get({This, directionToKeyMap})));
@@ -334,26 +345,28 @@ setLastDirection(This, LastDirection) ->
 
 setLastKey(This, LastKey) when is_integer(LastKey) ->
         'BasicAI':setLastKey(This, LastKey),
-        case ((get({This, '$class'})):getLastKey(This) =:= get({'Canvas', 'LEFT'})) of
+        case ((get({This, '$class'})):getLastKey(This) =:= get(allbinary_java:static_key('Canvas', 'LEFT'))) of
             true ->
             put({This, lastDirection}, get({'DirectionFactory':getInstance(), 'LEFT'}));
             false ->
-            case ((get({This, '$class'})):getLastKey(This) =:= get({'Canvas', 'DOWN'})) of
+            case ((get({This, '$class'})):getLastKey(This) =:= get(allbinary_java:static_key('Canvas', 'DOWN'))) of
             true ->
             put({This, lastDirection}, get({'DirectionFactory':getInstance(), 'DOWN'}));
             false ->
-            case ((get({This, '$class'})):getLastKey(This) =:= get({'Canvas', 'UP'})) of
+            case ((get({This, '$class'})):getLastKey(This) =:= get(allbinary_java:static_key('Canvas', 'UP'))) of
             true ->
             put({This, lastDirection}, get({'DirectionFactory':getInstance(), 'UP'}));
             false ->
-            case ((get({This, '$class'})):getLastKey(This) =:= get({'Canvas', 'RIGHT'})) of
+            case ((get({This, '$class'})):getLastKey(This) =:= get(allbinary_java:static_key('Canvas', 'RIGHT'))) of
             true ->
             put({This, lastDirection}, get({'DirectionFactory':getInstance(), 'RIGHT'}));
             false -> ok
         end
         end
         end
-        end.
+        end;
+setLastKey(This, Argument1) ->
+    'BasicAI':setLastKey(This, Argument1).
 
 getLastDirection(This) ->
         get({This, lastDirection}).
@@ -362,6 +375,6 @@ toString(This) ->
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, 'BasicAI':toString(This)),
         (get({StringBuffer, '$class'})):append(StringBuffer, " LastDirection: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N72733) -> (get({Target_N72733, '$class'})):toString(Target_N72733, (get({This, '$class'})):getLastDirection(This)) end)('StringUtil':getInstance())),
+        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N72860) -> (get({Target_N72860, '$class'})):toString(Target_N72860, (get({This, '$class'})):getLastDirection(This)) end)('StringUtil':getInstance())),
         (get({StringBuffer, '$class'})):toString(StringBuffer).
 

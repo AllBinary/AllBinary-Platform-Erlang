@@ -17,8 +17,8 @@
 % import org.allbinary.layer.Layer
 
 -module('LinePathAnimation').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'LinePathAnimation':new()),
@@ -28,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,7 +39,7 @@ new() ->
 
 
 getInstance() ->
-        get({'LinePathAnimation', instance}).
+        get(allbinary_java:static_key('LinePathAnimation', instance)).
 
 paint(This, Graphics, Point, NextPoint, TiledLayer) ->
         (get({Graphics, '$class'})):drawLine(Graphics, (get({NextPoint, '$class'})):getX(NextPoint), (get({NextPoint, '$class'})):getY(NextPoint), (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point)).

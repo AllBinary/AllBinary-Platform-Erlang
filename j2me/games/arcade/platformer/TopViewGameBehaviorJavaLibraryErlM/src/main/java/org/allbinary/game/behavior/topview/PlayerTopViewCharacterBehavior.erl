@@ -24,7 +24,9 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
 
 -module('PlayerTopViewCharacterBehavior').
+-allbinary_package('org.allbinary.game.behavior.topview').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TopViewCharacterBehavior']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TopViewCharacterBehavior', Function, Arguments).
@@ -34,6 +36,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -46,15 +49,23 @@ new() ->
 
 % throws Exception
 terrainEvent(This, Layer, Direction, X, Y, GeographicMapInterfaceArray, GeographicMapCellPosition) when is_integer(X), is_integer(Y), (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined) ->
-        (fun(Target_N65989) -> (get({Target_N65989, '$class'})):fireEvent(Target_N65989, (fun(Target_N66014) -> (get({Target_N66014, '$class'})):getNextInstance(Target_N66014, Layer) end)('TrackingEventCircularStaticPool':getInstance())) end)('TrackingEventHandler':getInstance()).
+        (fun(Target_N65989) -> (get({Target_N65989, '$class'})):fireEvent(Target_N65989, (fun(Target_N66014) -> (get({Target_N66014, '$class'})):getNextInstance(Target_N66014, Layer) end)('TrackingEventCircularStaticPool':getInstance())) end)('TrackingEventHandler':getInstance());
+terrainEvent(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6) ->
+    'TopViewCharacterBehavior':terrainEvent(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6).
 
 terrainMove(This, Layer, GeographicMapInterfaceArray, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), is_integer(X), is_integer(Y) ->
         BasicGeographicMapUtil = 'BasicGeographicMapUtil':getInstance(),
-        (get({BasicGeographicMapUtil, '$class'})):setPosition(BasicGeographicMapUtil, GeographicMapInterfaceArray, X, Y).
+        (get({BasicGeographicMapUtil, '$class'})):setPosition(BasicGeographicMapUtil, GeographicMapInterfaceArray, X, Y);
+terrainMove(This, Argument1, Argument2, Argument3, Argument4) ->
+    'TopViewCharacterBehavior':terrainMove(This, Argument1, Argument2, Argument3, Argument4).
 
 moveIfOnScreen(This, Layer, Ax, Ay) when is_integer(Ax), is_integer(Ay) ->
-        ok.
+        ok;
+moveIfOnScreen(This, Argument1, Argument2, Argument3) ->
+    'TopViewCharacterBehavior':moveIfOnScreen(This, Argument1, Argument2, Argument3).
 
 isTiledLayerMoveable(This, TerrainTiledLayer, X, Y) when is_integer(X), is_integer(Y) ->
-        ((((((get({TerrainTiledLayer, '$class'})):getXP(TerrainTiledLayer) + (fun(Target_N66606) -> (get({Target_N66606, '$class'})):getLastWidth(Target_N66606) end)('DisplayInfoSingleton':getInstance())) < (get({TerrainTiledLayer, '$class'})):getWidth(TerrainTiledLayer)) orelse (X < 0))) andalso ((((get({TerrainTiledLayer, '$class'})):getXP(TerrainTiledLayer) > 0) orelse (X > 0)))).
+        ((((((get({TerrainTiledLayer, '$class'})):getXP(TerrainTiledLayer) + (fun(Target_N66606) -> (get({Target_N66606, '$class'})):getLastWidth(Target_N66606) end)('DisplayInfoSingleton':getInstance())) < (get({TerrainTiledLayer, '$class'})):getWidth(TerrainTiledLayer)) orelse (X < 0))) andalso ((((get({TerrainTiledLayer, '$class'})):getXP(TerrainTiledLayer) > 0) orelse (X > 0))));
+isTiledLayerMoveable(This, Argument1, Argument2, Argument3) ->
+    'TopViewCharacterBehavior':isTiledLayerMoveable(This, Argument1, Argument2, Argument3).
 

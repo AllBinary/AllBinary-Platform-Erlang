@@ -15,8 +15,8 @@
 % import javax.microedition.lcdui.Canvas
 
 -module('GameKeyUtil').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'GameKeyUtil':new()),
@@ -26,6 +26,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,7 +38,7 @@ new() ->
 
 isDirectionKey(This, Key) when is_integer(Key) ->
         try
-        case ((((Key =:= get({'Canvas', 'UP'})) orelse (Key =:= get({'Canvas', 'DOWN'}))) orelse (Key =:= get({'Canvas', 'LEFT'}))) orelse (Key =:= get({'Canvas', 'RIGHT'}))) of
+        case ((((Key =:= get(allbinary_java:static_key('Canvas', 'UP'))) orelse (Key =:= get(allbinary_java:static_key('Canvas', 'DOWN')))) orelse (Key =:= get(allbinary_java:static_key('Canvas', 'LEFT')))) orelse (Key =:= get(allbinary_java:static_key('Canvas', 'RIGHT')))) of
             true ->
             throw({'$return', true});
             false ->
@@ -46,5 +47,5 @@ isDirectionKey(This, Key) when is_integer(Key) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getInstance() ->
-        get({'GameKeyUtil', instance}).
+        get(allbinary_java:static_key('GameKeyUtil', instance)).
 

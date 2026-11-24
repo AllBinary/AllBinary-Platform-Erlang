@@ -19,8 +19,11 @@
 % import jsinterop.annotations.JsProperty
 
 -module('IndexedBasicArrayListCache').
+-allbinary_package('org.allbinary.logic.util.cache').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CacheInterface
+-allbinary_super(['BaseBasicArrayListCache']).
+-allbinary_implements(['CacheInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseBasicArrayListCache', Function, Arguments).
@@ -36,9 +39,12 @@ init_fields(This) ->
 createCache(Size) when is_integer(Size) ->
         IndexedBasicArrayListCache = 'IndexedBasicArrayListCache':new(),
         (get({IndexedBasicArrayListCache, '$class'})):init(IndexedBasicArrayListCache, Size),
-        IndexedBasicArrayListCache.
+        IndexedBasicArrayListCache;
+createCache(Argument1) ->
+    'BaseBasicArrayListCache':createCache(Argument1).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -59,10 +65,14 @@ init(This, Size) when is_integer(Size) ->
             end, lists:seq((Size - 1), get({This, size}), -1)),
             put({This, size}, Size);
             false -> ok
-        end.
+        end;
+init(This, Argument1) ->
+    'BaseBasicArrayListCache':init(This, Argument1).
 
 getAt(This, Index) when is_integer(Index) ->
-        array:get(Index, get({get({This, list}), objectArray})).
+        array:get(Index, get({get({This, list}), objectArray}));
+getAt(This, Argument1) ->
+    'BaseBasicArrayListCache':getAt(This, Argument1).
 
 % throws Exception
 addDefault(This) ->
@@ -78,7 +88,9 @@ add(This, CacheableInterface) ->
 
 % throws Exception
 addArray(This, CacheableInterfaces) when (is_tuple(CacheableInterfaces) orelse CacheableInterfaces =:= undefined) ->
-        erlang:error({'Exception', "No Imple"}).
+        erlang:error({'Exception', "No Imple"});
+addArray(This, Argument1) ->
+    'BaseBasicArrayListCache':addArray(This, Argument1).
 
 clear(This) ->
         put({This, index}, 0).

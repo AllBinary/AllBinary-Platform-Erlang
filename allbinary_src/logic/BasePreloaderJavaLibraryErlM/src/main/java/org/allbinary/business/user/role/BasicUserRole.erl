@@ -15,19 +15,22 @@
 % import java.io.Serializable
 
 -module('BasicUserRole').
+-allbinary_package('org.allbinary.business.user.role').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements Serializable
+-allbinary_implements(['Serializable']).
 
 init_fields(This) ->
-    put({This, m_int_RoleId}, 0),
-    put({This, role}, undefined),
-    put({This, displayValue}, undefined),
-    put({This, sessionTimeout}, 0),
-    put({This, sessionInactivityTimeout}, 0),
+    allbinary_java:init_field(This, m_int_RoleId, 0),
+    allbinary_java:init_field(This, role, undefined),
+    allbinary_java:init_field(This, displayValue, undefined),
+    allbinary_java:init_field(This, sessionTimeout, 0),
+    allbinary_java:init_field(This, sessionInactivityTimeout, 0),
     ok.
 
 
 new(ARole, A_int_RoleId, ASessionTimeout, ASessionInactivityTimeout) when (is_list(ARole) orelse ARole =:= undefined), is_integer(A_int_RoleId), is_integer(ASessionTimeout), is_integer(ASessionInactivityTimeout) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ARole, A_int_RoleId, ASessionTimeout, ASessionInactivityTimeout),
@@ -37,6 +40,7 @@ new(ARole, A_int_RoleId, ASessionTimeout, ASessionInactivityTimeout) when (is_li
         '$init'(This, ARole, ARole, A_int_RoleId, ASessionTimeout, ASessionInactivityTimeout).
 
 new(ARole, ADisplayValue, A_int_RoleId, ASessionTimeout, ASessionInactivityTimeout) when (is_list(ARole) orelse ARole =:= undefined), (is_list(ADisplayValue) orelse ADisplayValue =:= undefined), is_integer(A_int_RoleId), is_integer(ASessionTimeout), is_integer(ASessionInactivityTimeout) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ARole, ADisplayValue, A_int_RoleId, ASessionTimeout, ASessionInactivityTimeout),

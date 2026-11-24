@@ -25,18 +25,21 @@
 % import tags.HelperTag
 
 -module('MultipartRequestParamForwardTag').
+-allbinary_package('admin.tags').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CustomTagSupport']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CustomTagSupport', Function, Arguments).
 
 init_fields(This) ->
-    put({This, page}, undefined),
-    put({This, command}, undefined),
-    put({This, paramVector}, undefined),
+    allbinary_java:init_field(This, page, undefined),
+    allbinary_java:init_field(This, command, undefined),
+    allbinary_java:init_field(This, paramVector, undefined),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,10 +51,14 @@ new() ->
 
 
 setPage(This, Page) when (is_list(Page) orelse Page =:= undefined) ->
-        put({This, page}, Page).
+        put({This, page}, Page);
+setPage(This, Argument1) ->
+    'CustomTagSupport':setPage(This, Argument1).
 
 setCommand(This, Command) when (is_list(Command) orelse Command =:= undefined) ->
-        put({This, command}, Command).
+        put({This, command}, Command);
+setCommand(This, Argument1) ->
+    'CustomTagSupport':setCommand(This, Argument1).
 
 setParamVector(This, ParamVector) ->
         put({This, paramVector}, ParamVector).
@@ -59,15 +66,17 @@ setParamVector(This, ParamVector) ->
 % throws JspTagException
 doStartTag(This) ->
         try
+        try
             ParentTag = (get({This, '$class'})):getParent(This),
             (fun(Target_N66254) -> (get({Target_N66254, '$class'})):isValid(Target_N66254, This, ParentTag) end)('ParentInventoryTagHelper':getInstance()),
             HashMap = (fun(Target_N66304) -> (get({Target_N66304, '$class'})):createHashMap(Target_N66304) end)('StdUtil':getInstance()),
-            (get({HashMap, '$class'})):put(HashMap, get({'AbTagData', 'PARENT'}), ParentTag),
+            (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('AbTagData', 'PARENT')), ParentTag),
             MultipartRequestParamForwardHelper = 'MultipartRequestParamForwardHelper':new(ParentTag, get({This, page}), get({This, command}), get({This, paramVector}), get({This, pageContext})),
             (get({MultipartRequestParamForwardHelper, '$class'})):forward(MultipartRequestParamForwardHelper),
-            get({'Tag', 'SKIP_BODY'})
+            throw({'$return', get(allbinary_java:static_key('Tag', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'Tag', 'SKIP_BODY'})
-        end.
+            throw({'$return', get(allbinary_java:static_key('Tag', 'SKIP_BODY'))})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

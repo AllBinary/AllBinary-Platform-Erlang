@@ -15,23 +15,25 @@
 % import org.allbinary.input.media.image.InputImageType
 
 -module('SavedCaptureGenericProfileDataWorkerType').
+-allbinary_package('org.allbinary.input.automation.module.generic.configuration.profile').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['GenericProfileDataWorkerType']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GenericProfileDataWorkerType', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'SAVED_CAPTURE'}, 'SavedCaptureGenericProfileDataWorkerType':new(lists:concat(["Saved ", (get({get({'InputImageType', 'CAPTURE'}), '$class'})):getName(get({'InputImageType', 'CAPTURE'}))]), "c:\\share\\captures\\2\\", 100)),
+    put({?MODULE, 'SAVED_CAPTURE'}, 'SavedCaptureGenericProfileDataWorkerType':new(allbinary_java:string_concat(["Saved ", (fun(Target_N65689) -> (get({Target_N65689, '$class'})):getName(Target_N65689) end)(get(allbinary_java:static_key('InputImageType', 'CAPTURE')))]), "c:\\share\\captures\\2\\", 100)),
     ok.
 
 init_fields(This) ->
-    put({This, path}, undefined),
-    put({This, lastFrame}, 0),
+    allbinary_java:init_field(This, path, undefined),
+    allbinary_java:init_field(This, lastFrame, 0),
     ok.
 
 
 new(Name, Path, LastFrame) when (is_list(Name) orelse Name =:= undefined), (is_list(Path) orelse Path =:= undefined), is_integer(LastFrame) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Path, LastFrame),
@@ -47,11 +49,15 @@ getPath(This) ->
         get({This, path}).
 
 setPath(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
-        put({This, path}, Path).
+        put({This, path}, Path);
+setPath(This, Argument1) ->
+    'GenericProfileDataWorkerType':setPath(This, Argument1).
 
 getLastFrame(This) ->
         get({This, lastFrame}).
 
 setLastFrame(This, LastFrame) when is_integer(LastFrame) ->
-        put({This, lastFrame}, LastFrame).
+        put({This, lastFrame}, LastFrame);
+setLastFrame(This, Argument1) ->
+    'GenericProfileDataWorkerType':setLastFrame(This, Argument1).
 

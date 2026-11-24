@@ -19,14 +19,16 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('AndroidGameStatistics').
+-allbinary_package('org.allbinary.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BaseGameStatistics']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseGameStatistics', Function, Arguments).
 
 init_fields(This) ->
-    put({This, view}, get({'BaseViewWrapper', 'NULL_VIEW_WRAPPER'})),
-    put({This, totalOnDraws}, 0),
+    put({This, view}, get(allbinary_java:static_key('BaseViewWrapper', 'NULL_VIEW_WRAPPER'))),
+    allbinary_java:init_field(This, totalOnDraws, 0),
     put({This, 'ANDROID_STRING_ARRAY'}, array:new(14, {default, undefined})),
     put({This, 'TOTAL_ONDRAWS'}, " Total onDraws: "),
     put({This, 'ONDRAWS_RATE'}, " onDraws(/10) Sec: "),
@@ -34,6 +36,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

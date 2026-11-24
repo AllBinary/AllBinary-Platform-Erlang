@@ -37,6 +37,7 @@
 % import org.allbinary.string.CommonStrings
 
 -module('InitSql').
+-allbinary_package('org.allbinary.business.init').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -47,12 +48,12 @@ init_fields(This) ->
     put({This, stdUtil}, 'StdUtil':getInstance()),
     put({This, 'INSERT'}, "insert"),
     put({This, 'UPDATE'}, "update"),
-    put({This, databaseConnectionInfoInterface}, undefined),
-    put({This, userid}, undefined),
-    put({This, password}, undefined),
-    put({This, tableName}, undefined),
-    put({This, conn}, undefined),
-    put({This, useridAndPassword}, false),
+    allbinary_java:init_field(This, databaseConnectionInfoInterface, undefined),
+    allbinary_java:init_field(This, userid, undefined),
+    allbinary_java:init_field(This, password, undefined),
+    allbinary_java:init_field(This, tableName, undefined),
+    allbinary_java:init_field(This, conn, undefined),
+    allbinary_java:init_field(This, useridAndPassword, false),
     put({This, 'SUCCESS_SQL_STATEMENT'}, "Success\nSQL Statement: "),
     put({This, 'FAILED_SQL_STATEMENT'}, "Failed\nSQL Statement: "),
     put({This, 'INIT_SQL'}, "InitSql"),
@@ -67,6 +68,7 @@ init_fields(This) ->
 
 
 new(DatabaseConnectionInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, DatabaseConnectionInfoInterface),
@@ -84,34 +86,38 @@ setDatabaseConnectionInfoInterface(This, DatabaseConnectionInfoInterface) ->
 
 createTable(This, TableData) when (is_list(TableData) orelse TableData =:= undefined) ->
         try
+        try
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, "Creating Table: "),
             (get({StringBuffer, '$class'})):append(StringBuffer, TableData),
             'PreLogUtil':put((get({StringBuffer, '$class'})):toString(StringBuffer), get({This, 'INIT_SQL'}), "createTable()"),
             (get({This, '$class'})):executeSQLStatement(This, TableData),
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) of
+            case (fun(Target_N67559) -> (get({Target_N67559, '$class'})):contains(Target_N67559, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE(get({get({This, commonStrings}), 'EXCEPTION'}), get({This, 'INIT_SQL'}), "createTable()", E);
                 false -> ok
             end,
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 dropTable(This) ->
-        SqlStatement = lists:concat([get({get({This, sqlStrings}), 'DROP_TABLE'}), get({This, tableName})]),
+        try
+        SqlStatement = allbinary_java:string_concat([get({get({This, sqlStrings}), 'DROP_TABLE'}), get({This, tableName})]),
         try
             (get({This, '$class'})):executeSQLStatement(This, SqlStatement),
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) of
+            case (fun(Target_N67875) -> (get({Target_N67875, '$class'})):contains(Target_N67875, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE(get({get({This, commonStrings}), 'EXCEPTION'}), get({This, 'INIT_SQL'}), "dropTables()", E);
                 false -> ok
             end,
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getRow(This, KeysAndValues) ->
         try
@@ -138,9 +144,9 @@ getRow(This, KeysAndValues) ->
                 end
             end, lists:seq(0, Size - 1)),
             SqlStatement = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N68880) -> (get({Target_N68880, '$class'})):contains(Target_N68880, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                'PreLogUtil':put(lists:concat([get({get({This, sqlStrings}), 'SQL_STATEMENT_LABEL'}), SqlStatement]), get({This, 'INIT_SQL'}), get({This, 'METHOD_GET_ROW'}));
+                'PreLogUtil':put(allbinary_java:string_concat([get({get({This, sqlStrings}), 'SQL_STATEMENT_LABEL'}), SqlStatement]), get({This, 'INIT_SQL'}), get({This, 'METHOD_GET_ROW'}));
                 false -> ok
             end,
             Rset = (get({This, '$class'})):executeSQLStatement(This, SqlStatement),
@@ -153,27 +159,27 @@ getRow(This, KeysAndValues) ->
                     Field = (get({Rset, '$class'})):getString(Rset, ColumnName),
                     (get({get({local, result}), '$class'})):put(get({local, result}), ColumnName, Field)
                 end, lists:seq(1, ColumnCount)),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+                case (fun(Target_N69416) -> (get({Target_N69416, '$class'})):contains(Target_N69416, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    'PreLogUtil':put(lists:concat([get({This, 'ROW_VALUE_LABEL'}), (get({get({local, result}), '$class'})):toString(get({local, result}))]), get({This, 'INIT_SQL'}), get({This, 'METHOD_GET_ROW'}));
+                    'PreLogUtil':put(allbinary_java:string_concat([get({This, 'ROW_VALUE_LABEL'}), (get({get({local, result}), '$class'})):toString(get({local, result}))]), get({This, 'INIT_SQL'}), get({This, 'METHOD_GET_ROW'}));
                     false -> ok
                 end,
                 throw({'$return', get({local, result})}),
                 Loop();
             false -> ok end end)(),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
+            case (fun(Target_N69586) -> (get({Target_N69586, '$class'})):contains(Target_N69586, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':put(get({This, 'NO_RESULTS_IN_RESULT_SET'}), get({This, 'INIT_SQL'}), get({This, 'METHOD_GET_ROW'}));
                 false -> ok
             end,
-            undefined
+            throw({'$return', undefined})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
+            case (fun(Target_N69723) -> (get({Target_N69723, '$class'})):contains(Target_N69723, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                'PreLogUtil':putOE(lists:concat([get({This, 'FAILED_SQL_STATEMENT'}), StringBuffer]), get({This, 'INIT_SQL'}), get({This, 'METHOD_GET_ROW'}), E);
+                'PreLogUtil':putOE(allbinary_java:string_concat([get({This, 'FAILED_SQL_STATEMENT'}), StringBuffer]), get({This, 'INIT_SQL'}), get({This, 'METHOD_GET_ROW'}), E);
                 false -> ok
             end,
-            undefined
+            throw({'$return', undefined})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -183,10 +189,10 @@ updateWhere(This, Key, Value, UpdatedKeyValuePairs) when (is_list(Key) orelse Ke
         (get({StringBuffer, '$class'})):append(StringBuffer, get({This, tableName})),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SET'})),
         try
-            ColumnArray = (fun(Target_N70562) -> (get({Target_N70562, '$class'})):toArray(Target_N70562) end)((get({UpdatedKeyValuePairs, '$class'})):keySet(UpdatedKeyValuePairs)),
+            ColumnArray = (fun(Target_N70114) -> (get({Target_N70114, '$class'})):toArray(Target_N70114) end)((get({UpdatedKeyValuePairs, '$class'})):keySet(UpdatedKeyValuePairs)),
             Size = array:size(ColumnArray),
             lists:foreach(fun(I) ->
-                ColumnName = (fun(Target_N70665) -> (get({Target_N70665, '$class'})):toString(Target_N70665) end)(array:get(I, ColumnArray)),
+                ColumnName = (fun(Target_N70217) -> (get({Target_N70217, '$class'})):toString(Target_N70217) end)(array:get(I, ColumnArray)),
                 (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
                 (get({StringBuffer, '$class'})):append(StringBuffer, ColumnName),
                 (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'EQUAL_QUOTE'})),
@@ -212,15 +218,15 @@ updateWhere(This, Key, Value, UpdatedKeyValuePairs) when (is_list(Key) orelse Ke
             (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CLOSE_QUOTE'})),
             SqlStatement = (get({StringBuffer, '$class'})):toString(StringBuffer),
             (get({This, '$class'})):executeSQLStatement(This, SqlStatement),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N71010) -> (get({Target_N71010, '$class'})):contains(Target_N71010, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                'PreLogUtil':put(lists:concat([get({This, 'SUCCESS_SQL_STATEMENT'}), SqlStatement]), get({This, 'INIT_SQL'}), get({This, 'METHOD_UPDATE_WHERE'}));
+                'PreLogUtil':put(allbinary_java:string_concat([get({This, 'SUCCESS_SQL_STATEMENT'}), SqlStatement]), get({This, 'INIT_SQL'}), get({This, 'METHOD_UPDATE_WHERE'}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
+            case (fun(Target_N71150) -> (get({Target_N71150, '$class'})):contains(Target_N71150, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                'PreLogUtil':putOE(lists:concat([get({This, 'FAILED_SQL_STATEMENT'}), StringBuffer]), get({This, 'INIT_SQL'}), get({This, 'METHOD_UPDATE_WHERE'}), E);
+                'PreLogUtil':putOE(allbinary_java:string_concat([get({This, 'FAILED_SQL_STATEMENT'}), StringBuffer]), get({This, 'INIT_SQL'}), get({This, 'METHOD_UPDATE_WHERE'}), E);
                 false -> ok
             end
         end.
@@ -242,22 +248,22 @@ insert(This, Values) ->
             (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'INSERT_END'})),
             SqlStatement = (get({StringBuffer, '$class'})):toString(StringBuffer),
             (get({This, '$class'})):executeSQLStatement(This, SqlStatement),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N72098) -> (get({Target_N72098, '$class'})):contains(Target_N72098, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                'PreLogUtil':put(lists:concat([get({This, 'SUCCESS_SQL_STATEMENT'}), SqlStatement]), get({This, 'INIT_SQL'}), get({This, 'INSERT'}));
+                'PreLogUtil':put(allbinary_java:string_concat([get({This, 'SUCCESS_SQL_STATEMENT'}), SqlStatement]), get({This, 'INIT_SQL'}), get({This, 'INSERT'}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
+            case (fun(Target_N72238) -> (get({Target_N72238, '$class'})):contains(Target_N72238, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                'PreLogUtil':putOE(lists:concat([get({This, 'FAILED_SQL_STATEMENT'}), (get({StringBuffer, '$class'})):toString(StringBuffer)]), get({This, 'INIT_SQL'}), get({This, 'INSERT'}), E);
+                'PreLogUtil':putOE(allbinary_java:string_concat([get({This, 'FAILED_SQL_STATEMENT'}), (get({StringBuffer, '$class'})):toString(StringBuffer)]), get({This, 'INIT_SQL'}), get({This, 'INSERT'}), E);
                 false -> ok
             end
         end.
 
 getValue(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         try
-        case (fun(Target_N73345) -> (get({Target_N73345, '$class'})):isEmpty(Target_N73345, Value) end)('StringValidationUtil':getInstance()) of
+        case (fun(Target_N72449) -> (get({Target_N72449, '$class'})):isEmpty(Target_N72449, Value) end)('StringValidationUtil':getInstance()) of
             true ->
             throw({'$return', get({get({This, stringUtil}), 'EMPTY_STRING'})});
             false ->
@@ -268,6 +274,7 @@ getValue(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
 % throws Exception, SQLException
 executeSQLStatement(This, Statement) when (is_list(Statement) orelse Statement =:= undefined) ->
         try
+        try
             case (get({This, conn}) =:= undefined) of
                 true ->
                 (get({This, '$class'})):initialize(This);
@@ -277,15 +284,16 @@ executeSQLStatement(This, Statement) when (is_list(Statement) orelse Statement =
             (get({Stmt, '$class'})):execute(Stmt, Statement),
             Rset = (get({Stmt, '$class'})):getResultSet(Stmt),
             (get({Stmt, '$class'})):close(Stmt),
-            Rset
+            throw({'$return', Rset})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) of
+            case (fun(Target_N72812) -> (get({Target_N72812, '$class'})):contains(Target_N72812, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE(get({get({This, commonStrings}), 'EXCEPTION'}), get({This, 'INIT_SQL'}), "executeSQLStatement()", E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws SQLException
 createConnection(This) ->
@@ -306,12 +314,12 @@ initialize(This) ->
         try
             try
                 JdbcDriver = (get({get({This, databaseConnectionInfoInterface}), '$class'})):getJdbcDriver(get({This, databaseConnectionInfoInterface})),
-                'PreLogUtil':put((fun(Target_N74513) -> (get({Target_N74513, '$class'})):toString(Target_N74513) end)((fun(Target_N74520) -> (get({Target_N74520, '$class'})):append(Target_N74520, JdbcDriver) end)((fun(Target_N74527) -> (get({Target_N74527, '$class'})):append(Target_N74527, " Driver: ") end)((fun(Target_N74534) -> (get({Target_N74534, '$class'})):append(Target_N74534, atom_to_list(get({get({This, databaseConnectionInfoInterface}), '$class'}))) end)((fun(Target_N74541) -> (get({Target_N74541, '$class'})):append(Target_N74541, "Loading DbConnnectionInfo: ") end)('StringMaker':new()))))), get({This, 'INIT_SQL'}), "initialize()"),
-                (fun(Target_N74641) -> (get({Target_N74641, '$class'})):newInstance(Target_N74641) end)('Class':forName(JdbcDriver))
+                'PreLogUtil':put((fun(Target_N73617) -> (get({Target_N73617, '$class'})):toString(Target_N73617) end)((fun(Target_N73624) -> (get({Target_N73624, '$class'})):append(Target_N73624, JdbcDriver) end)((fun(Target_N73631) -> (get({Target_N73631, '$class'})):append(Target_N73631, " Driver: ") end)((fun(Target_N73638) -> (get({Target_N73638, '$class'})):append(Target_N73638, atom_to_list(get({get({This, databaseConnectionInfoInterface}), '$class'}))) end)((fun(Target_N73645) -> (get({Target_N73645, '$class'})):append(Target_N73645, "Loading DbConnnectionInfo: ") end)('StringMaker':new()))))), get({This, 'INIT_SQL'}), "initialize()"),
+                (fun(Target_N73745) -> (get({Target_N73745, '$class'})):newInstance(Target_N73745) end)('Class':forName(JdbcDriver))
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) of
+                case (fun(Target_N73796) -> (get({Target_N73796, '$class'})):contains(Target_N73796, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    'PreLogUtil':putOE(lists:concat(["LoadDriver Failed: ", (get({get({This, databaseConnectionInfoInterface}), '$class'})):getJdbcDriver(get({This, databaseConnectionInfoInterface}))]), get({This, 'INIT_SQL'}), "initialize()", E);
+                    'PreLogUtil':putOE(allbinary_java:string_concat(["LoadDriver Failed: ", (get({get({This, databaseConnectionInfoInterface}), '$class'})):getJdbcDriver(get({This, databaseConnectionInfoInterface}))]), get({This, 'INIT_SQL'}), "initialize()", E);
                     false -> ok
                 end,
                 erlang:error(E)
@@ -323,7 +331,7 @@ initialize(This) ->
             end,
             (get({This, '$class'})):createConnection(This)
         catch _:Se when Se =/= '$break', Se =/= '$continue', (not is_tuple(Se) orelse element(1, Se) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) of
+            case (fun(Target_N74071) -> (get({Target_N74071, '$class'})):contains(Target_N74071, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE(get({get({This, commonStrings}), 'EXCEPTION'}), get({This, 'INIT_SQL'}), "initialize()", Se);
                 false -> ok

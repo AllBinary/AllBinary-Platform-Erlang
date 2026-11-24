@@ -17,19 +17,20 @@
 % import org.allbinary.util.ABHashtable
 
 -module('Feature').
+-allbinary_package('org.allbinary.game.configuration.feature').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, hashtable}, (fun(Target_N65692) -> (get({Target_N65692, '$class'})):createHashtable(Target_N65692) end)('StdUtil':getInstance())),
     ok.
 
 init_fields(This) ->
-    put({This, name}, undefined),
+    allbinary_java:init_field(This, name, undefined),
     ok.
 
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
@@ -42,10 +43,10 @@ new(Name) when (is_list(Name) orelse Name =:= undefined) ->
         (fun(Target_N65857) -> (get({Target_N65857, '$class'})):add(Target_N65857, This) end)('ChangedGameFeatureListener':getInstance()).
 
 getInstance(Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({'Feature', hashtable}), '$class'})):get(get({'Feature', hashtable}), Name).
+        (fun(Target_N65936) -> (get({Target_N65936, '$class'})):get(Target_N65936, Name) end)(get(allbinary_java:static_key('Feature', hashtable))).
 
 add(Name, GameFeature) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({'Feature', hashtable}), '$class'})):put(get({'Feature', hashtable}), Name, GameFeature).
+        (fun(Target_N66038) -> (get({Target_N66038, '$class'})):put(Target_N66038, Name, GameFeature) end)(get(allbinary_java:static_key('Feature', hashtable))).
 
 toString(This) ->
         (get({This, '$class'})):getName(This).

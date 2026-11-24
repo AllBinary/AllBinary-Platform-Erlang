@@ -15,8 +15,9 @@
 % import org.allbinary.logic.math.BasicDecimal
 
 -module('DragVelocityBehavior').
+-allbinary_package('org.allbinary.game.physics.velocity').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['VelocityBehaviorBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('VelocityBehaviorBase', Function, Arguments).
@@ -29,6 +30,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -53,7 +55,9 @@ reduce(This, VelocityProperties, Nominator, Denominator) when is_integer(Nominat
             (get({get({local, basicDecimal}), '$class'})):multiplyint(get({local, basicDecimal}), Nominator),
             (get({get({local, basicDecimal}), '$class'})):divideint(get({local, basicDecimal}), Denominator);
             false -> ok
-        end.
+        end;
+reduce(This, Argument1, Argument2, Argument3) ->
+    'VelocityBehaviorBase':reduce(This, Argument1, Argument2, Argument3).
 
 reduceX(This, VelocityProperties, Nominator, Denominator) when is_integer(Nominator), is_integer(Denominator) ->
         BasicDecimal = (get({VelocityProperties, '$class'})):getVelocityXBasicDecimalP(VelocityProperties),
@@ -62,7 +66,9 @@ reduceX(This, VelocityProperties, Nominator, Denominator) when is_integer(Nomina
             (get({BasicDecimal, '$class'})):multiplyint(BasicDecimal, Nominator),
             (get({BasicDecimal, '$class'})):divideint(BasicDecimal, Denominator);
             false -> ok
-        end.
+        end;
+reduceX(This, Argument1, Argument2, Argument3) ->
+    'VelocityBehaviorBase':reduceX(This, Argument1, Argument2, Argument3).
 
 reduceY(This, VelocityProperties, Nominator, Denominator) when is_integer(Nominator), is_integer(Denominator) ->
         case ((fun(Target_N66372) -> (get({Target_N66372, '$class'})):getUnscaled(Target_N66372) end)((get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)) =/= 0) of
@@ -71,5 +77,7 @@ reduceY(This, VelocityProperties, Nominator, Denominator) when is_integer(Nomina
             (get({BasicDecimal, '$class'})):multiplyint(BasicDecimal, Nominator),
             (get({BasicDecimal, '$class'})):divideint(BasicDecimal, Denominator);
             false -> ok
-        end.
+        end;
+reduceY(This, Argument1, Argument2, Argument3) ->
+    'VelocityBehaviorBase':reduceY(This, Argument1, Argument2, Argument3).
 

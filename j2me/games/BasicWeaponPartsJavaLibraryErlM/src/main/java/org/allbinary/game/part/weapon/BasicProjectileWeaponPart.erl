@@ -23,20 +23,23 @@
 % import org.allbinary.layer.AllBinaryLayerManager
 
 -module('BasicProjectileWeaponPart').
+-allbinary_package('org.allbinary.game.part.weapon').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicWeaponPart']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicWeaponPart', Function, Arguments).
 
 init_fields(This) ->
-    put({This, weaponLayerCircularStaticPool}, undefined),
+    allbinary_java:init_field(This, weaponLayerCircularStaticPool, undefined),
     ok.
 
 
 createBasicProjectileWeaponPart(AnimationInterface, WeaponLayerCircularStaticPool) ->
-        'BasicProjectileWeaponPart':new(AnimationInterface, get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'}), WeaponLayerCircularStaticPool, get({'WeaponProperties', 'NULL_WEAPON_PROPERTIES'}), 'NoScoreable':getInstance(), get({'RelativeRelationship', 'NULL_RELATIVE_RELATIONSHIP'})).
+        'BasicProjectileWeaponPart':new(AnimationInterface, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER')), WeaponLayerCircularStaticPool, get(allbinary_java:static_key('WeaponProperties', 'NULL_WEAPON_PROPERTIES')), 'NoScoreable':getInstance(), get(allbinary_java:static_key('RelativeRelationship', 'NULL_RELATIVE_RELATIONSHIP'))).
 
 new(AnimationInterface, SourceLayerInterface, WeaponLayerCircularStaticPool, WeaponProperties, ScoreableInterface, RelativeRelationship) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterface, SourceLayerInterface, WeaponLayerCircularStaticPool, WeaponProperties, ScoreableInterface, RelativeRelationship),
@@ -50,5 +53,7 @@ new(AnimationInterface, SourceLayerInterface, WeaponLayerCircularStaticPool, Wea
 % throws Exception
 processScore(This, AllbinaryLayerManager, Angle, OtherAngle, WeaponProperties, ScoreableInterface) when is_integer(Angle), is_integer(OtherAngle) ->
         WeaponLayer = (get({get({This, weaponLayerCircularStaticPool}), '$class'})):getInstanceWeaponLayer(get({This, weaponLayerCircularStaticPool}), (get({This, '$class'})):getOwnerLayerInterface(This), (get({get({This, relativeRelationship}), '$class'})):getX(get({This, relativeRelationship})), (get({get({This, relativeRelationship}), '$class'})):getY(get({This, relativeRelationship})), (get({get({This, relativeRelationship}), '$class'})):getZ(get({This, relativeRelationship})), Angle, OtherAngle, WeaponProperties, ScoreableInterface),
-        (get({AllbinaryLayerManager, '$class'})):append(AllbinaryLayerManager, WeaponLayer).
+        (get({AllbinaryLayerManager, '$class'})):append(AllbinaryLayerManager, WeaponLayer);
+processScore(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'BasicWeaponPart':processScore(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 

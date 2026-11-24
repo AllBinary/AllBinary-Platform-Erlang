@@ -33,10 +33,12 @@
 % import org.allbinary.string.CommonLabels
 % import org.allbinary.string.CommonStrings
 % import org.allbinary.util.BasicArrayList
+% import java.io.File
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('FileUtil').
+-allbinary_package('org.allbinary.logic.io.file').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'FileUtil':new()),
@@ -55,9 +57,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'FileUtil', instance}).
+        get(allbinary_java:static_key('FileUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -71,55 +74,217 @@ new() ->
 write(This, FilePath, String) when (is_list(FilePath) orelse FilePath =:= undefined), (is_list(String) orelse String =:= undefined) ->
         put({local, dataOutputStream}, undefined),
         try
-            'PreLogUtil':put((fun(Target_N81785) -> (get({Target_N81785, '$class'})):toString(Target_N81785) end)((fun(Target_N81792) -> (get({Target_N81792, '$class'})):append(Target_N81792, String) end)((fun(Target_N81799) -> (get({Target_N81799, '$class'})):append(Target_N81799, get({This, 'DATA_LABEL'})) end)((fun(Target_N81806) -> (get({Target_N81806, '$class'})):append(Target_N81806, FilePath) end)((fun(Target_N81813) -> (get({Target_N81813, '$class'})):append(Target_N81813, get({This, 'WRITE_LABEL'})) end)('StringMaker':new()))))), This, get({This, 'WRITE_METHOD'})),
+            'PreLogUtil':put((fun(Target_N80606) -> (get({Target_N80606, '$class'})):toString(Target_N80606) end)((fun(Target_N80613) -> (get({Target_N80613, '$class'})):append(Target_N80613, String) end)((fun(Target_N80620) -> (get({Target_N80620, '$class'})):append(Target_N80620, get({This, 'DATA_LABEL'})) end)((fun(Target_N80627) -> (get({Target_N80627, '$class'})):append(Target_N80627, FilePath) end)((fun(Target_N80634) -> (get({Target_N80634, '$class'})):append(Target_N80634, get({This, 'WRITE_LABEL'})) end)('StringMaker':new()))))), This, get({This, 'WRITE_METHOD'})),
             FileInputStreamFactory = 'FileStreamFactory':getInstance(),
             FileOutputStream = (get({FileInputStreamFactory, '$class'})):getFileOutputStreamInstance(FileInputStreamFactory, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), FilePath),
             put({local, dataOutputStream}, 'AbDataOutputStream':new(FileOutputStream)),
             (get({get({local, dataOutputStream}), '$class'})):write(get({local, dataOutputStream}), (get({String, '$class'})):getBytes(String), 0, string:length(String)),
             (get({get({local, dataOutputStream}), '$class'})):flush(get({local, dataOutputStream}))
         after
-            (fun(Target_N81722) -> (get({Target_N81722, '$class'})):close(Target_N81722, get({local, dataOutputStream})) end)('StreamUtil':getInstance())
+            (fun(Target_N80543) -> (get({Target_N80543, '$class'})):close(Target_N80543, get({local, dataOutputStream})) end)('StreamUtil':getInstance())
         end;
 % throws Exception
 write(This, InputStream, File) ->
-        DataOutputStream = (fun(Target_N66622) -> (get({Target_N66622, '$class'})):getInstanceForAbFile(Target_N66622, File) end)('DataOutputStreamFactory':getInstance()),
+        DataOutputStream = (fun(Target_N66687) -> (get({Target_N66687, '$class'})):getInstanceForAbFile(Target_N66687, File) end)('DataOutputStreamFactory':getInstance()),
         (get({This, '$class'})):write(This, InputStream, DataOutputStream)
 % unreachable Java overload write(InputStream inputStream, AbDataOutputStream dataOutputStream) has the same guards as an earlier clause
 .
+
+% throws Exception
+write__LInputStream_2LAbFile_2(This, InputStream, File) ->
+        DataOutputStream = (fun(Target_N66687) -> (get({Target_N66687, '$class'})):getInstanceForAbFile(Target_N66687, File) end)('DataOutputStreamFactory':getInstance()),
+        (get({This, '$class'})):write(This, InputStream, DataOutputStream).
+
+% throws Exception
+write__LInputStream_2LAbDataOutputStream_2(This, InputStream, DataOutputStream) ->
+        put({local, dataOutputStream}, DataOutputStream),
+        try
+            put({local, dataOutputStream}, (fun(Target_N66921) -> (get({Target_N66921, '$class'})):get(Target_N66921, InputStream, get({local, dataOutputStream}), array:new(16384, {default, 0})) end)('StreamUtil':getInstance())),
+            (get({get({local, dataOutputStream}), '$class'})):flush(get({local, dataOutputStream}))
+        after
+            (fun(Target_N66860) -> (get({Target_N66860, '$class'})):close(Target_N66860, get({local, dataOutputStream})) end)('StreamUtil':getInstance())
+        end.
+
+% throws Exception
+write__LString_2LString_2(This, FilePath, String) when (is_list(FilePath) orelse FilePath =:= undefined), (is_list(String) orelse String =:= undefined) ->
+        put({local, dataOutputStream}, undefined),
+        try
+            'PreLogUtil':put((fun(Target_N80606) -> (get({Target_N80606, '$class'})):toString(Target_N80606) end)((fun(Target_N80613) -> (get({Target_N80613, '$class'})):append(Target_N80613, String) end)((fun(Target_N80620) -> (get({Target_N80620, '$class'})):append(Target_N80620, get({This, 'DATA_LABEL'})) end)((fun(Target_N80627) -> (get({Target_N80627, '$class'})):append(Target_N80627, FilePath) end)((fun(Target_N80634) -> (get({Target_N80634, '$class'})):append(Target_N80634, get({This, 'WRITE_LABEL'})) end)('StringMaker':new()))))), This, get({This, 'WRITE_METHOD'})),
+            FileInputStreamFactory = 'FileStreamFactory':getInstance(),
+            FileOutputStream = (get({FileInputStreamFactory, '$class'})):getFileOutputStreamInstance(FileInputStreamFactory, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), FilePath),
+            put({local, dataOutputStream}, 'AbDataOutputStream':new(FileOutputStream)),
+            (get({get({local, dataOutputStream}), '$class'})):write(get({local, dataOutputStream}), (get({String, '$class'})):getBytes(String), 0, string:length(String)),
+            (get({get({local, dataOutputStream}), '$class'})):flush(get({local, dataOutputStream}))
+        after
+            (fun(Target_N80543) -> (get({Target_N80543, '$class'})):close(Target_N80543, get({local, dataOutputStream})) end)('StreamUtil':getInstance())
+        end.
 
 
 % throws Exception
 write(This, InputStream, DataOutputStream, Buffer) when (is_tuple(Buffer) orelse Buffer =:= undefined) ->
         put({local, dataOutputStream}, DataOutputStream),
         try
-            put({local, dataOutputStream}, (fun(Target_N67097) -> (get({Target_N67097, '$class'})):get(Target_N67097, InputStream, get({local, dataOutputStream}), Buffer) end)('StreamUtil':getInstance())),
+            put({local, dataOutputStream}, (fun(Target_N67162) -> (get({Target_N67162, '$class'})):get(Target_N67162, InputStream, get({local, dataOutputStream}), Buffer) end)('StreamUtil':getInstance())),
             (get({get({local, dataOutputStream}), '$class'})):flush(get({local, dataOutputStream}))
         after
-            (fun(Target_N67036) -> (get({Target_N67036, '$class'})):close(Target_N67036, get({local, dataOutputStream})) end)('StreamUtil':getInstance())
+            (fun(Target_N67101) -> (get({Target_N67101, '$class'})):close(Target_N67101, get({local, dataOutputStream})) end)('StreamUtil':getInstance())
         end.
 
 % throws Exception
 copy(This, DataInputStream, DataOutputStream) ->
         put({local, dataOutputStream}, DataOutputStream),
         try
-            put({local, dataOutputStream}, (fun(Target_N67384) -> (get({Target_N67384, '$class'})):get(Target_N67384, DataInputStream, get({local, dataOutputStream}), array:new(16384, {default, 0})) end)('StreamUtil':getInstance())),
+            put({local, dataOutputStream}, (fun(Target_N67449) -> (get({Target_N67449, '$class'})):get(Target_N67449, DataInputStream, get({local, dataOutputStream}), array:new(16384, {default, 0})) end)('StreamUtil':getInstance())),
             (get({get({local, dataOutputStream}), '$class'})):flush(get({local, dataOutputStream}))
         after
-            (fun(Target_N67284) -> (get({Target_N67284, '$class'})):close(Target_N67284, get({local, dataOutputStream})) end)('StreamUtil':getInstance()),
-            (fun(Target_N67323) -> (get({Target_N67323, '$class'})):close(Target_N67323, DataInputStream) end)('StreamUtil':getInstance())
+            (fun(Target_N67349) -> (get({Target_N67349, '$class'})):close(Target_N67349, get({local, dataOutputStream})) end)('StreamUtil':getInstance()),
+            (fun(Target_N67388) -> (get({Target_N67388, '$class'})):close(Target_N67388, DataInputStream) end)('StreamUtil':getInstance())
         end
 % unreachable Java overload copy(AbPath fromAbPath, AbPath to) has the same guards as an earlier clause
 .
 
 % throws Exception
+copy__LAbFileInputStream_2LAbDataOutputStream_2(This, DataInputStream, DataOutputStream) ->
+        put({local, dataOutputStream}, DataOutputStream),
+        try
+            put({local, dataOutputStream}, (fun(Target_N67449) -> (get({Target_N67449, '$class'})):get(Target_N67449, DataInputStream, get({local, dataOutputStream}), array:new(16384, {default, 0})) end)('StreamUtil':getInstance())),
+            (get({get({local, dataOutputStream}), '$class'})):flush(get({local, dataOutputStream}))
+        after
+            (fun(Target_N67349) -> (get({Target_N67349, '$class'})):close(Target_N67349, get({local, dataOutputStream})) end)('StreamUtil':getInstance()),
+            (fun(Target_N67388) -> (get({Target_N67388, '$class'})):close(Target_N67388, DataInputStream) end)('StreamUtil':getInstance())
+        end.
+
+% throws Exception
+copy__LAbPath_2LAbPath_2(This, FromAbPath, To) ->
+        try
+        COPY = "copy",
+        try
+            case (fun(Target_N77189) -> (get({Target_N77189, '$class'})):contains(Target_N77189, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                true ->
+                put({local, stringBuffer}, 'StringMaker':new()),
+                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Copying AbPaths from: "),
+                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({FromAbPath, '$class'})):toString(FromAbPath)),
+                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " to: "),
+                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({To, '$class'})):toString(To)),
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), getInstance(), COPY);
+                false -> ok
+            end,
+            case (FromAbPath =:= undefined) of
+                true ->
+                erlang:error({'Exception', "Cannot Copy From A Null Location"});
+                false -> ok
+            end,
+            case (To =:= undefined) of
+                true ->
+                erlang:error({'Exception', "Cannot Copy To A Null Location"});
+                false -> ok
+            end,
+            FromLocationFile = 'AbFile':createAbFileFromAbPath(FromAbPath),
+            ToLocationFile = 'AbFile':createAbFileFromAbPath(To),
+            case (get({FromLocationFile, '$class'})):isFile(FromLocationFile) of
+                true ->
+                case (get({ToLocationFile, '$class'})):isDirectory(ToLocationFile) of
+                    true ->
+                    put({local, file}, 'AbFile':createAbFileWithChild(ToLocationFile, (get({FromLocationFile, '$class'})):getName(FromLocationFile))),
+                    (get({This, '$class'})):copyFile(This, FromLocationFile, get({local, file})),
+                    case (fun(Target_N79237) -> (get({Target_N79237, '$class'})):contains(Target_N79237, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                        true ->
+                        put({local, stringBuffer}, 'StringMaker':new()),
+                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Copied file="),
+                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({FromLocationFile, '$class'})):getName(FromLocationFile)),
+                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " from: "),
+                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({FromLocationFile, '$class'})):getPath(FromLocationFile)),
+                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " to: "),
+                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({ToLocationFile, '$class'})):getPath(ToLocationFile)),
+                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), getInstance(), COPY);
+                        false -> ok
+                    end;
+                    false ->
+                    (get({This, '$class'})):copyFile(This, FromLocationFile, ToLocationFile),
+                    case (fun(Target_N78809) -> (get({Target_N78809, '$class'})):contains(Target_N78809, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                        true ->
+                        put({local, stringBuffer}, 'StringMaker':new()),
+                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Copied file with new name "),
+                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " from: "),
+                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({FromLocationFile, '$class'})):getPath(FromLocationFile)),
+                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " to: "),
+                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({ToLocationFile, '$class'})):getPath(ToLocationFile)),
+                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), getInstance(), COPY);
+                        false -> ok
+                    end
+                end;
+                false ->
+                case ((get({FromLocationFile, '$class'})):isDirectory(FromLocationFile) andalso (get({ToLocationFile, '$class'})):isDirectory(ToLocationFile)) of
+                true ->
+                case ((fun(Target_N77772) -> (get({Target_N77772, '$class'})):charAt(Target_N77772, ((fun(Target_N77801) -> (get({Target_N77801, '$class'})):length(Target_N77801) end)((get({FromAbPath, '$class'})):toFileSystemString(FromAbPath)) - 1)) end)((get({FromAbPath, '$class'})):toFileSystemString(FromAbPath)) =:= 'JavaFile':separatorChar()) of
+                    true ->
+                    case (fun(Target_N78104) -> (get({Target_N78104, '$class'})):contains(Target_N78104, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                        true ->
+                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Copying subdirectories", getInstance(), COPY);
+                        false -> ok
+                    end,
+                    FileArray = 'FileWrapperUtil':wrapFiles((get({FromLocationFile, '$class'})):listFiles(FromLocationFile)),
+                    lists:foreach(fun(Index) ->
+                        put({local, file}, array:get(Index, FileArray)),
+                        case (get({get({local, file}), '$class'})):isFile(get({local, file})) of
+                            true ->
+                            AFile = 'AbFile':createAbFileWithChild(ToLocationFile, (get({get({local, file}), '$class'})):getName(get({local, file}))),
+                            (get({This, '$class'})):copyFile(This, get({local, file}), AFile);
+                            false ->
+                            case (get({get({local, file}), '$class'})):isDirectory(get({local, file})) of
+                            true ->
+                            (get({This, '$class'})):copyDirectory(This, get({local, file}), ToLocationFile);
+                            false ->
+                            erlang:error({'Exception', "File Copy Error"})
+                        end
+                        end
+                    end, lists:seq(0, array:size(FileArray) - 1)),
+                    case (fun(Target_N78625) -> (get({Target_N78625, '$class'})):contains(Target_N78625, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                        true ->
+                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Copied subdirectories", getInstance(), COPY);
+                        false -> ok
+                    end;
+                    false ->
+                    case (fun(Target_N77857) -> (get({Target_N77857, '$class'})):contains(Target_N77857, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                        true ->
+                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Copyinhg directory", getInstance(), COPY);
+                        false -> ok
+                    end,
+                    (get({This, '$class'})):copyDirectory(This, FromLocationFile, ToLocationFile),
+                    case (fun(Target_N77994) -> (get({Target_N77994, '$class'})):contains(Target_N77994, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                        true ->
+                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Copied directory", getInstance(), COPY);
+                        false -> ok
+                    end
+                end;
+                false -> ok
+            end
+            end,
+            throw({'$return', true})
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            case (fun(Target_N79619) -> (get({Target_N79619, '$class'})):contains(Target_N79619, get({get({This, logConfigTypeFactory}), 'FILEERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                true ->
+                put({local, stringBuffer}, 'StringMaker':new()),
+                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Error Copying fromAbPath: "),
+                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({FromAbPath, '$class'})):toString(FromAbPath)),
+                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " to: "),
+                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({To, '$class'})):toString(To)),
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), getInstance(), COPY, E);
+                false -> ok
+            end,
+            erlang:error(E)
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+
+% throws Exception
 fixPath(This, File, Path, RealPath, Cloud) when (is_list(Cloud) orelse Cloud =:= undefined) ->
-        BeginIndex = ((fun(Target_N67568) -> (get({Target_N67568, '$class'})):indexOf(Target_N67568, Cloud) end)((get({File, '$class'})):getPath(File)) + string:length(Cloud)),
-        EndIndex = (fun(Target_N67643) -> (get({Target_N67643, '$class'})):indexOf(Target_N67643, (get({File, '$class'})):getName(File)) end)((get({File, '$class'})):getPath(File)),
-        FixedPathString = lists:concat([(get({RealPath, '$class'})):toFileSystemString(RealPath), (fun(Target_N67733) -> (get({Target_N67733, '$class'})):substring(Target_N67733, BeginIndex, EndIndex) end)((get({File, '$class'})):getPath(File))]),
+        BeginIndex = ((fun(Target_N67633) -> (get({Target_N67633, '$class'})):indexOf(Target_N67633, Cloud) end)((get({File, '$class'})):getPath(File)) + string:length(Cloud)),
+        EndIndex = (fun(Target_N67708) -> (get({Target_N67708, '$class'})):indexOf(Target_N67708, (get({File, '$class'})):getName(File)) end)((get({File, '$class'})):getPath(File)),
+        FixedPathString = allbinary_java:string_concat([(get({RealPath, '$class'})):toFileSystemString(RealPath), (fun(Target_N67798) -> (get({Target_N67798, '$class'})):substring(Target_N67798, BeginIndex, EndIndex) end)((get({File, '$class'})):getPath(File))]),
         FixedPath = 'AbPath':new(FixedPathString, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         (get({get({This, directory}), '$class'})):create(get({This, directory}), FixedPath),
         String = (get({FixedPath, '$class'})):toFileSystemString(FixedPath),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
+        case (fun(Target_N68019) -> (get({Target_N68019, '$class'})):contains(Target_N68019, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), String, This, "fixPath");
             false -> ok
@@ -136,7 +301,7 @@ copyToCloud(This, File, OutFile, OverwriteNewer, OverwriteAll) when is_boolean(O
                 true ->
                 throw({'$return', ok});
                 false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
+                case (fun(Target_N69797) -> (get({Target_N69797, '$class'})):contains(Target_N69797, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({get({local, stringBuffer}), '$class'})):delete(get({local, stringBuffer}), 0, (get({get({local, stringBuffer}), '$class'})):length(get({local, stringBuffer}))),
                     (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Out File: "),
@@ -148,11 +313,11 @@ copyToCloud(This, File, OutFile, OverwriteNewer, OverwriteAll) when is_boolean(O
                     false -> ok
                 end
             end,
-            DataOutputStream = (fun(Target_N70294) -> (get({Target_N70294, '$class'})):getInstanceForAbFile(Target_N70294, OutFile) end)('DataOutputStreamFactory':getInstance()),
+            DataOutputStream = (fun(Target_N70135) -> (get({Target_N70135, '$class'})):getInstanceForAbFile(Target_N70135, OutFile) end)('DataOutputStreamFactory':getInstance()),
             FileInputStream = 'AbFileLocalInputStream':new(File),
             (get({This, '$class'})):copy(This, FileInputStream, DataOutputStream)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILEERROR'})) of
+            case (fun(Target_N70289) -> (get({Target_N70289, '$class'})):contains(Target_N70289, get({get({This, logConfigTypeFactory}), 'FILEERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 put({local, stringBuffer}, 'StringMaker':new()),
                 (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Error Copying File File: "),
@@ -178,7 +343,7 @@ copyToCloud(This, File, Path, RealPath, Cloud, OverwriteNewer, OverwriteAll) whe
                 true ->
                 throw({'$return', ok});
                 false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
+                case (fun(Target_N68670) -> (get({Target_N68670, '$class'})):contains(Target_N68670, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     put({local, stringBuffer}, 'StringMaker':new()),
                     (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Out File: "),
@@ -190,11 +355,11 @@ copyToCloud(This, File, Path, RealPath, Cloud, OverwriteNewer, OverwriteAll) whe
                     false -> ok
                 end
             end,
-            DataOutputStream = (fun(Target_N69051) -> (get({Target_N69051, '$class'})):getInstanceForAbFile(Target_N69051, OutFile) end)('DataOutputStreamFactory':getInstance()),
+            DataOutputStream = (fun(Target_N69004) -> (get({Target_N69004, '$class'})):getInstanceForAbFile(Target_N69004, OutFile) end)('DataOutputStreamFactory':getInstance()),
             FileInputStream = 'AbFileLocalInputStream':new(File),
             (get({This, '$class'})):copy(This, FileInputStream, DataOutputStream)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILEERROR'})) of
+            case (fun(Target_N69158) -> (get({Target_N69158, '$class'})):contains(Target_N69158, get({get({This, logConfigTypeFactory}), 'FILEERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 put({local, stringBuffer}, 'StringMaker':new()),
                 (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Error Copying File File: "),
@@ -220,7 +385,7 @@ copyPrepare(This, FromFile, ToFile, OverwriteNewer, OverwriteAll) when is_boolea
             StringBuffer = 'StringMaker':new(),
             case OverwriteAll of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
+                case (fun(Target_N71584) -> (get({Target_N71584, '$class'})):contains(Target_N71584, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
                     (get({StringBuffer, '$class'})):append(StringBuffer, "Overwriting File: "),
@@ -233,7 +398,7 @@ copyPrepare(This, FromFile, ToFile, OverwriteNewer, OverwriteAll) when is_boolea
                 false ->
                 case (((get({ToFile, '$class'})):lastModified(ToFile) < (get({FromFile, '$class'})):lastModified(FromFile)) andalso OverwriteNewer) of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
+                case (fun(Target_N71198) -> (get({Target_N71198, '$class'})):contains(Target_N71198, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
                     (get({StringBuffer, '$class'})):append(StringBuffer, "Newer by: "),
@@ -247,7 +412,7 @@ copyPrepare(This, FromFile, ToFile, OverwriteNewer, OverwriteAll) when is_boolea
                 (get({ToFile, '$class'})):delete(ToFile),
                 (get({ToFile, '$class'})):createNewFile(ToFile);
                 false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
+                case (fun(Target_N70836) -> (get({Target_N70836, '$class'})):contains(Target_N70836, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
                     (get({StringBuffer, '$class'})):append(StringBuffer, "File Already Exists"),
@@ -279,7 +444,7 @@ copyFile(This, FromFile, ToFile) ->
 copyFile(This, FromFile, ToFile, OverwriteNewer, OverwriteAll) when is_boolean(OverwriteNewer), is_boolean(OverwriteAll) ->
         try
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
+            case (fun(Target_N72085) -> (get({Target_N72085, '$class'})):contains(Target_N72085, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 put({local, stringBuffer}, 'StringMaker':new()),
                 (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Copying "),
@@ -296,11 +461,11 @@ copyFile(This, FromFile, ToFile, OverwriteNewer, OverwriteAll) when is_boolean(O
                 throw({'$return', ok});
                 false -> ok
             end,
-            DataOutputStream = (fun(Target_N72945) -> (get({Target_N72945, '$class'})):getInstanceForAbFile(Target_N72945, ToFile) end)('DataOutputStreamFactory':getInstance()),
-            FileInputStream = 'AbFileInputStream':new(FromFile),
+            DataOutputStream = (fun(Target_N72506) -> (get({Target_N72506, '$class'})):getInstanceForAbFile(Target_N72506, ToFile) end)('DataOutputStreamFactory':getInstance()),
+            FileInputStream = 'AbFileInputStream':createFromAbFile(FromFile),
             (get({This, '$class'})):copy(This, FileInputStream, DataOutputStream)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILEERROR'})) of
+            case (fun(Target_N72664) -> (get({Target_N72664, '$class'})):contains(Target_N72664, get({get({This, logConfigTypeFactory}), 'FILEERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 put({local, stringBuffer}, 'StringMaker':new()),
                 (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Error Copying File fromFile: "),
@@ -317,16 +482,16 @@ copyFile(This, FromFile, ToFile, OverwriteNewer, OverwriteAll) when is_boolean(O
 getNewDirectory(FromFile) ->
         put({local, newDirectory}, (get({FromFile, '$class'})):getPath(FromFile)),
         put({local, separatorChar}, get({'FilePathData':getInstance(), 'PATH_START'})),
-        case (fun(Target_N73672) -> (get({Target_N73672, '$class'})):isType(Target_N73672, "com.vobject.appengine.java.io") end)('AbIOSystem':getInstance()) of
+        case (fun(Target_N73181) -> (get({Target_N73181, '$class'})):isType(Target_N73181, "com.vobject.appengine.java.io") end)('AbIOSystem':getInstance()) of
             true ->
             put({local, separatorChar}, get({'AbPathData':getInstance(), 'SEPARATOR'}));
             false -> ok
         end,
-        put({local, lastIndex}, (get({get({local, newDirectory}), '$class'})):lastIndexOf(get({local, newDirectory}), get({local, separatorChar}))),
+        put({local, lastIndex}, allbinary_java:last_index_of(get({local, newDirectory}), get({local, separatorChar}))),
         case (get({local, lastIndex}) >= string:length(get({local, newDirectory}))) of
             true ->
             put({local, newDirectory}, string:slice(get({local, newDirectory}), 0, ((string:length(get({local, newDirectory})) - 1)) - (0))),
-            put({local, lastIndex}, (get({get({local, newDirectory}), '$class'})):lastIndexOf(get({local, newDirectory}), get({local, separatorChar})));
+            put({local, lastIndex}, allbinary_java:last_index_of(get({local, newDirectory}), get({local, separatorChar})));
             false -> ok
         end,
         string:slice(get({local, newDirectory}), get({local, lastIndex}), (string:length(get({local, newDirectory}))) - (get({local, lastIndex}))).
@@ -336,7 +501,7 @@ copyDirectoryPortion(This, FromDirectoryAbPath, ToDirectoryAbPath, OverwriteNewe
         File = 'AbFile':createAbFileFromAbPath(FromDirectoryAbPath),
         case (not (get({File, '$class'})):isDirectory(File)) of
             true ->
-            erlang:error({'Exception', lists:concat(["Not a directory: ", (get({File, '$class'})):getPath(File)])});
+            erlang:error({'Exception', allbinary_java:string_concat(["Not a directory: ", (get({File, '$class'})):getPath(File)])});
             false -> ok
         end,
         FileList = (get({get({This, directory}), '$class'})):search(get({This, directory}), File, true),
@@ -358,7 +523,7 @@ copyDirectoryPortion(This, FromDirectoryAbPath, ToDirectoryAbPath, OverwriteNewe
         (get({StringBuffer, '$class'})):appendint(StringBuffer, Start),
         (get({StringBuffer, '$class'})):append(StringBuffer, " - "),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, get({local, 'end'})),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
+        case (fun(Target_N74324) -> (get({Target_N74324, '$class'})):contains(Target_N74324, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), getInstance(), "copySomeFilesToDirectory()");
             false -> ok
@@ -370,14 +535,14 @@ copyDirectoryPortion(This, FromDirectoryAbPath, ToDirectoryAbPath, OverwriteNewe
                 true ->
                 ok;
                 false ->
-                Path = (fun(Target_N75109) -> (get({Target_N75109, '$class'})):getPath(Target_N75109) end)('AbPath':new((get({get({local, nextFile}), '$class'})):getPath(get({local, nextFile})), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-                put({local, beginIndex}, (fun(Target_N75199) -> (get({Target_N75199, '$class'})):length(Target_N75199) end)((get({FromDirectoryAbPath, '$class'})):getPath(FromDirectoryAbPath))),
-                case ((get({Path, '$class'})):indexOf(Path, (get({get({'FileUtil', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'FileUtil', 'URLGLOBALS'}))) < 0) of
+                Path = (fun(Target_N74562) -> (get({Target_N74562, '$class'})):getPath(Target_N74562) end)('AbPath':new((get({get({local, nextFile}), '$class'})):getPath(get({local, nextFile})), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
+                put({local, beginIndex}, (fun(Target_N74652) -> (get({Target_N74652, '$class'})):length(Target_N74652) end)((get({FromDirectoryAbPath, '$class'})):getPath(FromDirectoryAbPath))),
+                case ((get({Path, '$class'})):indexOf(Path, 'URLGLOBALS':getWebappPath()) < 0) of
                     true ->
-                    put({local, beginIndex}, (get({local, beginIndex}) - (fun(Target_N75306) -> (get({Target_N75306, '$class'})):length(Target_N75306) end)((fun(Target_N75313) -> (get({Target_N75313, '$class'})):getPath(Target_N75313) end)('AbPath':new((get({get({'FileUtil', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'FileUtil', 'URLGLOBALS'})), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))))));
+                    put({local, beginIndex}, (get({local, beginIndex}) - (fun(Target_N74759) -> (get({Target_N74759, '$class'})):length(Target_N74759) end)((fun(Target_N74766) -> (get({Target_N74766, '$class'})):getPath(Target_N74766) end)('AbPath':new('URLGLOBALS':getWebappPath(), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))))));
                     false -> ok
                 end,
-                NewPath = lists:concat([(get({ToDirectoryAbPath, '$class'})):toFileSystemString(ToDirectoryAbPath), (get({Path, '$class'})):substring(Path, get({local, beginIndex}))]),
+                NewPath = allbinary_java:string_concat([(get({ToDirectoryAbPath, '$class'})):toFileSystemString(ToDirectoryAbPath), (get({Path, '$class'})):substring(Path, get({local, beginIndex}))]),
                 ToFile = 'AbFile':createAbFileFromAbPath('AbPath':new(NewPath, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
                 (get({This, '$class'})):copyFile(This, get({local, nextFile}), ToFile, OverwriteNewer, OverwriteAll)
             end
@@ -386,7 +551,7 @@ copyDirectoryPortion(This, FromDirectoryAbPath, ToDirectoryAbPath, OverwriteNewe
 % throws Exception
 copyDirectory(This, FromFile, To) ->
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
+            case (fun(Target_N75319) -> (get({Target_N75319, '$class'})):contains(Target_N75319, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 put({local, stringBuffer}, 'StringMaker':new()),
                 (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Copying Directory from: "),
@@ -397,15 +562,15 @@ copyDirectory(This, FromFile, To) ->
                 false -> ok
             end,
             NewDirectory = 'FileUtil':getNewDirectory(FromFile),
-            NewDirectoryAbPath = 'AbPath':new(lists:concat([((get({To, '$class'})):getPath(To) + get({'AbPathData':getInstance(), 'SEPARATOR'})), NewDirectory]), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+            NewDirectoryAbPath = 'AbPath':new(allbinary_java:string_concat([((get({To, '$class'})):getPath(To) + get({'AbPathData':getInstance(), 'SEPARATOR'})), NewDirectory]), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
             case (not (get({get({This, directory}), '$class'})):create(get({This, directory}), NewDirectoryAbPath)) of
                 true ->
-                erlang:error({'Exception', lists:concat(["Failed to create directory: ", NewDirectoryAbPath])});
+                erlang:error({'Exception', allbinary_java:string_concat(["Failed to create directory: ", NewDirectoryAbPath])});
                 false -> ok
             end,
             FileArray = 'FileWrapperUtil':wrapFiles((get({FromFile, '$class'})):listFiles(FromFile)),
             Size = array:size(FileArray),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
+            case (fun(Target_N76010) -> (get({Target_N76010, '$class'})):contains(Target_N76010, get({get({This, logConfigTypeFactory}), 'FILE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 put({local, stringBuffer}, 'StringMaker':new()),
                 (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Copying "),
@@ -433,7 +598,7 @@ copyDirectory(This, FromFile, To) ->
                 end
             end, lists:seq(0, Size - 1))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILEERROR'})) of
+            case (fun(Target_N76721) -> (get({Target_N76721, '$class'})):contains(Target_N76721, get({get({This, logConfigTypeFactory}), 'FILEERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 put({local, stringBuffer}, 'StringMaker':new()),
                 (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Error Copying Directory fromFile: "),
@@ -453,7 +618,7 @@ shouldSkip(This, File, SkipFiles) when (is_tuple(SkipFiles) orelse SkipFiles =:=
         put({local, skipFile}, undefined),
         lists:foreach(fun(Index) ->
             put({local, skipFile}, array:get(Index, SkipFiles)),
-            case ((fun(Target_N81351) -> (get({Target_N81351, '$class'})):compareTo(Target_N81351, get({local, skipFile})) end)((get({File, '$class'})):getPath(File)) =:= 0) of
+            case ((fun(Target_N80172) -> (get({Target_N80172, '$class'})):compareTo(Target_N80172, get({local, skipFile})) end)((get({File, '$class'})):getPath(File)) =:= 0) of
                 true ->
                 throw({'$return', true});
                 false -> ok
@@ -464,5 +629,5 @@ shouldSkip(This, File, SkipFiles) when (is_tuple(SkipFiles) orelse SkipFiles =:=
 
 
 loadFileAsList(This, File, Max, ByteArray1) when is_integer(Max), (is_tuple(ByteArray1) orelse ByteArray1 =:= undefined) ->
-        (fun(Target_N82255) -> (get({Target_N82255, '$class'})):loadFileAsList(Target_N82255, File, Max, ByteArray1) end)('FileUtil2':getInstance()).
+        (fun(Target_N81076) -> (get({Target_N81076, '$class'})):loadFileAsList(Target_N81076, File, Max, ByteArray1) end)('FileUtil2':getInstance()).
 

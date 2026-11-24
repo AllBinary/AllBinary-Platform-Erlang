@@ -19,19 +19,22 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('KeyValueDrawString').
+-allbinary_package('org.allbinary.graphics.draw').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_implements(['UpdateMyFontInterface']).
 
 init_fields(This) ->
     put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, 'LABEL'}, undefined),
-    put({This, labelX}, 0),
-    put({This, valueX}, 0),
+    allbinary_java:init_field(This, 'LABEL', undefined),
+    allbinary_java:init_field(This, labelX, 0),
+    allbinary_java:init_field(This, valueX, 0),
     put({This, value}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 
 new(Label, X) when (is_list(Label) orelse Label =:= undefined), is_integer(X) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label, X),
@@ -53,9 +56,5 @@ paint(This, Graphics, Y) when is_integer(Y) ->
         (get({Graphics, '$class'})):drawString(Graphics, get({This, value}), get({This, valueX}), Y, 0).
 
 update(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        case (Value =/= undefined) of
-            true ->
-            put({This, value}, Value);
-            false -> ok
-        end.
+        put({This, value}, Value).
 

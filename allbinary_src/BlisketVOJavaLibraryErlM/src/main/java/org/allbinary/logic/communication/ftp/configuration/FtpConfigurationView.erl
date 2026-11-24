@@ -21,15 +21,18 @@
 % import org.w3c.dom.NodeList
 
 -module('FtpConfigurationView').
+-allbinary_package('org.allbinary.logic.communication.ftp.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, ftpConfigurationInterface}, undefined),
+    allbinary_java:init_field(This, ftpConfigurationInterface, undefined),
     ok.
 
 
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
@@ -39,13 +42,13 @@ new(Node) ->
     init_fields(This),
         (get({This, '$class'})):setFtpConfigurationInterface(This, 'FtpConfiguration':new()),
         ChileNodeList = (get({Node, '$class'})):getChildNodes(Node),
-        Server = 'DomNodeHelper':getTextNodeValue(get({'FtpConfigurationData', 'SERVER'}), ChileNodeList),
+        Server = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('FtpConfigurationData', 'SERVER')), ChileNodeList),
         (fun(Target_N66000) -> (get({Target_N66000, '$class'})):setServer(Target_N66000, Server) end)((get({This, '$class'})):getFtpConfigurationInterface(This)),
-        UserName = 'DomNodeHelper':getTextNodeValue(get({'FtpConfigurationData', 'USERNAME'}), ChileNodeList),
+        UserName = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('FtpConfigurationData', 'USERNAME')), ChileNodeList),
         (fun(Target_N66104) -> (get({Target_N66104, '$class'})):setUserName(Target_N66104, UserName) end)((get({This, '$class'})):getFtpConfigurationInterface(This)),
-        Password = 'DomNodeHelper':getTextNodeValue(get({'FtpConfigurationData', 'PASSWORD'}), ChileNodeList),
+        Password = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('FtpConfigurationData', 'PASSWORD')), ChileNodeList),
         (fun(Target_N66208) -> (get({Target_N66208, '$class'})):setPassword(Target_N66208, Password) end)((get({This, '$class'})):getFtpConfigurationInterface(This)),
-        Path = 'DomNodeHelper':getTextNodeValue(get({'FtpConfigurationData', 'PATH'}), ChileNodeList),
+        Path = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('FtpConfigurationData', 'PATH')), ChileNodeList),
         (fun(Target_N66312) -> (get({Target_N66312, '$class'})):setPath(Target_N66312, Path) end)((get({This, '$class'})):getFtpConfigurationInterface(This))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
@@ -55,7 +58,7 @@ new(Node) ->
 toXmlNode(This, Document) ->
         FtpConfigurationMapping = 'FtpConfigurationMapping':new((get({This, '$class'})):getFtpConfigurationInterface(This)),
         HashMap = (get({FtpConfigurationMapping, '$class'})):toHashMap(FtpConfigurationMapping),
-        Node = 'ModDomHelper':createNameValueNodes(Document, get({'FtpConfigurationData', 'NAME'}), HashMap),
+        Node = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('FtpConfigurationData', 'NAME')), HashMap),
         Node.
 
 getFtpConfigurationInterface(This) ->

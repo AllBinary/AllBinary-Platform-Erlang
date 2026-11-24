@@ -25,20 +25,24 @@
 % import org.allbinary.string.CommonLabels
 
 -module('SpriteIndexedAnimation').
+-allbinary_package('org.allbinary.animation.image.sprite').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ColorCompositeInterface
+-allbinary_super(['IndexedAnimation']).
+-allbinary_implements(['ColorCompositeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('IndexedAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, sprite}, undefined),
-    put({This, image}, undefined),
-    put({This, basicColorArray}, undefined),
+    allbinary_java:init_field(This, sprite, undefined),
+    allbinary_java:init_field(This, image, undefined),
+    allbinary_java:init_field(This, basicColorArray, undefined),
     ok.
 
 
 new(Sprite, Image, BasicColorArray, AnimationBehavior) when (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Sprite, Image, BasicColorArray, AnimationBehavior),
@@ -61,14 +65,14 @@ getAnimationSize(This) ->
         (get({This, '$class'})):getSize(This).
 
 setBasicColorP(This, BasicColor) ->
-        lists:foreach(fun(Index) ->
+        try lists:foreach(fun(Index) ->
             case (BasicColor =:= array:get(Index, get({This, basicColorArray}))) of
                 true ->
                 (get({This, '$class'})):setFrame(This, Index),
                 throw('$break');
                 false -> ok
             end
-        end, lists:seq(0, array:size(get({This, basicColorArray})) - 1)).
+        end, lists:seq(0, array:size(get({This, basicColorArray})) - 1)) catch throw:'$break' -> ok end.
 
 getBasicColorP(This) ->
         try
@@ -83,11 +87,15 @@ getBasicColorP(This) ->
 paintFrame(This, Graphics, Frame, X, Y) when is_integer(Frame), is_integer(X), is_integer(Y) ->
         (get({This, '$class'})):setFrame(This, Frame),
         (get({get({This, sprite}), '$class'})):setPosition(get({This, sprite}), X, Y),
-        (get({get({This, sprite}), '$class'})):paint(get({This, sprite}), Graphics).
+        (get({get({This, sprite}), '$class'})):paint(get({This, sprite}), Graphics);
+paintFrame(This, Argument1, Argument2, Argument3, Argument4) ->
+    'IndexedAnimation':paintFrame(This, Argument1, Argument2, Argument3, Argument4).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         (get({get({This, sprite}), '$class'})):setPosition(get({This, sprite}), X, Y),
-        (get({get({This, sprite}), '$class'})):paint(get({This, sprite}), Graphics).
+        (get({get({This, sprite}), '$class'})):paint(get({This, sprite}), Graphics);
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'IndexedAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 paint(This, Graphics) ->
         (get({get({This, sprite}), '$class'})):paint(get({This, sprite}), Graphics).
@@ -102,7 +110,9 @@ getSize(This) ->
         (get({get({This, sprite}), '$class'})):getRawFrameCount(get({This, sprite})).
 
 setFrame(This, Frame) when is_integer(Frame) ->
-        (get({get({This, sprite}), '$class'})):setFrame(get({This, sprite}), Frame).
+        (get({get({This, sprite}), '$class'})):setFrame(get({This, sprite}), Frame);
+setFrame(This, Argument1) ->
+    'IndexedAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
         (get({get({This, sprite}), '$class'})):getFrame(get({This, sprite})).
@@ -121,7 +131,9 @@ getLastFrame(This) ->
         (get({This, '$class'})):getSize(This).
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
-        ok.
+        ok;
+setSequence(This, Argument1) ->
+    'IndexedAnimation':setSequence(This, Argument1).
 
 getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().

@@ -22,19 +22,22 @@
 % import org.allbinary.layer.AllBinaryLayerManager
 
 -module('BoundBounceAI').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicAI']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicAI', Function, Arguments).
 
 init_fields(This) ->
     put({This, currentRelativeAngle}, 0),
-    put({This, layerBounds}, undefined),
-    put({This, boundsVisitorInterface}, undefined),
+    allbinary_java:init_field(This, layerBounds, undefined),
+    allbinary_java:init_field(This, boundsVisitorInterface, undefined),
     ok.
 
 
 new(OwnerLayerInterface, GameInput, LayerBounds, BoundsVisitorInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayerInterface, GameInput, LayerBounds, BoundsVisitorInterface),

@@ -18,15 +18,18 @@
 % import org.allbinary.data.tables.TableMappingInterface
 
 -module('PaymentGatewayEncryptedMapping').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.gateway').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TableMappingInterface
+-allbinary_implements(['TableMappingInterface']).
 
 init_fields(This) ->
-    put({This, paymentGatewayInterface}, undefined),
+    allbinary_java:init_field(This, paymentGatewayInterface, undefined),
     ok.
 
 
 new(PaymentGatewayInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PaymentGatewayInterface),

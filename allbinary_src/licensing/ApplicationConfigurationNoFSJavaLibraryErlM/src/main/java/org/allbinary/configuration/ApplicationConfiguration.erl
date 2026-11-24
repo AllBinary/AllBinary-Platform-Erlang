@@ -9,8 +9,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ApplicationConfiguration').
+-allbinary_package('org.allbinary.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -25,14 +25,15 @@ init_fields(This) ->
 
 
 getInstance() ->
-        case (get({'ApplicationConfiguration', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('ApplicationConfiguration', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'ApplicationConfiguration', instance}, 'ApplicationConfiguration':new());
+            put(allbinary_java:static_key('ApplicationConfiguration', instance), 'ApplicationConfiguration':new());
             false -> ok
         end,
-        get({'ApplicationConfiguration', instance}).
+        get(allbinary_java:static_key('ApplicationConfiguration', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -52,7 +53,7 @@ read(This) ->
         (get({This, '$class'})):setFullscreen(This, true),
         (get({This, '$class'})):setProgressBarView(This, false),
         (get({This, '$class'})):setShowTitleBar(This, false),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Read Configuration: ", (get({This, '$class'})):toString(This)]), This, "read").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Read Configuration: ", (get({This, '$class'})):toString(This)]), This, "read").
 
 % throws Exception
 write(This) ->

@@ -21,8 +21,10 @@
 % import org.allbinary.string.CommonStrings
 
 -module('CollidableBaseBehavior').
+-allbinary_package('org.allbinary.game.collision').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CollidableInterface
+-allbinary_implements(['CollidableInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
@@ -33,6 +35,7 @@ init_fields(This) ->
 
 
 new(Collidable) when is_boolean(Collidable) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Collidable),

@@ -12,31 +12,41 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.j2me.dialog
-% import java.awt
+% import java.awt.Dimension
+% import java.awt.GridLayout
 % import java.awt.event.ActionEvent
 % import java.awt.event.ActionListener
-% import javax.swing
+% import javax.swing.JTextField
+% import javax.swing.JButton
+% import javax.swing.JLabel
 % import org.allbinary.graphics.j2me.GraphicsException
 % import org.allbinary.graphics.j2me.MyFrame
 % import org.allbinary.graphics.j2me.workarea.WorkAreaJPanel
 % import org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface
+% import java.awt.Frame
+% import java.awt.event.WindowAdapter
+% import java.awt.event.WindowEvent
+% import javax.swing.JDialog
 
 -module('NewWorkAreaJDialog').
+-allbinary_package('org.allbinary.graphics.j2me.dialog').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['JDialog']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('JDialog', Function, Arguments).
 
 init_fields(This) ->
-    put({This, parent}, undefined),
-    put({This, dimension}, undefined),
-    put({This, xSizeJTextField}, undefined),
-    put({This, ySizeJTextField}, undefined),
-    put({This, nameJTextField}, undefined),
+    allbinary_java:init_field(This, parent, undefined),
+    allbinary_java:init_field(This, dimension, undefined),
+    allbinary_java:init_field(This, xSizeJTextField, undefined),
+    allbinary_java:init_field(This, ySizeJTextField, undefined),
+    allbinary_java:init_field(This, nameJTextField, undefined),
     ok.
 
 
 new(Parent, Modal, Dimension, NewName) when is_boolean(Modal), (is_list(NewName) orelse NewName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Parent, Modal, Dimension, NewName),
@@ -57,16 +67,16 @@ new(Parent, Modal, Dimension, NewName) when is_boolean(Modal), (is_list(NewName)
 %                 ok % actionPerformed
 ),
             (get({This, '$class'})):setSize(This, 150, 100),
-            (fun(Target_N66443) -> (get({Target_N66443, '$class'})):setLayout(Target_N66443, 'GridLayout':new(5, 2)) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66492) -> (get({Target_N66492, '$class'})):add(Target_N66492, 'JLabel':new("Please enter")) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66537) -> (get({Target_N66537, '$class'})):add(Target_N66537, 'JLabel':new(" the size.")) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66582) -> (get({Target_N66582, '$class'})):add(Target_N66582, 'JLabel':new("Name:")) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66627) -> (get({Target_N66627, '$class'})):add(Target_N66627, get({This, nameJTextField})) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66664) -> (get({Target_N66664, '$class'})):add(Target_N66664, 'JLabel':new("X: ")) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66709) -> (get({Target_N66709, '$class'})):add(Target_N66709, get({This, xSizeJTextField})) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66746) -> (get({Target_N66746, '$class'})):add(Target_N66746, 'JLabel':new("Y: ")) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66791) -> (get({Target_N66791, '$class'})):add(Target_N66791, get({This, ySizeJTextField})) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66828) -> (get({Target_N66828, '$class'})):add(Target_N66828, SubmitButton) end)((get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66548) -> (get({Target_N66548, '$class'})):setLayout(Target_N66548, 'GridLayout':new(5, 2)) end)((get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66597) -> (get({Target_N66597, '$class'})):add(Target_N66597, 'JLabel':new("Please enter")) end)((get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66642) -> (get({Target_N66642, '$class'})):add(Target_N66642, 'JLabel':new(" the size.")) end)((get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66687) -> (get({Target_N66687, '$class'})):add(Target_N66687, 'JLabel':new("Name:")) end)((get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66732) -> (get({Target_N66732, '$class'})):add(Target_N66732, get({This, nameJTextField})) end)((get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66769) -> (get({Target_N66769, '$class'})):add(Target_N66769, 'JLabel':new("X: ")) end)((get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66814) -> (get({Target_N66814, '$class'})):add(Target_N66814, get({This, xSizeJTextField})) end)((get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66851) -> (get({Target_N66851, '$class'})):add(Target_N66851, 'JLabel':new("Y: ")) end)((get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66896) -> (get({Target_N66896, '$class'})):add(Target_N66896, get({This, ySizeJTextField})) end)((get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66933) -> (get({Target_N66933, '$class'})):add(Target_N66933, SubmitButton) end)((get({This, '$class'})):getContentPane(This)),
             (get({This, '$class'})):show(This)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
@@ -103,8 +113,10 @@ closeDialog(This, Evt) ->
 
 main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
         try
-            (fun(Target_N67840) -> (get({Target_N67840, '$class'})):show(Target_N67840) end)('NewWorkAreaJDialog':new('MyFrame':new(), true, 'Dimension':new(100, 100), "testing"))
+            (fun(Target_N67873) -> (get({Target_N67873, '$class'})):show(Target_N67873) end)('NewWorkAreaJDialog':new('MyFrame':new(), true, 'Dimension':new(100, 100), "testing"))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             ok
-        end.
+        end;
+main(Argument1) ->
+    'JDialog':main(Argument1).
 

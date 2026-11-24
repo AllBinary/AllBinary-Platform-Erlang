@@ -20,7 +20,9 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
 
 -module('GeographicMapCellPositionEvent').
+-allbinary_package('org.allbinary.media.graphics.geography.map.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryEventObject']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryEventObject', Function, Arguments).
@@ -31,6 +33,7 @@ init_fields(This) ->
 
 
 new(AnyType, GeographicMapCellPosition) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType, GeographicMapCellPosition),

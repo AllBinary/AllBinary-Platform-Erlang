@@ -30,22 +30,28 @@
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
 % import org.w3c.dom.NodeList
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('TitleBodyValidation').
+-allbinary_package('org.allbinary.logic.visual.transform.template.customizer.bodies.title').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_super(['Validation']).
+-allbinary_implements(['DomNodeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Validation', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, body}, undefined),
-    put({This, titleValidation}, undefined),
+    allbinary_java:init_field(This, body, undefined),
+    allbinary_java:init_field(This, titleValidation, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -54,7 +60,7 @@ new() ->
 '$init'(This) ->
     'Validation':'$init'(This),
     init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N66466) -> (get({Target_N66466, '$class'})):contains(Target_N66466, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
             false -> ok
@@ -64,6 +70,7 @@ new() ->
         put({This, titleValidation}, 'TitleNotRequiredValidation':new()).
 
 new(Document) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Document),
@@ -72,7 +79,7 @@ new(Document) ->
 '$init'(This, Document) ->
     'Validation':'$init'(This),
     init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N66735) -> (get({Target_N66735, '$class'})):contains(Target_N66735, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'CONSTRUCTOR'}), This, "Constructor(document)");
             false -> ok
@@ -80,13 +87,13 @@ new(Document) ->
         NodeList = (get({Document, '$class'})):getElementsByTagName(Document, get({'BodyData':getInstance(), 'NAME'})),
         lists:foreach(fun(Index) ->
             ABodyNode = (get({NodeList, '$class'})):item(NodeList, Index),
-            ABodyValueNode = 'DomSearchHelper':getNode(get({'DomData', 'VALUE'}), (get({ABodyNode, '$class'})):getChildNodes(ABodyNode)),
+            ABodyValueNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('DomData', 'VALUE')), (get({ABodyNode, '$class'})):getChildNodes(ABodyNode)),
             put({This, body}, 'DomNodeHelper':getTextNodeValue(ABodyValueNode)),
             TitleNode = 'DomSearchHelper':getNode(get({'TitleData':getInstance(), 'NAME'}), (get({ABodyNode, '$class'})):getChildNodes(ABodyNode)),
             put({This, titleValidation}, 'TitleNotRequiredValidation':new(TitleNode)),
             case (Index > 1) of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+                case (fun(Target_N67260) -> (get({Target_N67260, '$class'})):contains(Target_N67260, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "To Many Body Nodes", This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
                     false -> ok
@@ -105,55 +112,59 @@ getFormData(This, HashMap) ->
 
 isValid(This) ->
         try
+        try
             put({local, isValid}, true),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+            case (fun(Target_N67922) -> (get({Target_N67922, '$class'})):contains(Target_N67922, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "TitleBodyValidation", This, get({get({This, commonStrings}), 'IS_VALID'}));
                 false -> ok
             end,
-            case (not (fun(Target_N68510) -> (get({Target_N68510, '$class'})):isValidNotRequired(Target_N68510, get({This, body}), get({'BodyData':getInstance(), 'MIN'}), get({'AbSqlData', 'MAXBLOB'})) end)('StringValidationUtil':getInstance())) of
+            case (not (fun(Target_N68040) -> (get({Target_N68040, '$class'})):isValidNotRequired(Target_N68040, get({This, body}), get({'BodyData':getInstance(), 'MIN'}), get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))) end)('StringValidationUtil':getInstance())) of
                 true ->
                 put({local, isValid}, false);
                 false -> ok
             end,
-            case (not (fun(Target_N68637) -> (get({Target_N68637, '$class'})):booleanValue(Target_N68637) end)((get({get({This, titleValidation}), '$class'})):isValid(get({This, titleValidation})))) of
+            case (not (fun(Target_N68167) -> (get({Target_N68167, '$class'})):booleanValue(Target_N68167) end)((get({get({This, titleValidation}), '$class'})):isValid(get({This, titleValidation})))) of
                 true ->
                 put({local, isValid}, false);
                 false -> ok
             end,
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+            case (fun(Target_N68239) -> (get({Target_N68239, '$class'})):contains(Target_N68239, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["TitleBodyValidation: ", get({local, isValid})]), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["TitleBodyValidation: ", get({local, isValid})]), This, get({get({This, commonStrings}), 'IS_VALID'}));
                 false -> ok
             end,
-            get({local, isValid})
+            throw({'$return', get({local, isValid})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N68390) -> (get({Target_N68390, '$class'})):contains(Target_N68390, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
                 false -> ok
             end,
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 validationInfo(This) ->
+        try
         try
             StringBuffer = 'StringMaker':new(),
             begin
                 (get({StringBuffer, '$class'})):append(StringBuffer, "Error: Data submitted is < "),
                 (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({'BodyData':getInstance(), 'MIN'}))),
                 (get({StringBuffer, '$class'})):append(StringBuffer, " or > "),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({'AbSqlData', 'MAXBLOB'})))
+                (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))))
             end,
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
+            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N68818) -> (get({Target_N68818, '$class'})):contains(Target_N68818, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
                 false -> ok
             end,
-            "Error Validating Form"
-        end.
+            throw({'$return', "Error Validating Form"})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toValidationInfoDoc(This) ->
         undefined.
@@ -163,9 +174,9 @@ toValidationInfoNode(This, Document) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N69079) -> (get({Target_N69079, '$class'})):contains(Target_N69079, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Title Body: ", get({This, body})]), This, "toXmlNode(document)");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Title Body: ", get({This, body})]), This, "toXmlNode(document)");
             false -> ok
         end,
         Node = 'ModDomHelper':createNameValueNodes(Document, get({'BodyData':getInstance(), 'NAME'}), get({This, body})),

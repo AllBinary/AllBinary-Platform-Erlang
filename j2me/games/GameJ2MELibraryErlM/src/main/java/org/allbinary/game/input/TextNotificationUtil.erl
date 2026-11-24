@@ -22,8 +22,8 @@
 % import org.allbinary.media.audio.SelectSound
 
 -module('TextNotificationUtil').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'TextNotificationUtil':new()),
@@ -36,6 +36,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -46,7 +47,7 @@ new() ->
 
 
 getInstance() ->
-        get({'TextNotificationUtil', instance}).
+        get(allbinary_java:static_key('TextNotificationUtil', instance)).
 
 % throws Exception
 fireError(This, Message) when (is_list(Message) orelse Message =:= undefined) ->

@@ -15,7 +15,9 @@
 % import org.allbinary.logic.system.os.GenericOperatingSystem
 
 -module('WindowsOS').
+-allbinary_package('org.allbinary.logic.system.os.windows').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GenericOperatingSystem']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GenericOperatingSystem', Function, Arguments).
@@ -25,6 +27,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

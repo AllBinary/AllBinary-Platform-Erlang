@@ -22,8 +22,11 @@
 % import org.allbinary.graphics.font.UpdateMyFontProcessor
 
 -module('SimpleTextPaintable').
+-allbinary_package('org.allbinary.graphics.paint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['Paintable']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Paintable', Function, Arguments).
@@ -32,15 +35,16 @@ init_fields(This) ->
     put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
     put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
-    put({This, text}, undefined),
-    put({This, basicColor}, undefined),
+    allbinary_java:init_field(This, text, undefined),
+    allbinary_java:init_field(This, basicColor, undefined),
     put({This, topScoresWidth}, 0),
     put({This, fontHeight}, 0),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(Text, BasicColor) when (is_list(Text) orelse Text =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Text, BasicColor),
@@ -72,7 +76,9 @@ getBasicColorP(This) ->
 
 setText(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
         put({This, text}, Text),
-        put({This, myFontProcessor}, get({This, updateMyFontProcessor})).
+        put({This, myFontProcessor}, get({This, updateMyFontProcessor}));
+setText(This, Argument1) ->
+    'Paintable':setText(This, Argument1).
 
 getText(This) ->
         get({This, text}).

@@ -3,8 +3,9 @@
 % import org.allbinary.image.opengles.OpenGLImageUtilBase
 
 -module('OpenGLImageUtil').
+-allbinary_package('org.platform.graphics').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['OpenGLImageUtilBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('OpenGLImageUtilBase', Function, Arguments).
@@ -17,6 +18,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -28,5 +30,5 @@ new() ->
 
 
 getInstance() ->
-        get({'OpenGLImageUtil', instance}).
+        get(allbinary_java:static_key('OpenGLImageUtil', instance)).
 

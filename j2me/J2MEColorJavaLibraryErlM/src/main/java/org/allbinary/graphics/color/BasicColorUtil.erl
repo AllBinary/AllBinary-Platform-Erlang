@@ -14,8 +14,8 @@
 % package org.allbinary.graphics.color
 
 -module('BasicColorUtil').
+-allbinary_package('org.allbinary.graphics.color').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'BasicColorUtil':new()),
@@ -29,6 +29,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,7 +40,7 @@ new() ->
 
 
 getInstance() ->
-        get({'BasicColorUtil', instance}).
+        get(allbinary_java:static_key('BasicColorUtil', instance)).
 
 getRGB(This, Red, Green, Blue) when is_integer(Red), is_integer(Green), is_integer(Blue) ->
         put({local, value}, 0),

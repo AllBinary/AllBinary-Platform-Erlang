@@ -23,18 +23,21 @@
 % import org.allbinary.util.BasicArrayListS
 
 -module('WaypointBehaviorBase').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TickableInterface
+-allbinary_implements(['TickableInterface']).
 
 init_fields(This) ->
-    put({This, ownedWaypointList}, undefined),
+    allbinary_java:init_field(This, ownedWaypointList, undefined),
     put({This, waypointOverridesAttacking}, true),
-    put({This, waypoint}, get({'WaypointBase', 'NULL_WAYPOINT_BASE'})),
+    put({This, waypoint}, get(allbinary_java:static_key('WaypointBase', 'NULL_WAYPOINT_BASE'))),
     put({This, steeringVisitorList}, 'BasicArrayListD':new()),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -2,8 +2,8 @@
 % package org.allbinary.graph
 
 -module('E').
+-allbinary_package('org.allbinary.graph').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, e}, 'E':new()),
@@ -13,6 +13,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -23,5 +24,5 @@ new() ->
 
 
 newInstance(This) ->
-        get({'E', e}).
+        get(allbinary_java:static_key('E', e)).
 

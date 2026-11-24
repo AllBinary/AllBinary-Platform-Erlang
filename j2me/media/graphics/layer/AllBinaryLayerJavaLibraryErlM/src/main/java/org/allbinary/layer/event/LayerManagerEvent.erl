@@ -18,18 +18,21 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('LayerManagerEvent').
+-allbinary_package('org.allbinary.layer.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryEventObject']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, layerInterface}, get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'})),
-    put({This, crud}, undefined),
+    put({This, layerInterface}, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
+    allbinary_java:init_field(This, crud, undefined),
     ok.
 
 
 new(LayerManager, Crud) when (is_list(Crud) orelse Crud =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, LayerManager, Crud),

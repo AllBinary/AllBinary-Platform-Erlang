@@ -34,10 +34,12 @@
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
 % import org.w3c.dom.NodeList
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('TaxFactory').
+-allbinary_package('org.allbinary.business.user.commerce.money.tax').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'TaxFactory':new()),
@@ -51,9 +53,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'TaxFactory', instance}).
+        get(allbinary_java:static_key('TaxFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -67,8 +70,8 @@ new() ->
 getInstance(This, AbeClientInformation, StoreFrontInterface) ->
         try
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'TaxFactory', 'URLGLOBALS'}), '$class'})):getMainPath(get({'TaxFactory', 'URLGLOBALS'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'TaxFactory', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'TaxFactory', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, "generic"),
@@ -77,28 +80,28 @@ getInstance(This, AbeClientInformation, StoreFrontInterface) ->
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
         AbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({This, 'TAXATIONFILENAME'})),
         TransformInfoObjectConfigData = 'TransformInfoObjectConfigData':getInstance(),
-        Data = (fun(Target_N67143) -> (get({Target_N67143, '$class'})):get(Target_N67143, AbPath) end)('CryptFileReader':new(get({TransformInfoObjectConfigData, 'UNCRYPTED_EXTENSION'}), get({TransformInfoObjectConfigData, 'ENCRYPTED_EXTENSION'}))),
+        Data = (fun(Target_N67233) -> (get({Target_N67233, '$class'})):get(Target_N67233, AbPath) end)('CryptFileReader':new(get({TransformInfoObjectConfigData, 'UNCRYPTED_EXTENSION'}), get({TransformInfoObjectConfigData, 'ENCRYPTED_EXTENSION'}))),
         Document = 'DomDocumentHelper':create(Data),
-        TaxNameNodeList = (get({Document, '$class'})):getElementsByTagName(Document, get({'TaxData', 'NAME'})),
+        TaxNameNodeList = (get({Document, '$class'})):getElementsByTagName(Document, get(allbinary_java:static_key('TaxData', 'NAME'))),
         lists:foreach(fun(Index) ->
             Node = (get({TaxNameNodeList, '$class'})):item(TaxNameNodeList, Index),
             NodeList = (get({Node, '$class'})):getChildNodes(Node),
             case (NodeList =/= undefined) of
                 true ->
-                ClassNameNode = 'DomSearchHelper':getNode(get({'DynamicObjectData', 'NAME'}), NodeList),
+                ClassNameNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('DynamicObjectData', 'NAME')), NodeList),
                 case (ClassNameNode =/= undefined) of
                     true ->
                     ClassName = 'DomNodeHelper':getTextNodeValue(ClassNameNode),
-                    throw({'$return', (fun(Target_N68136) -> (get({Target_N68136, '$class'})):getInstance(Target_N68136, AbeClientInformation, ClassName) end)('AbeFactory':getInstance())});
+                    throw({'$return', (fun(Target_N68002) -> (get({Target_N68002, '$class'})):getInstance(Target_N68002, AbeClientInformation, ClassName) end)('AbeFactory':getInstance())});
                     false ->
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAX'})) of
+                    case (fun(Target_N67817) -> (get({Target_N67817, '$class'})):contains(Target_N67817, get({'LogConfigTypeFactory':getInstance(), 'TAX'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                         true ->
                         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Class Node Null", This, get({get({This, commonStrings}), 'GET_INSTANCE'}));
                         false -> ok
                     end
                 end;
                 false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAX'})) of
+                case (fun(Target_N67595) -> (get({Target_N67595, '$class'})):contains(Target_N67595, get({'LogConfigTypeFactory':getInstance(), 'TAX'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Tax Name Node Node Children", This, get({get({This, commonStrings}), 'GET_INSTANCE'}));
                     false -> ok

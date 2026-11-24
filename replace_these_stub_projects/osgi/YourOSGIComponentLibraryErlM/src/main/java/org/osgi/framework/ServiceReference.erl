@@ -2,7 +2,9 @@
 % package org.osgi.framework
 
 -module('ServiceReference').
+-allbinary_package('org.osgi.framework').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Comparable']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

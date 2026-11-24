@@ -19,18 +19,21 @@
 % import org.allbinary.layer.AllBinaryLayerManager
 
 -module('SpinnerAI').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicAI']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicAI', Function, Arguments).
 
 init_fields(This) ->
-    put({This, isEven}, false),
-    put({This, direction}, undefined),
+    allbinary_java:init_field(This, isEven, false),
+    allbinary_java:init_field(This, direction, undefined),
     ok.
 
 
 new(Direction, OwnerLayerInterface, GameInput) when (is_tuple(Direction) orelse Direction =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Direction, OwnerLayerInterface, GameInput),
@@ -48,7 +51,7 @@ processAI(This, AllBinaryLayerManager) ->
             'BasicAI':processKeyAI(This, array:get(0, get({This, direction}))),
             put({This, isEven}, false);
             false ->
-            'BasicAI':processKeyAI(This, get({'Canvas', 'KEY_NUM1'})),
+            'BasicAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'KEY_NUM1'))),
             put({This, isEven}, true)
         end.
 

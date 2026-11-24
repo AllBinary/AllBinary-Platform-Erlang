@@ -7,12 +7,12 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('RemoteInfo').
+-allbinary_package('org.allbinary.game.multiplayer.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NEW_PLAYER_ID'}, 0),
-    put({?MODULE, 'REMOTE_INFO'}, 'RemoteInfo':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), (-1), (-1), get({'RemoteInfo', 'NEW_PLAYER_ID'}))),
+    put({?MODULE, 'REMOTE_INFO'}, 'RemoteInfo':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), (-1), (-1), get(allbinary_java:static_key('RemoteInfo', 'NEW_PLAYER_ID')))),
     ok.
 
 init_fields(This) ->
@@ -20,6 +20,7 @@ init_fields(This) ->
 
 
 new(Username, ActorSessionId, PlayerInputId, Id) when (is_list(Username) orelse Username =:= undefined), is_integer(ActorSessionId), is_integer(PlayerInputId), is_integer(Id) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Username, ActorSessionId, PlayerInputId, Id),

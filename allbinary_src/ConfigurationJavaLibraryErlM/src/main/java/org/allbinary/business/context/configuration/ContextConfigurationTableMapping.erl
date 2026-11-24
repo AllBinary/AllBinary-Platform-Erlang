@@ -19,15 +19,18 @@
 % import org.allbinary.logic.StdUtil
 
 -module('ContextConfigurationTableMapping').
+-allbinary_package('org.allbinary.business.context.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TableMappingInterface
+-allbinary_implements(['TableMappingInterface']).
 
 init_fields(This) ->
-    put({This, contextConfigurationInterface}, undefined),
+    allbinary_java:init_field(This, contextConfigurationInterface, undefined),
     ok.
 
 
 new(ContextConfigurationInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ContextConfigurationInterface),

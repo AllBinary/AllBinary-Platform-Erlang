@@ -16,27 +16,28 @@
 % import org.allbinary.string.CommonSeps
 
 -module('MathData').
+-allbinary_package('org.allbinary.logic.math').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'MathData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'EQUALS'}, undefined),
+    allbinary_java:init_field(This, 'EQUALS', undefined),
     put({This, 'PLUS'}, "+"),
     put({This, 'GREATER_THAN'}, ">"),
-    put({This, 'MINUS'}, undefined),
-    put({This, 'DIVIDE'}, undefined),
-    put({This, 'MULTIPLY'}, undefined),
+    allbinary_java:init_field(This, 'MINUS', undefined),
+    allbinary_java:init_field(This, 'DIVIDE', undefined),
+    allbinary_java:init_field(This, 'MULTIPLY', undefined),
     ok.
 
 
 getInstance() ->
-        get({'MathData', instance}).
+        get(allbinary_java:static_key('MathData', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

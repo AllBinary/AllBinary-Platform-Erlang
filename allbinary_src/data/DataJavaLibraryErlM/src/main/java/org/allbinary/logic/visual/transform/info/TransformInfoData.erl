@@ -14,8 +14,8 @@
 % package org.allbinary.logic.visual.transform.info
 
 -module('TransformInfoData').
+-allbinary_package('org.allbinary.logic.visual.transform.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'TransformInfoData':new()),
@@ -36,15 +36,16 @@ init_fields(This) ->
     put({This, 'DATAFILENAME'}, "TRANSFORM_INFO_DATAFILENAME"),
     put({This, 'DATA'}, "TRANSFORM_INFO_DATA"),
     put({This, 'LABEL'}, "TRANSFORM_INFO_LABEL"),
-    put({This, 'OWNER'}, lists:concat(["OWNER_", get({This, 'NAME'})])),
-    put({This, 'PARTIAL'}, lists:concat(["PARTIAL_", get({This, 'NAME'})])),
+    put({This, 'OWNER'}, allbinary_java:string_concat(["OWNER_", get({This, 'NAME'})])),
+    put({This, 'PARTIAL'}, allbinary_java:string_concat(["PARTIAL_", get({This, 'NAME'})])),
     ok.
 
 
 getInstance() ->
-        get({'TransformInfoData', instance}).
+        get(allbinary_java:static_key('TransformInfoData', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -27,7 +27,9 @@
 % import org.allbinary.media.graphics.geography.pathfinding.PathFindingNode
 
 -module('PathFinderGraphHackVisitor').
+-allbinary_package('org.allbinary.game.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasePathFinderGraphVisitor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasePathFinderGraphVisitor', Function, Arguments).
@@ -38,6 +40,7 @@ init_fields(This) ->
 
 
 new(GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight),
@@ -97,7 +100,7 @@ fixOverPassEdges(This, Graph) ->
         CellPositionArray = (fun(Target_N67908) -> (get({Target_N67908, '$class'})):getOverPassGeographicMapCellPositionArray(Target_N67908) end)((get({RaceTrackGeographicMap, '$class'})):getRaceTrackData(RaceTrackGeographicMap)),
         lists:foreach(fun(Index) ->
             OverPassGeographicMapCellPosition = array:get(Index, CellPositionArray),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Fixing Over Pass: ", (get({OverPassGeographicMapCellPosition, '$class'})):getColumn(OverPassGeographicMapCellPosition)]), ", "]), (get({OverPassGeographicMapCellPosition, '$class'})):getRow(OverPassGeographicMapCellPosition)]), This, "fixOverPassEdges"),
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Fixing Over Pass: ", (get({OverPassGeographicMapCellPosition, '$class'})):getColumn(OverPassGeographicMapCellPosition)]), ", "]), (get({OverPassGeographicMapCellPosition, '$class'})):getRow(OverPassGeographicMapCellPosition)]), This, "fixOverPassEdges"),
             UnderPassGeographicMapCellPosition = (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, (get({OverPassGeographicMapCellPosition, '$class'})):getColumn(OverPassGeographicMapCellPosition), (get({OverPassGeographicMapCellPosition, '$class'})):getRow(OverPassGeographicMapCellPosition)),
             RightUnderPassGeographicMapCellPosition = (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, ((get({OverPassGeographicMapCellPosition, '$class'})):getColumn(OverPassGeographicMapCellPosition) + 1), (get({OverPassGeographicMapCellPosition, '$class'})):getRow(OverPassGeographicMapCellPosition)),
             LeftUnderPassGeographicMapCellPosition = (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, ((get({OverPassGeographicMapCellPosition, '$class'})):getColumn(OverPassGeographicMapCellPosition) - 1), (get({OverPassGeographicMapCellPosition, '$class'})):getRow(OverPassGeographicMapCellPosition)),

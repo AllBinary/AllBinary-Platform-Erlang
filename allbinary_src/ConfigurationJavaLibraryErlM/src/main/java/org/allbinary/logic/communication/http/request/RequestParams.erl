@@ -26,18 +26,20 @@
 % import org.w3c.dom.Node
 
 -module('RequestParams').
+-allbinary_package('org.allbinary.logic.communication.http.request').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, map}, undefined),
+    allbinary_java:init_field(This, map, undefined),
     put({This, 'KEY'}, "Key: "),
     put({This, 'VALUE'}, " Value: "),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -48,6 +50,7 @@ new() ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "New RequestParams Size: 0", This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
 
 new(Request) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Request),
@@ -56,7 +59,7 @@ new(Request) ->
 '$init'(This, Request) ->
     init_fields(This),
         put({This, map}, (get({Request, '$class'})):getParameterMap(Request)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["RequestParams Size: ", (fun(Target_N66186) -> (get({Target_N66186, '$class'})):size(Target_N66186) end)((fun(Target_N66193) -> (get({Target_N66193, '$class'})):keySet(Target_N66193) end)((get({This, '$class'})):getMap(This)))]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}))
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["RequestParams Size: ", (fun(Target_N66186) -> (get({Target_N66186, '$class'})):size(Target_N66186) end)((fun(Target_N66193) -> (get({Target_N66193, '$class'})):keySet(Target_N66193) end)((get({This, '$class'})):getMap(This)))]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
@@ -69,7 +72,8 @@ getMap(This) ->
 
 toXmlNode(This, Document) ->
         try
-            Node = (get({Document, '$class'})):createElement(Document, get({'RequestData', 'REQUEST'})),
+        try
+            Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('RequestData', 'REQUEST'))),
             StringBuffer = 'StringMaker':new(),
             Keys = (get({get({This, map}), '$class'})):keySet(get({This, map})),
             KeyArray = (get({Keys, '$class'})):toArray(Keys),
@@ -83,13 +87,14 @@ toXmlNode(This, Document) ->
                 (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'VALUE'})),
                 (get({StringBuffer, '$class'})):append(StringBuffer, array:get(0, Values)),
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "toXmlNode(document)"),
-                (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, get({'RequestData', 'PARAMETER'}), allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values))))
+                (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('RequestData', 'PARAMETER')), allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values))))
             end, lists:seq(0, Size - 1)),
-            Node
+            throw({'$return', Node})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "toXmlNode(document)", E),
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 toHashMap(This) ->

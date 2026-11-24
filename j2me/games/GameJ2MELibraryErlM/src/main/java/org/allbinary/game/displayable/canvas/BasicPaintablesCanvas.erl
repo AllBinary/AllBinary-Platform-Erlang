@@ -20,18 +20,21 @@
 % import org.allbinary.graphics.paint.Paintable
 
 -module('BasicPaintablesCanvas').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GameCommandCanvas']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GameCommandCanvas', Function, Arguments).
 
 init_fields(This) ->
-    put({This, paintableArray}, undefined),
-    put({This, colorFillPaintable}, undefined),
+    allbinary_java:init_field(This, paintableArray, undefined),
+    allbinary_java:init_field(This, colorFillPaintable, undefined),
     ok.
 
 
 new(CmdListener, Name, AllBinaryGameLayerManager, PaintableArray) when (is_list(Name) orelse Name =:= undefined), (is_tuple(PaintableArray) orelse PaintableArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CmdListener, Name, AllBinaryGameLayerManager, PaintableArray),

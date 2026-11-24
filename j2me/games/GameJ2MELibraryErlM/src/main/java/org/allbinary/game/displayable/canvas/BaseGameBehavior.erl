@@ -20,8 +20,9 @@
 % import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 
 -module('BaseGameBehavior').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['DemoGameBehavior']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('DemoGameBehavior', Function, Arguments).
@@ -34,6 +35,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,7 +47,7 @@ new() ->
 
 
 getInstance() ->
-        get({'BaseGameBehavior', instanceC}).
+        get(allbinary_java:static_key('BaseGameBehavior', instanceC)).
 
 % throws Exception
 init(This) ->
@@ -99,5 +101,7 @@ run(This, AllBinaryGameCanvas) ->
 
 % throws Exception
 setHighScore(This, AbeClientInformation, AllBinaryGameCanvas, Name, Score, AutoSubmit, IsLast) when (is_list(Name) orelse Name =:= undefined), is_integer(Score), is_boolean(AutoSubmit), is_boolean(IsLast) ->
-        (get({AllBinaryGameCanvas, '$class'})):setHighScore2(AllBinaryGameCanvas, AbeClientInformation, Name, Score, AutoSubmit, IsLast).
+        (get({AllBinaryGameCanvas, '$class'})):setHighScore2(AllBinaryGameCanvas, AbeClientInformation, Name, Score, AutoSubmit, IsLast);
+setHighScore(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6) ->
+    'DemoGameBehavior':setHighScore(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6).
 

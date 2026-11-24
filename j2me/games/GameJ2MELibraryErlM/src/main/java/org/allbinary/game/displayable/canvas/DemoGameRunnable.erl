@@ -18,19 +18,22 @@
 % import org.allbinary.time.GameTickTimeDelayHelperFactory
 
 -module('DemoGameRunnable').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GameRunnable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GameRunnable', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, demoCanvas}, undefined),
+    allbinary_java:init_field(This, demoCanvas, undefined),
     put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
     ok.
 
 
 new(DemoCanvas) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, DemoCanvas),

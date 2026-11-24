@@ -17,9 +17,10 @@
 % import org.allbinary.logic.NullUtil
 
 -module('NullXmlRpcHandler').
+-allbinary_package('org.apache.xmlrpc').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements XmlRpcHandler
+-allbinary_implements(['XmlRpcHandler']).
 
 static_init() ->
     put({?MODULE, 'NULL_XML_RPC_HANDLER'}, 'NullXmlRpcHandler':new()),
@@ -29,6 +30,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

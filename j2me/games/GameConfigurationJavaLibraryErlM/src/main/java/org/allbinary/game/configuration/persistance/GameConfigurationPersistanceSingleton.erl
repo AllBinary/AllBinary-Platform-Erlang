@@ -14,8 +14,9 @@
 % package org.allbinary.game.configuration.persistance
 
 -module('GameConfigurationPersistanceSingleton').
+-allbinary_package('org.allbinary.game.configuration.persistance').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['KeyValuePersistance']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('KeyValuePersistance', Function, Arguments).
@@ -29,9 +30,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'GameConfigurationPersistanceSingleton', 'GAME_PERSISTANCE'}).
+        get(allbinary_java:static_key('GameConfigurationPersistanceSingleton', 'GAME_PERSISTANCE')).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

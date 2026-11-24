@@ -28,8 +28,8 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('ZipFileUtil').
+-allbinary_package('org.allbinary.logic.io.file.zip').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ZipFileUtil':new()),
@@ -41,6 +41,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -51,7 +52,7 @@ new() ->
 
 
 getInstance() ->
-        get({'ZipFileUtil', instance}).
+        get(allbinary_java:static_key('ZipFileUtil', instance)).
 
 create(This, OutFilename, FileBasicArrayList) when (is_list(OutFilename) orelse OutFilename =:= undefined) ->
         try
@@ -83,13 +84,13 @@ create(This, OutFilename, FileBasicArrayList) when (is_list(OutFilename) orelse 
                     (get({StringBuffer, '$class'})):append(StringBuffer, (get({File, '$class'})):getPath(File)),
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "create()"),
                     try
-                        put({local, fileInputStream}, 'AbFileInputStream':new(File)),
+                        put({local, fileInputStream}, 'AbFileInputStream':createFromAbFile(File)),
                         (get({OutputStream, '$class'})):putNextEntry(OutputStream, 'ZipEntry':new((get({File, '$class'})):getPath(File))),
                         (get({StreamUtil, '$class'})):get(StreamUtil, get({local, fileInputStream}), OutputStream, ByteArray),
                         (get({OutputStream, '$class'})):closeEntry(OutputStream),
                         (get({StreamUtil, '$class'})):close(StreamUtil, get({local, fileInputStream}))
                     catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Skipping File (Probably Local): ", (get({File, '$class'})):getPath(File)]), This, "create()")
+                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Skipping File (Probably Local): ", (get({File, '$class'})):getPath(File)]), This, "create()")
                     end;
                     false -> ok
                 end
@@ -97,8 +98,8 @@ create(This, OutFilename, FileBasicArrayList) when (is_list(OutFilename) orelse 
                 put({local, current}, get({local, current}) + 1)
             end, lists:seq(0, Size - 1)),
             (get({StreamUtil, '$class'})):close(StreamUtil, OutputStream)
-        catch _:E_N67408 when E_N67408 =/= '$break', E_N67408 =/= '$continue', (not is_tuple(E_N67408) orelse element(1, E_N67408) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "create", E_N67408)
+        catch _:E_N67412 when E_N67412 =/= '$break', E_N67412 =/= '$continue', (not is_tuple(E_N67412) orelse element(1, E_N67412) =/= '$return') ->
+            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "create", E_N67412)
         end.
 
 % throws Exception
@@ -106,7 +107,7 @@ unzip(This, Path, ZipFile, FileName) when (is_list(Path) orelse Path =:= undefin
         Buffer = array:new(16384, {default, 0}),
         put({local, inputStream}, undefined),
         try
-            put({local, inputStream}, 'ZipInputStream':new('AbFileInputStream':new(ZipFile))),
+            put({local, inputStream}, 'ZipInputStream':new('AbFileInputStream':createFromAbFile(ZipFile))),
             put({local, zipEntry}, undefined),
             StringBuffer = 'StringMaker':new(),
             FileUtil = 'FileUtil':getInstance(),
@@ -116,7 +117,7 @@ unzip(This, Path, ZipFile, FileName) when (is_list(Path) orelse Path =:= undefin
                     true ->
                     ok;
                     false ->
-                    EntryFile = 'AbFile':createAbFile(lists:concat([Path, EntryName])),
+                    EntryFile = 'AbFile':createAbFile(allbinary_java:string_concat([Path, EntryName])),
                     (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
                     (get({StringBuffer, '$class'})):append(StringBuffer, "ZipEntry Name: "),
                     (get({StringBuffer, '$class'})):append(StringBuffer, EntryName),
@@ -127,13 +128,13 @@ unzip(This, Path, ZipFile, FileName) when (is_list(Path) orelse Path =:= undefin
                     (get({StringBuffer, '$class'})):append(StringBuffer, " getParent: "),
                     (get({StringBuffer, '$class'})):append(StringBuffer, (get({EntryFile, '$class'})):getParent(EntryFile)),
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "unzip"),
-                    DataOutputStream = (fun(Target_N68370) -> (get({Target_N68370, '$class'})):getInstanceForAbFile(Target_N68370, EntryFile) end)('DataOutputStreamFactory':getInstance()),
+                    DataOutputStream = (fun(Target_N68378) -> (get({Target_N68378, '$class'})):getInstanceForAbFile(Target_N68378, EntryFile) end)('DataOutputStreamFactory':getInstance()),
                     (get({FileUtil, '$class'})):write(FileUtil, get({local, inputStream}), DataOutputStream, Buffer)
                 end,
                 (get({get({local, inputStream}), '$class'})):closeEntry(get({local, inputStream})),
                 Loop();
             false -> ok end end)()
         after
-            (fun(Target_N67648) -> (get({Target_N67648, '$class'})):close(Target_N67648, get({local, inputStream})) end)('StreamUtil':getInstance())
+            (fun(Target_N67652) -> (get({Target_N67652, '$class'})):close(Target_N67652, get({local, inputStream})) end)('StreamUtil':getInstance())
         end.
 

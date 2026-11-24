@@ -23,9 +23,10 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('BasicEventHandler').
+-allbinary_package('org.allbinary.logic.util.event.handler').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements BasicEventHandlerInterface
+-allbinary_implements(['BasicEventHandlerInterface']).
 
 static_init() ->
     put({?MODULE, 'PERFORMANCE_MESSAGE'}, "Use Custom onEvent Methods for needed optimization"),
@@ -33,11 +34,12 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, eventListenerInterfaceList}, undefined),
+    allbinary_java:init_field(This, eventListenerInterfaceList, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

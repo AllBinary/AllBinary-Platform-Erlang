@@ -25,10 +25,12 @@
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 % import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface
 % import org.w3c.dom.Document
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('CustomizerUtil').
+-allbinary_package('views.business.context.modules.storefront.customizer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'CustomizerUtil':new()),
@@ -40,9 +42,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'CustomizerUtil', instance}).
+        get(allbinary_java:static_key('CustomizerUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -54,9 +57,9 @@ new() ->
 
 % throws Exception
 getTransformInfoInterfaceToCustomize(This, CustomizerTransformInfoInterface, TransformInfoInterface) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N66341) -> (get({Target_N66341, '$class'})):contains(Target_N66341, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["View Name: ", (get({CustomizerTransformInfoInterface, '$class'})):getName(CustomizerTransformInfoInterface)]), This, "getTransformInfoInterfaceToCustomize()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View Name: ", (get({CustomizerTransformInfoInterface, '$class'})):getName(CustomizerTransformInfoInterface)]), This, "getTransformInfoInterfaceToCustomize()");
             false -> ok
         end,
         TransformInfoEntityInterface = 'TransformInfoEntityBuilder':getInstance(),
@@ -67,9 +70,9 @@ getTransformInfoInterfaceToCustomize(This, CustomizerTransformInfoInterface, Tra
 
 % throws Exception
 getTransformInfoObjectConfigComponentNodesToCustomize(This, CustomizerTransformInfoInterface, TransformInfoInterface) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N66770) -> (get({Target_N66770, '$class'})):contains(Target_N66770, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["View Name: ", (get({CustomizerTransformInfoInterface, '$class'})):getName(CustomizerTransformInfoInterface)]), This, "getTransformInfoObjectConfigComponentNodesToCustomize()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View Name: ", (get({CustomizerTransformInfoInterface, '$class'})):getName(CustomizerTransformInfoInterface)]), This, "getTransformInfoObjectConfigComponentNodesToCustomize()");
             false -> ok
         end,
         TransformInfoEntityInterface = 'TransformInfoEntityBuilder':getInstance(),
@@ -80,9 +83,9 @@ getTransformInfoObjectConfigComponentNodesToCustomize(This, CustomizerTransformI
 
 % throws Exception
 getTransformInfoObjectConfigComponentNodes(This, TransformInfoInterface) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N67217) -> (get({Target_N67217, '$class'})):contains(Target_N67217, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["View Name: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "getTransformInfoObjectConfigComponentNodes()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View Name: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "getTransformInfoObjectConfigComponentNodes()");
             false -> ok
         end,
         TransformInfoObjectConfigInterface = (get({TransformInfoInterface, '$class'})):getObjectConfigInterface(TransformInfoInterface),
@@ -90,9 +93,9 @@ getTransformInfoObjectConfigComponentNodes(This, TransformInfoInterface) ->
 
 % throws Exception
 getTransformInfoObjectConfigGroupComponentNodes(This, TransformInfoInterface) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N67465) -> (get({Target_N67465, '$class'})):contains(Target_N67465, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["View Name: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "getTransformInfoObjectConfigComponentNodes()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View Name: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "getTransformInfoObjectConfigComponentNodes()");
             false -> ok
         end,
         TransformInfoObjectConfigInterface = (get({TransformInfoInterface, '$class'})):getObjectConfigInterface(TransformInfoInterface),
@@ -100,9 +103,9 @@ getTransformInfoObjectConfigGroupComponentNodes(This, TransformInfoInterface) ->
 
 % throws Exception
 insert(This, TransformInfoInterface, DomNodeInterface) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N67709) -> (get({Target_N67709, '$class'})):contains(Target_N67709, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["View Name: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "insert()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View Name: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "insert()");
             false -> ok
         end,
         TransformInfoEntityInterface = 'TransformInfoEntityBuilder':getInstance(),
@@ -111,7 +114,7 @@ insert(This, TransformInfoInterface, DomNodeInterface) ->
         (get({Document, '$class'})):appendChild(Document, (get({DomNodeInterface, '$class'})):toXmlNode(DomNodeInterface, Document)),
         DocumentString = 'XmlDocumentHelper':toString(Document),
         StringBuffer = 'StringMaker':new(),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N68111) -> (get({Target_N68111, '$class'})):contains(Target_N68111, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({StringBuffer, '$class'})):append(StringBuffer, "Total Views For Modification: "),
             (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({AllViewsToBeModified, '$class'})):size(AllViewsToBeModified)),
@@ -125,7 +128,7 @@ insert(This, TransformInfoInterface, DomNodeInterface) ->
         lists:foreach(fun(Index) ->
             TransformInfo = (get({AllViewsToBeModified, '$class'})):get(AllViewsToBeModified, Index),
             ViewNameOfViewToBeModified = (get({TransformInfo, '$class'})):getName(TransformInfo),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+            case (fun(Target_N68544) -> (get({Target_N68544, '$class'})):contains(Target_N68544, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
                 (get({StringBuffer, '$class'})):append(StringBuffer, (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)),
@@ -138,7 +141,7 @@ insert(This, TransformInfoInterface, DomNodeInterface) ->
             SpecifiedTransformInfoInterface = (get({TransformInfoEntityInterface, '$class'})):get(TransformInfoEntityInterface, ViewNameOfViewToBeModified, (get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface), (get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface)),
             case (SpecifiedTransformInfoInterface =:= undefined) of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+                case (fun(Target_N69447) -> (get({Target_N69447, '$class'})):contains(Target_N69447, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
                     (get({StringBuffer, '$class'})):append(StringBuffer, (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)),
@@ -149,17 +152,17 @@ insert(This, TransformInfoInterface, DomNodeInterface) ->
                     false -> ok
                 end;
                 false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+                case (fun(Target_N68952) -> (get({Target_N68952, '$class'})):contains(Target_N68952, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([(get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface), " is adding data to view: "]), ViewNameOfViewToBeModified]), This, "insert()");
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([(get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface), " is adding data to view: "]), ViewNameOfViewToBeModified]), This, "insert()");
                     false -> ok
                 end,
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+                case (fun(Target_N69085) -> (get({Target_N69085, '$class'})):contains(Target_N69085, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
                     (get({StringBuffer, '$class'})):append(StringBuffer, ViewNameOfViewToBeModified),
                     (get({StringBuffer, '$class'})):append(StringBuffer, " is changing data in "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70180) -> (get({Target_N70180, '$class'})):toString(Target_N70180) end)((get({SpecifiedTransformInfoInterface, '$class'})):getDataFilePath(SpecifiedTransformInfoInterface))),
+                    (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N69262) -> (get({Target_N69262, '$class'})):toString(Target_N69262) end)((get({SpecifiedTransformInfoInterface, '$class'})):getDataFilePath(SpecifiedTransformInfoInterface))),
                     (get({StringBuffer, '$class'})):append(StringBuffer, " to the following data:\n"),
                     (get({StringBuffer, '$class'})):append(StringBuffer, DocumentString),
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "insert()");
@@ -171,9 +174,9 @@ insert(This, TransformInfoInterface, DomNodeInterface) ->
 
 % throws Exception
 write(This, SpecifiedTransformInfoInterface, DocumentString) when (is_list(DocumentString) orelse DocumentString =:= undefined) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N69871) -> (get({Target_N69871, '$class'})):contains(Target_N69871, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["View Name: ", (get({SpecifiedTransformInfoInterface, '$class'})):getName(SpecifiedTransformInfoInterface)]), This, "write()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View Name: ", (get({SpecifiedTransformInfoInterface, '$class'})):getName(SpecifiedTransformInfoInterface)]), This, "write()");
             false -> ok
         end,
         TransformInfoEntityInterface = 'TransformInfoEntityBuilder':getInstance(),
@@ -183,9 +186,9 @@ write(This, SpecifiedTransformInfoInterface, DocumentString) when (is_list(Docum
 % throws Exception
 getViewDataForComponentsInObjectConfig(This, TransformInfoInterface) ->
         try
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N70185) -> (get({Target_N70185, '$class'})):contains(Target_N70185, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["View Name: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "getViewDataForComponentsInObjectConfig()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View Name: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "getViewDataForComponentsInObjectConfig()");
             false -> ok
         end,
         TransformInfoObjectConfigInterface = (get({TransformInfoInterface, '$class'})):getObjectConfigInterface(TransformInfoInterface),

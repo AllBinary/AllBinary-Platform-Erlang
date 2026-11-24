@@ -26,8 +26,10 @@
 % import org.allbinary.util.HashtableUtil
 
 -module('RemoteHighScoresProcessor').
+-allbinary_package('org.allbinary.game.score.remote').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements RemoteHighScoresProcessorInterface
+-allbinary_implements(['RemoteHighScoresProcessorInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
@@ -37,6 +39,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -57,7 +60,7 @@ process(This, RemoteHighScores, AbeClientInformation, GameInfo) ->
         DisplayInfoSingleton = 'DisplayInfoSingleton':getInstance(),
         (get({Hashtable, '$class'})):put(Hashtable, get({DisplayInfoSingleton, 'ORIENTATION'}), (fun(Target_N66592) -> (get({Target_N66592, '$class'})):toStringb(Target_N66592, (get({DisplayInfoSingleton, '$class'})):isPortrait(DisplayInfoSingleton)) end)('BooleanFactory':getInstance())),
         (get({Hashtable, '$class'})):put(Hashtable, get({'RemoteHighScoresData':getInstance(), 'GAME_CONFIGURATION'}), (fun(Target_N66682) -> (get({Target_N66682, '$class'})):toString(Target_N66682) end)('GameConfigurationCentral':getInstance())),
-        case get({'XmlRpcAbeClient', isOnline}) of
+        case get(allbinary_java:static_key('XmlRpcAbeClient', isOnline)) of
             true ->
             ResultHashtable = (fun(Target_N66747) -> (get({Target_N66747, '$class'})):get(Target_N66747, Hashtable, get({This, noCrypt})) end)('XmlRpcRemoteHighScoresClient':new(AbeClientInformation, "highscoresservicessl.php", "HighScoresService.process")),
             (get({RemoteHighScores, '$class'})):update(RemoteHighScores, ResultHashtable);

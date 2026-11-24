@@ -18,8 +18,8 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('ArtificialIntelligenceInterfaceFactoryInterfaceFactory').
+-allbinary_package('org.allbinary.game.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'ArtificialIntelligenceInterfaceFactoryInterfaceFactory':new()),
@@ -30,6 +30,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,10 +44,10 @@ clear(This) ->
         put({This, list}, 'BasicArrayListD':new()).
 
 getInstance() ->
-        get({'ArtificialIntelligenceInterfaceFactoryInterfaceFactory', 'SINGLETON'}).
+        get(allbinary_java:static_key('ArtificialIntelligenceInterfaceFactoryInterfaceFactory', 'SINGLETON')).
 
 getInstanceFromCollection(This, Hashtable) ->
-        TypeInteger = (get({Hashtable, '$class'})):get(Hashtable, get({'BasicAI', 'ID'})),
+        TypeInteger = (get({Hashtable, '$class'})):get(Hashtable, get(allbinary_java:static_key('BasicAI', 'ID'))),
         Type = (get({TypeInteger, '$class'})):intValue(TypeInteger),
         ArtificialIntelligenceInterfaceFactoryInterface = array:get((Type - 1), get({get({This, list}), objectArray})),
         ArtificialIntelligenceInterfaceFactoryInterface.

@@ -12,19 +12,25 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.j2me.workarea.color
+% import java.awt.BorderLayout
+% import javax.swing.JColorChooser
+% import javax.swing.JPanel
 
 -module('ColorChooser').
+-allbinary_package('org.allbinary.graphics.j2me.workarea.color').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['JPanel']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('JPanel', Function, Arguments).
 
 init_fields(This) ->
-    put({This, jColorChooser1}, undefined),
+    allbinary_java:init_field(This, jColorChooser1, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -38,5 +44,5 @@ new() ->
 initComponents(This) ->
         put({This, jColorChooser1}, 'JColorChooser':new()),
         (get({This, '$class'})):setLayout(This, 'BorderLayout':new()),
-        (get({This, '$class'})):add(This, get({This, jColorChooser1}), get({get({get({'java', awt}), 'BorderLayout'}), 'CENTER'})).
+        (get({This, '$class'})):add(This, get({This, jColorChooser1}), get(allbinary_java:static_key('BorderLayout', 'CENTER'))).
 

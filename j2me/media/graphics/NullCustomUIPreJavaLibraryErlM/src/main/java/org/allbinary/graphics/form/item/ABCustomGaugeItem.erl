@@ -5,8 +5,9 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('ABCustomGaugeItem').
+-allbinary_package('org.allbinary.graphics.form.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['ABCustomItem']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ABCustomItem', Function, Arguments).
@@ -20,6 +21,7 @@ init_fields(This) ->
 
 
 new(Label, MaxValue, InitialValue, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined), is_integer(MaxValue), is_integer(InitialValue) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label, MaxValue, InitialValue, BackgroundBasicColor, ForegroundBasicColor),

@@ -18,17 +18,20 @@
 % import org.allbinary.layer.Layer
 
 -module('PaintableLayerComposite').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Paintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, paintableArray}, undefined),
+    allbinary_java:init_field(This, paintableArray, undefined),
     ok.
 
 
 new(PaintableArray) when (is_tuple(PaintableArray) orelse PaintableArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PaintableArray),

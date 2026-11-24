@@ -17,15 +17,16 @@
 % import org.allbinary.string.CommonStrings
 
 -module('PrimitiveLongUtil').
+-allbinary_package('org.allbinary.logic.math').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, powerOfTen}, 0),
-    put({This, maxValue}, 0),
-    put({This, maxDigits}, 0),
-    put({This, charArray}, undefined),
-    put({This, currentTotalDigits}, 0),
+    allbinary_java:init_field(This, powerOfTen, 0),
+    allbinary_java:init_field(This, maxValue, 0),
+    allbinary_java:init_field(This, maxDigits, 0),
+    allbinary_java:init_field(This, charArray, undefined),
+    allbinary_java:init_field(This, currentTotalDigits, 0),
     put({This, primitiveLongSingleton}, 'PrimitiveLongSingleton':getInstance()),
     ok.
 
@@ -42,6 +43,7 @@ createPowerOfTen(PowerOfTen) when is_integer(PowerOfTen) ->
         PrimitiveLongUtil.
 
 new(PowerOfTen, Unused) when is_integer(PowerOfTen) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PowerOfTen, Unused),

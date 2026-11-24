@@ -21,8 +21,8 @@
 % import jsinterop.annotations.JsProperty
 
 -module('BasicArrayListUtil').
+-allbinary_package('org.allbinary.util').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'BasicArrayListUtil':new()),
@@ -35,6 +35,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,7 +46,7 @@ new() ->
 
 
 getInstance() ->
-        get({'BasicArrayListUtil', instance}).
+        get(allbinary_java:static_key('BasicArrayListUtil', instance)).
 
 getRandom(This, List) ->
         I_random = (get({This, '$class'})):getRandomIndex(This, List),

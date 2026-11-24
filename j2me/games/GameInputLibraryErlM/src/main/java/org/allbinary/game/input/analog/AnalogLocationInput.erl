@@ -3,23 +3,24 @@
 % import org.allbinary.graphics.CustomGPoint
 
 -module('AnalogLocationInput').
+-allbinary_package('org.allbinary.game.input.analog').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NULL_ANALOG_LOCATION_INPUT'}, 'AnalogLocationInput':new((-1))),
     ok.
 
 init_fields(This) ->
-    put({This, playerId}, 0),
-    put({This, customGPoint}, undefined),
-    put({This, rz}, 0),
-    put({This, rightTrigger}, 0),
-    put({This, leftTrigger}, 0),
+    allbinary_java:init_field(This, playerId, 0),
+    allbinary_java:init_field(This, customGPoint, undefined),
+    allbinary_java:init_field(This, rz, 0),
+    allbinary_java:init_field(This, rightTrigger, 0),
+    allbinary_java:init_field(This, leftTrigger, 0),
     ok.
 
 
 new(PlayerId) when is_integer(PlayerId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PlayerId),

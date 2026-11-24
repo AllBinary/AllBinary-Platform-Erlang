@@ -16,8 +16,9 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory
 
 -module('RaceTrackGeographicMapCellTypeFactory').
+-allbinary_package('org.allbinary.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['GeographicMapCellTypeFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GeographicMapCellTypeFactory', Function, Arguments).
@@ -29,22 +30,23 @@ static_init() ->
 init_fields(This) ->
     put({This, 'EMPTY_CELL_TYPE'}, 'GeographicMapCellType':new(0, (-1))),
     put({This, 'EASY_CELL_TYPE'}, get({This, 'EMPTY_CELL_TYPE'})),
-    put({This, 'BOTTOM_LEFT_TURN_ROAD_CELL_TYPE'}, undefined),
-    put({This, 'BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE'}, undefined),
-    put({This, 'TOP_LEFT_TURN_ROAD_CELL_TYPE'}, undefined),
-    put({This, 'TOP_RIGHT_TURN_ROAD_CELL_TYPE'}, undefined),
-    put({This, 'HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE'}, undefined),
-    put({This, 'VERTICAL_STRAIGHT_ROAD_CELL_TYPE'}, undefined),
-    put({This, 'START_LINE_ROAD_CELL_TYPE'}, undefined),
-    put({This, 'DEFAULT_FINISH_LINE_ROAD_CELL_TYPE'}, undefined),
-    put({This, 'FINISH_LINE_ROAD_CELL_TYPE'}, get({'GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'})),
+    allbinary_java:init_field(This, 'BOTTOM_LEFT_TURN_ROAD_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'TOP_LEFT_TURN_ROAD_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'TOP_RIGHT_TURN_ROAD_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'VERTICAL_STRAIGHT_ROAD_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'START_LINE_ROAD_CELL_TYPE', undefined),
+    allbinary_java:init_field(This, 'DEFAULT_FINISH_LINE_ROAD_CELL_TYPE', undefined),
+    put({This, 'FINISH_LINE_ROAD_CELL_TYPE'}, get(allbinary_java:static_key('GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'))),
     ok.
 
 
 getInstance() ->
-        get({'RaceTrackGeographicMapCellTypeFactory', instanceC}).
+        get(allbinary_java:static_key('RaceTrackGeographicMapCellTypeFactory', instanceC)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

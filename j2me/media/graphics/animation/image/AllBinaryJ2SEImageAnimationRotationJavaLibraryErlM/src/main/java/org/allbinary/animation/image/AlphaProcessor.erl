@@ -16,8 +16,9 @@
 % import org.allbinary.media.image.ImageModifierUtil
 
 -module('AlphaProcessor').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['ModifierBaseProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ModifierBaseProcessor', Function, Arguments).
@@ -30,6 +31,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,8 +43,10 @@ new() ->
 
 
 getInstance() ->
-        get({'AlphaProcessor', instanceC}).
+        get(allbinary_java:static_key('AlphaProcessor', instanceC)).
 
 updateAlpha(This, ImageModifierUtil, OriginalImage, ImageToShow, Index, Alpha) when is_integer(Index), is_integer(Alpha) ->
-        (get({ImageModifierUtil, '$class'})):setAlpha(ImageModifierUtil, OriginalImage, ImageToShow, Index, Alpha).
+        (get({ImageModifierUtil, '$class'})):setAlpha(ImageModifierUtil, OriginalImage, ImageToShow, Index, Alpha);
+updateAlpha(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'ModifierBaseProcessor':updateAlpha(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 

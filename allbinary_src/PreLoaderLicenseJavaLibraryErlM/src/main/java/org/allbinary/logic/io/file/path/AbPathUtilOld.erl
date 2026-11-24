@@ -19,10 +19,12 @@
 % import org.allbinary.logic.io.path.AbPathData
 % import org.allbinary.logic.string.StringUtil
 % import org.allbinary.logic.string.StringValidationUtil
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('AbPathUtilOld').
+-allbinary_package('org.allbinary.logic.io.file.path').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AbPathUtilOld':new()),
@@ -37,9 +39,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'AbPathUtilOld', instance}).
+        get(allbinary_java:static_key('AbPathUtilOld', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -51,16 +54,16 @@ new() ->
 
 % throws Exception
 getExtension(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        case (string:length(FilePath) < get({'AbPathUtilOld', 'MIN'})) of
+        case (string:length(FilePath) < get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))) of
             true ->
             erlang:error({'Exception', "Could not be a file path since its less that 4 characters"});
             false -> ok
         end,
-        BeginIndex = (string:length(FilePath) - get({'AbPathUtilOld', 'MIN'})),
+        BeginIndex = (string:length(FilePath) - get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))),
         Extension = string:slice(FilePath, (BeginIndex + 1)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N66635) -> (get({Target_N66635, '$class'})):contains(Target_N66635, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["FileExtension: ", Extension]), This, "getExtension()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["FileExtension: ", Extension]), This, "getExtension()");
             false -> ok
         end,
         Extension;
@@ -70,20 +73,44 @@ getExtension(This, AbFilePath) ->
 % unreachable Java overload getExtension(AbPath abPath) has the same guards as an earlier clause
 .
 
-
+% throws Exception
+getExtension__LAbFilePath_2(This, AbFilePath) ->
+        (get({This, '$class'})):getExtension(This, (get({AbFilePath, '$class'})):toString(AbFilePath)).
 
 % throws Exception
-getWithoutExtension(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        case (string:length(FilePath) < get({'AbPathUtilOld', 'MIN'})) of
+getExtension__LAbPath_2(This, AbPath) ->
+        (get({This, '$class'})):getExtension(This, (get({AbPath, '$class'})):toString(AbPath)).
+
+% throws Exception
+getExtension__LString_2(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
+        case (string:length(FilePath) < get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))) of
             true ->
             erlang:error({'Exception', "Could not be a file path since its less that 4 characters"});
             false -> ok
         end,
-        EndIndex = (string:length(FilePath) - get({'AbPathUtilOld', 'MIN'})),
-        PathWithoutExtension = string:slice(FilePath, 0, (EndIndex) - (0)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        BeginIndex = (string:length(FilePath) - get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))),
+        Extension = string:slice(FilePath, (BeginIndex + 1)),
+        case (fun(Target_N66635) -> (get({Target_N66635, '$class'})):contains(Target_N66635, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["FileWithoutExtension: ", PathWithoutExtension]), This, "getWithoutExtension()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["FileExtension: ", Extension]), This, "getExtension()");
+            false -> ok
+        end,
+        Extension.
+
+
+
+% throws Exception
+getWithoutExtension(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
+        case (string:length(FilePath) < get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))) of
+            true ->
+            erlang:error({'Exception', "Could not be a file path since its less that 4 characters"});
+            false -> ok
+        end,
+        EndIndex = (string:length(FilePath) - get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))),
+        PathWithoutExtension = string:slice(FilePath, 0, (EndIndex) - (0)),
+        case (fun(Target_N67203) -> (get({Target_N67203, '$class'})):contains(Target_N67203, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            true ->
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["FileWithoutExtension: ", PathWithoutExtension]), This, "getWithoutExtension()");
             false -> ok
         end,
         PathWithoutExtension;
@@ -92,6 +119,30 @@ getWithoutExtension(This, AbFilePath) ->
         (get({This, '$class'})):getWithoutExtension(This, (get({AbFilePath, '$class'})):toString(AbFilePath))
 % unreachable Java overload getWithoutExtension(AbPath abPath) has the same guards as an earlier clause
 .
+
+% throws Exception
+getWithoutExtension__LAbFilePath_2(This, AbFilePath) ->
+        (get({This, '$class'})):getWithoutExtension(This, (get({AbFilePath, '$class'})):toString(AbFilePath)).
+
+% throws Exception
+getWithoutExtension__LAbPath_2(This, AbPath) ->
+        (get({This, '$class'})):getWithoutExtension(This, (get({AbPath, '$class'})):toString(AbPath)).
+
+% throws Exception
+getWithoutExtension__LString_2(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
+        case (string:length(FilePath) < get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))) of
+            true ->
+            erlang:error({'Exception', "Could not be a file path since its less that 4 characters"});
+            false -> ok
+        end,
+        EndIndex = (string:length(FilePath) - get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))),
+        PathWithoutExtension = string:slice(FilePath, 0, (EndIndex) - (0)),
+        case (fun(Target_N67203) -> (get({Target_N67203, '$class'})):contains(Target_N67203, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            true ->
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["FileWithoutExtension: ", PathWithoutExtension]), This, "getWithoutExtension()");
+            false -> ok
+        end,
+        PathWithoutExtension.
 
 
 
@@ -121,7 +172,7 @@ isValidStart(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
 
 isValidEnd(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
-        case (fun(Target_N67777) -> (get({Target_N67777, '$class'})):isEmpty(Target_N67777, Path) end)('StringValidationUtil':getInstance()) of
+        case (fun(Target_N67643) -> (get({Target_N67643, '$class'})):isEmpty(Target_N67643, Path) end)('StringValidationUtil':getInstance()) of
             true ->
             throw({'$return', false});
             false -> ok
@@ -138,7 +189,7 @@ adjustStart(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         put({local, path}, Path),
         case (not (get({This, '$class'})):isValidStart(This, get({local, path}))) of
             true ->
-            put({local, path}, lists:concat([get({get({This, abPathData}), 'SEPARATOR'}), get({local, path})]));
+            put({local, path}, allbinary_java:string_concat([get({get({This, abPathData}), 'SEPARATOR'}), get({local, path})]));
             false -> ok
         end,
         get({local, path}).
@@ -147,7 +198,7 @@ adjustEnd(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         put({local, path}, Path),
         case (not (get({This, '$class'})):isValidEnd(This, get({local, path}))) of
             true ->
-            put({local, path}, lists:concat([get({local, path}), get({get({This, abPathData}), 'SEPARATOR'})]));
+            put({local, path}, allbinary_java:string_concat([get({local, path}), get({get({This, abPathData}), 'SEPARATOR'})]));
             false -> ok
         end,
         get({local, path}).
@@ -155,7 +206,7 @@ adjustEnd(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
 adjust(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         put({local, path}, Path),
         try
-        case (fun(Target_N68277) -> (get({Target_N68277, '$class'})):isEmpty(Target_N68277, get({local, path})) end)('StringValidationUtil':getInstance()) of
+        case (fun(Target_N68143) -> (get({Target_N68143, '$class'})):isEmpty(Target_N68143, get({local, path})) end)('StringValidationUtil':getInstance()) of
             true ->
             throw({'$return', get({get({This, abPathData}), 'SEPARATOR'})});
             false -> ok
@@ -170,15 +221,15 @@ adjust(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
 
 getNameFromPath(This, CategoryPath) when (is_list(CategoryPath) orelse CategoryPath =:= undefined) ->
         try
-        put({local, endIndex}, (get({CategoryPath, '$class'})):lastIndexOf(CategoryPath, get({get({This, abPathData}), 'SEPARATOR'}))),
+        put({local, endIndex}, allbinary_java:last_index_of(CategoryPath, get({get({This, abPathData}), 'SEPARATOR'}))),
         case (get({local, endIndex}) < 0) of
             true ->
-            put({local, endIndex}, (get({CategoryPath, '$class'})):lastIndexOf(CategoryPath, get({get({This, filePathData}), 'SEPARATORCHAR'})));
+            put({local, endIndex}, allbinary_java:last_index_of(CategoryPath, get({get({This, filePathData}), 'SEPARATORCHAR'})));
             false -> ok
         end,
         case (get({local, endIndex}) < 0) of
             true ->
-            CategoryPath;
+            throw({'$return', CategoryPath});
             false -> ok
         end,
         case (string:length(CategoryPath) =:= (get({local, endIndex}) + 1)) of
@@ -194,10 +245,10 @@ getNameFromPath(This, CategoryPath) when (is_list(CategoryPath) orelse CategoryP
 % throws Exception
 removeNameFromPath(This, CategoryPath) when (is_list(CategoryPath) orelse CategoryPath =:= undefined) ->
         try
-        put({local, endIndex}, (get({CategoryPath, '$class'})):lastIndexOf(CategoryPath, get({get({This, abPathData}), 'SEPARATOR'}))),
+        put({local, endIndex}, allbinary_java:last_index_of(CategoryPath, get({get({This, abPathData}), 'SEPARATOR'}))),
         case (get({local, endIndex}) < 0) of
             true ->
-            put({local, endIndex}, (get({CategoryPath, '$class'})):lastIndexOf(CategoryPath, get({get({This, filePathData}), 'SEPARATORCHAR'})));
+            put({local, endIndex}, allbinary_java:last_index_of(CategoryPath, get({get({This, filePathData}), 'SEPARATORCHAR'})));
             false -> ok
         end,
         case (get({local, endIndex}) < 0) of

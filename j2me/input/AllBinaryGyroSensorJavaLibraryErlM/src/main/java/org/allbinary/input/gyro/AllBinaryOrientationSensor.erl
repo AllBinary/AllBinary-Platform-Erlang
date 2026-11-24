@@ -19,10 +19,16 @@
 % import org.allbinary.logic.math.PrimitiveFloatUtil
 
 -module('AllBinaryOrientationSensor').
+-allbinary_package('org.allbinary.input.gyro').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinarySensor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinarySensor', Function, Arguments).
+
+static_init() ->
+    put({?MODULE, 'NULL_ALLBINARY_ORIENTATION_SENSOR'}, 'AllBinaryOrientationSensor':new()),
+    ok.
 
 init_fields(This) ->
     put({This, sensorDataFloatArray}, 'PrimitiveFloatUtil':getArrayInstance()),
@@ -34,6 +40,7 @@ setCompleteMotionGestureInputEventListener(This, CompleteMotionGestureInputEvent
         put({This, listener}, CompleteMotionGestureInputEventListenerInterface).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

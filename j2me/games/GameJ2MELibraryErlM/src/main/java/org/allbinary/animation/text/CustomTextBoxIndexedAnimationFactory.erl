@@ -25,17 +25,20 @@
 % import org.allbinary.media.ScaleProperties
 
 -module('CustomTextBoxIndexedAnimationFactory').
+-allbinary_package('org.allbinary.animation.text').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AnimationInterfaceFactoryInterface
+-allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, scaleProperties}, undefined),
-    put({This, maxLength}, 0),
+    allbinary_java:init_field(This, scaleProperties, undefined),
+    allbinary_java:init_field(This, maxLength, 0),
     ok.
 
 
 new(FontSize, MaxLength) when is_integer(FontSize), is_integer(MaxLength) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, FontSize, MaxLength),
@@ -51,8 +54,8 @@ new(FontSize, MaxLength) when is_integer(FontSize), is_integer(MaxLength) ->
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
         AbToGBUtil = 'ABToGBUtil':getInstance(),
         AbCanvas = get({AbToGBUtil, abCanvas}),
-        Font = 'Font':getFont(get({'Font', 'FACE_SYSTEM'}), get({'Font', 'STYLE_PLAIN'}), get({get({This, scaleProperties}), scaleHeight})),
-        CustomTextBox = 'CustomTextBox2':new((get({AbCanvas, '$class'})):getCustomCommandListener(AbCanvas), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({This, maxLength}), get({'TextField', 'ANY'}), Font, (fun(Target_N66550) -> (get({Target_N66550, '$class'})):getBackgroundBasicColor(Target_N66550) end)((get({AbCanvas, '$class'})):getLayerManager(AbCanvas)), (fun(Target_N66574) -> (get({Target_N66574, '$class'})):getForegroundBasicColor(Target_N66574) end)((get({AbCanvas, '$class'})):getLayerManager(AbCanvas))),
+        Font = 'Font':getFont(get(allbinary_java:static_key('Font', 'FACE_SYSTEM')), get(allbinary_java:static_key('Font', 'STYLE_PLAIN')), get({get({This, scaleProperties}), scaleHeight})),
+        CustomTextBox = 'CustomTextBox2':new((get({AbCanvas, '$class'})):getCustomCommandListener(AbCanvas), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({This, maxLength}), get(allbinary_java:static_key('TextField', 'ANY')), Font, (fun(Target_N66550) -> (get({Target_N66550, '$class'})):getBackgroundBasicColor(Target_N66550) end)((get({AbCanvas, '$class'})):getLayerManager(AbCanvas)), (fun(Target_N66574) -> (get({Target_N66574, '$class'})):getForegroundBasicColor(Target_N66574) end)((get({AbCanvas, '$class'})):getLayerManager(AbCanvas))),
         'CustomTextBoxIndexedAnimation':new(CustomTextBox).
 
 setInitialScale(This, ScaleProperties) ->

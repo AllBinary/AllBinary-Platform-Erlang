@@ -21,7 +21,9 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('TransformInfoHttpSearch').
+-allbinary_package('org.allbinary.logic.visual.transform.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TransformInfoHttp']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TransformInfoHttp', Function, Arguments).
@@ -31,6 +33,7 @@ init_fields(This) ->
 
 
 new(SearchRequest) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, SearchRequest),
@@ -50,8 +53,8 @@ new(SearchRequest) ->
 % throws Exception
 getPath(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'TransformInfoHttpSearch', 'URLGLOBALS'}), '$class'})):getMainPath(get({'TransformInfoHttpSearch', 'URLGLOBALS'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'TransformInfoHttpSearch', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'TransformInfoHttpSearch', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getStoreName(This)),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
         (get({StringBuffer, '$class'})):toString(StringBuffer).

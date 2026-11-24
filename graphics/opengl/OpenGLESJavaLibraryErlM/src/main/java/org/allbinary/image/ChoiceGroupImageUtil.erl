@@ -20,8 +20,8 @@
 % import org.allbinary.game.configuration.feature.Features
 
 -module('ChoiceGroupImageUtil').
+-allbinary_package('org.allbinary.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ChoiceGroupImageUtil':new()),
@@ -31,6 +31,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,7 +42,7 @@ new() ->
 
 
 getInstance() ->
-        get({'ChoiceGroupImageUtil', instance}).
+        get(allbinary_java:static_key('ChoiceGroupImageUtil', instance)).
 
 init(This) ->
         Features = 'Features':getInstance(),
@@ -74,5 +75,35 @@ update(This, Gl) ->
         (get({ChoiceGroupFactory, '$class'})):init(ChoiceGroupFactory, ImageArray)
 % unreachable Java overload update(Graphics graphics) has the same guards as an earlier clause
 .
+
+update__LGL_2(This, Gl) ->
+        Features = 'Features':getInstance(),
+        ChoiceGroupFactory = 'ChoiceGroupImageFactory':getInstance(),
+        ImageArray = (get({ChoiceGroupFactory, '$class'})):getImageArray(ChoiceGroupFactory),
+        case (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
+            true ->
+            PreResourceImageUtil = 'PreResourceImageUtil':getInstance(),
+            Size = array:size(ImageArray),
+            lists:foreach(fun(Index) ->
+                (get({PreResourceImageUtil, '$class'})):updateGL(PreResourceImageUtil, Gl, array:get(Index, ImageArray))
+            end, lists:seq(0, Size - 1));
+            false -> ok
+        end,
+        (get({ChoiceGroupFactory, '$class'})):init(ChoiceGroupFactory, ImageArray).
+
+update__LGraphics_2(This, Graphics) ->
+        Features = 'Features':getInstance(),
+        ChoiceGroupFactory = 'ChoiceGroupImageFactory':getInstance(),
+        ImageArray = (get({ChoiceGroupFactory, '$class'})):getImageArray(ChoiceGroupFactory),
+        case (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
+            true ->
+            PreResourceImageUtil = 'PreResourceImageUtil':getInstance(),
+            Size = array:size(ImageArray),
+            lists:foreach(fun(Index) ->
+                (get({PreResourceImageUtil, '$class'})):update(PreResourceImageUtil, Graphics, array:get(Index, ImageArray))
+            end, lists:seq(0, Size - 1));
+            false -> ok
+        end,
+        (get({ChoiceGroupFactory, '$class'})):init(ChoiceGroupFactory, ImageArray).
 
 

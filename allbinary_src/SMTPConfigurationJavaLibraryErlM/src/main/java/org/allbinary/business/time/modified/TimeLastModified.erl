@@ -15,7 +15,9 @@
 % import org.allbinary.business.time.Time
 
 -module('TimeLastModified').
+-allbinary_package('org.allbinary.business.time.modified').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Time']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Time', Function, Arguments).
@@ -25,18 +27,20 @@ init_fields(This) ->
 
 
 new(Time) when (is_list(Time) orelse Time =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Time),
     This;
 new(Time) when is_integer(Time) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Time),
     This.
 
 '$init'(This, Time) when (is_list(Time) orelse Time =:= undefined) ->
-        'Time':'$init'(This, Time);
+        'Time':'$init'(This, list_to_integer(Time));
 '$init'(This, Time) when is_integer(Time) ->
         'Time':'$init'(This, Time).
 

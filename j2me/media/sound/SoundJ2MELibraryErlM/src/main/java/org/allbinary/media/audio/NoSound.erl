@@ -15,8 +15,9 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('NoSound').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['Sound']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Sound', Function, Arguments).
@@ -30,9 +31,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'NoSound', instance}).
+        get(allbinary_java:static_key('NoSound', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,5 +42,5 @@ new() ->
 
 '$init'(This) ->
         'Sound':'$init'(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        (get({This, '$class'})):setPlayerP(This, get({'NoPlayer', 'NO_PLAYER'})).
+        (get({This, '$class'})):setPlayerP(This, get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))).
 

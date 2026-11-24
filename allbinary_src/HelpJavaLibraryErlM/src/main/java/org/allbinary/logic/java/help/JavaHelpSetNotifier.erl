@@ -18,8 +18,8 @@
 % import javax.help.HelpSet
 
 -module('JavaHelpSetNotifier').
+-allbinary_package('org.allbinary.logic.java.help').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, vector}, 'BasicArrayListD':new()),
@@ -30,6 +30,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,13 +41,13 @@ new() ->
         ok.
 
 get() ->
-        get({'JavaHelpSetNotifier', vector}).
+        get(allbinary_java:static_key('JavaHelpSetNotifier', vector)).
 
 isNotified(HelpSet) ->
         put({local, isNotified}, false),
         Url = (get({HelpSet, '$class'})):getHelpSetURL(HelpSet),
-        Size = (get({get({'JavaHelpSetNotifier', vector}), '$class'})):size(get({'JavaHelpSetNotifier', vector})),
-        UrlArray = (get({get({'JavaHelpSetNotifier', vector}), '$class'})):toArray(get({'JavaHelpSetNotifier', vector})),
+        Size = (fun(Target_N65885) -> (get({Target_N65885, '$class'})):size(Target_N65885) end)(get(allbinary_java:static_key('JavaHelpSetNotifier', vector))),
+        UrlArray = (fun(Target_N65932) -> (get({Target_N65932, '$class'})):toArray(Target_N65932) end)(get(allbinary_java:static_key('JavaHelpSetNotifier', vector))),
         lists:foreach(fun(I) ->
             NextURL = array:get(I, UrlArray),
             case ((fun(Target_N66051) -> (get({Target_N66051, '$class'})):compareTo(Target_N66051, (get({NextURL, '$class'})):toString(NextURL)) end)((get({Url, '$class'})):toString(Url)) =:= 0) of
@@ -55,6 +56,6 @@ isNotified(HelpSet) ->
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        (get({get({'JavaHelpSetNotifier', vector}), '$class'})):add(get({'JavaHelpSetNotifier', vector}), Url),
+        (fun(Target_N66197) -> (get({Target_N66197, '$class'})):add(Target_N66197, Url) end)(get(allbinary_java:static_key('JavaHelpSetNotifier', vector))),
         get({local, isNotified}).
 

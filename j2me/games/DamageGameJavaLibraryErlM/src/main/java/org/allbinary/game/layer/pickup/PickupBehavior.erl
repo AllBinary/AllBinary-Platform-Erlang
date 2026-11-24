@@ -23,9 +23,10 @@
 % import org.allbinary.string.CommonStrings
 
 -module('PickupBehavior').
+-allbinary_package('org.allbinary.game.layer.pickup').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements PickupBehaviorInterface
+-allbinary_implements(['PickupBehaviorInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_PICKUP_BEHAVIOR'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -33,20 +34,21 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, countedIndex}, 0),
-    put({This, ownerLayerInterface}, undefined),
+    allbinary_java:init_field(This, countedIndex, 0),
+    allbinary_java:init_field(This, ownerLayerInterface, undefined),
     ok.
 
 
 getNullInstance() ->
-        case (get({'PickupBehavior', 'NULL_PICKUP_BEHAVIOR'}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('PickupBehavior', 'NULL_PICKUP_BEHAVIOR')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'PickupBehavior', 'NULL_PICKUP_BEHAVIOR'}, 'PickupBehavior':new('CollidableCompositeLayer':getNullInstance(), 0));
+            put(allbinary_java:static_key('PickupBehavior', 'NULL_PICKUP_BEHAVIOR'), 'PickupBehavior':new('CollidableCompositeLayer':getNullInstance(), 0));
             false -> ok
         end,
-        get({'PickupBehavior', 'NULL_PICKUP_BEHAVIOR'}).
+        get(allbinary_java:static_key('PickupBehavior', 'NULL_PICKUP_BEHAVIOR')).
 
 new(OwnerLayerInterface, CountedIndex) when is_integer(CountedIndex) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayerInterface, CountedIndex),
@@ -132,7 +134,7 @@ getFirstAvailableCountedLayerInterfaceFactory(This, PickedUpLayerTypeArray) when
                 Loop();
             false -> ok end end)()
         end, lists:seq(get({This, countedIndex}), Size - 1)),
-        get({'CountedLayerInterfaceFactoryPart', 'NULL_COUNTED_LAYER_INTERFACE_FACTORY'})
+        get(allbinary_java:static_key('CountedLayerInterfaceFactoryPart', 'NULL_COUNTED_LAYER_INTERFACE_FACTORY'))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
@@ -156,7 +158,7 @@ getCountedLayerInterfaceFactoryForSlot(This, SlotIndex) when is_integer(SlotInde
                 false -> ok
             end
         end, lists:seq(get({This, countedIndex}), Size - 1)),
-        get({'CountedLayerInterfaceFactoryPart', 'NULL_COUNTED_LAYER_INTERFACE_FACTORY'})
+        get(allbinary_java:static_key('CountedLayerInterfaceFactoryPart', 'NULL_COUNTED_LAYER_INTERFACE_FACTORY'))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getCountedIndex(This) ->

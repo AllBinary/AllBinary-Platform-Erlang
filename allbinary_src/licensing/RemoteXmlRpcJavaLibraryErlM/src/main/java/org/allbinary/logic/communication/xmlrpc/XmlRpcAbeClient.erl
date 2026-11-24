@@ -26,8 +26,8 @@
 % import org.apache.xmlrpc.XmlRpcHandler
 
 -module('XmlRpcAbeClient').
+-allbinary_package('org.allbinary.logic.communication.xmlrpc').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, isOnline}, true),
@@ -36,13 +36,13 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, remoteMethod}, undefined),
-    put({This, clientInfo}, undefined),
-    put({This, client}, get({'NullXmlRpcHandler', 'NULL_XML_RPC_HANDLER'})),
-    put({This, server}, 0),
-    put({This, start}, 0),
-    put({This, maxServers}, 0),
-    put({This, isDone}, false),
+    allbinary_java:init_field(This, remoteMethod, undefined),
+    allbinary_java:init_field(This, clientInfo, undefined),
+    put({This, client}, get(allbinary_java:static_key('NullXmlRpcHandler', 'NULL_XML_RPC_HANDLER'))),
+    allbinary_java:init_field(This, server, 0),
+    allbinary_java:init_field(This, start, 0),
+    allbinary_java:init_field(This, maxServers, 0),
+    allbinary_java:init_field(This, isDone, false),
     put({This, 'START_SERVER'}, "Start With Server #"),
     put({This, 'TRYING'}, "Trying Server #"),
     put({This, 'SEP'}, get({'CommonLabels':getInstance(), 'COLON_SEP'})),
@@ -60,6 +60,7 @@ init_fields(This) ->
 
 
 new(ClientInfo, RemoteMethod) when (is_list(RemoteMethod) orelse RemoteMethod =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ClientInfo, RemoteMethod),

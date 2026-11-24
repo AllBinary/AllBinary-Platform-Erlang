@@ -19,19 +19,22 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('HighScores').
+-allbinary_package('org.allbinary.game.score').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements HighScoresInterface
+-allbinary_implements(['HighScoresInterface']).
 
 init_fields(This) ->
     put({This, orderedHighScoresList}, 'BasicArrayListD':new()),
-    put({This, name}, undefined),
-    put({This, heading}, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, heading, undefined),
     put({This, columnOneHeading}, "Name"),
-    put({This, columnTwoHeading}, undefined),
+    allbinary_java:init_field(This, columnTwoHeading, undefined),
     ok.
 
 
 new(Name, Heading, ColumnTwoHeading) when (is_list(Name) orelse Name =:= undefined), (is_list(Heading) orelse Heading =:= undefined), (is_list(ColumnTwoHeading) orelse ColumnTwoHeading =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Heading, ColumnTwoHeading),

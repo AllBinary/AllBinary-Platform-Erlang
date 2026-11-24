@@ -15,15 +15,17 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('PlayerType').
+-allbinary_package('org.allbinary.game').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, id}, 0),
+    allbinary_java:init_field(This, id, 0),
     put({This, name}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 
 new(Name, Value) when (is_list(Name) orelse Name =:= undefined), is_integer(Value) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Value),

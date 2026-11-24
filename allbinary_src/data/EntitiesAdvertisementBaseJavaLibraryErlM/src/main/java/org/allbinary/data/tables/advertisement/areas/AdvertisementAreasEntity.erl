@@ -26,10 +26,15 @@
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.communication.sql.AbSqlBean
 % import org.allbinary.logic.string.StringMaker
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('AdvertisementAreasEntity').
+-allbinary_package('org.allbinary.data.tables.advertisement.areas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AdvertisementAreasEntityInterface
+-allbinary_super(['AbSqlBean']).
+-allbinary_implements(['AdvertisementAreasEntityInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbSqlBean', Function, Arguments).
@@ -41,6 +46,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -54,22 +60,24 @@ new() ->
 delete(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         try
             'AbSqlBean':deleteWhere(This, get({'EntryData':getInstance(), 'ID'}), Value),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66373) -> (get({Target_N66373, '$class'})):contains(Target_N66373, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({get({This, commonStrings}), delete}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66514) -> (get({Target_N66514, '$class'})):contains(Target_N66514, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), delete}), E);
                 false -> ok
             end
-        end.
+        end;
+delete(This, Argument1) ->
+    'AbSqlBean':delete(This, Argument1).
 
 % throws Exception
 get(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
-        KeysAndValues = (fun(Target_N66864) -> (get({Target_N66864, '$class'})):createHashMap(Target_N66864) end)('StdUtil':getInstance()),
+        KeysAndValues = (fun(Target_N66730) -> (get({Target_N66730, '$class'})):createHashMap(Target_N66730) end)('StdUtil':getInstance()),
         (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'StoreFrontData':getInstance(), 'NAME'}), StoreName),
         HashMapVector = 'AbSqlBean':getRows(This, KeysAndValues),
         Vector = 'BasicArrayListD':new(),
@@ -82,12 +90,14 @@ get(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        Vector.
+        Vector;
+get(This, Argument1) ->
+    'AbSqlBean':get(This, Argument1).
 
 % throws Exception
 get(This, StoreName, AdvertisementAreaName) when (is_list(StoreName) orelse StoreName =:= undefined), (is_list(AdvertisementAreaName) orelse AdvertisementAreaName =:= undefined) ->
         try
-        KeysAndValues = (fun(Target_N67410) -> (get({Target_N67410, '$class'})):createHashMap(Target_N67410) end)('StdUtil':getInstance()),
+        KeysAndValues = (fun(Target_N67276) -> (get({Target_N67276, '$class'})):createHashMap(Target_N67276) end)('StdUtil':getInstance()),
         (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'StoreFrontData':getInstance(), 'NAME'}), StoreName),
         (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'AdvertisementAreaData':getInstance(), 'NAME'}), AdvertisementAreaName),
         HashMap = 'AbSqlBean':getRow(This, KeysAndValues),
@@ -97,7 +107,9 @@ get(This, StoreName, AdvertisementAreaName) when (is_list(StoreName) orelse Stor
             false ->
             throw({'$return', undefined})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+get(This, Argument1, Argument2) ->
+    'AbSqlBean':get(This, Argument1, Argument2).
 
 createTableStatement(This) ->
         AdvertisementAreaData = 'AdvertisementAreaData':getInstance(),
@@ -105,7 +117,7 @@ createTableStatement(This) ->
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getTableName(This)),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'START'})),
-        (fun(Target_N67970) -> (get({Target_N67970, '$class'})):append(Target_N67970, get({get({This, sqlStrings}), 'END'})) end)((fun(Target_N67977) -> (get({Target_N67977, '$class'})):append(Target_N67977, get({AdvertisementAreaData, 'NAME'})) end)((fun(Target_N67984) -> (get({Target_N67984, '$class'})):append(Target_N67984, get({get({This, sqlStrings}), 'PRIMARY_KEY'})) end)((fun(Target_N67991) -> (get({Target_N67991, '$class'})):append(Target_N67991, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N67998) -> (get({Target_N67998, '$class'})):append(Target_N67998, get({'EntryData':getInstance(), 'LASTMODIFIED'})) end)((fun(Target_N68005) -> (get({Target_N68005, '$class'})):append(Target_N68005, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N68012) -> (get({Target_N68012, '$class'})):append(Target_N68012, get({'EntryData':getInstance(), 'TIMECREATED'})) end)((fun(Target_N68019) -> (get({Target_N68019, '$class'})):append(Target_N68019, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N68026) -> (get({Target_N68026, '$class'})):append(Target_N68026, get({'AdvertisementCampaignData':getInstance(), 'NAME'})) end)((fun(Target_N68033) -> (get({Target_N68033, '$class'})):append(Target_N68033, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})) end)((fun(Target_N68040) -> (get({Target_N68040, '$class'})):append(Target_N68040, get({AdvertisementAreaData, 'CONSTRAINTS'})) end)((fun(Target_N68047) -> (get({Target_N68047, '$class'})):append(Target_N68047, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N68054) -> (get({Target_N68054, '$class'})):append(Target_N68054, get({AdvertisementAreaData, 'DESCRIPTION'})) end)((fun(Target_N68061) -> (get({Target_N68061, '$class'})):append(Target_N68061, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N68068) -> (get({Target_N68068, '$class'})):append(Target_N68068, get({'StoreFrontData':getInstance(), 'NAME'})) end)((fun(Target_N68075) -> (get({Target_N68075, '$class'})):append(Target_N68075, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({AdvertisementAreaData, 'NAME'})))))))))))))))))),
+        (fun(Target_N67836) -> (get({Target_N67836, '$class'})):append(Target_N67836, get({get({This, sqlStrings}), 'END'})) end)((fun(Target_N67843) -> (get({Target_N67843, '$class'})):append(Target_N67843, get({AdvertisementAreaData, 'NAME'})) end)((fun(Target_N67850) -> (get({Target_N67850, '$class'})):append(Target_N67850, get({get({This, sqlStrings}), 'PRIMARY_KEY'})) end)((fun(Target_N67857) -> (get({Target_N67857, '$class'})):append(Target_N67857, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N67864) -> (get({Target_N67864, '$class'})):append(Target_N67864, get({'EntryData':getInstance(), 'LASTMODIFIED'})) end)((fun(Target_N67871) -> (get({Target_N67871, '$class'})):append(Target_N67871, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N67878) -> (get({Target_N67878, '$class'})):append(Target_N67878, get({'EntryData':getInstance(), 'TIMECREATED'})) end)((fun(Target_N67885) -> (get({Target_N67885, '$class'})):append(Target_N67885, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N67892) -> (get({Target_N67892, '$class'})):append(Target_N67892, get({'AdvertisementCampaignData':getInstance(), 'NAME'})) end)((fun(Target_N67899) -> (get({Target_N67899, '$class'})):append(Target_N67899, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})) end)((fun(Target_N67906) -> (get({Target_N67906, '$class'})):append(Target_N67906, get({AdvertisementAreaData, 'CONSTRAINTS'})) end)((fun(Target_N67913) -> (get({Target_N67913, '$class'})):append(Target_N67913, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N67920) -> (get({Target_N67920, '$class'})):append(Target_N67920, get({AdvertisementAreaData, 'DESCRIPTION'})) end)((fun(Target_N67927) -> (get({Target_N67927, '$class'})):append(Target_N67927, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N67934) -> (get({Target_N67934, '$class'})):append(Target_N67934, get({'StoreFrontData':getInstance(), 'NAME'})) end)((fun(Target_N67941) -> (get({Target_N67941, '$class'})):append(Target_N67941, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({AdvertisementAreaData, 'NAME'})))))))))))))))))),
         (get({StringBuffer, '$class'})):toString(StringBuffer).
 
 createTable(This) ->

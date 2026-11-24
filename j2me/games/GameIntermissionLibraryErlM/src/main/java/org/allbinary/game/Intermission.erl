@@ -15,17 +15,20 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('Intermission').
+-allbinary_package('org.allbinary.game').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements IntermissionInterface
+-allbinary_implements(['IntermissionInterface']).
 
 init_fields(This) ->
-    put({This, enabled}, false),
+    allbinary_java:init_field(This, enabled, false),
     put({This, timeElapsedHelper}, 'TimeDelayHelper':new(0)),
     put({This, intermissionEnableListener}, 'NullIntermissionEnableListener':getInstance()),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -23,8 +23,8 @@
 % import jsinterop.annotations.JsProperty
 
 -module('NoDecimalTrigTable').
+-allbinary_package('org.allbinary.math').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'NoDecimalTrigTable':new()),
@@ -32,17 +32,18 @@ static_init() ->
 
 init_fields(This) ->
     put({This, mathUtil}, 'MathUtil':getInstance()),
-    put({This, noDecimalSin}, undefined),
-    put({This, noDecimalCos}, undefined),
-    put({This, noDecimalTan}, undefined),
+    allbinary_java:init_field(This, noDecimalSin, undefined),
+    allbinary_java:init_field(This, noDecimalCos, undefined),
+    allbinary_java:init_field(This, noDecimalTan, undefined),
     put({This, 'SCALE'}, 10000),
     ok.
 
 
 getInstance() ->
-        get({'NoDecimalTrigTable', instance}).
+        get(allbinary_java:static_key('NoDecimalTrigTable', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -51,7 +52,7 @@ new() ->
 '$init'(This) ->
     init_fields(This),
         TOTAL_ANGLE = trunc(get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'})),
-        MAX_VALUE = (trunc(get({'Integer', 'MAX_VALUE'}))),
+        MAX_VALUE = (trunc('Integer':'MAX_VALUE'())),
         put({This, noDecimalSin}, array:new(TOTAL_ANGLE, {default, 0})),
         put({This, noDecimalCos}, array:new(TOTAL_ANGLE, {default, 0})),
         put({This, noDecimalTan}, array:new((TOTAL_ANGLE + 1), {default, 0})),
@@ -1149,8 +1150,8 @@ tan(This, Angle) when is_integer(Angle) ->
 % throws Exception
 antiTan(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
         try
-        MAX_VALUE = (trunc(get({'Integer', 'MAX_VALUE'}))),
-        MIN_VALUE = (trunc(get({'Integer', 'MIN_VALUE'}))),
+        MAX_VALUE = (trunc('Integer':'MAX_VALUE'())),
+        MIN_VALUE = (trunc('Integer':'MIN_VALUE'())),
         put({local, ratio}, ((MAX_VALUE - 1))),
         case (Dy =/= 0) of
             true ->

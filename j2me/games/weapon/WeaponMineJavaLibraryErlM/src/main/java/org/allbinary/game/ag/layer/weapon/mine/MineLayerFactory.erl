@@ -17,15 +17,18 @@
 % import org.allbinary.view.ViewPositionFactoryInterface
 
 -module('MineLayerFactory').
+-allbinary_package('org.allbinary.game.ag.layer.weapon.mine').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AllBinaryLayerFactoryInterface
+-allbinary_implements(['AllBinaryLayerFactoryInterface']).
 
 init_fields(This) ->
-    put({This, viewPositionFactoryInterface}, undefined),
+    allbinary_java:init_field(This, viewPositionFactoryInterface, undefined),
     ok.
 
 
 new(ViewPositionFactoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ViewPositionFactoryInterface),

@@ -17,6 +17,7 @@
 % import org.w3c.dom.Node
 
 -module('BasicErrorNodeUtil').
+-allbinary_package('org.allbinary.data.tree.dom').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -24,6 +25,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -36,10 +38,12 @@ new() ->
 % throws Exception
 get(Document, ErrorText) when (is_list(ErrorText) orelse ErrorText =:= undefined) ->
         try
+        try
             Node = (get({Document, '$class'})):createElement(Document, get({'ErrorData':getInstance(), 'NAME'})),
             (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, get({'ErrorData':getInstance(), 'TEXT'}), ErrorText)),
-            Node
+            throw({'$return', Node})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error({'Exception', "Error Node Creation Failure"})
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

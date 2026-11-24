@@ -18,28 +18,31 @@
 % import javax.microedition.lcdui.Item
 % import javax.microedition.lcdui.NullImage
 % import javax.microedition.lcdui.StringItem
+% import org.allbinary.MIDPUtil
 % import org.allbinary.game.commands.GameCommandsFactory
 % import org.allbinary.game.configuration.persistance.GamePersistanceSingleton
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.graphics.displayable.screen.CommandForm
-% import org.allbinary.logic.MEUtil
 % import org.allbinary.logic.string.StringMaker
 % import org.allbinary.logic.string.StringUtil
 % import org.allbinary.util.BasicArrayList
 
 -module('LoadGameForm').
+-allbinary_package('org.allbinary.game.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CommandForm']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CommandForm', Function, Arguments).
 
 init_fields(This) ->
-    put({This, meUtil}, 'MEUtil':getInstance()),
-    put({This, areChoices}, false),
+    put({This, meUtil}, 'MIDPUtil':getInstance()),
+    allbinary_java:init_field(This, areChoices, false),
     ok.
 
 
 new(CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor),
@@ -62,14 +65,14 @@ initCommands(This, CmdListener) ->
 
 % throws Exception
 update(This) ->
-        List = (fun(Target_N66622) -> (get({Target_N66622, '$class'})):getIds(Target_N66622) end)('GamePersistanceSingleton':getInstance()),
+        List = (fun(Target_N66617) -> (get({Target_N66617, '$class'})):getIds(Target_N66617) end)('GamePersistanceSingleton':getInstance()),
         (get({This, '$class'})):deleteAll(This),
         case ((get({List, '$class'})):size(List) > 0) of
             true ->
-            (get({This, '$class'})):add(This, List, "Select A Saved Game", get({'Choice', 'EXCLUSIVE'})),
+            (get({This, '$class'})):add(This, List, "Select A Saved Game", get(allbinary_java:static_key('Choice', 'EXCLUSIVE'))),
             put({This, areChoices}, true);
             false ->
-            (get({get({This, meUtil}), '$class'})):appendItem(get({This, meUtil}), This, 'StringItem':new("No Saved Games", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Item', 'PLAIN'}))),
+            (get({get({This, meUtil}), '$class'})):appendItem(get({This, meUtil}), This, 'StringItem':new("No Saved Games", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Item', 'PLAIN')))),
             put({This, areChoices}, false)
         end,
         'CommandForm':update(This).
@@ -81,19 +84,23 @@ add(This, List, Name, Option) when (is_list(Name) orelse Name =:= undefined), is
             (get({ChoiceGroup, '$class'})):setSelectedIndex(ChoiceGroup, 0, true);
             false -> ok
         end,
-        (get({get({This, meUtil}), '$class'})):appendItem(get({This, meUtil}), This, ChoiceGroup).
+        (get({get({This, meUtil}), '$class'})):appendItem(get({This, meUtil}), This, ChoiceGroup);
+add(This, Argument1, Argument2, Argument3) ->
+    'CommandForm':add(This, Argument1, Argument2, Argument3).
 
 getChoiceGroup(This, List, Name, Option) when (is_list(Name) orelse Name =:= undefined), is_integer(Option) ->
         METHOD_NAME = "getChoiceGroup",
         ADDING_CHOICE = "Adding Choice: ",
-        ChoiceGroup = 'ChoiceGroup':new(Name, Option, (fun(Target_N67352) -> (get({Target_N67352, '$class'})):getArrayInstance(Target_N67352) end)('StringUtil':getInstance()), get({'NullImage', 'NULL_IMAGE_ARRAY'})),
+        ChoiceGroup = 'ChoiceGroup':new(Name, Option, (fun(Target_N67347) -> (get({Target_N67347, '$class'})):getArrayInstance(Target_N67347) end)('StringUtil':getInstance()), get(allbinary_java:static_key('NullImage', 'NULL_IMAGE_ARRAY'))),
         Size = (get({List, '$class'})):size(List),
         lists:foreach(fun(Index) ->
             AnyType = array:get(Index, get({List, objectArray})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67542) -> (get({Target_N67542, '$class'})):toString(Target_N67542) end)((fun(Target_N67549) -> (get({Target_N67549, '$class'})):append(Target_N67549, (get({AnyType, '$class'})):toString(AnyType)) end)((fun(Target_N67556) -> (get({Target_N67556, '$class'})):append(Target_N67556, ADDING_CHOICE) end)('StringMaker':new()))), This, METHOD_NAME),
-            (get({ChoiceGroup, '$class'})):append(ChoiceGroup, (get({AnyType, '$class'})):toString(AnyType), get({'NullImage', 'NULL_IMAGE'}))
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67537) -> (get({Target_N67537, '$class'})):toString(Target_N67537) end)((fun(Target_N67544) -> (get({Target_N67544, '$class'})):append(Target_N67544, (get({AnyType, '$class'})):toString(AnyType)) end)((fun(Target_N67551) -> (get({Target_N67551, '$class'})):append(Target_N67551, ADDING_CHOICE) end)('StringMaker':new()))), This, METHOD_NAME),
+            (get({ChoiceGroup, '$class'})):append(ChoiceGroup, (get({AnyType, '$class'})):toString(AnyType), get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')))
         end, lists:seq(0, Size - 1)),
-        ChoiceGroup.
+        ChoiceGroup;
+getChoiceGroup(This, Argument1, Argument2, Argument3) ->
+    'CommandForm':getChoiceGroup(This, Argument1, Argument2, Argument3).
 
 getSelectedId(This) ->
         try
@@ -111,7 +118,7 @@ getSelectedText(This) ->
         case get({This, areChoices}) of
             true ->
             ChoiceGroup = (get({This, '$class'})):get(This, 0),
-            Value = (fun(Target_N68129) -> (get({Target_N68129, '$class'})):intValue(Target_N68129) end)(allbinary_java:to_string((get({ChoiceGroup, '$class'})):getString(ChoiceGroup, (get({ChoiceGroup, '$class'})):getSelectedIndex(ChoiceGroup)))),
+            Value = (fun(Target_N68124) -> (get({Target_N68124, '$class'})):intValue(Target_N68124) end)(allbinary_java:to_string((get({ChoiceGroup, '$class'})):getString(ChoiceGroup, (get({ChoiceGroup, '$class'})):getSelectedIndex(ChoiceGroup)))),
             throw({'$return', Value});
             false ->
             throw({'$return', (-1)})

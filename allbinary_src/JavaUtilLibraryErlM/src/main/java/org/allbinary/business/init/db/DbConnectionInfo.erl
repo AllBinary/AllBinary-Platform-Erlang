@@ -17,19 +17,21 @@
 % import org.allbinary.string.CommonSeps
 
 -module('DbConnectionInfo').
+-allbinary_package('org.allbinary.business.init.db').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DatabaseConnectionInfoInterface
+-allbinary_implements(['DatabaseConnectionInfoInterface']).
 
 init_fields(This) ->
-    put({This, jdbcDriver}, undefined),
-    put({This, name}, undefined),
-    put({This, userName}, undefined),
-    put({This, password}, undefined),
-    put({This, schema}, undefined),
-    put({This, server}, undefined),
-    put({This, port}, undefined),
-    put({This, url}, undefined),
-    put({This, host}, undefined),
+    allbinary_java:init_field(This, jdbcDriver, undefined),
+    allbinary_java:init_field(This, name, undefined),
+    allbinary_java:init_field(This, userName, undefined),
+    allbinary_java:init_field(This, password, undefined),
+    allbinary_java:init_field(This, schema, undefined),
+    allbinary_java:init_field(This, server, undefined),
+    allbinary_java:init_field(This, port, undefined),
+    allbinary_java:init_field(This, url, undefined),
+    allbinary_java:init_field(This, host, undefined),
     put({This, 'SCHEMA_SEP'}, "://"),
     put({This, 'USER_NAME_KEY'}, "?user="),
     put({This, 'PASSWORD_KEY'}, "&password="),
@@ -37,6 +39,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

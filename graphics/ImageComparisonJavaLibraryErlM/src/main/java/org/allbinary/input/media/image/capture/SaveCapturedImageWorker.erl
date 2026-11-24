@@ -24,8 +24,11 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('SaveCapturedImageWorker').
+-allbinary_package('org.allbinary.input.media.image.capture').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CapturedImageWorkerResultsListener
+-allbinary_super(['BasicEventHandler']).
+-allbinary_implements(['CapturedImageWorkerResultsListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicEventHandler', Function, Arguments).
@@ -33,12 +36,13 @@
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, running}, false),
+    allbinary_java:init_field(This, running, false),
     put({This, capturedImageWorkerResultsEventVector}, 'BasicArrayListD':new()),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -53,7 +57,9 @@ isRunning(This) ->
         get({This, running}).
 
 setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running).
+        put({This, running}, Running);
+setRunning(This, Argument1) ->
+    'BasicEventHandler':setRunning(This, Argument1).
 
 onCaptureEvent(This, CapturedImageEvent) ->
         (get({get({This, capturedImageWorkerResultsEventVector}), '$class'})):add(get({This, capturedImageWorkerResultsEventVector}), CapturedImageEvent),

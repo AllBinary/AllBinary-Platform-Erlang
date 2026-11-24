@@ -14,8 +14,8 @@
 % package org.allbinary.physics.movement
 
 -module('NoMovementFactory').
+-allbinary_package('org.allbinary.physics.movement').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'NoMovementFactory':new()),
@@ -26,6 +26,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -36,7 +37,7 @@ new() ->
 
 
 getInstance() ->
-        get({'NoMovementFactory', instance}).
+        get(allbinary_java:static_key('NoMovementFactory', instance)).
 
 getMovmentInstance(This) ->
         get({This, movement}).

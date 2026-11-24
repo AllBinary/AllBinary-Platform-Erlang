@@ -17,13 +17,16 @@
 % import org.allbinary.layer.AllBinaryLayerFactoryInterface
 
 -module('FallingPickupLayerFactory').
+-allbinary_package('org.allbinary.game.ag.layer.pickup').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AllBinaryLayerFactoryInterface
+-allbinary_implements(['AllBinaryLayerFactoryInterface']).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -35,5 +38,5 @@ new() ->
 
 % throws Exception
 getInstance(This) ->
-        'FallingPickupLayer':new(get({'RemoteInfo', 'REMOTE_INFO'})).
+        'FallingPickupLayer':new(get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO'))).
 

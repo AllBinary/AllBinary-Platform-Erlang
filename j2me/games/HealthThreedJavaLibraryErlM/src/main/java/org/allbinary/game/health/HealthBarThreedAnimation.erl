@@ -26,19 +26,22 @@
 % import org.allbinary.view.ViewPositionBase
 
 -module('HealthBarThreedAnimation').
+-allbinary_package('org.allbinary.game.health').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['HealthBarAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HealthBarAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, rectangle}, undefined),
+    allbinary_java:init_field(This, rectangle, undefined),
     put({This, basicColorFactory}, 'BasicColorFactory':getInstance()),
     put({This, object3dProcessor}, (fun(Target_N67382) -> (get({Target_N67382, '$class'})):getInstanceObject3dProcessor(Target_N67382) end)('Object3dProcessorUtil':getInstance())),
     ok.
 
 
 new(LayerInterface, Location) when is_integer(Location) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, LayerInterface, Location),
@@ -85,15 +88,19 @@ updateSize(This) ->
 onHealthChange(This, NewX2) when is_integer(NewX2) ->
         'HealthBarAnimation':onHealthChange(This, NewX2),
         (get({This, '$class'})):updateColor(This),
-        (get({This, '$class'})):updateSize(This).
+        (get({This, '$class'})):updateSize(This);
+onHealthChange(This, Argument1) ->
+    'HealthBarAnimation':onHealthChange(This, Argument1).
 
 paintThreedXYZ(This, Graphics, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         OpenGLESGraphics = Graphics,
         Gl = (get({OpenGLESGraphics, '$class'})):getGl10(OpenGLESGraphics),
         ViewPosition = (get({get({This, allbinaryLayer}), '$class'})):getViewPosition(get({This, allbinaryLayer})),
         PositionNumber3d = (get({get({This, rectangle}), '$class'})):getPosition(get({This, rectangle})),
-        put({PositionNumber3d, x}, (-(float((get({ViewPosition, '$class'})):getX(ViewPosition))))),
-        put({PositionNumber3d, z}, (-(float((get({ViewPosition, '$class'})):getY(ViewPosition))))),
+        put({PositionNumber3d, x}, (-float((get({ViewPosition, '$class'})):getX(ViewPosition)))),
+        put({PositionNumber3d, z}, (-float((get({ViewPosition, '$class'})):getY(ViewPosition)))),
         put({PositionNumber3d, y}, ((get({ViewPosition, '$class'})):getZ(ViewPosition) + (get({get({This, allbinaryLayer}), '$class'})):getHeight(get({This, allbinaryLayer})))),
-        (get({get({This, object3dProcessor}), '$class'})):drawObject(get({This, object3dProcessor}), Gl, get({This, rectangle})).
+        (get({get({This, object3dProcessor}), '$class'})):drawObject(get({This, object3dProcessor}), Gl, get({This, rectangle}));
+paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4) ->
+    'HealthBarAnimation':paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4).
 

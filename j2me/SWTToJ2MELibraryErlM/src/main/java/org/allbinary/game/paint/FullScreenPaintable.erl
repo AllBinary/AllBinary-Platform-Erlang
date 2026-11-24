@@ -22,8 +22,11 @@
 % import org.allbinary.graphics.paint.Paintable
 
 -module('FullScreenPaintable').
+-allbinary_package('org.allbinary.game.paint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['Paintable']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Paintable', Function, Arguments).
@@ -32,9 +35,9 @@ init_fields(This) ->
     put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
     put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     put({This, 'FULLSCREEN_TEXT'}, "F11 - Toggle Fullscreen"),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
-    put({This, 'Y'}, 0),
-    put({This, beginWidth}, 0),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    allbinary_java:init_field(This, 'Y', 0),
+    allbinary_java:init_field(This, beginWidth, 0),
     ok.
 
 
@@ -42,6 +45,7 @@ getInstance() ->
         'FullScreenPaintable':new().
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

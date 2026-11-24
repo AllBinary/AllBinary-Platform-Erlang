@@ -12,7 +12,12 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.input.automation.robot
-% import java.awt
+% import java.awt.Robot
+% import java.awt.GraphicsDevice
+% import java.awt.MouseInfo
+% import java.awt.Point
+% import java.awt.Rectangle
+% import java.awt.Color
 % import java.awt.image.BufferedImage
 % import javax.help.HelpSet
 % import org.allbinary.input.automation.PointHelper
@@ -21,9 +26,10 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('InputRobot').
+-allbinary_package('org.allbinary.input.automation.robot').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements InputRobotInterface
+-allbinary_implements(['InputRobotInterface']).
 
 static_init() ->
     put({?MODULE, 'NAME'}, "Java Robot"),
@@ -31,11 +37,12 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, robot}, undefined),
+    allbinary_java:init_field(This, robot, undefined),
     ok.
 
 
 new(GraphicsDevice) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GraphicsDevice),
@@ -46,20 +53,20 @@ new(GraphicsDevice) ->
         put({This, robot}, 'Robot':new(GraphicsDevice)).
 
 getName(This) ->
-        get({'InputRobot', 'NAME'}).
+        get(allbinary_java:static_key('InputRobot', 'NAME')).
 
 getHelpSet(This) ->
         undefined.
 
 getMousePoint(This) ->
-        Point = (fun(Target_N66122) -> (get({Target_N66122, '$class'})):getLocation(Target_N66122) end)('MouseInfo':getPointerInfo()),
+        Point = (fun(Target_N66198) -> (get({Target_N66198, '$class'})):getLocation(Target_N66198) end)('MouseInfo':getPointerInfo()),
         Point.
 
 % throws Exception
 mouseMoveToTarget(This, Rectangle, X, Y) ->
         Point = 'PointHelper':getCenterPoint(Rectangle),
         (get({get({This, robot}), '$class'})):mouseMove(get({This, robot}), (get({Point, x}) + X), (get({Point, y}) + Y)),
-        Message = (fun(Target_N66367) -> (get({Target_N66367, '$class'})):toString(Target_N66367) end)((fun(Target_N66374) -> (get({Target_N66374, '$class'})):append(Target_N66374, (fun(Target_N66494) -> (get({Target_N66494, '$class'})):toString(Target_N66494, Rectangle) end)('StringUtil':getInstance())) end)((fun(Target_N66381) -> (get({Target_N66381, '$class'})):append(Target_N66381, " in the middle of: ") end)((fun(Target_N66388) -> (get({Target_N66388, '$class'})):appendint(Target_N66388, trunc(get({Point, y}))) end)((fun(Target_N66395) -> (get({Target_N66395, '$class'})):append(Target_N66395, " y: ") end)((fun(Target_N66402) -> (get({Target_N66402, '$class'})):appendint(Target_N66402, trunc(get({Point, x}))) end)((fun(Target_N66409) -> (get({Target_N66409, '$class'})):append(Target_N66409, "Moved Mouse To: x: ") end)('StringMaker':new()))))))),
+        Message = (fun(Target_N66443) -> (get({Target_N66443, '$class'})):toString(Target_N66443) end)((fun(Target_N66450) -> (get({Target_N66450, '$class'})):append(Target_N66450, (fun(Target_N66570) -> (get({Target_N66570, '$class'})):toString(Target_N66570, Rectangle) end)('StringUtil':getInstance())) end)((fun(Target_N66457) -> (get({Target_N66457, '$class'})):append(Target_N66457, " in the middle of: ") end)((fun(Target_N66464) -> (get({Target_N66464, '$class'})):appendint(Target_N66464, trunc(get({Point, y}))) end)((fun(Target_N66471) -> (get({Target_N66471, '$class'})):append(Target_N66471, " y: ") end)((fun(Target_N66478) -> (get({Target_N66478, '$class'})):appendint(Target_N66478, trunc(get({Point, x}))) end)((fun(Target_N66485) -> (get({Target_N66485, '$class'})):append(Target_N66485, "Moved Mouse To: x: ") end)('StringMaker':new()))))))),
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Message, This, "moveMouseToTarget").
 
 mouseMove(This, Point) ->
@@ -67,7 +74,7 @@ mouseMove(This, Point) ->
 
 mouseMove(This, X, Y) when is_integer(X), is_integer(Y) ->
         (get({get({This, robot}), '$class'})):mouseMove(get({This, robot}), X, Y),
-        Message = (fun(Target_N66855) -> (get({Target_N66855, '$class'})):toString(Target_N66855) end)((fun(Target_N66862) -> (get({Target_N66862, '$class'})):appendint(Target_N66862, Y) end)((fun(Target_N66869) -> (get({Target_N66869, '$class'})):append(Target_N66869, " y: ") end)((fun(Target_N66876) -> (get({Target_N66876, '$class'})):appendint(Target_N66876, X) end)((fun(Target_N66883) -> (get({Target_N66883, '$class'})):append(Target_N66883, "Moved Mouse To: x: ") end)('StringMaker':new()))))),
+        Message = (fun(Target_N66931) -> (get({Target_N66931, '$class'})):toString(Target_N66931) end)((fun(Target_N66938) -> (get({Target_N66938, '$class'})):appendint(Target_N66938, Y) end)((fun(Target_N66945) -> (get({Target_N66945, '$class'})):append(Target_N66945, " y: ") end)((fun(Target_N66952) -> (get({Target_N66952, '$class'})):appendint(Target_N66952, X) end)((fun(Target_N66959) -> (get({Target_N66959, '$class'})):append(Target_N66959, "Moved Mouse To: x: ") end)('StringMaker':new()))))),
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Message, This, "moveMouse");
 mouseMove(This, X, Y) ->
         (get({get({This, robot}), '$class'})):mouseMove(get({This, robot}), X, Y).

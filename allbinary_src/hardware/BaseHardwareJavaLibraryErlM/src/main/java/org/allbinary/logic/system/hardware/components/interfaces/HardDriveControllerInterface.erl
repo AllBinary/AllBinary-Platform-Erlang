@@ -14,6 +14,7 @@
 % package org.allbinary.logic.system.hardware.components.interfaces
 
 -module('HardDriveControllerInterface').
+-allbinary_package('org.allbinary.logic.system.hardware.components.interfaces').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

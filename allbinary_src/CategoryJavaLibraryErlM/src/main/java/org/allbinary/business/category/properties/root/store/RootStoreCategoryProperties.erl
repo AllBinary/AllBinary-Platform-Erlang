@@ -35,25 +35,30 @@
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('RootStoreCategoryProperties').
+-allbinary_package('org.allbinary.business.category.properties.root.store').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements RootCategoryPropertiesInterface
 % implements CategoryPropertiesInterface
+-allbinary_implements(['RootCategoryPropertiesInterface', 'CategoryPropertiesInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, pathData}, 'AbPathData':getInstance()),
-    put({This, fileAbPath}, undefined),
-    put({This, abPath}, undefined),
-    put({This, category}, undefined),
-    put({This, isRealRoot}, false),
-    put({This, webAppAbPath}, undefined),
-    put({This, transformInfoInterface}, undefined),
+    allbinary_java:init_field(This, fileAbPath, undefined),
+    allbinary_java:init_field(This, abPath, undefined),
+    allbinary_java:init_field(This, category, undefined),
+    allbinary_java:init_field(This, isRealRoot, false),
+    allbinary_java:init_field(This, webAppAbPath, undefined),
+    allbinary_java:init_field(This, transformInfoInterface, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -69,6 +74,7 @@ new(TransformInfoInterface) ->
         (get({This, '$class'})):log(This).
 
 new(TransformInfoInterface, CategoryAbPath) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, CategoryAbPath),
@@ -79,7 +85,7 @@ new(TransformInfoInterface, CategoryAbPath) ->
         put({This, transformInfoInterface}, TransformInfoInterface),
         put({This, abPath}, CategoryAbPath),
         put({This, category}, (get({get({This, pathData}), '$class'})):getNameFromPath(get({This, pathData}), (get({CategoryAbPath, '$class'})):toString(CategoryAbPath))),
-        case (fun(Target_N66968) -> (get({Target_N66968, '$class'})):isEmpty(Target_N66968, get({This, category})) end)('StringValidationUtil':getInstance()) of
+        case (fun(Target_N67058) -> (get({Target_N67058, '$class'})):isEmpty(Target_N67058, get({This, category})) end)('StringValidationUtil':getInstance()) of
             true ->
             put({This, isRealRoot}, true),
             put({This, category}, get({'CategoryData':getInstance(), 'ROOTCATEGORY'}));
@@ -99,9 +105,9 @@ initPath(This) ->
         TransformInfoHttpStoreInterface = get({This, transformInfoInterface}),
         StoreFrontInterface = 'StoreFrontFactory':getInstance((get({TransformInfoHttpStoreInterface, '$class'})):getStoreName(TransformInfoHttpStoreInterface)),
         PostPath = ((get({StoreFrontInterface, '$class'})):getCurrentHostNamePath(StoreFrontInterface) + (get({StoreFrontInterface, '$class'})):getCategoryPath(StoreFrontInterface)),
-        HttpServletRequest = (fun(Target_N68335) -> (get({Target_N68335, '$class'})):getRequest(Target_N68335) end)((get({TransformInfoHttpStoreInterface, '$class'})):getPageContext(TransformInfoHttpStoreInterface)),
-        put({This, webAppAbPath}, 'AbPath':new(lists:concat([(get({HttpServletRequest, '$class'})):getContextPath(HttpServletRequest), PostPath]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-        (get({This, '$class'})):setRootFilePath(This, 'AbPath':new(lists:concat([(get({get({'RootStoreCategoryProperties', 'URLGLOBALS'}), '$class'})):getMainPath(get({'RootStoreCategoryProperties', 'URLGLOBALS'})), PostPath]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+        HttpServletRequest = (fun(Target_N68425) -> (get({Target_N68425, '$class'})):getRequest(Target_N68425) end)((get({TransformInfoHttpStoreInterface, '$class'})):getPageContext(TransformInfoHttpStoreInterface)),
+        put({This, webAppAbPath}, 'AbPath':new(allbinary_java:string_concat([(get({HttpServletRequest, '$class'})):getContextPath(HttpServletRequest), PostPath]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
+        (get({This, '$class'})):setRootFilePath(This, 'AbPath':new(allbinary_java:string_concat(['URLGLOBALS':getMainPath(), PostPath]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
 
 isRealRoot(This) ->
         get({This, isRealRoot}).
@@ -141,7 +147,7 @@ isValid(This) ->
         true.
 
 toHashMap(This) ->
-        CategoryHashMap = (fun(Target_N69338) -> (get({Target_N69338, '$class'})):createHashMap(Target_N69338) end)('StdUtil':getInstance()),
+        CategoryHashMap = (fun(Target_N69428) -> (get({Target_N69428, '$class'})):createHashMap(Target_N69428) end)('StdUtil':getInstance()),
         (get({CategoryHashMap, '$class'})):put(CategoryHashMap, get({'CategoryData':getInstance(), 'NAME'}), (get({This, '$class'})):getValue(This)),
         CategoryHashMap.
 
@@ -163,9 +169,9 @@ validationInfo(This) ->
         undefined.
 
 log(This) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
+        case (fun(Target_N69858) -> (get({Target_N69858, '$class'})):contains(Target_N69858, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69959) -> (get({Target_N69959, '$class'})):toString(Target_N69959) end)((fun(Target_N69966) -> (get({Target_N69966, '$class'})):append(Target_N69966, get({This, category})) end)((fun(Target_N69973) -> (get({Target_N69973, '$class'})):append(Target_N69973, "\ncategory = ") end)((fun(Target_N69980) -> (get({Target_N69980, '$class'})):append(Target_N69980, (get({get({This, abPath}), '$class'})):toString(get({This, abPath}))) end)((fun(Target_N69987) -> (get({Target_N69987, '$class'})):append(Target_N69987, "\npath = ") end)((fun(Target_N69994) -> (get({Target_N69994, '$class'})):append(Target_N69994, (get({get({This, fileAbPath}), '$class'})):toString(get({This, fileAbPath}))) end)((fun(Target_N70001) -> (get({Target_N70001, '$class'})):append(Target_N70001, "filePath = ") end)('StringMaker':new()))))))), This, "log()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69937) -> (get({Target_N69937, '$class'})):toString(Target_N69937) end)((fun(Target_N69944) -> (get({Target_N69944, '$class'})):append(Target_N69944, get({This, category})) end)((fun(Target_N69951) -> (get({Target_N69951, '$class'})):append(Target_N69951, "\ncategory = ") end)((fun(Target_N69958) -> (get({Target_N69958, '$class'})):append(Target_N69958, (get({get({This, abPath}), '$class'})):toString(get({This, abPath}))) end)((fun(Target_N69965) -> (get({Target_N69965, '$class'})):append(Target_N69965, "\npath = ") end)((fun(Target_N69972) -> (get({Target_N69972, '$class'})):append(Target_N69972, (get({get({This, fileAbPath}), '$class'})):toString(get({This, fileAbPath}))) end)((fun(Target_N69979) -> (get({Target_N69979, '$class'})):append(Target_N69979, "filePath = ") end)('StringMaker':new()))))))), This, "log()");
             false -> ok
         end.
 

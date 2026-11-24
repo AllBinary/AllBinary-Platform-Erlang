@@ -18,17 +18,20 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('CategoryHierarchy').
+-allbinary_package('org.allbinary.business.category.hierarchy').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CategoryHierarchyInterface
+-allbinary_implements(['CategoryHierarchyInterface']).
 
 init_fields(This) ->
-    put({This, rootCategoryInterface}, undefined),
-    put({This, parentCategoryInterface}, undefined),
-    put({This, level}, 0),
+    allbinary_java:init_field(This, rootCategoryInterface, undefined),
+    allbinary_java:init_field(This, parentCategoryInterface, undefined),
+    allbinary_java:init_field(This, level, 0),
     ok.
 
 
 new(RootCategoryInterface, ParentCategoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RootCategoryInterface, ParentCategoryInterface),
@@ -41,11 +44,13 @@ new(RootCategoryInterface, ParentCategoryInterface) ->
         (get({This, '$class'})):setParent(This, ParentCategoryInterface).
 
 new(RootCategoryInterface, ParentCategoryInterface, Level) when is_integer(Level) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RootCategoryInterface, ParentCategoryInterface, Level),
     This;
 new(RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesHashMap) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesHashMap),

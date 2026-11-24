@@ -5,15 +5,17 @@
 % import jsinterop.annotations.JsConstructor
 
 -module('StringMaker').
+-allbinary_package('org.allbinary.logic.string').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, charArray}, undefined),
-    put({This, currentLength}, 0),
+    allbinary_java:init_field(This, charArray, undefined),
+    allbinary_java:init_field(This, currentLength, 0),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -26,7 +28,7 @@ new() ->
 append(This, String) when (is_list(String) orelse String =:= undefined) ->
         StringLength = string:length(String),
         (get({This, '$class'})):ensureCapacity(This, (get({This, currentLength}) + StringLength)),
-        (get({String, '$class'})):getChars(String, 0, StringLength, get({This, charArray}), get({This, currentLength})),
+        put({This, charArray}, allbinary_java:get_chars(String, 0, StringLength, get({This, charArray}), get({This, currentLength}))),
         put({This, currentLength}, (get({This, currentLength}) + StringLength)),
         This.
 
@@ -90,10 +92,10 @@ ensureCapacity(This, MinSize) when is_integer(MinSize) ->
                 put({local, newCapacity}, MinSize);
                 false -> ok
             end,
-            Copy = array:new(get({local, newCapacity}), {default, 0}),
+            put({local, copy}, array:new(get({local, newCapacity}), {default, 0})),
             Min = (get({This, '$class'})):min(This, array:size(get({This, charArray})), get({local, newCapacity})),
-            allbinary_java:array_copy(get({This, charArray}), 0, Copy, 0, Min),
-            put({This, charArray}, Copy);
+            put({local, copy}, allbinary_java:array_copy(get({This, charArray}), 0, get({local, copy}), 0, Min)),
+            put({This, charArray}, get({local, copy}));
             false -> ok
         end.
 

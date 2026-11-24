@@ -8,8 +8,8 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('ABCustomItem').
+-allbinary_package('org.allbinary.graphics.form.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NULL_CUSTOM_ITEM'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -20,14 +20,15 @@ init_fields(This) ->
 
 
 getNullInstance() ->
-        case (get({'ABCustomItem', 'NULL_CUSTOM_ITEM'}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('ABCustomItem', 'NULL_CUSTOM_ITEM')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'ABCustomItem', 'NULL_CUSTOM_ITEM'}, 'ABCustomItem':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'})));
+            put(allbinary_java:static_key('ABCustomItem', 'NULL_CUSTOM_ITEM'), 'ABCustomItem':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'})));
             false -> ok
         end,
-        get({'ABCustomItem', 'NULL_CUSTOM_ITEM'}).
+        get(allbinary_java:static_key('ABCustomItem', 'NULL_CUSTOM_ITEM')).
 
 new(Label, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label, BackgroundBasicColor, ForegroundBasicColor),

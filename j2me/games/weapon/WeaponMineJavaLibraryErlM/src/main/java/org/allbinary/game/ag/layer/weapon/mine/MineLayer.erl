@@ -25,8 +25,9 @@
 % import org.allbinary.view.event.ViewPositionEventHandler
 
 -module('MineLayer').
+-allbinary_package('org.allbinary.game.ag.layer.weapon.mine').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['SimpleWeaponLayer']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('SimpleWeaponLayer', Function, Arguments).
@@ -41,26 +42,33 @@ init_fields(This) ->
 
 
 new(ViewPosition) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ViewPosition),
     This.
 
 '$init'(This, ViewPosition) ->
-        'SimpleWeaponLayer':'$init'(This, get({'MineLayer', 'NAME'}), get({'RemoteInfo', 'REMOTE_INFO'}), (-1), (fun(Target_N66031) -> (get({Target_N66031, '$class'})):getMovmentInstance(Target_N66031) end)('NoMovementFactory':getInstance()), (fun(Target_N66055) -> (get({Target_N66055, '$class'})):getInstance(Target_N66055, 0) end)((fun(Target_N66062) -> (get({Target_N66062, '$class'})):get(Target_N66062, get({'MineWeaponResources':getInstance(), 'RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())), 'SimpleWeaponLayer':createDestroyed(), 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 10, 10), ViewPosition),
+        'SimpleWeaponLayer':'$init'(This, get(allbinary_java:static_key('MineLayer', 'NAME')), get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO')), (-1), (fun(Target_N66031) -> (get({Target_N66031, '$class'})):getMovmentInstance(Target_N66031) end)('NoMovementFactory':getInstance()), (fun(Target_N66055) -> (get({Target_N66055, '$class'})):getInstance(Target_N66055, 0) end)((fun(Target_N66062) -> (get({Target_N66062, '$class'})):get(Target_N66062, get({'MineWeaponResources':getInstance(), 'RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())), 'SimpleWeaponLayer':createDestroyed(), 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 10, 10), ViewPosition),
         init_fields(This).
 
 initXYZ(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         (get({This, '$class'})):setPosition(This, (X + 5), (Y + 5), Z),
         (get({get({This, viewPositionEventHandler}), '$class'})):addListener(get({This, viewPositionEventHandler}), This),
-        (fun(Target_N66417) -> (get({Target_N66417, '$class'})):add(Target_N66417, 'DropWeaponSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance()).
+        (fun(Target_N66417) -> (get({Target_N66417, '$class'})):add(Target_N66417, 'DropWeaponSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance());
+initXYZ(This, Argument1, Argument2, Argument3) ->
+    'SimpleWeaponLayer':initXYZ(This, Argument1, Argument2, Argument3).
 
 damage(This, Damage, DamageType) when is_integer(Damage), is_integer(DamageType) ->
-        put({This, totalDamage}, ((get({This, '$class'})):getInitDamage(This) + 1)).
+        put({This, totalDamage}, ((get({This, '$class'})):getInitDamage(This) + 1));
+damage(This, Argument1, Argument2) ->
+    'SimpleWeaponLayer':damage(This, Argument1, Argument2).
 
 getDamage(This, DamageType) when is_integer(DamageType) ->
         'SimpleWeaponLayer':getDamage(This, DamageType),
-        (get({This, '$class'})):getInitDamage(This).
+        (get({This, '$class'})):getInitDamage(This);
+getDamage(This, Argument1) ->
+    'SimpleWeaponLayer':getDamage(This, Argument1).
 
 setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
         'SimpleWeaponLayer':setDestroyed(This, Destroyed),
@@ -68,5 +76,7 @@ setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
             true ->
             (get({get({This, viewPositionEventHandler}), '$class'})):removeListener(get({This, viewPositionEventHandler}), This);
             false -> ok
-        end.
+        end;
+setDestroyed(This, Argument1) ->
+    'SimpleWeaponLayer':setDestroyed(This, Argument1).
 

@@ -23,15 +23,17 @@
 % import org.allbinary.layer.AllBinaryLayer
 
 -module('Points30kPickedUpLayerInterfaceFactory').
+-allbinary_package('org.allbinary.game.ag.layer.pickup.points').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements PickupProcessorInterface
+-allbinary_super(['PickedUpLayerInterfaceFactory']).
+-allbinary_implements(['PickupProcessorInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PickedUpLayerInterfaceFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, pickedUpLayerInterfaceFactoryInterface}, get({'CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'})),
+    put({?MODULE, pickedUpLayerInterfaceFactoryInterface}, get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'))),
     ok.
 
 init_fields(This) ->
@@ -41,9 +43,10 @@ init_fields(This) ->
 
 % throws Exception
 init() ->
-        put({'Points30kPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface}, 'Points30kPickedUpLayerInterfaceFactory':new()).
+        put(allbinary_java:static_key('Points30kPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface), 'Points30kPickedUpLayerInterfaceFactory':new()).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -57,7 +60,7 @@ getTotal(This) ->
         1.
 
 getInstance() ->
-        get({'Points30kPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface}).
+        get(allbinary_java:static_key('Points30kPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface)).
 
 % throws Exception
 process(This, SourceLayerInterface) ->

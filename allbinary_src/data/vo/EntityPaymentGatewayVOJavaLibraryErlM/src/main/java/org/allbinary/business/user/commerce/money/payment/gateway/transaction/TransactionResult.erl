@@ -23,23 +23,27 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('TransactionResult').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.gateway.transaction').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TransactionResultInterface
+-allbinary_implements(['TransactionResultInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, keyValuePairs}, undefined),
-    put({This, result}, undefined),
+    allbinary_java:init_field(This, keyValuePairs, undefined),
+    allbinary_java:init_field(This, result, undefined),
     ok.
 
 
 new(Result) when (is_list(Result) orelse Result =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Result),
     This;
 new(KeyValuePairs) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, KeyValuePairs),

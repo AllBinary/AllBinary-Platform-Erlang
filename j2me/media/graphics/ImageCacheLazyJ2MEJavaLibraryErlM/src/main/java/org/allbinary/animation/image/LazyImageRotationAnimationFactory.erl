@@ -20,17 +20,20 @@
 % import org.allbinary.media.ScaleProperties
 
 -module('LazyImageRotationAnimationFactory').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AnimationInterfaceFactoryInterface
+-allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
-    put({This, layoutIndex}, 0),
-    put({This, animationInterfaceFactoryInterface}, undefined),
-    put({This, scaleProperties}, get({'ScaleProperties', instance})),
+    allbinary_java:init_field(This, layoutIndex, 0),
+    allbinary_java:init_field(This, animationInterfaceFactoryInterface, undefined),
+    put({This, scaleProperties}, get(allbinary_java:static_key('ScaleProperties', instance))),
     ok.
 
 
 new(LayoutIndex, AssociatedLazyAnimationId, AnimationInterfaceFactoryInterface) when is_integer(LayoutIndex), is_integer(AssociatedLazyAnimationId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, LayoutIndex, AssociatedLazyAnimationId, AnimationInterfaceFactoryInterface),

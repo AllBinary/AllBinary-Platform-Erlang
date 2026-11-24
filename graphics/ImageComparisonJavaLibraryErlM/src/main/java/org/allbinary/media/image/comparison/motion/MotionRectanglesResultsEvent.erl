@@ -15,18 +15,21 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('MotionRectanglesResultsEvent').
+-allbinary_package('org.allbinary.media.image.comparison.motion').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryEventObject']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, frame}, undefined),
-    put({This, motionRectangles}, undefined),
+    allbinary_java:init_field(This, frame, undefined),
+    allbinary_java:init_field(This, motionRectangles, undefined),
     ok.
 
 
 new(AnyType, Frame, MotionRectangles) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType, Frame, MotionRectangles),

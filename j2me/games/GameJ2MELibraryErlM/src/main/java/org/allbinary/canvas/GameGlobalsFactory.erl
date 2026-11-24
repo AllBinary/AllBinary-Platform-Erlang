@@ -16,8 +16,8 @@
 % import org.allbinary.graphics.PointFactory
 
 -module('GameGlobalsFactory').
+-allbinary_package('org.allbinary.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'GameGlobalsFactory':new()),
@@ -25,11 +25,12 @@ static_init() ->
 
 init_fields(This) ->
     put({This, newCanvas}, true),
-    put({This, newDisplaybleTime}, trunc(get({'Integer', 'MIN_VALUE'}))),
+    put({This, newDisplaybleTime}, trunc('Integer':'MIN_VALUE'())),
     put({This, point}, get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,5 +41,5 @@ new() ->
 
 
 getInstance() ->
-        get({'GameGlobalsFactory', instance}).
+        get(allbinary_java:static_key('GameGlobalsFactory', instance)).
 

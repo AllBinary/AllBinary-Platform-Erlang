@@ -26,11 +26,15 @@
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
 % import views.business.context.modules.storefront.HttpStoreComponentView
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('GenericBodyCustomizerView').
+-allbinary_package('views.business.context.modules.storefront.customizer.bodies.generic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements DomNodeInterface
+-allbinary_super(['HttpStoreComponentView']).
+-allbinary_implements(['DomNodeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HttpStoreComponentView', Function, Arguments).
@@ -41,11 +45,12 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, body}, undefined),
+    allbinary_java:init_field(This, body, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -62,10 +67,10 @@ addDomNodeInterfaces(This) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        put({local, pageName}, (fun(Target_N66435) -> (get({Target_N66435, '$class'})):getPageNameHack(Target_N66435, (fun(Target_N66460) -> (get({Target_N66460, '$class'})):getName(Target_N66460) end)((get({This, '$class'})):getTransformInfoInterface(This)), (fun(Target_N66479) -> (get({Target_N66479, '$class'})):getStoreName(Target_N66479) end)((get({This, '$class'})):getWeblisketSession(This))) end)('TransformTemplateCustomizerUtil':getInstance())),
-        case (fun(Target_N66519) -> (get({Target_N66519, '$class'})):isEmpty(Target_N66519, get({local, pageName})) end)('StringValidationUtil':getInstance()) of
+        put({local, pageName}, (fun(Target_N66525) -> (get({Target_N66525, '$class'})):getPageNameHack(Target_N66525, (fun(Target_N66550) -> (get({Target_N66550, '$class'})):getName(Target_N66550) end)((get({This, '$class'})):getTransformInfoInterface(This)), (fun(Target_N66569) -> (get({Target_N66569, '$class'})):getStoreName(Target_N66569) end)((get({This, '$class'})):getWeblisketSession(This))) end)('TransformTemplateCustomizerUtil':getInstance())),
+        case (fun(Target_N66609) -> (get({Target_N66609, '$class'})):isEmpty(Target_N66609, get({local, pageName})) end)('StringValidationUtil':getInstance()) of
             true ->
-            put({local, pageName}, get({'GenericBodyCustomizerView', 'NAME'}));
+            put({local, pageName}, get(allbinary_java:static_key('GenericBodyCustomizerView', 'NAME')));
             false -> ok
         end,
         'ModDomHelper':createNameValueNodes(Document, get({'PageData':getInstance(), 'NAME'}), get({local, pageName})).
@@ -73,16 +78,18 @@ toXmlNode(This, Document) ->
 % throws Exception
 view(This) ->
         try
+        try
             (get({This, '$class'})):addDomNodeInterfaces(This),
             Success = 'XmlDocumentHelper':toString((get({This, '$class'})):getDoc(This)),
-            Result = (fun(Target_N66810) -> (get({Target_N66810, '$class'})):translate(Target_N66810, Success) end)('StoreTransformer':new(get({This, abeClientInformation}), (get({This, '$class'})):getTransformInfoInterface(This))),
-            'StringEscapeUtils':unescapeHtml3(Result)
+            Result = (fun(Target_N66900) -> (get({Target_N66900, '$class'})):translate(Target_N66900, Success) end)('StoreTransformer':new(get({This, abeClientInformation}), (get({This, '$class'})):getTransformInfoInterface(This))),
+            throw({'$return', 'StringEscapeUtils':unescapeHtml3(Result)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
+            case (fun(Target_N67018) -> (get({Target_N67018, '$class'})):contains(Target_N67018, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

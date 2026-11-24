@@ -17,17 +17,20 @@
 % import jsinterop.annotations.JsConstructor
 
 -module('NamedAngle').
+-allbinary_package('org.allbinary.math').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Angle']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Angle', Function, Arguments).
 
 init_fields(This) ->
-    put({This, name}, undefined),
+    allbinary_java:init_field(This, name, undefined),
     ok.
 
 
 new(Angle, Name) when is_integer(Angle), (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Angle, Name),

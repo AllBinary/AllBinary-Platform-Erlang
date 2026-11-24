@@ -15,17 +15,20 @@
 % import javax.microedition.lcdui.Graphics
 
 -module('StringLocationPaintable').
+-allbinary_package('org.allbinary.graphics.paint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['LocationPaintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('LocationPaintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, value}, undefined),
+    allbinary_java:init_field(This, value, undefined),
     ok.
 
 
 new(Value) when (is_list(Value) orelse Value =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Value),
@@ -37,5 +40,7 @@ new(Value) when (is_list(Value) orelse Value =:= undefined) ->
         put({This, value}, Value).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, value}), X, Y, 0).
+        (get({Graphics, '$class'})):drawString(Graphics, get({This, value}), X, Y, 0);
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'LocationPaintable':paintXY(This, Argument1, Argument2, Argument3).
 

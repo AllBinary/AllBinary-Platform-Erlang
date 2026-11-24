@@ -23,8 +23,8 @@
 % import jsinterop.annotations.JsProperty
 
 -module('AngleFactory').
+-allbinary_package('org.allbinary.math').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AngleFactory':new()),
@@ -37,18 +37,19 @@ init_fields(This) ->
     put({This, angleArray}, array:new(get({This, 'TOTAL_ANGLE'}), {default, undefined})),
     put({This, 'NEGATIVE_ONE'}, (-1)),
     put({This, 'NOT_ANGLE'}, 'NamedAngle':new(get({This, 'NEGATIVE_ONE'}), get({'CommonStrings':getInstance(), 'EMPTY'}))),
-    put({This, 'DOWN'}, undefined),
-    put({This, 'UP'}, undefined),
-    put({This, 'LEFT'}, undefined),
-    put({This, 'RIGHT'}, undefined),
+    allbinary_java:init_field(This, 'DOWN', undefined),
+    allbinary_java:init_field(This, 'UP', undefined),
+    allbinary_java:init_field(This, 'LEFT', undefined),
+    allbinary_java:init_field(This, 'RIGHT', undefined),
     put({This, frameUtil}, 'FrameUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get({'AngleFactory', instance}).
+        get(allbinary_java:static_key('AngleFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

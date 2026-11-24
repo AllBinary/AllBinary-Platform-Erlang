@@ -15,8 +15,9 @@
 % import org.allbinary.graphics.displayable.event.DisplayChangeEvent
 
 -module('InGameMenuBehavior').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BaseMenuBehavior']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseMenuBehavior', Function, Arguments).
@@ -29,6 +30,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,7 +42,7 @@ new() ->
 
 
 getInstance() ->
-        get({'InGameMenuBehavior', instanceC}).
+        get(allbinary_java:static_key('InGameMenuBehavior', instanceC)).
 
 % throws Exception
 onDisplayChangeEvent(This, AllBinaryGameCanvas, DisplayChangeEvent) ->

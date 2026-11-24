@@ -14,12 +14,14 @@
 % package org.allbinary.game.layer.resources
 
 -module('OnDemandResourcesFactory').
+-allbinary_package('org.allbinary.game.layer.resources').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -33,5 +35,5 @@ size(This) ->
         0.
 
 remove(This, LayerId) when is_integer(LayerId) ->
-        get({'OnDemandResources', 'NULL_ON_DEMAND_RESOURCES'}).
+        get(allbinary_java:static_key('OnDemandResources', 'NULL_ON_DEMAND_RESOURCES')).
 

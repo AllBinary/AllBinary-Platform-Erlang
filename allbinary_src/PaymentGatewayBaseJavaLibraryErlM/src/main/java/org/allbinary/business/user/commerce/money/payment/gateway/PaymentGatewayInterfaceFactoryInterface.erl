@@ -15,6 +15,7 @@
 % import java.util.HashMap
 
 -module('PaymentGatewayInterfaceFactoryInterface').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.gateway').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

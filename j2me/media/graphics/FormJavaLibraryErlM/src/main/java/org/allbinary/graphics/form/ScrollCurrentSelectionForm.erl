@@ -22,25 +22,29 @@
 % import org.allbinary.graphics.form.item.ABCustomItem
 
 -module('ScrollCurrentSelectionForm').
+-allbinary_package('org.allbinary.graphics.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['ScrollSelectionForm']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ScrollSelectionForm', Function, Arguments).
 
 init_fields(This) ->
-    put({This, moveForSmallScreen}, false),
+    allbinary_java:init_field(This, moveForSmallScreen, false),
     put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
     put({This, processor}, 'Processor':getInstance()),
     put({This, preItemIndexDx}, 'ItemIndexDx':getInstance()),
-    put({This, dx}, 0),
-    put({This, dy}, 0),
+    allbinary_java:init_field(This, dx, 0),
+    allbinary_java:init_field(This, dy, 0),
     put({This, maxWidth}, 0),
     ok.
 
 
 new(Title, Items, FormPaintableFactory, Border, AdjustedExtraBorder, MoveForSmallScreen, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined), (is_tuple(Items) orelse Items =:= undefined), is_integer(Border), is_integer(AdjustedExtraBorder), is_boolean(MoveForSmallScreen) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Title, Items, FormPaintableFactory, Border, AdjustedExtraBorder, MoveForSmallScreen, BackgroundBasicColor, ForegroundBasicColor),
@@ -141,13 +145,19 @@ processVerticalForm(This) ->
         end.
 
 getXTempHorizontalForm(This, Index, Item, Dx, Dy) when is_integer(Index), is_integer(Dx), is_integer(Dy) ->
-        (get({This, '$class'})):getDiffX(This, Item).
+        (get({This, '$class'})):getDiffX(This, Item);
+getXTempHorizontalForm(This, Argument1, Argument2, Argument3, Argument4) ->
+    'ScrollSelectionForm':getXTempHorizontalForm(This, Argument1, Argument2, Argument3, Argument4).
 
 getXHorizontalForm(This, Index, Item, Dx, Dy) when is_integer(Index), is_integer(Dx), is_integer(Dy) ->
-        0.
+        0;
+getXHorizontalForm(This, Argument1, Argument2, Argument3, Argument4) ->
+    'ScrollSelectionForm':getXHorizontalForm(This, Argument1, Argument2, Argument3, Argument4).
 
 getXVerticalForm(This, Index, Item, Dx, Dy) when is_integer(Index), is_integer(Dx), is_integer(Dy) ->
-        ((get({This, '$class'})):getDiffX(This, Item) + get({This, halfBorder})).
+        ((get({This, '$class'})):getDiffX(This, Item) + get({This, halfBorder}));
+getXVerticalForm(This, Argument1, Argument2, Argument3, Argument4) ->
+    'ScrollSelectionForm':getXVerticalForm(This, Argument1, Argument2, Argument3, Argument4).
 
 getDiffX(This, Item) ->
         ((((get({This, maxWidth}) - (get({Item, '$class'})):getMinimumWidth(Item))) bsr 1)).
@@ -198,10 +208,4 @@ paint(This, Graphics) ->
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, canvasStrings}), 'PAINT'}), E)
         end.
-% Java nested class TempHorizontalFormProcessor: move it to its own module 'TempHorizontalFormProcessor'
-% Java nested class HorizontalFormProcessor: move it to its own module 'HorizontalFormProcessor'
-% Java nested class VerticalFormProcessor: move it to its own module 'VerticalFormProcessor'
-% Java nested class TempHorizontalItemIndexDx: move it to its own module 'TempHorizontalItemIndexDx'
-% Java nested class HorizontalItemIndexDx: move it to its own module 'HorizontalItemIndexDx'
-% Java nested class VerticalItemIndexDx: move it to its own module 'VerticalItemIndexDx'
 

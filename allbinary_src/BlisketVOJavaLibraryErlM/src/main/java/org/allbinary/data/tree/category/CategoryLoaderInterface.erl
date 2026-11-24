@@ -16,7 +16,9 @@
 % import org.w3c.dom.Document
 
 -module('CategoryLoaderInterface').
+-allbinary_package('org.allbinary.data.tree.category').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CategoryModifierTreeInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

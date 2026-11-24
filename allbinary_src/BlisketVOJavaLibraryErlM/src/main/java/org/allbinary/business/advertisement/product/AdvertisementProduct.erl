@@ -15,18 +15,21 @@
 % import org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface
 
 -module('AdvertisementProduct').
+-allbinary_package('org.allbinary.business.advertisement.product').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AdvertisementProductInterface
+-allbinary_implements(['AdvertisementProductInterface']).
 
 init_fields(This) ->
-    put({This, type}, undefined),
-    put({This, link}, undefined),
-    put({This, number}, 0),
-    put({This, constraint}, undefined),
+    allbinary_java:init_field(This, type, undefined),
+    allbinary_java:init_field(This, link, undefined),
+    allbinary_java:init_field(This, number, 0),
+    allbinary_java:init_field(This, constraint, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

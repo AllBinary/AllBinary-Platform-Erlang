@@ -37,13 +37,37 @@
 % import org.allbinary.string.CommonLabels
 % import org.allbinary.string.CommonStrings
 % import org.w3c.dom.Document
+% import java.awt.BorderLayout
+% import java.awt.Dimension
+% import java.awt.GridLayout
+% import java.awt.event.ActionEvent
+% import java.awt.event.ActionListener
+% import java.awt.event.KeyEvent
+% import java.awt.event.KeyListener
+% import java.awt.event.MouseAdapter
+% import java.awt.event.MouseEvent
+% import java.awt.event.WindowAdapter
+% import java.awt.event.WindowEvent
+% import javax.swing.JButton
+% import javax.swing.JFrame
+% import javax.swing.JLabel
+% import javax.swing.JMenu
+% import javax.swing.JMenuBar
+% import javax.swing.JMenuItem
+% import javax.swing.JPanel
+% import javax.swing.JTabbedPane
+% import javax.swing.JToolBar
+% import javax.swing.event.ChangeEvent
+% import javax.swing.event.ChangeListener
 
 -module('MyFrame').
+-allbinary_package('org.allbinary.graphics.j2me').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements FileJDialogListenerInterface
 % implements HashMapJDialogListenerInterface
 % implements KeyListener
+-allbinary_super(['JFrame']).
+-allbinary_implements(['FileJDialogListenerInterface', 'HashMapJDialogListenerInterface', 'KeyListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('JFrame', Function, Arguments).
@@ -52,8 +76,8 @@ static_init() ->
     put({?MODULE, 'MAXWORKAREAS'}, 10),
     put({?MODULE, numberOfWorkAreas}, 0),
     put({?MODULE, 'PATH'}, "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication"),
-    put({?MODULE, 'SAVE_PATH'}, lists:concat([get({'MyFrame', 'PATH'}), "/save"])),
-    put({?MODULE, 'TEMPLATE_EXPORT_PATH'}, lists:concat([get({'MyFrame', 'PATH'}), "/templates/export"])),
+    put({?MODULE, 'SAVE_PATH'}, allbinary_java:string_concat([get(allbinary_java:static_key('MyFrame', 'PATH')), "/save"])),
+    put({?MODULE, 'TEMPLATE_EXPORT_PATH'}, allbinary_java:string_concat([get(allbinary_java:static_key('MyFrame', 'PATH')), "/templates/export"])),
     put({?MODULE, statusJLabel}, undefined),
     ok.
 
@@ -65,58 +89,59 @@ init_fields(This) ->
     put({This, 'JAVA_TEMPLATE'}, "svgExport.xsl"),
     put({This, 'SAVEEXTENSION'}, ".gxml"),
     put({This, 'JAVAEXTENSION'}, ".javax"),
-    put({This, fileJDialog}, undefined),
-    put({This, rotateJDialog}, undefined),
-    put({This, animateJButton}, undefined),
-    put({This, autoDamageJMenuItem}, undefined),
-    put({This, autoExplodeJMenuItem}, undefined),
-    put({This, autoGrowJMenuItem}, undefined),
-    put({This, autoRotateGenerationJMenuItem}, undefined),
-    put({This, autoSheildMenuItem}, undefined),
-    put({This, autoShrinkJMenuItem}, undefined),
-    put({This, centerJMenuItem}, undefined),
-    put({This, copyJMenuItem1}, undefined),
-    put({This, exitJMenuItem}, undefined),
-    put({This, explodeAllJMenuItem}, undefined),
-    put({This, exportJMenuItem1}, undefined),
-    put({This, fileJMenu}, undefined),
-    put({This, frameJMenu}, undefined),
-    put({This, generateJMenu}, undefined),
-    put({This, insertAfterJMenuItem}, undefined),
-    put({This, insertBeforeJMenuItem}, undefined),
-    put({This, jButton1}, undefined),
-    put({This, jButton2}, undefined),
-    put({This, jButton3}, undefined),
-    put({This, jButton4}, undefined),
-    put({This, jButton41}, undefined),
-    put({This, jButton5}, undefined),
-    put({This, jMenu1}, undefined),
-    put({This, jMenuItem1}, undefined),
-    put({This, jPanel1}, undefined),
-    put({This, jTabbedPane}, undefined),
-    put({This, jToolBar1}, undefined),
-    put({This, mainJPanel}, undefined),
-    put({This, menuJMenuBar}, undefined),
-    put({This, newJMenuItem}, undefined),
-    put({This, nextFrameJMenuItem}, undefined),
-    put({This, objectJMenu}, undefined),
-    put({This, openJButton}, undefined),
-    put({This, openJMenuItem}, undefined),
-    put({This, playJButton}, undefined),
-    put({This, previousFrameJMenuItem}, undefined),
-    put({This, removeJMenuItem}, undefined),
-    put({This, saveAsJMenuItem}, undefined),
-    put({This, saveJButton}, undefined),
-    put({This, saveJMenuItem}, undefined),
-    put({This, statusJPanel}, undefined),
-    put({This, stopJjButton}, undefined),
-    put({This, viewJMenu}, undefined),
-    put({This, zoomInJMenuItem}, undefined),
-    put({This, zoomOutJMenuItem}, undefined),
+    allbinary_java:init_field(This, fileJDialog, undefined),
+    allbinary_java:init_field(This, rotateJDialog, undefined),
+    allbinary_java:init_field(This, animateJButton, undefined),
+    allbinary_java:init_field(This, autoDamageJMenuItem, undefined),
+    allbinary_java:init_field(This, autoExplodeJMenuItem, undefined),
+    allbinary_java:init_field(This, autoGrowJMenuItem, undefined),
+    allbinary_java:init_field(This, autoRotateGenerationJMenuItem, undefined),
+    allbinary_java:init_field(This, autoSheildMenuItem, undefined),
+    allbinary_java:init_field(This, autoShrinkJMenuItem, undefined),
+    allbinary_java:init_field(This, centerJMenuItem, undefined),
+    allbinary_java:init_field(This, copyJMenuItem1, undefined),
+    allbinary_java:init_field(This, exitJMenuItem, undefined),
+    allbinary_java:init_field(This, explodeAllJMenuItem, undefined),
+    allbinary_java:init_field(This, exportJMenuItem1, undefined),
+    allbinary_java:init_field(This, fileJMenu, undefined),
+    allbinary_java:init_field(This, frameJMenu, undefined),
+    allbinary_java:init_field(This, generateJMenu, undefined),
+    allbinary_java:init_field(This, insertAfterJMenuItem, undefined),
+    allbinary_java:init_field(This, insertBeforeJMenuItem, undefined),
+    allbinary_java:init_field(This, jButton1, undefined),
+    allbinary_java:init_field(This, jButton2, undefined),
+    allbinary_java:init_field(This, jButton3, undefined),
+    allbinary_java:init_field(This, jButton4, undefined),
+    allbinary_java:init_field(This, jButton41, undefined),
+    allbinary_java:init_field(This, jButton5, undefined),
+    allbinary_java:init_field(This, jMenu1, undefined),
+    allbinary_java:init_field(This, jMenuItem1, undefined),
+    allbinary_java:init_field(This, jPanel1, undefined),
+    allbinary_java:init_field(This, jTabbedPane, undefined),
+    allbinary_java:init_field(This, jToolBar1, undefined),
+    allbinary_java:init_field(This, mainJPanel, undefined),
+    allbinary_java:init_field(This, menuJMenuBar, undefined),
+    allbinary_java:init_field(This, newJMenuItem, undefined),
+    allbinary_java:init_field(This, nextFrameJMenuItem, undefined),
+    allbinary_java:init_field(This, objectJMenu, undefined),
+    allbinary_java:init_field(This, openJButton, undefined),
+    allbinary_java:init_field(This, openJMenuItem, undefined),
+    allbinary_java:init_field(This, playJButton, undefined),
+    allbinary_java:init_field(This, previousFrameJMenuItem, undefined),
+    allbinary_java:init_field(This, removeJMenuItem, undefined),
+    allbinary_java:init_field(This, saveAsJMenuItem, undefined),
+    allbinary_java:init_field(This, saveJButton, undefined),
+    allbinary_java:init_field(This, saveJMenuItem, undefined),
+    allbinary_java:init_field(This, statusJPanel, undefined),
+    allbinary_java:init_field(This, stopJjButton, undefined),
+    allbinary_java:init_field(This, viewJMenu, undefined),
+    allbinary_java:init_field(This, zoomInJMenuItem, undefined),
+    allbinary_java:init_field(This, zoomOutJMenuItem, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -150,7 +175,7 @@ initComponents(This) ->
         put({This, mainJPanel}, 'JPanel':new()),
         put({This, jTabbedPane}, 'JTabbedPane':new()),
         put({This, statusJPanel}, 'JPanel':new()),
-        put({'MyFrame', statusJLabel}, 'JLabel':new()),
+        put(allbinary_java:static_key('MyFrame', statusJLabel), 'JLabel':new()),
         put({This, menuJMenuBar}, 'JMenuBar':new()),
         put({This, fileJMenu}, 'JMenu':new()),
         put({This, newJMenuItem}, 'JMenuItem':new()),
@@ -224,7 +249,7 @@ initComponents(This) ->
 %             ok % mousePressed
 ),
         (get({get({This, jToolBar1}), '$class'})):add(get({This, jToolBar1}), get({This, stopJjButton})),
-        (fun(Target_N71407) -> (get({Target_N71407, '$class'})):add(Target_N71407, get({This, jToolBar1}), get({get({get({'java', awt}), 'BorderLayout'}), 'NORTH'})) end)((get({This, '$class'})):getContentPane(This)),
+        (fun(Target_N70769) -> (get({Target_N70769, '$class'})):add(Target_N70769, get({This, jToolBar1}), get(allbinary_java:static_key('BorderLayout', 'NORTH'))) end)((get({This, '$class'})):getContentPane(This)),
         (get({get({This, jPanel1}), '$class'})):setLayout(get({This, jPanel1}), 'GridLayout':new(1, 0)),
         (get({get({This, mainJPanel}), '$class'})):setLayout(get({This, mainJPanel}), 'GridLayout':new(1, 0)),
         (get({get({This, jTabbedPane}), '$class'})):setMinimumSize(get({This, jTabbedPane}), 'Dimension':new(550, 400)),
@@ -233,11 +258,11 @@ initComponents(This) ->
 ),
         (get({get({This, mainJPanel}), '$class'})):add(get({This, mainJPanel}), get({This, jTabbedPane})),
         (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), get({This, mainJPanel})),
-        (fun(Target_N71899) -> (get({Target_N71899, '$class'})):add(Target_N71899, get({This, jPanel1}), get({get({get({'java', awt}), 'BorderLayout'}), 'CENTER'})) end)((get({This, '$class'})):getContentPane(This)),
+        (fun(Target_N71149) -> (get({Target_N71149, '$class'})):add(Target_N71149, get({This, jPanel1}), get(allbinary_java:static_key('BorderLayout', 'CENTER'))) end)((get({This, '$class'})):getContentPane(This)),
         (get({get({This, statusJPanel}), '$class'})):setLayout(get({This, statusJPanel}), 'GridLayout':new(1, 0)),
-        (get({get({'MyFrame', statusJLabel}), '$class'})):setText(get({'MyFrame', statusJLabel}), "Status Bar"),
-        (get({get({This, statusJPanel}), '$class'})):add(get({This, statusJPanel}), get({'MyFrame', statusJLabel})),
-        (fun(Target_N72107) -> (get({Target_N72107, '$class'})):add(Target_N72107, get({This, statusJPanel}), get({get({get({'java', awt}), 'BorderLayout'}), 'SOUTH'})) end)((get({This, '$class'})):getContentPane(This)),
+        (fun(Target_N71248) -> (get({Target_N71248, '$class'})):setText(Target_N71248, "Status Bar") end)(get(allbinary_java:static_key('MyFrame', statusJLabel))),
+        (get({get({This, statusJPanel}), '$class'})):add(get({This, statusJPanel}), get(allbinary_java:static_key('MyFrame', statusJLabel))),
+        (fun(Target_N71325) -> (get({Target_N71325, '$class'})):add(Target_N71325, get({This, statusJPanel}), get(allbinary_java:static_key('BorderLayout', 'SOUTH'))) end)((get({This, '$class'})):getContentPane(This)),
         (get({get({This, fileJMenu}), '$class'})):setText(get({This, fileJMenu}), "File"),
         (get({get({This, fileJMenu}), '$class'})):addActionListener(get({This, fileJMenu}), 'ActionListener':new() % Java anonymous class body: implement it as a module
 %             ok % actionPerformed
@@ -343,32 +368,32 @@ initComponents(This) ->
 
 explodeAllJMenuItemMousePressed(This, Evt) ->
         try
-            'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get({'MyCanvasEventService', 'EXPLODE'}), undefined)))
+            'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get(allbinary_java:static_key('MyCanvasEventService', 'EXPLODE')), undefined)))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "explodeAllJMenuItemMousePressed", E)
         end.
 
 autoExplodeJMenuItemMousePressed(This, Evt) ->
         try
-            'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get({'MyCanvasEventService', 'AUTOEXPLODE'}), undefined)))
+            'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get(allbinary_java:static_key('MyCanvasEventService', 'AUTOEXPLODE')), undefined)))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "autoExplodeJMenuItemMousePressed", E)
         end.
 
 stopJjButtonMousePressed(This, Evt) ->
-        (fun(Target_N76955) -> (get({Target_N76955, '$class'})):stop(Target_N76955) end)((get({This, '$class'})):getSelectedWorkArea(This)).
+        (fun(Target_N75437) -> (get({Target_N75437, '$class'})):stop(Target_N75437) end)((get({This, '$class'})):getSelectedWorkArea(This)).
 
 playJButtonMousePressed(This, Evt) ->
-        (fun(Target_N77069) -> (get({Target_N77069, '$class'})):play(Target_N77069) end)((get({This, '$class'})):getSelectedWorkArea(This)).
+        (fun(Target_N75527) -> (get({Target_N75527, '$class'})):play(Target_N75527) end)((get({This, '$class'})):getSelectedWorkArea(This)).
 
 autoRotateGenerationJMenuItemMousePressed(This, Evt) ->
         (get({get({This, rotateJDialog}), '$class'})):setVisible(get({This, rotateJDialog}), true).
 
 zoomOutJMenuItemMousePressed(This, Evt) ->
-        (fun(Target_N77304) -> (get({Target_N77304, '$class'})):changeZoom(Target_N77304, (-1)) end)((get({This, '$class'})):getSelectedWorkArea(This)).
+        (fun(Target_N75714) -> (get({Target_N75714, '$class'})):changeZoom(Target_N75714, (-1)) end)((get({This, '$class'})):getSelectedWorkArea(This)).
 
 zoomInJMenuItemMousePressed(This, Evt) ->
-        (fun(Target_N77430) -> (get({Target_N77430, '$class'})):changeZoom(Target_N77430, 1) end)((get({This, '$class'})):getSelectedWorkArea(This)).
+        (fun(Target_N75816) -> (get({Target_N75816, '$class'})):changeZoom(Target_N75816, 1) end)((get({This, '$class'})):getSelectedWorkArea(This)).
 
 openJMenuItemActionPerformed(This, Evt) ->
         (get({This, '$class'})):openGraphics(This).
@@ -405,7 +430,7 @@ jButton2ActionPerformed(This, Evt) ->
 
 centerJMenuItemActionPerformed(This, Evt) ->
         try
-            'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get({'MyCanvasEventService', 'CENTER'}), undefined)))
+            'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get(allbinary_java:static_key('MyCanvasEventService', 'CENTER')), undefined)))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "centerJMenuItemActionPerformed", E)
         end.
@@ -418,16 +443,16 @@ jButton1ActionPerformed(This, Evt) ->
 
 jMenuItem1ActionPerformed(This, Evt) ->
         try
-            (fun(Target_N79108) -> (get({Target_N79108, '$class'})):autoMirror(Target_N79108) end)((get({This, '$class'})):getSelectedWorkArea(This))
+            (fun(Target_N77134) -> (get({Target_N77134, '$class'})):autoMirror(Target_N77134) end)((get({This, '$class'})):getSelectedWorkArea(This))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "centerJMenuItemActionPerformed", E)
         end.
 
 onFiles(This, Files) when (is_tuple(Files) orelse Files =:= undefined) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Reading: ", Files]), This, "onFiles"),
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Reading: ", Files]), This, "onFiles"),
             lists:foreach(fun(Index) ->
-                Document = (fun(Target_N79376) -> (get({Target_N79376, '$class'})):createDocument(Target_N79376, array:get(Index, Files)) end)('DomHelper':getInstance()),
+                Document = (fun(Target_N77378) -> (get({Target_N77378, '$class'})):createDocument(Target_N77378, array:get(Index, Files)) end)('DomHelper':getInstance()),
                 WorkAreaJPanel = 'WorkAreaJPanel':new('WorkAreaDom':new(Document), (get({This, '$class'})):getSize(This)),
                 (get({WorkAreaJPanel, '$class'})):setLayout(WorkAreaJPanel, 'GridLayout':new(1, 1)),
                 (get({This, '$class'})):add(This, WorkAreaJPanel)
@@ -435,15 +460,17 @@ onFiles(This, Files) when (is_tuple(Files) orelse Files =:= undefined) ->
             (get({get({This, fileJDialog}), '$class'})):setVisible(get({This, fileJDialog}), false)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "onFiles", E)
-        end.
+        end;
+onFiles(This, Argument1) ->
+    'JFrame':onFiles(This, Argument1).
 
 newGraphics(This) ->
         try
-            NewName = lists:concat(["graphic", get({'MyFrame', numberOfWorkAreas})]),
+            NewName = allbinary_java:string_concat(["graphic", get(allbinary_java:static_key('MyFrame', numberOfWorkAreas))]),
             Dim = (get({This, '$class'})):getSize(This),
             NewDialog = 'NewWorkAreaJDialog':new(This, false, Dim, NewName)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'MyFrame', 'LOGGING'}), '$class'})):contains(get({'MyFrame', 'LOGGING'}), get({get({'MyFrame', 'LOGGING'}), 'MENUEVENT'})) of
+            case 'LOGGING':contains(get(allbinary_java:static_key('LOGGING', 'MENUEVENT'))) of
                 true ->
                 (get({get({This, guiLog}), '$class'})):put(get({This, guiLog}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "newJMenuItemActionPerformed", E);
                 false -> ok
@@ -455,7 +482,7 @@ openGraphics(This) ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Starting", This, "openImageJMenuItemActionPerformed"),
             (get({get({This, fileJDialog}), '$class'})):setVisible(get({This, fileJDialog}), true)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'MyFrame', 'LOGGING'}), '$class'})):contains(get({'MyFrame', 'LOGGING'}), get({get({'MyFrame', 'LOGGING'}), 'MENUEVENT'})) of
+            case 'LOGGING':contains(get(allbinary_java:static_key('LOGGING', 'MENUEVENT'))) of
                 true ->
                 (get({get({This, guiLog}), '$class'})):put(get({This, guiLog}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "open", E);
                 false -> ok
@@ -465,12 +492,12 @@ openGraphics(This) ->
 export(This) ->
         try
             WorkAreaJPanel = (get({get({This, jTabbedPane}), '$class'})):getSelectedComponent(get({This, jTabbedPane})),
-            File = 'File':new(lists:concat([lists:concat([lists:concat([get({?MODULE, 'SAVE_PATH'}), "/"]), (get({WorkAreaJPanel, '$class'})):getName(WorkAreaJPanel)]), get({This, 'JAVAEXTENSION'})])),
+            File = 'JavaFile':new(allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([get(allbinary_java:static_key(?MODULE, 'SAVE_PATH')), "/"]), (get({WorkAreaJPanel, '$class'})):getName(WorkAreaJPanel)]), get({This, 'JAVAEXTENSION'})])),
             Document = (get({WorkAreaJPanel, '$class'})):toDocument(WorkAreaJPanel),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Export: ", (fun(Target_N80658) -> (get({Target_N80658, '$class'})):toString(Target_N80658, Document) end)('DomHelper':getInstance())]), This, "exportJMenuItem1ActionPerformed"),
-            (get({get({This, xslHelper}), '$class'})):export(get({This, xslHelper}), File, lists:concat([lists:concat([get({'MyFrame', 'TEMPLATE_EXPORT_PATH'}), "/"]), get({This, 'JAVA_TEMPLATE'})]), Document)
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Export: ", (fun(Target_N78660) -> (get({Target_N78660, '$class'})):toString(Target_N78660, Document) end)('DomHelper':getInstance())]), This, "exportJMenuItem1ActionPerformed"),
+            (get({get({This, xslHelper}), '$class'})):export(get({This, xslHelper}), File, allbinary_java:string_concat([allbinary_java:string_concat([get(allbinary_java:static_key('MyFrame', 'TEMPLATE_EXPORT_PATH')), "/"]), get({This, 'JAVA_TEMPLATE'})]), Document)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'MyFrame', 'LOGGING'}), '$class'})):contains(get({'MyFrame', 'LOGGING'}), get({get({'MyFrame', 'LOGGING'}), 'MENUEVENT'})) of
+            case 'LOGGING':contains(get(allbinary_java:static_key('LOGGING', 'MENUEVENT'))) of
                 true ->
                 (get({get({This, guiLog}), '$class'})):put(get({This, guiLog}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "export", E);
                 false -> ok
@@ -480,9 +507,9 @@ export(This) ->
 save(This) ->
         try
             WorkAreaJPanel = (get({get({This, jTabbedPane}), '$class'})):getSelectedComponent(get({This, jTabbedPane})),
-            (fun(Target_N81021) -> (get({Target_N81021, '$class'})):save(Target_N81021, 'File':new(lists:concat([lists:concat([lists:concat([get({?MODULE, 'SAVE_PATH'}), "/"]), (get({WorkAreaJPanel, '$class'})):getName(WorkAreaJPanel)]), get({This, 'SAVEEXTENSION'})])), (get({WorkAreaJPanel, '$class'})):toDocument(WorkAreaJPanel)) end)('DomHelper':getInstance())
+            (fun(Target_N79023) -> (get({Target_N79023, '$class'})):save(Target_N79023, 'JavaFile':new(allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([get(allbinary_java:static_key(?MODULE, 'SAVE_PATH')), "/"]), (get({WorkAreaJPanel, '$class'})):getName(WorkAreaJPanel)]), get({This, 'SAVEEXTENSION'})])), (get({WorkAreaJPanel, '$class'})):toDocument(WorkAreaJPanel)) end)('DomHelper':getInstance())
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'MyFrame', 'LOGGING'}), '$class'})):contains(get({'MyFrame', 'LOGGING'}), get({get({'MyFrame', 'LOGGING'}), 'MENUEVENT'})) of
+            case 'LOGGING':contains(get(allbinary_java:static_key('LOGGING', 'MENUEVENT'))) of
                 true ->
                 (get({get({This, guiLog}), '$class'})):put(get({This, guiLog}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'SAVE'}), E);
                 false -> ok
@@ -493,7 +520,7 @@ save(This) ->
 onHashMap(This, HashMap) ->
         AngleIncrementInteger = (get({HashMap, '$class'})):get(HashMap, allbinary_java:to_string(0)),
         TotalRotationInteger = (get({HashMap, '$class'})):get(HashMap, allbinary_java:to_string(1)),
-        (fun(Target_N81482) -> (get({Target_N81482, '$class'})):autoRotate(Target_N81482, (get({AngleIncrementInteger, '$class'})):intValue(AngleIncrementInteger), (get({TotalRotationInteger, '$class'})):intValue(TotalRotationInteger)) end)((get({This, '$class'})):getSelectedWorkArea(This)).
+        (fun(Target_N79484) -> (get({Target_N79484, '$class'})):autoRotate(Target_N79484, (get({AngleIncrementInteger, '$class'})):intValue(AngleIncrementInteger), (get({TotalRotationInteger, '$class'})):intValue(TotalRotationInteger)) end)((get({This, '$class'})):getSelectedWorkArea(This)).
 
 getSelectedWorkArea(This) ->
         (get({get({This, jTabbedPane}), '$class'})):getSelectedComponent(get({This, jTabbedPane})).
@@ -514,8 +541,8 @@ updateSelectedWorkArea(This) ->
 % throws Exception
 add(This, NewCanvasInterface) ->
         try
-            put({?MODULE, numberOfWorkAreas}, get({?MODULE, numberOfWorkAreas}) + 1),
-            case (get({?MODULE, numberOfWorkAreas}) =:= get({'MyFrame', 'MAXWORKAREAS'})) of
+            put(allbinary_java:static_key(?MODULE, numberOfWorkAreas), get(allbinary_java:static_key(?MODULE, numberOfWorkAreas)) + 1),
+            case (get(allbinary_java:static_key(?MODULE, numberOfWorkAreas)) =:= get(allbinary_java:static_key('MyFrame', 'MAXWORKAREAS'))) of
                 true ->
                 erlang:error({'Exception'});
                 false -> ok
@@ -526,7 +553,7 @@ add(This, NewCanvasInterface) ->
             (get({AnimationThread, '$class'})):start(AnimationThread),
             (get({This, '$class'})):updateSelectedWorkArea(This)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'MyFrame', 'LOGGING'}), '$class'})):contains(get({'MyFrame', 'LOGGING'}), get({get({'MyFrame', 'LOGGING'}), 'GRAPHICSCREATION'})) of
+            case 'LOGGING':contains(get(allbinary_java:static_key('LOGGING', 'GRAPHICSCREATION'))) of
                 true ->
                 (get({get({This, guiLog}), '$class'})):put(get({This, guiLog}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "addNewCanvas", E);
                 false -> ok
@@ -534,7 +561,7 @@ add(This, NewCanvasInterface) ->
         end.
 
 keyPressed(This, KeyEvent) ->
-        (fun(Target_N82488) -> (get({Target_N82488, '$class'})):keyPressed(Target_N82488, KeyEvent) end)((get({This, '$class'})):getSelectedWorkArea(This)).
+        (fun(Target_N80490) -> (get({Target_N80490, '$class'})):keyPressed(Target_N80490, KeyEvent) end)((get({This, '$class'})):getSelectedWorkArea(This)).
 
 keyReleased(This, KeyEvent) ->
         ok.
@@ -545,10 +572,12 @@ keyTyped(This, KeyEvent) ->
 main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
         try
             'AngleFactory':getInstance(),
-            (fun(Target_N82753) -> (get({Target_N82753, '$class'})):init(Target_N82753) end)('SmallIntegerSingletonFactory':getInstance()),
-            (fun(Target_N82781) -> (get({Target_N82781, '$class'})):show(Target_N82781) end)('MyFrame':new())
+            (fun(Target_N80683) -> (get({Target_N80683, '$class'})):init(Target_N80683) end)('SmallIntegerSingletonFactory':getInstance()),
+            (fun(Target_N80711) -> (get({Target_N80711, '$class'})):show(Target_N80711) end)('MyFrame':new())
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             LogUtil = 'LogUtil':getInstance(),
             (get({LogUtil, '$class'})):put(LogUtil, get({'CommonStrings':getInstance(), 'EXCEPTION'}), undefined, "main", E)
-        end.
+        end;
+main(Argument1) ->
+    'JFrame':main(Argument1).
 

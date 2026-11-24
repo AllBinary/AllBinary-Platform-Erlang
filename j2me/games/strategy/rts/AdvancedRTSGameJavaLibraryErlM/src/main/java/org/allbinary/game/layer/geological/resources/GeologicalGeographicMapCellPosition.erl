@@ -15,17 +15,20 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
 
 -module('GeologicalGeographicMapCellPosition').
+-allbinary_package('org.allbinary.game.layer.geological.resources').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GeographicMapCellPosition']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GeographicMapCellPosition', Function, Arguments).
 
 init_fields(This) ->
-    put({This, geologicalResource}, undefined),
+    allbinary_java:init_field(This, geologicalResource, undefined),
     ok.
 
 
 new(Column, Row, Columns, Rows, Width, Height, GeologicalResource) when is_integer(Column), is_integer(Row), is_integer(Columns), is_integer(Rows), is_integer(Width), is_integer(Height) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Column, Row, Columns, Rows, Width, Height, GeologicalResource),

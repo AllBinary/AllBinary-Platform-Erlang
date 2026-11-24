@@ -16,16 +16,19 @@
 % import org.allbinary.logic.util.cache.CacheableInterface
 
 -module('MotionRectanglesResultsFrameCacheable').
+-allbinary_package('org.allbinary.media.image.comparison.motion').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CacheableInterface
+-allbinary_implements(['CacheableInterface']).
 
 init_fields(This) ->
-    put({This, motionRectangles}, undefined),
-    put({This, frame}, undefined),
+    allbinary_java:init_field(This, motionRectangles, undefined),
+    allbinary_java:init_field(This, frame, undefined),
     ok.
 
 
 new(MotionRectangles, Frame) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MotionRectangles, Frame),

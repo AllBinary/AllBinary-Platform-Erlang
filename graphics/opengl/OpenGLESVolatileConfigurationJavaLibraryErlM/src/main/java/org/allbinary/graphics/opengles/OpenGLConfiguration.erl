@@ -24,8 +24,8 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('OpenGLConfiguration').
+-allbinary_package('org.allbinary.graphics.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -43,14 +43,15 @@ init_fields(This) ->
 
 
 getInstance() ->
-        case (get({'OpenGLConfiguration', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('OpenGLConfiguration', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'OpenGLConfiguration', instance}, 'OpenGLConfiguration':new());
+            put(allbinary_java:static_key('OpenGLConfiguration', instance), 'OpenGLConfiguration':new());
             false -> ok
         end,
-        get({'OpenGLConfiguration', instance}).
+        get(allbinary_java:static_key('OpenGLConfiguration', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -74,13 +75,13 @@ init(This) ->
                     true ->
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Turning on OpenGL", This, get({get({This, commonStrings}), 'INIT'})),
                     (get({Features, '$class'})):addDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Using OpenGL Type Feature: ", (get({This, '$class'})):getType(This)]), This, get({get({This, commonStrings}), 'INIT'})),
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Using OpenGL Type Feature: ", (get({This, '$class'})):getType(This)]), This, get({get({This, commonStrings}), 'INIT'})),
                     (get({Features, '$class'})):addDefault(Features, (get({This, '$class'})):getType(This)),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Using OpenGL ImageColor Feature: ", (get({This, '$class'})):getImageColor(This)]), This, get({get({This, commonStrings}), 'INIT'})),
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Using OpenGL ImageColor Feature: ", (get({This, '$class'})):getImageColor(This)]), This, get({get({This, commonStrings}), 'INIT'})),
                     (get({Features, '$class'})):addDefault(Features, (get({This, '$class'})):getImageColor(This)),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Using OpenGL Color Feature: ", (get({This, '$class'})):getColor(This)]), This, get({get({This, commonStrings}), 'INIT'})),
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Using OpenGL Color Feature: ", (get({This, '$class'})):getColor(This)]), This, get({get({This, commonStrings}), 'INIT'})),
                     (get({Features, '$class'})):addDefault(Features, (get({This, '$class'})):getColor(This)),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Using OpenGL Version Selector Feature: ", (get({This, '$class'})):getVersionSelector(This)]), This, get({get({This, commonStrings}), 'INIT'})),
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Using OpenGL Version Selector Feature: ", (get({This, '$class'})):getVersionSelector(This)]), This, get({get({This, commonStrings}), 'INIT'})),
                     (get({Features, '$class'})):addDefault(Features, (get({This, '$class'})):getVersionSelector(This));
                     false -> ok
                 end;

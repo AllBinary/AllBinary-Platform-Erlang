@@ -19,8 +19,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('AbeLicenseInterfaceFactory').
+-allbinary_package('org.allbinary.logic.system.security.licensing').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'AbeLicenseInterfaceFactory':new()),
@@ -37,9 +37,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'AbeLicenseInterfaceFactory', 'SINGLETON'}).
+        get(allbinary_java:static_key('AbeLicenseInterfaceFactory', 'SINGLETON')).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -63,24 +64,26 @@ getLicenseInstance(This, AbeClientInformation) ->
 % throws LicensingException
 get(This, AbeClientInformation) ->
         try
+        try
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Getting Keys", This, get({get({This, commonStrings}), 'GET'})),
             put({This, abeLicenseInterface}, 'AbeNoLicense':getInstance()),
             LicenseClient = 'AbeLicenseClient':new(),
             put({This, abeLicenseInterface}, (get({LicenseClient, '$class'})):get(LicenseClient, AbeClientInformation)),
             case (get({This, abeLicenseInterface}) =/= undefined) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Default Key: ", (get({get({This, abeLicenseInterface}), '$class'})):getKey(get({This, abeLicenseInterface}), get({'AbeClientInformationData':getInstance(), 'KEY'}))]), This, get({get({This, commonStrings}), 'GET'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Default Key: ", (get({get({This, abeLicenseInterface}), '$class'})):getKey(get({This, abeLicenseInterface}), get({'AbeClientInformationData':getInstance(), 'KEY'}))]), This, get({get({This, commonStrings}), 'GET'}));
                 false -> ok
             end,
-            get({This, abeLicenseInterface})
+            throw({'$return', get({This, abeLicenseInterface})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Licensing IO Error", This, get({get({This, commonStrings}), 'GET'}), E),
             erlang:error({'LicensingException', "License Server Connection Error"})
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isTimeToGetKey(This) ->
         try
-        Calendar = 'Calendar':getInstance(),
+        Calendar = 'JavaCalendar':getInstance(),
         CurrentTime = (get({Calendar, '$class'})):getTimeInMillis(Calendar),
         case (((((get({This, abeLicenseInterface}) =:= undefined) orelse (get({This, abeLicenseInterface}) =:= 'AbeNoLicense':getInstance())) orelse (not (get({get({This, abeLicenseInterface}), '$class'})):hasKey(get({This, abeLicenseInterface})))) orelse (get({This, '$class'})):isCheck(This)) orelse ((CurrentTime - get({This, checkPeriod})) > get({This, time}))) of
             true ->
@@ -88,7 +91,7 @@ isTimeToGetKey(This) ->
             put({This, time}, CurrentTime),
             throw({'$return', true});
             false ->
-            false
+            throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

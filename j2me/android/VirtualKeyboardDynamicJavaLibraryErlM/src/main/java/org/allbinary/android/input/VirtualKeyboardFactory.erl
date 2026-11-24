@@ -18,17 +18,18 @@
 % import android.app.Activity
 
 -module('VirtualKeyboardFactory').
+-allbinary_package('org.allbinary.android.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
-    put({?MODULE, virtualKeyboard}, get({'VirtualKeyboard', 'NULL_VIRTUAL_KEYBOARD'})),
+    put({?MODULE, virtualKeyboard}, get(allbinary_java:static_key('VirtualKeyboard', 'NULL_VIRTUAL_KEYBOARD'))),
     ok.
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,11 +43,11 @@ init(Activity) ->
         SDK_VERSION = (fun(Target_N65767) -> (get({Target_N65767, '$class'})):getVersion(Target_N65767) end)('AndroidInfoFactory':getInstance()),
         case (SDK_VERSION =< 2) of
             true ->
-            put({'VirtualKeyboardFactory', virtualKeyboard}, 'VirtualKeyboardAPI1':new(Activity));
+            put(allbinary_java:static_key('VirtualKeyboardFactory', virtualKeyboard), 'VirtualKeyboardAPI1':new(Activity));
             false ->
-            put({'VirtualKeyboardFactory', virtualKeyboard}, 'VirtualKeyboardAPI3':new(Activity))
+            put(allbinary_java:static_key('VirtualKeyboardFactory', virtualKeyboard), 'VirtualKeyboardAPI3':new(Activity))
         end.
 
 getInstance() ->
-        get({'VirtualKeyboardFactory', virtualKeyboard}).
+        get(allbinary_java:static_key('VirtualKeyboardFactory', virtualKeyboard)).
 

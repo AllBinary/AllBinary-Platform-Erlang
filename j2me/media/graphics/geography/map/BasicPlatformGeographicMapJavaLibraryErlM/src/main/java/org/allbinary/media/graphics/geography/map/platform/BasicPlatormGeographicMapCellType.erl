@@ -18,10 +18,11 @@
 % import org.allbinary.util.BasicArrayListS
 
 -module('BasicPlatormGeographicMapCellType').
+-allbinary_package('org.allbinary.media.graphics.geography.map.platform').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, types}, undefined),
+    allbinary_java:init_field(This, types, undefined),
     ok.
 
 
@@ -32,6 +33,7 @@ createType(Type) when is_integer(Type) ->
         BasicPlatormGeographicMapCellType.
 
 new(Types) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Types),

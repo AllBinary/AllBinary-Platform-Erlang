@@ -24,9 +24,11 @@
 % import org.allbinary.logic.util.event.EventStrings
 
 -module('GameNotificationHud').
+-allbinary_package('org.allbinary.game.ag.layer.hud.basic.notification').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements GameNotificationListenerInterface
+-allbinary_super(['BasicHud']).
+-allbinary_implements(['GameNotificationListenerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicHud', Function, Arguments).
@@ -37,11 +39,12 @@ static_init() ->
 
 init_fields(This) ->
     put({This, 'METHOD_NAME'}, "onGameNotificationEvent"),
-    put({This, lastGameNotificationEvent}, get({'GameNotification', 'NULL_GAME_NOTIFICATION_EVENT'})),
+    put({This, lastGameNotificationEvent}, get(allbinary_java:static_key('GameNotification', 'NULL_GAME_NOTIFICATION_EVENT'))),
     ok.
 
 
 new(Location, Direction, BufferZone, BasicColor) when is_integer(Location), is_integer(Direction), is_integer(BufferZone) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Location, Direction, BufferZone, BasicColor),
@@ -65,7 +68,9 @@ onGameNotificationEvent(This, GameNotificationEvent) ->
         (get({This, '$class'})):add(This, (get({GameNotificationEvent, '$class'})):getString(GameNotificationEvent), (get({GameNotificationEvent, '$class'})):getSeconds(GameNotificationEvent), (get({GameNotificationEvent, '$class'})):getBasicColorP(GameNotificationEvent), (get({GameNotificationEvent, '$class'})):getPermanent(GameNotificationEvent)).
 
 add(This, String, Seconds, BasicColor, Permanent) when (is_list(String) orelse String =:= undefined) ->
-        ok.
+        ok;
+add(This, Argument1, Argument2, Argument3, Argument4) ->
+    'BasicHud':add(This, Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 processTick(This) ->

@@ -26,9 +26,10 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('GameFeatureItemStateListener').
+-allbinary_package('org.allbinary.game.configuration.feature').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements ItemStateListener
+-allbinary_implements(['ItemStateListener']).
 
 static_init() ->
     put({?MODULE, toggleList}, 'BasicArrayListD':new()),
@@ -36,11 +37,12 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, gameOptionsForm}, undefined),
+    allbinary_java:init_field(This, gameOptionsForm, undefined),
     ok.
 
 
 new(GameOptionsForm) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameOptionsForm),
@@ -60,9 +62,9 @@ new(GameOptionsForm) ->
         'GameFeatureItemStateListener':add(get({GameFeatureFactory, 'TICKABLE_LAYER_PROCESSOR'})).
 
 add(GameFeature) ->
-        case (not (get({get({'GameFeatureItemStateListener', toggleList}), '$class'})):contains(get({'GameFeatureItemStateListener', toggleList}), GameFeature)) of
+        case (not (fun(Target_N66507) -> (get({Target_N66507, '$class'})):contains(Target_N66507, GameFeature) end)(get(allbinary_java:static_key('GameFeatureItemStateListener', toggleList)))) of
             true ->
-            (get({get({'GameFeatureItemStateListener', toggleList}), '$class'})):add(get({'GameFeatureItemStateListener', toggleList}), GameFeature);
+            (fun(Target_N66551) -> (get({Target_N66551, '$class'})):add(Target_N66551, GameFeature) end)(get(allbinary_java:static_key('GameFeatureItemStateListener', toggleList)));
             false -> ok
         end.
 

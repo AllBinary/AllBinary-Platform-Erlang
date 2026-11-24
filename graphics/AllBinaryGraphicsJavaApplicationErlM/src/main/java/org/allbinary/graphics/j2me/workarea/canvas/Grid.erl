@@ -15,10 +15,11 @@
 % import org.allbinary.graphics.GPoint
 
 -module('Grid').
+-allbinary_package('org.allbinary.graphics.j2me.workarea.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, grid}, undefined),
+    allbinary_java:init_field(This, grid, undefined),
     put({This, isGridOn}, true),
     put({This, isGridPossible}, false),
     put({This, zoom}, 3),
@@ -27,6 +28,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,6 +39,7 @@ new() ->
         ok.
 
 new(Grid) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Grid),

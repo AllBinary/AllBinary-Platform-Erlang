@@ -20,16 +20,19 @@
 % import org.allbinary.string.CommonStrings
 
 -module('BasicCrypt').
+-allbinary_package('org.allbinary.logic.system.security.crypt.jcehelper').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CryptInterface
+-allbinary_implements(['CryptInterface']).
 
 init_fields(This) ->
     put({This, byteUtil}, 'ByteUtil':getInstance()),
-    put({This, key}, undefined),
+    allbinary_java:init_field(This, key, undefined),
     ok.
 
 
 new(KeyAsString) when (is_list(KeyAsString) orelse KeyAsString =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, KeyAsString),
@@ -48,19 +51,23 @@ new(KeyAsString) when (is_list(KeyAsString) orelse KeyAsString =:= undefined) ->
 
 encrypt(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
         try
-            (get({This, '$class'})):mutilate(This, Array)
+        try
+            throw({'$return', (get({This, '$class'})):mutilate(This, Array)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'PreLogUtil':putOE("Encrypt Failed", This, "encrypt", E),
-            get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})
-        end.
+            throw({'$return', get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 decrypt(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
         try
-            (get({This, '$class'})):mutilate(This, Array)
+        try
+            throw({'$return', (get({This, '$class'})):mutilate(This, Array)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'PreLogUtil':putOE("decrypt Failed", This, "decrypt", E),
-            get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})
-        end.
+            throw({'$return', get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 mutilate(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
         put({local, array}, Array),

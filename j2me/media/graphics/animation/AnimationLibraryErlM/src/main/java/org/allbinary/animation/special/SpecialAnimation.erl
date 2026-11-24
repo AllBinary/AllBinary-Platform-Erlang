@@ -17,9 +17,11 @@
 % import org.allbinary.animation.IndexedAnimationBehavior
 
 -module('SpecialAnimation').
+-allbinary_package('org.allbinary.animation.special').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements SpecialAnimationInterface
+-allbinary_super(['IndexedAnimation']).
+-allbinary_implements(['SpecialAnimationInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('IndexedAnimation', Function, Arguments).
@@ -33,9 +35,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'SpecialAnimation', 'NULL_SPECIAL_ANIMATION'}).
+        get(allbinary_java:static_key('SpecialAnimation', 'NULL_SPECIAL_ANIMATION')).
 
 new(AnimationBehavior) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationBehavior),

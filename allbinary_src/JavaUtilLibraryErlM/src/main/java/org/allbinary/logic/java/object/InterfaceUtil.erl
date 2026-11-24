@@ -16,6 +16,7 @@
 % import org.allbinary.string.CommonSeps
 
 -module('InterfaceUtil').
+-allbinary_package('org.allbinary.logic.java.anyType').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -23,6 +24,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -34,7 +36,7 @@ new() ->
 
 viewAll(MyClass, LineBreak) when (is_list(LineBreak) orelse LineBreak =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
-        Interfaces = (get({MyClass, '$class'})):getInterfaces(MyClass),
+        Interfaces = 'Class':getInterfaces(MyClass),
         (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
         (get({StringBuffer, '$class'})):append(StringBuffer, "Interfaces: "),
         (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
@@ -74,15 +76,17 @@ isImplemented(ClassName, AnyType) when (is_list(ClassName) orelse ClassName =:= 
         false
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 isImplemented(Clazz, AnyType) ->
+        try
         Classes = (get({get({AnyType, '$class'}), '$class'})):getInterfaces(get({AnyType, '$class'})),
         lists:foreach(fun(Index) ->
-            case ((fun(Target_N66574) -> (get({Target_N66574, '$class'})):compareTo(Target_N66574, (fun(Target_N66599) -> (get({Target_N66599, '$class'})):getName(Target_N66599) end)(array:get(Index, Classes))) end)((get({Clazz, '$class'})):getName(Clazz)) =:= 0) of
+            case ((fun(Target_N66574) -> (get({Target_N66574, '$class'})):compareTo(Target_N66574, (fun(Target_N66599) -> (get({Target_N66599, '$class'})):getName(Target_N66599) end)(array:get(Index, Classes))) end)('Class':getName(Clazz)) =:= 0) of
                 true ->
                 throw({'$return', true});
                 false -> ok
             end
         end, lists:seq(0, array:size(Classes) - 1)),
-        false.
+        false
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 
 isImplementedView(Clazz, AnyType) ->
@@ -90,7 +94,7 @@ isImplementedView(Clazz, AnyType) ->
         Classes = (get({get({AnyType, '$class'}), '$class'})):getInterfaces(get({AnyType, '$class'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, "isImplementedView: \n"),
         lists:foreach(fun(Index) ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({Clazz, '$class'})):getName(Clazz)),
+            (get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(Clazz)),
             (get({StringBuffer, '$class'})):append(StringBuffer, " should be = "),
             (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67296) -> (get({Target_N67296, '$class'})):getName(Target_N67296) end)(array:get(Index, Classes))),
             (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67347) -> (get({Target_N67347, '$class'})):getName(Target_N67347) end)(array:get(Index, Classes))),

@@ -19,9 +19,10 @@
 % import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory
 
 -module('AdvancedRTSGameLayerPositionFinder').
+-allbinary_package('org.allbinary.game.input.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements LayerPositionFinderInterface
+-allbinary_implements(['LayerPositionFinderInterface']).
 
 static_init() ->
     put({?MODULE, instance}, 'AdvancedRTSGameLayerPositionFinder':new()),
@@ -32,9 +33,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'AdvancedRTSGameLayerPositionFinder', instance}).
+        get(allbinary_java:static_key('AdvancedRTSGameLayerPositionFinder', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -46,7 +48,7 @@ new() ->
 
 getLayerInterface(This, GeographicMapCellPosition) ->
         put({local, layerInterface}, (fun(Target_N65923) -> (get({Target_N65923, '$class'})):getLayerInterface(Target_N65923, GeographicMapCellPosition) end)('DropCellPositionHistory':getInstance())),
-        case (get({local, layerInterface}) =:= get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'})) of
+        case (get({local, layerInterface}) =:= get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))) of
             true ->
             put({local, layerInterface}, (fun(Target_N66026) -> (get({Target_N66026, '$class'})):getLayerInterface(Target_N66026, GeographicMapCellPosition) end)('WaypointCellPositionHistory':getInstance()));
             false -> ok

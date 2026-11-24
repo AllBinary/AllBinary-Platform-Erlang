@@ -16,9 +16,10 @@
 % import javax.microedition.midlet.MIDlet
 
 -module('NullEmulatorView').
+-allbinary_package('org.allbinary.view').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements EmulatorViewInterface
+-allbinary_implements(['EmulatorViewInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_EMULATOR_VIEW'}, 'NullEmulatorView':new()),
@@ -28,6 +29,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

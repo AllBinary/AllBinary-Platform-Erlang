@@ -17,8 +17,11 @@
 % import org.w3c.dom.Node
 
 -module('BasicProfileActionScriptOutput').
+-allbinary_package('org.allbinary.input.automation.module.actions.script.condition.processors.output').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ProfileActionScriptOutputInterface
+-allbinary_super(['BasicProfileActionScriptProcessor']).
+-allbinary_implements(['ProfileActionScriptOutputInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicProfileActionScriptProcessor', Function, Arguments).
@@ -28,6 +31,7 @@ init_fields(This) ->
 
 
 new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Node),
@@ -37,6 +41,7 @@ new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
         'BasicProfileActionScriptProcessor':'$init'(This, Label, Node).
 
 new(Label) when (is_list(Label) orelse Label =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label),
@@ -47,6 +52,6 @@ new(Label) when (is_list(Label) orelse Label =:= undefined) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'GenericProfileActionScriptOutputData', 'NAME'})),
+        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('GenericProfileActionScriptOutputData', 'NAME'))),
         Node.
 

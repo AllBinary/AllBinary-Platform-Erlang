@@ -28,7 +28,7 @@
 % import org.allbinary.graphics.form.item.ABCustomItem
 % import org.allbinary.util.BasicArrayList
 % import org.allbinary.logic.java.bool.BooleanFactory
-% import org.allbinary.game.identification.Group
+% import org.allbinary.game.identification.JGroup
 % import org.allbinary.game.layer.AllBinaryGameLayerManager
 % import org.allbinary.game.layer.AllBinaryTiledLayer
 % import org.allbinary.game.layer.GeographicMapCellPositionAreaBase
@@ -52,25 +52,28 @@
 % import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory
 
 -module('WaypointRTSFormInput').
+-allbinary_package('org.allbinary.game.input.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['RTSFormInput']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RTSFormInput', Function, Arguments).
 
 init_fields(This) ->
-    put({This, 'WAYPOINT_EVENT'}, 'RTSLayerEvent':new(get({'NullRTSLayer', 'NULL_RTS_LAYER'}))),
-    put({This, dragToSpotGameNotificationEvent}, undefined),
-    put({This, spotTakenGameNotificationEvent}, undefined),
-    put({This, buildingCollisionGameNotificationEvent}, undefined),
-    put({This, roadCollisionGameNotificationEvent}, undefined),
-    put({This, newWaypointGameNotificationEvent}, undefined),
-    put({This, noMoneyGameNotificationEvent}, undefined),
-    put({This, isPrimaryWaypointCreator}, false),
-    put({This, stickyAssociatedRtsLayer}, get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'})),
+    put({This, 'WAYPOINT_EVENT'}, 'RTSLayerEvent':new(get(allbinary_java:static_key('NullRTSLayer', 'NULL_RTS_LAYER')))),
+    allbinary_java:init_field(This, dragToSpotGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, spotTakenGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, buildingCollisionGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, roadCollisionGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, newWaypointGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, noMoneyGameNotificationEvent, undefined),
+    allbinary_java:init_field(This, isPrimaryWaypointCreator, false),
+    put({This, stickyAssociatedRtsLayer}, get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
     ok.
 
 
 new(GroupInterface, IsPrimaryWaypointCreator) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), is_boolean(IsPrimaryWaypointCreator) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GroupInterface, IsPrimaryWaypointCreator),
@@ -118,14 +121,14 @@ processAtPoint(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, 
                 false ->
                 case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                     true ->
-                    (fun(Target_N68879) -> (get({Target_N68879, '$class'})):fireEvent(Target_N68879, get({This, dragToSpotGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                    (fun(Target_N68881) -> (get({Target_N68881, '$class'})):fireEvent(Target_N68881, get({This, dragToSpotGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                     false -> ok
                 end
             end;
             false ->
             case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                 true ->
-                (fun(Target_N68745) -> (get({Target_N68745, '$class'})):fireEvent(Target_N68745, get({This, spotTakenGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                (fun(Target_N68747) -> (get({Target_N68747, '$class'})):fireEvent(Target_N68747, get({This, spotTakenGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                 false -> ok
             end
         end.
@@ -148,17 +151,19 @@ processCellPosition(This, RtsPlayerLayerInterface, LayerManager, GeographicMapCe
 
 % throws Exception
 processStickyGameSpecific(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, Index) when is_integer(Index) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Set Sticking Item: ", Item]), This, "processSticky"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Set Sticking Item: ", Item]), This, "processSticky"),
         (get({This, '$class'})):setSelectedStickyItem(This, Item),
         (get({This, '$class'})):setSelectedStickyItemIndex(This, Index),
         (get({This, '$class'})):setStickyItemSelected(This, true),
         put({This, stickyAssociatedRtsLayer}, AssociatedRtsLayer),
-        (fun(Target_N70350) -> (get({Target_N70350, '$class'})):put(Target_N70350, get({'Layer', 'ID'}), AssociatedRtsLayer) end)((get({This, '$class'})):getHashtable(This)).
+        (fun(Target_N70352) -> (get({Target_N70352, '$class'})):put(Target_N70352, get(allbinary_java:static_key('Layer', 'ID')), AssociatedRtsLayer) end)((get({This, '$class'})):getHashtable(This));
+processStickyGameSpecific(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'RTSFormInput':processStickyGameSpecific(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 % throws Exception
 attemptBuild(This, RtsPlayerLayerInterface, LayerManager, LayerInterface, ItemIndex) when is_integer(ItemIndex) ->
         try
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Layer: ", LayerInterface]), This, "attemptBuild"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Layer: ", LayerInterface]), This, "attemptBuild"),
         case (LayerInterface =:= undefined) of
             true ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Layer was null", This, "attemptBuild", {'Exception'}),
@@ -167,12 +172,12 @@ attemptBuild(This, RtsPlayerLayerInterface, LayerManager, LayerInterface, ItemIn
         end,
         GeographicMapCellPositionArea = get({LayerInterface, geographicMapCellPositionAreaBase}),
         List = (get({GeographicMapCellPositionArea, '$class'})):getOccupyingGeographicMapCellPositionList(GeographicMapCellPositionArea),
-        case ((fun(Target_N70776) -> (get({Target_N70776, '$class'})):anyCellPositionWithDrop(Target_N70776, List) end)('DropCellPositionHistory':getInstance()) orelse (fun(Target_N70811) -> (get({Target_N70811, '$class'})):anyCellPositionWithDrop(Target_N70811, List) end)('WaypointCellPositionHistory':getInstance())) of
+        case ((fun(Target_N70778) -> (get({Target_N70778, '$class'})):anyCellPositionWithDrop(Target_N70778, List) end)('DropCellPositionHistory':getInstance()) orelse (fun(Target_N70813) -> (get({Target_N70813, '$class'})):anyCellPositionWithDrop(Target_N70813, List) end)('WaypointCellPositionHistory':getInstance())) of
             true ->
             (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
             case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                 true ->
-                (fun(Target_N70923) -> (get({Target_N70923, '$class'})):fireEvent(Target_N70923, get({This, buildingCollisionGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                (fun(Target_N70925) -> (get({Target_N70925, '$class'})):fireEvent(Target_N70925, get({This, buildingCollisionGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                 false -> ok
             end,
             throw({'$return', false});
@@ -190,7 +195,7 @@ attemptBuild(This, RtsPlayerLayerInterface, LayerManager, LayerInterface, ItemIn
                 (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
                 case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                     true ->
-                    (fun(Target_N71374) -> (get({Target_N71374, '$class'})):fireEvent(Target_N71374, get({This, roadCollisionGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                    (fun(Target_N71376) -> (get({Target_N71376, '$class'})):fireEvent(Target_N71376, get({This, roadCollisionGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                     false -> ok
                 end,
                 throw({'$return', false});
@@ -213,20 +218,20 @@ attemptBuild(This, RtsPlayerLayerInterface, LayerManager, LayerInterface, ItemIn
             (get({LayerInterface, '$class'})):construct(LayerInterface, RtsPlayerLayerInterface),
             put({This, newUnconstructedRTSLayerInterfaceArray}, array:set(ItemIndex, 'CollidableDestroyableDamageableLayer':getNullInstance(), get({This, newUnconstructedRTSLayerInterfaceArray}))),
             (get({Capital, '$class'})):removeMoney(Capital, Cost),
-            (fun(Target_N72135) -> (get({Target_N72135, '$class'})):addList(Target_N72135, List, LayerInterface) end)('WaypointCellPositionHistory':getInstance()),
+            (fun(Target_N72137) -> (get({Target_N72137, '$class'})):addList(Target_N72137, List, LayerInterface) end)('WaypointCellPositionHistory':getInstance()),
             GeographicMapCellPosition = (get({GeographicMapInterface, '$class'})):getCellPositionAtXY(GeographicMapInterface, (get({LayerInterface, '$class'})):getXP(LayerInterface), (get({LayerInterface, '$class'})):getYP(LayerInterface)),
             WaypointLayer = LayerInterface,
             (get({This, '$class'})):addWayPoint(This, WaypointLayer),
             RtsPlayerGameInput = (get({RtsPlayerLayerInterface, '$class'})):getPlayerGameInput(RtsPlayerLayerInterface),
             (get({RtsPlayerGameInput, '$class'})):setSelectedRTSLayer(RtsPlayerGameInput, LayerInterface, GeographicMapCellPosition),
             AdvancedRTSPlayerLayerInterface = RtsPlayerLayerInterface,
-            (fun(Target_N72502) -> (get({Target_N72502, '$class'})):addWaypoint(Target_N72502, LayerInterface) end)((get({AdvancedRTSPlayerLayerInterface, '$class'})):getAdvancedPlayerOwnedRTSLayers(AdvancedRTSPlayerLayerInterface)),
+            (fun(Target_N72504) -> (get({Target_N72504, '$class'})):addWaypoint(Target_N72504, LayerInterface) end)((get({AdvancedRTSPlayerLayerInterface, '$class'})):getAdvancedPlayerOwnedRTSLayers(AdvancedRTSPlayerLayerInterface)),
             (get({LayerManager, '$class'})):append(LayerManager, LayerInterface),
             WaypointAvancedRTSGameLayer = WaypointLayer,
-            (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, (fun(Target_N72647) -> (get({Target_N72647, '$class'})):getSound(Target_N72647) end)((fun(Target_N72654) -> (get({Target_N72654, '$class'})):getWaypoint(Target_N72654) end)((get({WaypointAvancedRTSGameLayer, '$class'})):getWaypointBehavior(WaypointAvancedRTSGameLayer)))),
+            (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, (fun(Target_N72649) -> (get({Target_N72649, '$class'})):getSound(Target_N72649) end)((fun(Target_N72656) -> (get({Target_N72656, '$class'})):getWaypoint(Target_N72656) end)((get({WaypointAvancedRTSGameLayer, '$class'})):getWaypointBehavior(WaypointAvancedRTSGameLayer)))),
             case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                 true ->
-                (fun(Target_N72714) -> (get({Target_N72714, '$class'})):fireEvent(Target_N72714, get({This, newWaypointGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                (fun(Target_N72716) -> (get({Target_N72716, '$class'})):fireEvent(Target_N72716, get({This, newWaypointGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                 false -> ok
             end,
             throw({'$return', true});
@@ -234,24 +239,26 @@ attemptBuild(This, RtsPlayerLayerInterface, LayerManager, LayerInterface, ItemIn
             (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
             case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                 true ->
-                (fun(Target_N71965) -> (get({Target_N71965, '$class'})):fireEvent(Target_N71965, get({This, noMoneyGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                (fun(Target_N71967) -> (get({Target_N71967, '$class'})):fireEvent(Target_N71967, get({This, noMoneyGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                 false -> ok
             end,
             throw({'$return', false})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+attemptBuild(This, Argument1, Argument2, Argument3, Argument4) ->
+    'RTSFormInput':attemptBuild(This, Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 addWayPoint(This, LayerInterface) ->
         StickyAssociatedAdvandedRtsLayer = get({This, stickyAssociatedRtsLayer}),
-        List = (fun(Target_N72974) -> (get({Target_N72974, '$class'})):getOwnedWaypointList(Target_N72974) end)((get({StickyAssociatedAdvandedRtsLayer, '$class'})):getWaypointBehavior(StickyAssociatedAdvandedRtsLayer)),
-        (fun(Target_N73021) -> (get({Target_N73021, '$class'})):destroyAndClear(Target_N73021, List) end)('RTSLayerUtil':getInstance()),
+        List = (fun(Target_N72976) -> (get({Target_N72976, '$class'})):getOwnedWaypointList(Target_N72976) end)((get({StickyAssociatedAdvandedRtsLayer, '$class'})):getWaypointBehavior(StickyAssociatedAdvandedRtsLayer)),
+        (fun(Target_N73023) -> (get({Target_N73023, '$class'})):destroyAndClear(Target_N73023, List) end)('RTSLayerUtil':getInstance()),
         (get({List, '$class'})):add(List, LayerInterface),
         case get({This, isPrimaryWaypointCreator}) of
             true ->
-            (fun(Target_N73114) -> (get({Target_N73114, '$class'})):setWaypointLayer(Target_N73114, LayerInterface) end)('PrimaryWaypointHelper':getInstance());
+            (fun(Target_N73116) -> (get({Target_N73116, '$class'})):setWaypointLayer(Target_N73116, LayerInterface) end)('PrimaryWaypointHelper':getInstance());
             false -> ok
         end,
         (get({get({This, 'WAYPOINT_EVENT'}), '$class'})):setRtsLayer(get({This, 'WAYPOINT_EVENT'}), LayerInterface),
-        (fun(Target_N73190) -> (get({Target_N73190, '$class'})):fireEvent(Target_N73190, get({This, 'WAYPOINT_EVENT'})) end)('WaypointEventHandlerFactory':getInstance(array:get(0, (get({LayerInterface, '$class'})):getGroupInterface(LayerInterface)))).
+        (fun(Target_N73192) -> (get({Target_N73192, '$class'})):fireEvent(Target_N73192, get({This, 'WAYPOINT_EVENT'})) end)('WaypointEventHandlerFactory':getInstance(array:get(0, (get({LayerInterface, '$class'})):getGroupInterface(LayerInterface)))).
 

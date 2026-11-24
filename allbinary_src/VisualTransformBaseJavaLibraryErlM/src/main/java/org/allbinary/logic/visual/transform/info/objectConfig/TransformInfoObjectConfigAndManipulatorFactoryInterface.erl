@@ -18,6 +18,7 @@
 % import org.w3c.dom.Document
 
 -module('TransformInfoObjectConfigAndManipulatorFactoryInterface').
+-allbinary_package('org.allbinary.logic.visual.transform.info.objectConfig').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 
@@ -27,6 +28,14 @@ getInstance(This, AbeClientInformation, TransformInfoInterface, ObjectConfigFile
     erlang:error({abstract_method, getInstance})
 % unreachable Java overload getInstance(AbeClientInformationInterface abeClientInformation, TransformInfoInterface transformInfoInterface, Document document) has the same guards as an earlier clause
 .
+
+% throws Exception
+getInstance__LAbeClientInformationInterface_2LTransformInfoInterface_2LAbPath_2(This, AbeClientInformation, TransformInfoInterface, ObjectConfigFileAbPath) ->
+    erlang:error({abstract_method, getInstance}).
+
+% throws Exception
+getInstance__LAbeClientInformationInterface_2LTransformInfoInterface_2LDocument_2(This, AbeClientInformation, TransformInfoInterface, Document) ->
+    erlang:error({abstract_method, getInstance}).
 
 % throws Exception
 getInstance(This, AbeClientInformation, TransformInfoInterface) ->

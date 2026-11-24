@@ -25,8 +25,9 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('FeaturedAnimationInterfaceFactoryInterfaceFactory').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['FeaturedResourceFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('FeaturedResourceFactory', Function, Arguments).
@@ -40,6 +41,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -51,11 +53,13 @@ new() ->
         ok.
 
 getInstance() ->
-        get({'FeaturedAnimationInterfaceFactoryInterfaceFactory', 'INSTANCE'}).
+        get(allbinary_java:static_key('FeaturedAnimationInterfaceFactoryInterfaceFactory', 'INSTANCE')).
 
 % throws Exception
 getRectangle(This, Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
-        (get({This, '$class'})):getRectangleXY(This, Resource, 0, 0).
+        (get({This, '$class'})):getRectangleXY(This, Resource, 0, 0);
+getRectangle(This, Argument1) ->
+    'FeaturedResourceFactory':getRectangle(This, Argument1).
 
 % throws Exception
 getRectangleXY(This, Resource, X, Y) when (is_list(Resource) orelse Resource =:= undefined), is_integer(X), is_integer(Y) ->
@@ -69,7 +73,7 @@ getRectangleXY(This, Resource, X, Y) when (is_list(Resource) orelse Resource =:=
             case (get({FeatureInterface, '$class'})):isFeature(FeatureInterface) of
                 true ->
                 Rectangle = (get({FeatureInterface, '$class'})):getRectangle(FeatureInterface, Resource),
-                case (Rectangle =/= get({'RectangleFactory', 'SINGLETON'})) of
+                case (Rectangle =/= get(allbinary_java:static_key('RectangleFactory', 'SINGLETON'))) of
                     true ->
                     throw({'$return', 'Rectangle':new((get({PointFactory, '$class'})):createXY(PointFactory, X, Y), (((((get({Rectangle, '$class'})):getWidth(Rectangle) * Scale)) bsr 1)), (((((get({Rectangle, '$class'})):getHeight(Rectangle) * Scale)) bsr 1)))});
                     false -> ok
@@ -78,15 +82,21 @@ getRectangleXY(This, Resource, X, Y) when (is_list(Resource) orelse Resource =:=
             end
         end, lists:seq(0, Size - 1)),
         erlang:error({'Exception', (fun(Target_N66766) -> (get({Target_N66766, '$class'})):toString(Target_N66766) end)((fun(Target_N66773) -> (get({Target_N66773, '$class'})):append(Target_N66773, Resource) end)((fun(Target_N66780) -> (get({Target_N66780, '$class'})):append(Target_N66780, "No rectangle available for current feature selection or Resource: ") end)('StringMaker':new())))})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getRectangleXY(This, Argument1, Argument2, Argument3) ->
+    'FeaturedResourceFactory':getRectangleXY(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 getProcedural(This, Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
-        (get({This, '$class'})):getBasicAnimationInterfaceFactoryInstance(This, Resource).
+        (get({This, '$class'})):getBasicAnimationInterfaceFactoryInstance(This, Resource);
+getProcedural(This, Argument1) ->
+    'FeaturedResourceFactory':getProcedural(This, Argument1).
 
 % throws Exception
 get(This, Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
-        (get({This, '$class'})):getBasicAnimationInterfaceFactoryInstance(This, Resource).
+        (get({This, '$class'})):getBasicAnimationInterfaceFactoryInstance(This, Resource);
+get(This, Argument1) ->
+    'FeaturedResourceFactory':get(This, Argument1).
 
 % throws Exception
 getBasicAnimationInterfaceFactoryInstance(This, Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
@@ -102,7 +112,7 @@ getBasicAnimationInterfaceFactoryInstance(This, Resource) when (is_list(Resource
                 true ->
                 (get({ResourceTypeAvailableList, '$class'})):add(ResourceTypeAvailableList, get({local, featureInterface})),
                 put({local, animationInterfaceFactoryInterface}, (get({get({local, featureInterface}), '$class'})):getBasicAnimationInterfaceFactoryInstance(get({local, featureInterface}), Resource)),
-                case (get({local, animationInterfaceFactoryInterface}) =/= get({'NullAnimationFactory', 'NULL_NOT_FOR_USE_ANIMATION_FACTORY'})) of
+                case (get({local, animationInterfaceFactoryInterface}) =/= get(allbinary_java:static_key('NullAnimationFactory', 'NULL_NOT_FOR_USE_ANIMATION_FACTORY'))) of
                     true ->
                     throw({'$return', get({local, animationInterfaceFactoryInterface})});
                     false -> ok
@@ -154,5 +164,7 @@ getBasicAnimationInterfaceFactoryInstance(This, Resource) when (is_list(Resource
             (get({get({local, stringBuffer}), '$class'})):delete(get({local, stringBuffer}), 0, (get({get({local, stringBuffer}), '$class'})):length(get({local, stringBuffer}))),
             erlang:error({'Exception', (fun(Target_N68010) -> (get({Target_N68010, '$class'})):toString(Target_N68010) end)((fun(Target_N68017) -> (get({Target_N68017, '$class'})):append(Target_N68017, Result) end)((fun(Target_N68024) -> (get({Target_N68024, '$class'})):append(Target_N68024, " Resource Factories Available: ") end)((fun(Target_N68031) -> (get({Target_N68031, '$class'})):append(Target_N68031, Resource) end)((get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "No feature resource type available for Resource: ")))))})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getBasicAnimationInterfaceFactoryInstance(This, Argument1) ->
+    'FeaturedResourceFactory':getBasicAnimationInterfaceFactoryInstance(This, Argument1).
 

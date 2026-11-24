@@ -13,8 +13,8 @@
 % import org.allbinary.string.CommonLabels
 
 -module('MediaUtil').
+-allbinary_package('org.allbinary.logic.visual.media').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'MediaUtil':new()),
@@ -26,9 +26,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'MediaUtil', instance}).
+        get(allbinary_java:static_key('MediaUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -51,13 +52,13 @@ saveImageFile(This, OriginalImageFile, NewImageFileName, Category, MediaData, Ne
             erlang:error({'Exception', "Unable to find ImageReader for this file."});
             false -> ok
         end,
-        case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) of
+        case (fun(Target_N66291) -> (get({Target_N66291, '$class'})):contains(Target_N66291, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             HashMap = (get({This, '$class'})):getImageBufferPropertyHashMap(This, BufferedImage),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Image Properties: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "saveImageFile()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Image Properties: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "saveImageFile()");
             false -> ok
         end,
-        ImageFile = 'AbFile':createAbFile(lists:concat([Category, NewImageFileName])),
+        ImageFile = 'AbFile':createAbFile(allbinary_java:string_concat([Category, NewImageFileName])),
         (get({ImageFile, '$class'})):createNewFile(ImageFile),
         ImageUtil = 'ImageUtil':getInstance(),
         NewBufferedImage = (get({ImageUtil, '$class'})):createBufferedImageForSave(ImageUtil, BufferedImage, NewWidth, NewHeight),
@@ -67,7 +68,7 @@ saveImageFile(This, OriginalImageFile, NewImageFileName, Category, MediaData, Ne
             erlang:error({'Exception', "Unable to write."});
             false -> ok
         end,
-        case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) of
+        case (fun(Target_N66807) -> (get({Target_N66807, '$class'})):contains(Target_N66807, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             CommonLabels = 'CommonLabels':getInstance(),
             StringBuffer = 'StringMaker':new(),

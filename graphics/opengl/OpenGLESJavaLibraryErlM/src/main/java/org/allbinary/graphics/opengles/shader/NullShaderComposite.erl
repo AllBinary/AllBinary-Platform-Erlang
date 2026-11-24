@@ -18,8 +18,9 @@
 % import org.allbinary.graphics.opengles.OpenGLProcessor
 
 -module('NullShaderComposite').
+-allbinary_package('org.allbinary.graphics.opengles.shader').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['ShaderComposite']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ShaderComposite', Function, Arguments).
@@ -35,9 +36,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'NullShaderComposite', instance}).
+        get(allbinary_java:static_key('NullShaderComposite', instance)).
 
 new(RequiresOpenGLVersion, ShaderArray, CompositeShaderUpdater, ShaderInitializer, ModelViewProjection, ColorOpenGLProcessor, VertexOpenGLProcessor, DisableProgramShaderOpenGLProcessor) when (is_list(RequiresOpenGLVersion) orelse RequiresOpenGLVersion =:= undefined), (is_tuple(ShaderArray) orelse ShaderArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RequiresOpenGLVersion, ShaderArray, CompositeShaderUpdater, ShaderInitializer, ModelViewProjection, ColorOpenGLProcessor, VertexOpenGLProcessor, DisableProgramShaderOpenGLProcessor),

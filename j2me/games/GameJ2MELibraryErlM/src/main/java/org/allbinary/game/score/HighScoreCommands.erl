@@ -16,20 +16,21 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('HighScoreCommands').
+-allbinary_package('org.allbinary.game.score').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'HighScoreCommands':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'DISPLAY'}, 'Command':new("Scores", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Command', 'SCREEN'}), 1)),
-    put({This, 'PERSONAL'}, 'Command':new("Personal", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Command', 'SCREEN'}), 1)),
-    put({This, 'WORLD'}, 'Command':new("World", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Command', 'SCREEN'}), 1)),
+    put({This, 'DISPLAY'}, 'Command':new("Scores", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    put({This, 'PERSONAL'}, 'Command':new("Personal", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    put({This, 'WORLD'}, 'Command':new("World", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,5 +41,5 @@ new() ->
 
 
 getInstance() ->
-        get({'HighScoreCommands', instance}).
+        get(allbinary_java:static_key('HighScoreCommands', instance)).
 

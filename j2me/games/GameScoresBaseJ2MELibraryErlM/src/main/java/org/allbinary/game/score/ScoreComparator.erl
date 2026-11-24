@@ -21,16 +21,19 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ScoreComparator').
+-allbinary_package('org.allbinary.game.score').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements RecordComparator
+-allbinary_implements(['RecordComparator']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, isHighestBest}, false),
+    allbinary_java:init_field(This, isHighestBest, false),
     ok.
 
 
 new(IsHighestBest) when is_boolean(IsHighestBest) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, IsHighestBest),
@@ -41,7 +44,7 @@ new(IsHighestBest) when is_boolean(IsHighestBest) ->
         put({This, isHighestBest}, IsHighestBest).
 
 getBestScore(This) ->
-        case get({This, isHighestBest}) of true -> get({'Long', 'MAX_VALUE'}); false -> 0 end.
+        case get({This, isHighestBest}) of true -> 'Long':'MAX_VALUE'(); false -> 0 end.
 
 compare(This, RecordOne, RecordTwo) when (is_tuple(RecordOne) orelse RecordOne =:= undefined), (is_tuple(RecordTwo) orelse RecordTwo =:= undefined) ->
         try
@@ -72,13 +75,13 @@ getHighTooLow(This, ScoreOne, ScoreTwo) when is_integer(ScoreOne), is_integer(Sc
         try
         case (ScoreOne > ScoreTwo) of
             true ->
-            throw({'$return', get({'RecordComparator', 'PRECEDES'})});
+            throw({'$return', get(allbinary_java:static_key('RecordComparator', 'PRECEDES'))});
             false ->
             case (ScoreOne < ScoreTwo) of
             true ->
-            throw({'$return', get({'RecordComparator', 'FOLLOWS'})});
+            throw({'$return', get(allbinary_java:static_key('RecordComparator', 'FOLLOWS'))});
             false ->
-            throw({'$return', get({'RecordComparator', 'EQUIVALENT'})})
+            throw({'$return', get(allbinary_java:static_key('RecordComparator', 'EQUIVALENT'))})
         end
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
@@ -87,13 +90,13 @@ getLowTooHigh(This, ScoreOne, ScoreTwo) when is_integer(ScoreOne), is_integer(Sc
         try
         case (ScoreOne < ScoreTwo) of
             true ->
-            throw({'$return', get({'RecordComparator', 'PRECEDES'})});
+            throw({'$return', get(allbinary_java:static_key('RecordComparator', 'PRECEDES'))});
             false ->
             case (ScoreOne > ScoreTwo) of
             true ->
-            throw({'$return', get({'RecordComparator', 'FOLLOWS'})});
+            throw({'$return', get(allbinary_java:static_key('RecordComparator', 'FOLLOWS'))});
             false ->
-            throw({'$return', get({'RecordComparator', 'EQUIVALENT'})})
+            throw({'$return', get(allbinary_java:static_key('RecordComparator', 'EQUIVALENT'))})
         end
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

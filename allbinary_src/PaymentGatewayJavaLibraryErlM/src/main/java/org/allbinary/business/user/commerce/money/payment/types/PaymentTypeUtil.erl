@@ -33,10 +33,12 @@
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
 % import org.w3c.dom.NodeList
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('PaymentTypeUtil').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.types').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PaymentTypeUtil':new()),
@@ -46,7 +48,7 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'PAYMENTGATEWAYFILEPATHSTRING'}, undefined),
+    allbinary_java:init_field(This, 'PAYMENTGATEWAYFILEPATHSTRING', undefined),
     put({This, 'SHIPPINGMETHODSFILENAME'}, "paymentGatewayTypes.xml"),
     put({This, defaultName}, undefined),
     put({This, paymentTypeVector}, 'BasicArrayListD':new()),
@@ -55,9 +57,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'PaymentTypeUtil', instance}).
+        get(allbinary_java:static_key('PaymentTypeUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -91,44 +94,44 @@ get(This, PaymentTypeString) when (is_list(PaymentTypeString) orelse PaymentType
         Size = (get({get({This, paymentTypeVector}), '$class'})):size(get({This, paymentTypeVector})),
         lists:foreach(fun(I) ->
             PaymentType = (get({get({This, paymentTypeVector}), '$class'})):get(get({This, paymentTypeVector}), I),
-            case ((fun(Target_N67389) -> (get({Target_N67389, '$class'})):compareTo(Target_N67389, PaymentTypeString) end)((fun(Target_N67396) -> (get({Target_N67396, '$class'})):getName(Target_N67396) end)((get({PaymentType, '$class'})):getBasicPaymentType(PaymentType))) =:= 0) of
+            case ((fun(Target_N67479) -> (get({Target_N67479, '$class'})):compareTo(Target_N67479, PaymentTypeString) end)((fun(Target_N67486) -> (get({Target_N67486, '$class'})):getName(Target_N67486) end)((get({PaymentType, '$class'})):getBasicPaymentType(PaymentType))) =:= 0) of
                 true ->
                 throw({'$return', PaymentType});
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        erlang:error({'Exception', lists:concat(["Unknown PaymentType: ", PaymentTypeString])})
+        erlang:error({'Exception', allbinary_java:string_concat(["Unknown PaymentType: ", PaymentTypeString])})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 initDefault(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENT'})) of
+        case (fun(Target_N67713) -> (get({Target_N67713, '$class'})):contains(Target_N67713, get({'LogConfigTypeFactory':getInstance(), 'PAYMENT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["initDefault Payment: ", get({This, defaultName})]), This, "initDefault");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["initDefault Payment: ", get({This, defaultName})]), This, "initDefault");
             false -> ok
         end,
-        case (fun(Target_N67850) -> (get({Target_N67850, '$class'})):isEmpty(Target_N67850, get({This, defaultName})) end)('StringValidationUtil':getInstance()) of
+        case (fun(Target_N67828) -> (get({Target_N67828, '$class'})):isEmpty(Target_N67828, get({This, defaultName})) end)('StringValidationUtil':getInstance()) of
             true ->
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentTypeUtil', 'URLGLOBALS'}), '$class'})):getMainPath(get({'PaymentTypeUtil', 'URLGLOBALS'}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'PaymentTypeUtil', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'PaymentTypeUtil', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})),
+            (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
+            (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
             (get({StringBuffer, '$class'})):append(StringBuffer, StoreName),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'PAYMENTGATEWAYFILEPATHSTRING'})),
             AbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({This, 'SHIPPINGMETHODSFILENAME'})),
-            Data = (fun(Target_N68222) -> (get({Target_N68222, '$class'})):get(Target_N68222, AbPath) end)('CryptFileReader':new(get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
+            Data = (fun(Target_N68200) -> (get({Target_N68200, '$class'})):get(Target_N68200, AbPath) end)('CryptFileReader':new(get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
             Document = 'DomDocumentHelper':create(Data),
-            NodeList = (get({Document, '$class'})):getElementsByTagName(Document, get({'PaymentGatewaysData', 'NAME'})),
+            NodeList = (get({Document, '$class'})):getElementsByTagName(Document, get(allbinary_java:static_key('PaymentGatewaysData', 'NAME'))),
             lists:foreach(fun(Index) ->
                 Node = (get({NodeList, '$class'})):item(NodeList, Index),
                 DefaultPaymentGatewayNode = 'DomSearchHelper':getNode(get({'EntryData':getInstance(), 'DEFAULT'}), (get({Node, '$class'})):getChildNodes(Node)),
                 DefaultPaymentGatewayNodeValue = 'DomNodeHelper':getTextNodeValue(DefaultPaymentGatewayNode),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENT'})) of
+                case (fun(Target_N68627) -> (get({Target_N68627, '$class'})):contains(Target_N68627, get({'LogConfigTypeFactory':getInstance(), 'PAYMENT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["DefaultPaymentGatewayNodeValue: ", DefaultPaymentGatewayNodeValue]), This, "initDefault");
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["DefaultPaymentGatewayNodeValue: ", DefaultPaymentGatewayNodeValue]), This, "initDefault");
                     false -> ok
                 end,
-                case (not (fun(Target_N68877) -> (get({Target_N68877, '$class'})):isEmpty(Target_N68877, DefaultPaymentGatewayNodeValue) end)('StringValidationUtil':getInstance())) of
+                case (not (fun(Target_N68743) -> (get({Target_N68743, '$class'})):isEmpty(Target_N68743, DefaultPaymentGatewayNodeValue) end)('StringValidationUtil':getInstance())) of
                     true ->
                     put({This, defaultName}, DefaultPaymentGatewayNodeValue);
                     false -> ok
@@ -140,18 +143,18 @@ initDefault(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undef
 % throws Exception
 getDefault(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
         try
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENT'})) of
+        case (fun(Target_N68951) -> (get({Target_N68951, '$class'})):contains(Target_N68951, get({'LogConfigTypeFactory':getInstance(), 'PAYMENT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "getDefault");
             false -> ok
         end,
         (get({This, '$class'})):initDefault(This, StoreName),
-        case (not (fun(Target_N69341) -> (get({Target_N69341, '$class'})):isEmpty(Target_N69341, get({This, defaultName})) end)('StringValidationUtil':getInstance())) of
+        case (not (fun(Target_N69095) -> (get({Target_N69095, '$class'})):isEmpty(Target_N69095, get({This, defaultName})) end)('StringValidationUtil':getInstance())) of
             true ->
             throw({'$return', (get({This, '$class'})):get(This, get({This, defaultName}))});
             false -> ok
         end,
-        erlang:error({'Exception', lists:concat(["No Default: ", get({This, defaultName})])})
+        erlang:error({'Exception', allbinary_java:string_concat(["No Default: ", get({This, defaultName})])})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isContain(This, PaymentType) ->

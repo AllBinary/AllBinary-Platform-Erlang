@@ -20,9 +20,10 @@
 % import org.allbinary.util.ABHashtable
 
 -module('ValidatorBase').
+-allbinary_package('org.allbinary.logic.control.validate').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements ValidatorBaseInterface
+-allbinary_implements(['ValidatorBaseInterface']).
 
 static_init() ->
     put({?MODULE, instance}, 'ValidatorBase':new()),
@@ -33,9 +34,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'ValidatorBase', instance}).
+        get(allbinary_java:static_key('ValidatorBase', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

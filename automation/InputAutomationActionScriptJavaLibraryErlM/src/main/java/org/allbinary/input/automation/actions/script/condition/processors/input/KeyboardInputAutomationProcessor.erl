@@ -19,6 +19,7 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('KeyboardInputAutomationProcessor').
+-allbinary_package('org.allbinary.input.automation.actions.script.condition.processors.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -26,6 +27,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,7 +41,7 @@ new() ->
 process(KeyActionScriptInputInterface) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonStrings = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, lists:concat([get({'CommonLabels':getInstance(), 'START'}), (get({KeyActionScriptInputInterface, '$class'})):toString(KeyActionScriptInputInterface)]), "KeyInputAutomationProcessor", get({CommonStrings, 'PROCESS'})),
+        (get({LogUtil, '$class'})):putF(LogUtil, allbinary_java:string_concat([get({'CommonLabels':getInstance(), 'START'}), (get({KeyActionScriptInputInterface, '$class'})):toString(KeyActionScriptInputInterface)]), "KeyInputAutomationProcessor", get({CommonStrings, 'PROCESS'})),
         InputRobotInterface = (get({KeyActionScriptInputInterface, '$class'})):getInputRobotInterface(KeyActionScriptInputInterface),
         Integer = (get({KeyActionScriptInputInterface, '$class'})):getKeyArray(KeyActionScriptInputInterface),
         case ((get({KeyActionScriptInputInterface, '$class'})):getDelayBetweenKeys(KeyActionScriptInputInterface) =:= 0) of

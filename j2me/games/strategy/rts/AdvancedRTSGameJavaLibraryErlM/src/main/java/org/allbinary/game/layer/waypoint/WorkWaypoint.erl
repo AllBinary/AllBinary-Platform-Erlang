@@ -23,8 +23,9 @@
 % import org.allbinary.logic.math.SmallIntegerSingletonFactory
 
 -module('WorkWaypoint').
+-allbinary_package('org.allbinary.game.layer.waypoint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['Waypoint']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Waypoint', Function, Arguments).
@@ -38,6 +39,7 @@ init_fields(This) ->
 
 
 new(OwnerLayer) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayer),
@@ -85,7 +87,7 @@ visit(This, UnitLayer) ->
                 true ->
                 UnitWaypointBehavior = (get({UnitLayer, '$class'})):getWaypointBehavior(UnitLayer),
                 put({local, rtsLayer}, undefined),
-                (fun Loop() -> case ((fun(Target_N67127) -> (get({Target_N67127, '$class'})):size(Target_N67127) end)((get({This, '$class'})):getConnectedWaypointList(This)) > 0) of true ->
+                try (fun Loop() -> case ((fun(Target_N67127) -> (get({Target_N67127, '$class'})):size(Target_N67127) end)((get({This, '$class'})):getConnectedWaypointList(This)) > 0) of true ->
                     put({local, rtsLayer}, (fun(Target_N66978) -> (get({Target_N66978, '$class'})):get(Target_N66978, 0) end)((get({This, '$class'})):getConnectedWaypointList(This))),
                     case (get({get({local, rtsLayer}), '$class'})):isDestroyed(get({local, rtsLayer})) of
                         true ->
@@ -95,7 +97,7 @@ visit(This, UnitLayer) ->
                         throw('$break')
                     end,
                     Loop();
-                false -> ok end end)();
+                false -> ok end end)() catch throw:'$break' -> ok end;
                 false -> ok
             end;
             false -> ok

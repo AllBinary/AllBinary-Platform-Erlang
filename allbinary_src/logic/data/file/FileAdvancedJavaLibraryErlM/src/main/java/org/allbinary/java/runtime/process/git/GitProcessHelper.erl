@@ -25,8 +25,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('GitProcessHelper').
+-allbinary_package('org.allbinary.java.runtime.process.git').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'GitProcessHelper':new()),
@@ -38,9 +38,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'GitProcessHelper', instance}).
+        get(allbinary_java:static_key('GitProcessHelper', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -59,7 +60,7 @@ trackedFiles(This, RootAsString, Pathspec) when (is_list(RootAsString) orelse Ro
 
 % throws IOException, InterruptedException
 trackedFiles(This, RootAsString, Pathspec, Suffix) when (is_list(RootAsString) orelse RootAsString =:= undefined), (is_list(Pathspec) orelse Pathspec =:= undefined), (is_list(Suffix) orelse Suffix =:= undefined) ->
-        Process = (fun(Target_N66445) -> (get({Target_N66445, '$class'})):start(Target_N66445) end)((fun(Target_N66452) -> (get({Target_N66452, '$class'})):redirectError(Target_N66452, get({get({'ProcessBuilder', 'Redirect'}), 'INHERIT'})) end)('ProcessBuilder':new(get({get({This, trackedStrings}), 'GIT_COMMAND'}), get({get({This, trackedStrings}), 'CHANGE_DIRECTORY_OPTION'}), RootAsString, get({get({This, trackedStrings}), 'LIST_FILES_COMMAND'}), get({get({This, trackedStrings}), 'SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE'}), get({get({This, trackedStrings}), 'PATHSPEC_SEPARATOR'}), Pathspec))),
+        Process = (fun(Target_N66445) -> (get({Target_N66445, '$class'})):start(Target_N66445) end)((fun(Target_N66452) -> (get({Target_N66452, '$class'})):redirectError(Target_N66452, get({get(allbinary_java:static_key('ProcessBuilder', 'Redirect')), 'INHERIT'})) end)('ProcessBuilder':new(get({get({This, trackedStrings}), 'GIT_COMMAND'}), get({get({This, trackedStrings}), 'CHANGE_DIRECTORY_OPTION'}), RootAsString, get({get({This, trackedStrings}), 'LIST_FILES_COMMAND'}), get({get({This, trackedStrings}), 'SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE'}), get({get({This, trackedStrings}), 'PATHSPEC_SEPARATOR'}), Pathspec))),
         Output = (fun(Target_N66648) -> (get({Target_N66648, '$class'})):readAllBytes(Target_N66648) end)((get({Process, '$class'})):getInputStream(Process)),
         ExitCode = (get({Process, '$class'})):waitFor(Process),
         case (ExitCode =/= 0) of
@@ -73,7 +74,7 @@ trackedFiles(This, RootAsString, Pathspec, Suffix) when (is_list(RootAsString) o
         lists:foreach(fun(Index) ->
             case (array:get(Index, Output) =:= 0) of
                 true ->
-                put({local, relativePath}, allbinary_java:to_string(Output, get({local, start}), (Index - get({local, start})), get({'StandardCharsets', 'UTF_8'}))),
+                put({local, relativePath}, allbinary_java:to_string(Output, get({local, start}), (Index - get({local, start})), get(allbinary_java:static_key('StandardCharsets', 'UTF_8')))),
                 case lists:suffix(Suffix, get({local, relativePath})) of
                     true ->
                     (get({Files, '$class'})):add(Files, get({local, relativePath}));
@@ -87,12 +88,14 @@ trackedFiles(This, RootAsString, Pathspec, Suffix) when (is_list(RootAsString) o
 
 isTracked(This, File) ->
         try
+        try
             NativeFile = 'AbFileNativeUtil':get(File),
             ParentFile = (get({NativeFile, '$class'})):getParentFile(NativeFile),
             Process = (fun(Target_N67577) -> (get({Target_N67577, '$class'})):start(Target_N67577) end)((fun(Target_N67584) -> (get({Target_N67584, '$class'})):redirectErrorStream(Target_N67584, true) end)('ProcessBuilder':new(get({get({This, trackedStrings}), 'GIT_COMMAND'}), get({get({This, trackedStrings}), 'CHANGE_DIRECTORY_OPTION'}), (get({ParentFile, '$class'})):getPath(ParentFile), get({get({This, trackedStrings}), 'LIST_FILES_COMMAND'}), get({get({This, trackedStrings}), 'ERROR_UNMATCH_OPTION'}), get({get({This, trackedStrings}), 'PATHSPEC_SEPARATOR'}), (get({NativeFile, '$class'})):getName(NativeFile)))),
             (fun(Target_N67761) -> (get({Target_N67761, '$class'})):readAllBytes(Target_N67761) end)((get({Process, '$class'})):getInputStream(Process)),
-            ((get({Process, '$class'})):waitFor(Process) =:= 0)
+            throw({'$return', ((get({Process, '$class'})):waitFor(Process) =:= 0)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

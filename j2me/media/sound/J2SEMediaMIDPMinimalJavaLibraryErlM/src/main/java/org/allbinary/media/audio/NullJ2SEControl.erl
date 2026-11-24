@@ -15,7 +15,9 @@
 % import javax.sound.sampled.Control
 
 -module('NullJ2SEControl').
+-allbinary_package('org.allbinary.media.audio').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Control']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Control', Function, Arguments).
@@ -25,6 +27,7 @@ init_fields(This) ->
 
 
 new(Type) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Type),

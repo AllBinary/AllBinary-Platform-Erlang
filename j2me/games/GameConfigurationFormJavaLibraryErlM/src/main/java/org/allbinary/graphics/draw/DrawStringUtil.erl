@@ -24,8 +24,8 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('DrawStringUtil').
+-allbinary_package('org.allbinary.graphics.draw').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'DrawStringUtil':new()),
@@ -33,10 +33,11 @@ static_init() ->
 
 init_fields(This) ->
     put({This, 'EMPTY_STRING'}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -47,7 +48,7 @@ new() ->
 
 
 getInstance() ->
-        get({'DrawStringUtil', instance}).
+        get(allbinary_java:static_key('DrawStringUtil', instance)).
 
 drawCenterString(This, Graphics, String, Offset, Length, X, Y) when (is_list(String) orelse String =:= undefined), is_integer(Offset), is_integer(Length), is_integer(X), is_integer(Y) ->
         Width = (((fun(Target_N66093) -> (get({Target_N66093, '$class'})):substringWidth(Target_N66093, String, Offset, Length) end)((get({Graphics, '$class'})):getFont(Graphics)) bsr 1)),

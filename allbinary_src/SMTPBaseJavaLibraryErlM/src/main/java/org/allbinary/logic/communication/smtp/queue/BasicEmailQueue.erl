@@ -16,11 +16,15 @@
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.communication.smtp.EmailInterface
 % import org.allbinary.logic.util.queue.BasicQueue
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('BasicEmailQueue').
+-allbinary_package('org.allbinary.logic.communication.smtp.queue').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements EmailQueueInterface
+-allbinary_super(['BasicQueue']).
+-allbinary_implements(['EmailQueueInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicQueue', Function, Arguments).
@@ -36,6 +40,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -47,12 +52,12 @@ new() ->
         ok.
 
 getInstance() ->
-        case (get({'BasicEmailQueue', basicEmailQueue}) =:= undefined) of
+        case (get(allbinary_java:static_key('BasicEmailQueue', basicEmailQueue)) =:= undefined) of
             true ->
-            put({'BasicEmailQueue', basicEmailQueue}, 'BasicEmailQueue':new());
+            put(allbinary_java:static_key('BasicEmailQueue', basicEmailQueue), 'BasicEmailQueue':new());
             false -> ok
         end,
-        get({'BasicEmailQueue', basicEmailQueue}).
+        get(allbinary_java:static_key('BasicEmailQueue', basicEmailQueue)).
 
 % throws Exception
 offer(This, EmailInterface) ->
@@ -90,24 +95,26 @@ processAllUnsent(This) ->
 
 send(This, EmailInterface) ->
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
+        try
+            case (fun(Target_N66830) -> (get({Target_N66830, '$class'})):contains(Target_N66830, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Sending: ", (get({EmailInterface, '$class'})):log(EmailInterface)]), This, "send");
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Sending: ", (get({EmailInterface, '$class'})):log(EmailInterface)]), This, "send");
                 false -> ok
             end,
             'Transport':send((get({EmailInterface, '$class'})):getMimeMessage(EmailInterface)),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
+            case (fun(Target_N66993) -> (get({Target_N66993, '$class'})):contains(Target_N66993, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Email Send Debug: ", (get({EmailInterface, '$class'})):getDebugInfo(EmailInterface)]), This, "send");
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Email Send Debug: ", (get({EmailInterface, '$class'})):getDebugInfo(EmailInterface)]), This, "send");
                 false -> ok
             end,
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
+            case (fun(Target_N67133) -> (get({Target_N67133, '$class'})):contains(Target_N67133, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["Failed Email Send Debug: ", (get({EmailInterface, '$class'})):getDebugInfo(EmailInterface)]), This, "send", E);
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat(["Failed Email Send Debug: ", (get({EmailInterface, '$class'})):getDebugInfo(EmailInterface)]), This, "send", E);
                 false -> ok
             end,
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

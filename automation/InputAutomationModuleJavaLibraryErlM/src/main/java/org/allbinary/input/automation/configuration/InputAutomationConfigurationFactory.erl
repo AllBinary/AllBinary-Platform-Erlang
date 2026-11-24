@@ -25,8 +25,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('InputAutomationConfigurationFactory').
+-allbinary_package('org.allbinary.input.automation.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'InputAutomationConfigurationFactory':new()),
@@ -39,9 +39,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'InputAutomationConfigurationFactory', instance}).
+        get(allbinary_java:static_key('InputAutomationConfigurationFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -65,7 +66,7 @@ init(This, AbeClientInformation) ->
             Root = (get({Unmarshaller, '$class'})):unmarshal(Unmarshaller, 'StreamSource':new('FileInputStream':new(File)), 'InputAutomationConfiguration'),
             put({This, inputAutomationConfiguration}, (get({Root, '$class'})):getValue(Root)),
             InputAutomationModuleConfigurationList = (get({get({This, inputAutomationConfiguration}), '$class'})):getInputAutomationModuleConfigurationList(get({This, inputAutomationConfiguration})),
-            (get({LogUtil, '$class'})):putF(LogUtil, lists:concat([lists:concat([lists:concat(["isInstalled: ", (get({get({This, inputAutomationConfiguration}), '$class'})):isInstalled(get({This, inputAutomationConfiguration}))]), " inputAutomationModuleConfigurationList: "]), InputAutomationModuleConfigurationList]), INPUT_AUTOMATION_CONFIGURATION, get({CommonStrings, 'INIT'})),
+            (get({LogUtil, '$class'})):putF(LogUtil, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["isInstalled: ", (get({get({This, inputAutomationConfiguration}), '$class'})):isInstalled(get({This, inputAutomationConfiguration}))]), " inputAutomationModuleConfigurationList: "]), InputAutomationModuleConfigurationList]), INPUT_AUTOMATION_CONFIGURATION, get({CommonStrings, 'INIT'})),
             case (InputAutomationModuleConfigurationList =/= undefined) of
                 true ->
                 Size = (get({InputAutomationModuleConfigurationList, '$class'})):size(InputAutomationModuleConfigurationList),

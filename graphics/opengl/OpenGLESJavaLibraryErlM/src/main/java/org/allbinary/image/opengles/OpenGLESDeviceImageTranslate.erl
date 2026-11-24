@@ -15,7 +15,9 @@
 % import javax.microedition.khronos.opengles.GL10
 
 -module('OpenGLESDeviceImageTranslate').
+-allbinary_package('org.allbinary.image.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['OpenGLESImageTranslate']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('OpenGLESImageTranslate', Function, Arguments).
@@ -28,6 +30,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -39,7 +42,9 @@ new() ->
 
 
 translate(This, Gl, OpenGLESImage, X, Y) when is_number(X), is_number(Y) ->
-        (get({get({OpenGLESImage, imageProcessor}), '$class'})):translate(get({OpenGLESImage, imageProcessor}), Gl, (get({This, translateX}) + ((get({get({OpenGLESImage, openGLESImageProperties}), scaleX}) * X))), (get({This, translateY}) + ((get({get({OpenGLESImage, openGLESImageProperties}), scaleY}) * Y)))).
+        (get({get({OpenGLESImage, imageProcessor}), '$class'})):translate(get({OpenGLESImage, imageProcessor}), Gl, (get({This, translateX}) + ((get({get({OpenGLESImage, openGLESImageProperties}), scaleX}) * X))), (get({This, translateY}) + ((get({get({OpenGLESImage, openGLESImageProperties}), scaleY}) * Y))));
+translate(This, Argument1, Argument2, Argument3, Argument4) ->
+    'OpenGLESImageTranslate':translate(This, Argument1, Argument2, Argument3, Argument4).
 
 translate2(This, Gl, OpenGLESImage) ->
         (get({get({OpenGLESImage, imageProcessor}), '$class'})):translate(get({OpenGLESImage, imageProcessor}), Gl, get({This, translateX2}), get({This, translateY2})).

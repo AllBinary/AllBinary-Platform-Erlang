@@ -14,8 +14,8 @@
 % package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
 -module('ImageActionScriptOutputData').
+-allbinary_package('org.allbinary.input.automation.module.actions.script.condition.processors.output').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NAME'}, "IMAGE_ACTION_OUTPUT_NAME"),
@@ -30,6 +30,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

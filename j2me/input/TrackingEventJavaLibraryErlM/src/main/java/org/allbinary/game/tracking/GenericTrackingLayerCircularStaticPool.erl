@@ -15,8 +15,9 @@
 % import org.allbinary.layer.AllBinaryLayerCircularPool
 
 -module('GenericTrackingLayerCircularStaticPool').
+-allbinary_package('org.allbinary.game.tracking').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['AllBinaryLayerCircularPool']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryLayerCircularPool', Function, Arguments).
@@ -30,6 +31,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,5 +43,5 @@ new() ->
         ok.
 
 getInstance() ->
-        get({'GenericTrackingLayerCircularStaticPool', 'SINGLETON'}).
+        get(allbinary_java:static_key('GenericTrackingLayerCircularStaticPool', 'SINGLETON')).
 

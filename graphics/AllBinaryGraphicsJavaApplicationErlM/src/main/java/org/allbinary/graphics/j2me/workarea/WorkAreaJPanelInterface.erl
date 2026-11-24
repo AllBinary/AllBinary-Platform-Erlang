@@ -13,9 +13,12 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.j2me.workarea
 % import org.w3c.dom.Document
+% import java.awt.event.KeyListener
 
 -module('WorkAreaJPanelInterface').
+-allbinary_package('org.allbinary.graphics.j2me.workarea').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['KeyListener']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

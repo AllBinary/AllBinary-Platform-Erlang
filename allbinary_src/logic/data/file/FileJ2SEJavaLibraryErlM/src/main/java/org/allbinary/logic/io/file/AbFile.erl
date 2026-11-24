@@ -22,38 +22,40 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('AbFile').
+-allbinary_package('org.allbinary.logic.io.file').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements AbFileInterface
+-allbinary_implements(['AbFileInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_FILE'}, 'AbFile':createAbFileFromRawPath(get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
     ok.
 
 init_fields(This) ->
-    put({This, file}, undefined),
+    allbinary_java:init_field(This, file, undefined),
     ok.
 
 
 % throws Exception
 createAbFileWithChild(File, ChildPathName) when (is_list(ChildPathName) orelse ChildPathName =:= undefined) ->
-        'AbFile':new('File':new((get({File, '$class'})):getFile(File), ChildPathName)).
+        'AbFile':new('JavaFile':new((get({File, '$class'})):getFile(File), ChildPathName)).
 
 % throws Exception
 createAbFile(FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        'AbFile':new('File':new((fun(Target_N66056) -> (get({Target_N66056, '$class'})):toFileSystemString(Target_N66056) end)('AbPath':new(FilePath, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))))).
+        'AbFile':new('JavaFile':new((fun(Target_N66056) -> (get({Target_N66056, '$class'})):toFileSystemString(Target_N66056) end)('AbPath':new(FilePath, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))))).
 
 % throws Exception
 createAbFilePathAndName(FilePath, FileName) when (is_list(FilePath) orelse FilePath =:= undefined), (is_list(FileName) orelse FileName =:= undefined) ->
-        'AbFile':new('File':new((fun(Target_N66217) -> (get({Target_N66217, '$class'})):toFileSystemString(Target_N66217) end)('AbPath':new(FilePath, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))), FileName)).
+        'AbFile':new('JavaFile':new((fun(Target_N66217) -> (get({Target_N66217, '$class'})):toFileSystemString(Target_N66217) end)('AbPath':new(FilePath, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))), FileName)).
 
 createAbFileFromAbPath(AbPath) ->
-        'AbFile':new('File':new((get({AbPath, '$class'})):toFileSystemString(AbPath))).
+        'AbFile':new('JavaFile':new((get({AbPath, '$class'})):toFileSystemString(AbPath))).
 
 createAbFileFromRawPath(FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        'AbFile':new('File':new(FilePath)).
+        'AbFile':new('JavaFile':new(FilePath)).
 
 new(File) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, File),

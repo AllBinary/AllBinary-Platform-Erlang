@@ -19,17 +19,20 @@
 % import views.admin.payment.PaymentProcessorComponent
 
 -module('PaymentProcessHelper').
+-allbinary_package('admin.taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TagHelper']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TagHelper', Function, Arguments).
 
 init_fields(This) ->
-    put({This, paymentProcessorComponent}, undefined),
+    allbinary_java:init_field(This, paymentProcessorComponent, undefined),
     ok.
 
 
 new(PropertiesHashMap, PageContext) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext),

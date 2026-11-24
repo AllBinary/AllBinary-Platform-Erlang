@@ -22,19 +22,23 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('BasicMenuInputProcessor').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements BaseMotionGestureEventListener
+-allbinary_super(['PlayerGameInput']).
+-allbinary_implements(['BaseMotionGestureEventListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PlayerGameInput', Function, Arguments).
 
 init_fields(This) ->
     put({This, motionGestureEventList}, 'BasicArrayListD':new()),
-    put({This, canvas}, get({'NullCanvas', 'NULL_CANVAS'})),
+    put({This, canvas}, get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))),
     ok.
 
 
 new(GameKeyEventList, PlayerInputId, GameCanvas) when is_integer(PlayerInputId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameKeyEventList, PlayerInputId, GameCanvas),

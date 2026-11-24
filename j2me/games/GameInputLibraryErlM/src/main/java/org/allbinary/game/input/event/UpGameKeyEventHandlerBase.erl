@@ -22,8 +22,9 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('UpGameKeyEventHandlerBase').
+-allbinary_package('org.allbinary.game.input.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['BasicEventHandler']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicEventHandler', Function, Arguments).
@@ -39,6 +40,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -91,12 +93,12 @@ toString(This) ->
         StringBuffer = 'StringMaker':new(),
         Size = (get({get({This, list}), '$class'})):size(get({This, list})),
         (get({StringBuffer, '$class'})):append(StringBuffer, 'BasicEventHandler':toString(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'UpGameKeyEventHandlerBase', 'TOTAL_LISTENERS'})),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('UpGameKeyEventHandlerBase', 'TOTAL_LISTENERS'))),
         (get({StringBuffer, '$class'})):appendint(StringBuffer, Size),
         lists:foreach(fun(Index) ->
             try
                 EventListenerInterface = (get({get({This, list}), '$class'})):get(get({This, list}), Index),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({'UpGameKeyEventHandlerBase', 'LISTENER_LABEL'})),
+                (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('UpGameKeyEventHandlerBase', 'LISTENER_LABEL'))),
                 (get({StringBuffer, '$class'})):append(StringBuffer, (get({EventListenerInterface, '$class'})):toString(EventListenerInterface))
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'TOSTRING'}), E)

@@ -15,9 +15,10 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('NullInputMappingEventListener').
+-allbinary_package('org.allbinary.game.input.mapping.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements InputMappingEventListenerInterface
+-allbinary_implements(['InputMappingEventListenerInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_INPUT_MAPPING_EVENT_LISTENER'}, 'NullInputMappingEventListener':new()),
@@ -27,6 +28,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -16,8 +16,9 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('GameKey').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['Input']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Input', Function, Arguments).
@@ -31,6 +32,7 @@ init_fields(This) ->
 
 
 new(Key, Name) when is_integer(Key), (is_list(Name) orelse Name =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Key, Name),

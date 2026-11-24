@@ -17,6 +17,7 @@
 % import org.allbinary.string.CommonSeps
 
 -module('ConstructorUtil').
+-allbinary_package('org.allbinary.logic.java.anyType').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -24,6 +25,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -35,7 +37,7 @@ new() ->
 
 viewAll(MyClass, LineBreak) when (is_list(LineBreak) orelse LineBreak =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
-        Constructor = (get({MyClass, '$class'})):getConstructors(MyClass),
+        Constructor = 'Class':getConstructors(MyClass),
         (get({StringBuffer, '$class'})):append(StringBuffer, "Constructors: "),
         (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
         lists:foreach(fun(Index) ->
@@ -60,7 +62,7 @@ view(Constructor, LineBreak) when (is_list(LineBreak) orelse LineBreak =:= undef
             (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
             throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)});
             false ->
-            "Constructor Null"
+            throw({'$return', "Constructor Null"})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -18,14 +18,17 @@
 % import org.allbinary.string.CommonStrings
 
 -module('TagHelperFactory').
+-allbinary_package('admin.taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TagHelperFactoryInterface
+-allbinary_implements(['TagHelperFactoryInterface']).
 
 init_fields(This) ->
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

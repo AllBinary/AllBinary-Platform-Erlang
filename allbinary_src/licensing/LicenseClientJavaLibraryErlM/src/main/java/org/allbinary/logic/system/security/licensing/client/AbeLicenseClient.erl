@@ -23,6 +23,7 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('AbeLicenseClient').
+-allbinary_package('org.allbinary.logic.system.security.licensing.client').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -33,6 +34,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -44,6 +46,7 @@ new() ->
 
 % throws Exception
 get(This, AbeClientInformation) ->
+        try
         try
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'GET'})),
             XmlRpcAbeLicenseClient = 'XmlRpcAbeLicenseRetrievalClient':new(AbeClientInformation),
@@ -73,8 +76,9 @@ get(This, AbeClientInformation) ->
                 false -> ok
             end,
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, get({get({This, commonStrings}), 'GET'})),
-            AbeLicenseInterface
+            throw({'$return', AbeLicenseInterface})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

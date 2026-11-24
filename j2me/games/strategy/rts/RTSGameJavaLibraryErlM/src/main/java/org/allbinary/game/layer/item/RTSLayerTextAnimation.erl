@@ -21,21 +21,25 @@
 % import org.allbinary.graphics.font.UpdateMyFontProcessor
 
 -module('RTSLayerTextAnimation').
+-allbinary_package('org.allbinary.game.layer.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['Animation']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Animation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, image}, undefined),
-    put({This, text}, undefined),
+    allbinary_java:init_field(This, image, undefined),
+    allbinary_java:init_field(This, text, undefined),
     put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     put({This, fontHeight}, 0),
     ok.
 
 
 new(Text, Image) when (is_list(Text) orelse Text =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Text, Image),
@@ -56,5 +60,7 @@ paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
         'Animation':paintXY(This, Graphics, X, Y),
         AdjustedCostY = ((get({get({This, image}), '$class'})):getHeight(get({This, image})) - get({This, fontHeight})),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, text}), X, (Y + AdjustedCostY), 0).
+        (get({Graphics, '$class'})):drawString(Graphics, get({This, text}), X, (Y + AdjustedCostY), 0);
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'Animation':paintXY(This, Argument1, Argument2, Argument3).
 

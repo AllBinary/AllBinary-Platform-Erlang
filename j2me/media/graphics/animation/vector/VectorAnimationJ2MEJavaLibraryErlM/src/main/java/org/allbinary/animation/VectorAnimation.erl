@@ -20,8 +20,11 @@
 % import org.allbinary.util.CircularIndexUtil
 
 -module('VectorAnimation').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements VectorAnimationInterface
+-allbinary_super(['IndexedAnimation']).
+-allbinary_implements(['VectorAnimationInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('IndexedAnimation', Function, Arguments).
@@ -40,9 +43,12 @@ createVectorAnimation(CurrentPoints2, BasicColor, AnimationBehavior) when (is_tu
             array:set(0, array:set(Index, array:set(0, array:get(0, array:get(Index, CurrentPoints2)), array:get(Index, array:get(0, CurrentPoints))), array:get(0, CurrentPoints)), CurrentPoints),
             array:set(0, array:set(Index, array:set(1, array:get(1, array:get(Index, CurrentPoints2)), array:get(Index, array:get(0, CurrentPoints))), array:get(0, CurrentPoints)), CurrentPoints)
         end, lists:seq(0, Size - 1)),
-        'VectorAnimation':new(CurrentPoints, BasicColor, AnimationBehavior).
+        'VectorAnimation':new(CurrentPoints, BasicColor, AnimationBehavior);
+createVectorAnimation(Argument1, Argument2, Argument3) ->
+    'IndexedAnimation':createVectorAnimation(Argument1, Argument2, Argument3).
 
 new(CurrentPoints, BasicColor, AnimationBehavior) when (is_tuple(CurrentPoints) orelse CurrentPoints =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CurrentPoints, BasicColor, AnimationBehavior),
@@ -94,13 +100,19 @@ setAlpha(This, Alpha) when is_integer(Alpha) ->
             true ->
             (get({This, '$class'})):updateModifiers(This);
             false -> ok
-        end.
+        end;
+setAlpha(This, Argument1) ->
+    'IndexedAnimation':setAlpha(This, Argument1).
 
 setScale(This, ScaleX, ScaleY) when is_number(ScaleX), is_number(ScaleY) ->
-        ok.
+        ok;
+setScale(This, Argument1, Argument2) ->
+    'IndexedAnimation':setScale(This, Argument1, Argument2).
 
 setMaxScale(This, MaxScaleX, MaxScaleY) when is_number(MaxScaleX), is_number(MaxScaleY) ->
-        ok.
+        ok;
+setMaxScale(This, Argument1, Argument2) ->
+    'IndexedAnimation':setMaxScale(This, Argument1, Argument2).
 
 updateModifiers(This) ->
         ok.
@@ -113,7 +125,9 @@ getSize(This) ->
         array:size(get({This, currentPoints})).
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
-        ok.
+        ok;
+setSequence(This, Argument1) ->
+    'IndexedAnimation':setSequence(This, Argument1).
 
 getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
@@ -148,24 +162,34 @@ paintVectors(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
             false -> ok end end)()
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "paintVectors", E)
-        end.
+        end;
+paintVectors(This, Argument1, Argument2, Argument3) ->
+    'IndexedAnimation':paintVectors(This, Argument1, Argument2, Argument3).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP(get({This, basicSetColorUtil}), Graphics, get({This, basicColor})),
-        (get({This, '$class'})):paintVectors(This, Graphics, X, Y).
+        (get({This, '$class'})):paintVectors(This, Graphics, X, Y);
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'IndexedAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 getFrame(This) ->
         (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})).
 
 setFrame(This, Index) when is_integer(Index) ->
-        (get({get({This, circularIndexUtil}), '$class'})):setIndex(get({This, circularIndexUtil}), Index).
+        (get({get({This, circularIndexUtil}), '$class'})):setIndex(get({This, circularIndexUtil}), Index);
+setFrame(This, Argument1) ->
+    'IndexedAnimation':setFrame(This, Argument1).
 
 getPoints(This, Frame) when is_integer(Frame) ->
-        array:get(Frame, get({This, currentPoints})).
+        array:get(Frame, get({This, currentPoints}));
+getPoints(This, Argument1) ->
+    'IndexedAnimation':getPoints(This, Argument1).
 
 setPoints(This, CurrentPoints) when (is_tuple(CurrentPoints) orelse CurrentPoints =:= undefined) ->
         put({This, currentPoints}, CurrentPoints),
-        put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(array:size(CurrentPoints))).
+        put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(array:size(CurrentPoints)));
+setPoints(This, Argument1) ->
+    'IndexedAnimation':setPoints(This, Argument1).
 
 getBasicColorP(This) ->
         'IndexedAnimation':getBasicColorP(This).

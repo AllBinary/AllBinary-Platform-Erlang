@@ -22,10 +22,14 @@
 % import org.allbinary.string.CommonStrings
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('StatesView').
+-allbinary_package('views.generic.address').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
@@ -34,6 +38,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,21 +50,23 @@ new() ->
 
 toXmlNode(This, Document) ->
         try
-            Node = (get({Document, '$class'})):createElement(Document, get({'StreetAddressData', 'STATES'})),
-            StatesFile = lists:concat([((get({get({'StatesView', 'URLGLOBALS'}), '$class'})):getMainPath(get({'StatesView', 'URLGLOBALS'})) + get({(get({get({'StatesView', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'StatesView', 'FREEBLISKET_PATH_GLOBALS'})), 'LINEDATAPATH'})), "states.txt"]),
+        try
+            Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('StreetAddressData', 'STATES'))),
+            StatesFile = allbinary_java:string_concat([('URLGLOBALS':getMainPath() + get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'LINEDATAPATH'})), "states.txt"]),
             LineReader = 'LineReader':new(StatesFile),
             (fun Loop() -> case (get({LineReader, '$class'})):hasNext(LineReader) of true ->
                 Option = (get({LineReader, '$class'})):next(LineReader),
-                (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, get({'StreetAddressData', 'STATE'}), Option)),
+                (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('StreetAddressData', 'STATE')), Option)),
                 Loop();
             false -> ok end end)(),
-            Node
+            throw({'$return', Node})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66472) -> (get({Target_N66472, '$class'})):contains(Target_N66472, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E);
                 false -> ok
             end,
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

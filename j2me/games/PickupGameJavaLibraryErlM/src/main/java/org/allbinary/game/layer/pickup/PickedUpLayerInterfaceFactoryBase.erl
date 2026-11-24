@@ -16,9 +16,10 @@
 % import org.allbinary.layer.AllBinaryLayer
 
 -module('PickedUpLayerInterfaceFactoryBase').
+-allbinary_package('org.allbinary.game.layer.pickup').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements PickedUpLayerInterfaceFactoryInterface
+-allbinary_implements(['PickedUpLayerInterfaceFactoryInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_PICKED_UP_LAYER_FACTORY_BASE'}, 'PickedUpLayerInterfaceFactoryBase':new()),
@@ -28,6 +29,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

@@ -32,10 +32,15 @@
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 % import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase
 % import org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('TransformInfoEntity').
+-allbinary_package('org.allbinary.data.tables.transform.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TransformInfoEntityInterface
+-allbinary_super(['AbSqlBean']).
+-allbinary_implements(['TransformInfoEntityInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AbSqlBean', Function, Arguments).
@@ -44,13 +49,14 @@ init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, tableName}, "transforminfo"),
     put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
-    put({This, transformInfoFactoryInterface}, undefined),
-    put({This, transformInfoObjectConfigAndManipulatorFactoryInterface}, undefined),
-    put({This, transformInfoObjectConfigGeneratorFactoryInterface}, undefined),
+    allbinary_java:init_field(This, transformInfoFactoryInterface, undefined),
+    allbinary_java:init_field(This, transformInfoObjectConfigAndManipulatorFactoryInterface, undefined),
+    allbinary_java:init_field(This, transformInfoObjectConfigGeneratorFactoryInterface, undefined),
     ok.
 
 
 new(TransformInfoObjectConfigGeneratorFactoryInterface, TransformInfoObjectConfigAndManipulatorFactoryInterface, TransformInfoFactoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoObjectConfigGeneratorFactoryInterface, TransformInfoObjectConfigAndManipulatorFactoryInterface, TransformInfoFactoryInterface),
@@ -67,15 +73,15 @@ new(TransformInfoObjectConfigGeneratorFactoryInterface, TransformInfoObjectConfi
 insert(This, Values) ->
         try
             'AbSqlBean':insert(This, Values),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N66894) -> (get({Target_N66894, '$class'})):contains(Target_N66894, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({'TransformInfoEntity', 'INSERT'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N67024) -> (get({Target_N67024, '$class'})):contains(Target_N67024, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({'TransformInfoEntity', 'INSERT'}), E);
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')), E);
                 false -> ok
             end
         end.
@@ -83,24 +89,26 @@ insert(This, Values) ->
 delete(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         try
             'AbSqlBean':deleteWhere(This, get({'TransformInfoData':getInstance(), 'NAME'}), Value),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N67275) -> (get({Target_N67275, '$class'})):contains(Target_N67275, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({get({This, commonStrings}), delete}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
+            case (fun(Target_N67416) -> (get({Target_N67416, '$class'})):contains(Target_N67416, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), delete}), E);
                 false -> ok
             end
-        end.
+        end;
+delete(This, Argument1) ->
+    'AbSqlBean':delete(This, Argument1).
 
 % throws Exception
 get(This, Name, PropertiesHashMap, PageContext) when (is_list(Name) orelse Name =:= undefined) ->
         try
         TransformInfoData = 'TransformInfoData':getInstance(),
-        KeysAndValues = (fun(Target_N68029) -> (get({Target_N68029, '$class'})):createHashMap(Target_N68029) end)('StdUtil':getInstance()),
+        KeysAndValues = (fun(Target_N67671) -> (get({Target_N67671, '$class'})):createHashMap(Target_N67671) end)('StdUtil':getInstance()),
         (get({KeysAndValues, '$class'})):put(KeysAndValues, get({TransformInfoData, 'NAME'}), Name),
         HashMap = 'AbSqlBean':getRow(This, KeysAndValues),
         case (HashMap =/= undefined) of
@@ -123,7 +131,9 @@ get(This, Name, PropertiesHashMap, PageContext) when (is_list(Name) orelse Name 
             false ->
             throw({'$return', undefined})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+get(This, Argument1, Argument2, Argument3) ->
+    'AbSqlBean':get(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 getObjectConfigs(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
@@ -135,7 +145,9 @@ getObjectConfigs(This, StoreName) when (is_list(StoreName) orelse StoreName =:= 
             put({local, objectConfigString}, allbinary_java:to_string('Encoder':decode(get({local, objectConfigString})))),
             (get({ObjectConfigVector, '$class'})):add(ObjectConfigVector, (get({get({This, transformInfoObjectConfigAndManipulatorFactoryInterface}), '$class'})):getInstance(get({This, transformInfoObjectConfigAndManipulatorFactoryInterface}), get({This, abeClientInformation}), This, 'DomDocumentHelper':create(get({local, objectConfigString}))))
         end, lists:seq(0, Size - 1)),
-        ObjectConfigVector.
+        ObjectConfigVector;
+getObjectConfigs(This, Argument1) ->
+    'AbSqlBean':getObjectConfigs(This, Argument1).
 
 % throws Exception
 getNames(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
@@ -146,7 +158,9 @@ getNames(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefine
             ViewNameString = (get({ColumnVector, '$class'})):get(ColumnVector, I),
             (get({ViewNameVector, '$class'})):add(ViewNameVector, ViewNameString)
         end, lists:seq(0, Size - 1)),
-        ViewNameVector.
+        ViewNameVector;
+getNames(This, Argument1) ->
+    'AbSqlBean':getNames(This, Argument1).
 
 createTableStatement(This) ->
         TransformInfoData = 'TransformInfoData':getInstance(),

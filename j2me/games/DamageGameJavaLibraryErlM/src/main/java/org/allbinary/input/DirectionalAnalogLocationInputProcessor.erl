@@ -25,26 +25,30 @@
 % import org.allbinary.string.CommonStrings
 
 -module('DirectionalAnalogLocationInputProcessor').
+-allbinary_package('org.allbinary.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements GameKeyEventSourceInterface
+-allbinary_super(['AnalogLocationInputProcessor']).
+-allbinary_implements(['GameKeyEventSourceInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AnalogLocationInputProcessor', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, inputProcessorArray}, undefined),
+    allbinary_java:init_field(This, inputProcessorArray, undefined),
     put({This, gameKeyFactory}, 'GameKeyFactory':getInstance()),
-    put({This, leftGameKeyEvent}, get({'GameKeyEvent', 'NONE'})),
-    put({This, rightGameKeyEvent}, get({'GameKeyEvent', 'NONE'})),
-    put({This, upGameKeyEvent}, get({'GameKeyEvent', 'NONE'})),
-    put({This, downGameKeyEvent}, get({'GameKeyEvent', 'NONE'})),
-    put({This, leftTriggerGameKeyEvent}, get({'GameKeyEvent', 'NONE'})),
-    put({This, rightTriggerGameKeyEvent}, get({'GameKeyEvent', 'NONE'})),
+    put({This, leftGameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
+    put({This, rightGameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
+    put({This, upGameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
+    put({This, downGameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
+    put({This, leftTriggerGameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
+    put({This, rightTriggerGameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
     ok.
 
 
 new(InputProcessorArray) when (is_tuple(InputProcessorArray) orelse InputProcessorArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, InputProcessorArray),

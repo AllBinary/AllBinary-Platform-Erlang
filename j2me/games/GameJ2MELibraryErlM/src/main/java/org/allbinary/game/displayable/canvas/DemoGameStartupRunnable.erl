@@ -17,8 +17,9 @@
 % import org.allbinary.thread.ABRunnable
 
 -module('DemoGameStartupRunnable').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['ABRunnable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ABRunnable', Function, Arguments).
@@ -29,11 +30,12 @@ static_init() ->
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, demoCanvas}, undefined),
+    allbinary_java:init_field(This, demoCanvas, undefined),
     ok.
 
 
 new(DemoCanvas) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, DemoCanvas),
@@ -58,5 +60,5 @@ run(This) ->
         end.
 
 getType(This) ->
-        get({'DemoGameStartupRunnable', 'TYPE'}).
+        get(allbinary_java:static_key('DemoGameStartupRunnable', 'TYPE')).
 

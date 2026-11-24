@@ -19,19 +19,22 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('AllBinaryJ2METiledLayer').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryTiledLayer']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryTiledLayer', Function, Arguments).
 
 init_fields(This) ->
-    put({This, tiledLayerP}, undefined),
-    put({This, debugColor}, 0),
-    put({This, font2}, 'Font':getFont(get({'Font', 'FACE_SYSTEM'}), get({'Font', 'STYLE_PLAIN'}), 4)),
+    allbinary_java:init_field(This, tiledLayerP, undefined),
+    allbinary_java:init_field(This, debugColor, 0),
+    put({This, font2}, 'Font':getFont(get(allbinary_java:static_key('Font', 'FACE_SYSTEM')), get(allbinary_java:static_key('Font', 'STYLE_PLAIN')), 4)),
     ok.
 
 
 new(DataId, TiledLayer, MapTwoDArray, DebugColor) when (is_tuple(MapTwoDArray) orelse MapTwoDArray =:= undefined), is_integer(DebugColor) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, DataId, TiledLayer, MapTwoDArray, DebugColor),
@@ -96,11 +99,15 @@ paintDebug(This, Graphics) ->
 
 moveDXY(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
         (get({get({This, tiledLayerP}), '$class'})):move(get({This, tiledLayerP}), Dx, Dy),
-        'AllBinaryTiledLayer':moveDXY(This, (-Dx), (-Dy)).
+        'AllBinaryTiledLayer':moveDXY(This, (-Dx), (-Dy));
+moveDXY(This, Argument1, Argument2) ->
+    'AllBinaryTiledLayer':moveDXY(This, Argument1, Argument2).
 
 setPosition(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         (get({get({This, tiledLayerP}), '$class'})):setPosition(get({This, tiledLayerP}), X, Y),
-        'AllBinaryTiledLayer':setPosition(This, (-X), (-Y), Z).
+        'AllBinaryTiledLayer':setPosition(This, (-X), (-Y), Z);
+setPosition(This, Argument1, Argument2, Argument3) ->
+    'AllBinaryTiledLayer':setPosition(This, Argument1, Argument2, Argument3).
 
 getTiledLayer(This) ->
         get({This, tiledLayerP}).
@@ -112,7 +119,9 @@ getCellHeight(This) ->
         (get({get({This, tiledLayerP}), '$class'})):getCellHeight(get({This, tiledLayerP})).
 
 getCell(This, Col, Row) when is_integer(Col), is_integer(Row) ->
-        (get({get({This, tiledLayerP}), '$class'})):getCell(get({This, tiledLayerP}), Col, Row).
+        (get({get({This, tiledLayerP}), '$class'})):getCell(get({This, tiledLayerP}), Col, Row);
+getCell(This, Argument1, Argument2) ->
+    'AllBinaryTiledLayer':getCell(This, Argument1, Argument2).
 
 getColumns(This) ->
         (get({get({This, tiledLayerP}), '$class'})):getColumns(get({This, tiledLayerP})).
@@ -121,8 +130,12 @@ getRows(This) ->
         (get({get({This, tiledLayerP}), '$class'})):getRows(get({This, tiledLayerP})).
 
 setCell(This, Col, Row, Index) when is_integer(Col), is_integer(Row), is_integer(Index) ->
-        (get({get({This, tiledLayerP}), '$class'})):setCell(get({This, tiledLayerP}), Col, Row, Index).
+        (get({get({This, tiledLayerP}), '$class'})):setCell(get({This, tiledLayerP}), Col, Row, Index);
+setCell(This, Argument1, Argument2, Argument3) ->
+    'AllBinaryTiledLayer':setCell(This, Argument1, Argument2, Argument3).
 
 getAnimatedTile(This, AnimationTileIndex) when is_integer(AnimationTileIndex) ->
-        (get({get({This, tiledLayerP}), '$class'})):getAnimatedTile(get({This, tiledLayerP}), AnimationTileIndex).
+        (get({get({This, tiledLayerP}), '$class'})):getAnimatedTile(get({This, tiledLayerP}), AnimationTileIndex);
+getAnimatedTile(This, Argument1) ->
+    'AllBinaryTiledLayer':getAnimatedTile(This, Argument1).
 

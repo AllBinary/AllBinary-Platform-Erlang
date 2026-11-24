@@ -12,7 +12,8 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.logic.java.help
-% import java.awt
+% import java.awt.Point
+% import java.awt.Dimension
 % import java.awt.event.ActionEvent
 % import java.io.File
 % import java.net.URI
@@ -20,13 +21,13 @@
 % import javax.help.CSH
 % import javax.help.HelpBroker
 % import javax.help.HelpSet
-% import javax.swing
+% import javax.swing.JLabel
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonStrings
 
 -module('JavaHelpUtil').
+-allbinary_package('org.allbinary.logic.java.help').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'JavaHelpUtil':new()),
@@ -36,15 +37,16 @@ init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, point}, 'Point':new(0, 0)),
     put({This, dimension}, 'Dimension':new(640, 480)),
-    put({This, contextSensitiveHelpActionEvent}, 'ActionEvent':new('JLabel':new(), get({'ActionEvent', 'ACTION_FIRST'}), undefined)),
+    put({This, contextSensitiveHelpActionEvent}, 'ActionEvent':new('JLabel':new(), get(allbinary_java:static_key('ActionEvent', 'ACTION_FIRST')), undefined)),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 
 getInstance() ->
-        get({'JavaHelpUtil', instance}).
+        get(allbinary_java:static_key('JavaHelpUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -56,20 +58,24 @@ new() ->
 
 getHelpSet(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
         try
-            HelpSetURI = (fun(Target_N66270) -> (get({Target_N66270, '$class'})):toURI(Target_N66270) end)('File':new(FilePath)),
+        try
+            HelpSetURI = (fun(Target_N66287) -> (get({Target_N66287, '$class'})):toURI(Target_N66287) end)('JavaFile':new(FilePath)),
             HelpSetURL = (get({HelpSetURI, '$class'})):toURL(HelpSetURI),
-            (get({This, '$class'})):getHelpSet(This, HelpSetURL)
+            throw({'$return', (get({This, '$class'})):getHelpSet(This, HelpSetURL)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), getInstance(), "set", E),
-            undefined
-        end;
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getHelpSet(This, Url) ->
         try
-            'HelpSet':new(undefined, Url)
+        try
+            throw({'$return', 'HelpSet':new(undefined, Url)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), getInstance(), "set", E),
-            undefined
-        end.
+            throw({'$return', undefined})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 
 show(This, HelpSet) ->
@@ -77,7 +83,7 @@ show(This, HelpSet) ->
             HelpBroker = (get({HelpSet, '$class'})):createHelpBroker(HelpSet),
             (get({HelpBroker, '$class'})):setLocation(HelpBroker, get({This, point})),
             (get({HelpBroker, '$class'})):setSize(HelpBroker, get({This, dimension})),
-            (fun(Target_N66858) -> (get({Target_N66858, '$class'})):actionPerformed(Target_N66858, get({This, contextSensitiveHelpActionEvent})) end)('DisplayHelpFromSource':new(HelpBroker)),
+            (fun(Target_N66875) -> (get({Target_N66875, '$class'})):actionPerformed(Target_N66875, get({This, contextSensitiveHelpActionEvent})) end)('DisplayHelpFromSource':new(HelpBroker)),
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "CSH Action", getInstance(), "show")
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), getInstance(), "show", E)

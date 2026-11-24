@@ -19,6 +19,7 @@
 % import org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface
 
 -module('AdvertisementInterface').
+-allbinary_package('org.allbinary.business.advertisement').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

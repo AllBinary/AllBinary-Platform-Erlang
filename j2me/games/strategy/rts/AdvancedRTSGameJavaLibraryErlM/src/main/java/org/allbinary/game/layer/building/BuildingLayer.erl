@@ -40,7 +40,7 @@
 % import org.allbinary.direction.DirectionFactory
 % import org.allbinary.game.combat.damage.DamageFloaters
 % import org.allbinary.game.health.Health
-% import org.allbinary.game.identification.Group
+% import org.allbinary.game.identification.JGroup
 % import org.allbinary.game.layer.GeographicMapCellPositionAreaBase
 % import org.allbinary.game.layer.NullPathFindingLayer
 % import org.allbinary.game.tracking.TrackingEvent
@@ -61,24 +61,27 @@
 % import org.allbinary.animation.RotationAnimation
 
 -module('BuildingLayer').
+-allbinary_package('org.allbinary.game.layer.building').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements RotationAnimationInterfaceCompositeInterface
 % implements TrackingEventListenerInterface
+-allbinary_super(['AdvancedRTSGameLayer']).
+-allbinary_implements(['RotationAnimationInterfaceCompositeInterface', 'TrackingEventListenerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AdvancedRTSGameLayer', Function, Arguments).
 
 init_fields(This) ->
-    put({This, buildingLevelCost}, 0),
-    put({This, productivity}, 0),
-    put({This, efficiency}, 0),
-    put({This, efficiencyPerLevel}, 0),
-    put({This, trackingEvent}, undefined),
-    put({This, damageFloaters}, undefined),
-    put({This, damageFloatersPaintableInterface}, undefined),
-    put({This, healthBar}, undefined),
-    put({This, pathsHashtable}, undefined),
-    put({This, local}, false),
+    allbinary_java:init_field(This, buildingLevelCost, 0),
+    allbinary_java:init_field(This, productivity, 0),
+    allbinary_java:init_field(This, efficiency, 0),
+    allbinary_java:init_field(This, efficiencyPerLevel, 0),
+    allbinary_java:init_field(This, trackingEvent, undefined),
+    allbinary_java:init_field(This, damageFloaters, undefined),
+    allbinary_java:init_field(This, damageFloatersPaintableInterface, undefined),
+    allbinary_java:init_field(This, healthBar, undefined),
+    allbinary_java:init_field(This, pathsHashtable, undefined),
+    allbinary_java:init_field(This, local, false),
     put({This, timeDelayHelper}, 'TimeDelayHelper':new(3000)),
     ok.
 
@@ -87,19 +90,20 @@ init_fields(This) ->
 createSimulated() ->
         NullAnimationInterfaceFactoryInterface = 'NullAnimationFactory':getFactoryInstance(),
         NullIndexedAnimationInterfaceFactoryInterface = 'NullIndexedAnimationFactory':getFactoryInstance(),
-        'BuildingLayer':new(get({'RemoteInfo', 'REMOTE_INFO'}), 'SimulatedBuildingPropertiesFactory':getInstance(), 'AdvancedRTSProperties':createPropertiesSimulated(), get({'GroupFactory':getInstance(), 'NULL_GROUP_ARRAY'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Health', 'NULL_HEALTH'}), 'NullRTSFormInputFactory':getInstance(), NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, 'NullIndexedAnimationFactory':getFactoryInstance(), get({'RectangleFactory', 'SINGLETON'}), 0, 0).
+        'BuildingLayer':new(get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO')), 'SimulatedBuildingPropertiesFactory':getInstance(), 'AdvancedRTSProperties':createPropertiesSimulated(), get({'GroupFactory':getInstance(), 'NULL_GROUP_ARRAY'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Health', 'NULL_HEALTH')), 'NullRTSFormInputFactory':getInstance(), NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, 'NullIndexedAnimationFactory':getFactoryInstance(), get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), 0, 0).
 
 new(RemoteInfo, BuildingPropertiesFactory, AdvancedRTSProperties, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RemoteInfo, BuildingPropertiesFactory, AdvancedRTSProperties, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y),
     This.
 
 '$init'(This, RemoteInfo, BuildingPropertiesFactory, AdvancedRTSProperties, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
-        'AdvancedRTSGameLayer':'$init'(This, RemoteInfo, get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'}), AdvancedRTSProperties, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, 'TileLayerPositionIntoViewPosition':new()),
+        'AdvancedRTSGameLayer':'$init'(This, RemoteInfo, get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER')), AdvancedRTSProperties, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, 'TileLayerPositionIntoViewPosition':new()),
         init_fields(This),
         (get({This, '$class'})):setCollidableInferface(This, 'CollidableRTSBehavior':new(true)),
-        (fun(Target_N67923) -> (get({Target_N67923, '$class'})):setWaypoint(Target_N67923, 'Waypoint':new(This, 'SelectSound':getInstance())) end)((get({This, '$class'})):getWaypointBehavior(This)),
+        (fun(Target_N67924) -> (get({Target_N67924, '$class'})):setWaypoint(Target_N67924, 'Waypoint':new(This, 'SelectSound':getInstance())) end)((get({This, '$class'})):getWaypointBehavior(This)),
         put({This, damageFloaters}, (get({BuildingPropertiesFactory, '$class'})):getDamageFloaters(BuildingPropertiesFactory, This)),
         put({This, damageFloatersPaintableInterface}, get({BuildingPropertiesFactory, damageFloatersPaintableInterface})),
         put({This, healthBar}, (get({BuildingPropertiesFactory, '$class'})):getHealthBar(BuildingPropertiesFactory, This)),
@@ -126,7 +130,7 @@ initVisibility(This, RtsPlayerLayerInterface) ->
 % throws Exception
 construct(This, RtsPlayerLayerInterface) ->
         'AdvancedRTSGameLayer':construct(This, RtsPlayerLayerInterface),
-        (fun(Target_N69075) -> (get({Target_N69075, '$class'})):addListenerInterface(Target_N69075, This) end)('TrackingEventHandler':getInstance()).
+        (fun(Target_N69077) -> (get({Target_N69077, '$class'})):addListenerInterface(Target_N69077, This) end)('TrackingEventHandler':getInstance()).
 
 onMovement(This, TrackingEvent) ->
         try
@@ -142,12 +146,12 @@ onMovement(This, TrackingEvent) ->
 
 % throws Exception
 processBuiltTick(This, AllBinaryLayerManager) ->
-        case (fun(Target_N69564) -> (get({Target_N69564, '$class'})):isDamaged(Target_N69564) end)((get({This, '$class'})):getHealthInterface(This)) of
+        case (fun(Target_N69566) -> (get({Target_N69566, '$class'})):isDamaged(Target_N69566) end)((get({This, '$class'})):getHealthInterface(This)) of
             true ->
             (get({This, '$class'})):setAnimationInterface(This, get({This, destroyAnimationInterface}));
             false -> ok
         end,
-        case (not (fun(Target_N69627) -> (get({Target_N69627, '$class'})):isAlive(Target_N69627) end)((get({This, '$class'})):getHealthInterface(This))) of
+        case (not (fun(Target_N69629) -> (get({Target_N69629, '$class'})):isAlive(Target_N69629) end)((get({This, '$class'})):getHealthInterface(This))) of
             true ->
             case (get({This, '$class'})):isReadyForExplosion(This) of
                 true ->
@@ -155,7 +159,7 @@ processBuiltTick(This, AllBinaryLayerManager) ->
                 Size = ((get({get({This, destroyAnimationInterface}), '$class'})):getSize(get({This, destroyAnimationInterface})) - 1),
                 case ((CurrentFrame =:= Size) andalso (not (get({get({This, timeDelayHelper}), '$class'})):isTimeTNT(get({This, timeDelayHelper})))) of
                     true ->
-                    case (not (fun(Target_N70114) -> (get({Target_N70114, '$class'})):isAlive(Target_N70114) end)((get({This, '$class'})):getHealthInterface(This))) of
+                    case (not (fun(Target_N70116) -> (get({Target_N70116, '$class'})):isAlive(Target_N70116) end)((get({This, '$class'})):getHealthInterface(This))) of
                         true ->
                         (get({This, '$class'})):setDestroyed(This, true);
                         false -> ok
@@ -165,7 +169,7 @@ processBuiltTick(This, AllBinaryLayerManager) ->
                 end;
                 false ->
                 (get({This, '$class'})):setAnimationInterface(This, get({This, destroyAnimationInterface})),
-                (fun(Target_N69740) -> (get({Target_N69740, '$class'})):add(Target_N69740, 'ExplosionBasicSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance()),
+                (fun(Target_N69742) -> (get({Target_N69742, '$class'})):add(Target_N69742, 'ExplosionBasicSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance()),
                 (get({get({This, shakeListener}), '$class'})):onSmallShakeEvent(get({This, shakeListener})),
                 (get({get({This, vibration}), '$class'})):vibrate(get({This, vibration}), get({This, duration}), 0, 0),
                 (get({get({This, timeDelayHelper}), '$class'})):setStartTimeTNT(get({This, timeDelayHelper})),
@@ -180,47 +184,53 @@ calculateEfficiency(This) ->
         get({This, efficiencyPerLevel}).
 
 getCost(This) ->
-        Total = (fun(Target_N70338) -> (get({Target_N70338, '$class'})):getCostExponential(Target_N70338, trunc((((get({This, '$class'})):getLevel(This) * (get({This, '$class'})):getBuildingLevelCost(This))))) end)('RTSLayerUtil':getInstance()),
+        Total = (fun(Target_N70340) -> (get({Target_N70340, '$class'})):getCostExponential(Target_N70340, trunc((((get({This, '$class'})):getLevel(This) * (get({This, '$class'})):getBuildingLevelCost(This))))) end)('RTSLayerUtil':getInstance()),
         Total.
 
 getDowngradeCost(This) ->
-        DowngradeCost = (fun(Target_N70491) -> (get({Target_N70491, '$class'})):getCostExponential(Target_N70491, trunc((((((get({This, '$class'})):getLevel(This) - 1)) * (get({This, '$class'})):getBuildingLevelCost(This))))) end)('RTSLayerUtil':getInstance()),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Cost: ", DowngradeCost]), This, "getDowngradeCost"),
+        DowngradeCost = (fun(Target_N70493) -> (get({Target_N70493, '$class'})):getCostExponential(Target_N70493, trunc((((((get({This, '$class'})):getLevel(This) - 1)) * (get({This, '$class'})):getBuildingLevelCost(This))))) end)('RTSLayerUtil':getInstance()),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Cost: ", DowngradeCost]), This, "getDowngradeCost"),
         ((DowngradeCost * 9) div 10).
 
 getUpgradeCost(This) ->
-        UpgradeCost = (fun(Target_N70725) -> (get({Target_N70725, '$class'})):getCostExponential(Target_N70725, trunc((((((get({This, '$class'})):getLevel(This) + 1)) * (get({This, '$class'})):getBuildingLevelCost(This))))) end)('RTSLayerUtil':getInstance()),
+        UpgradeCost = (fun(Target_N70727) -> (get({Target_N70727, '$class'})):getCostExponential(Target_N70727, trunc((((((get({This, '$class'})):getLevel(This) + 1)) * (get({This, '$class'})):getBuildingLevelCost(This))))) end)('RTSLayerUtil':getInstance()),
         UpgradeCost.
 
 downgrade(This) ->
         'AdvancedRTSGameLayer':downgrade(This),
         (get({This, '$class'})):setProductivity(This, ((get({This, '$class'})):getProductivity(This) - 1)),
         (get({This, '$class'})):setEfficiency(This, ((get({This, '$class'})):getEfficiency(This) - (get({This, '$class'})):calculateEfficiency(This))),
-        (fun(Target_N70978) -> (get({Target_N70978, '$class'})):setMaxHealth(Target_N70978, ((fun(Target_N71002) -> (get({Target_N71002, '$class'})):getMaxHealth(Target_N71002) end)((get({This, '$class'})):getHealthInterface(This)) - (((((get({This, '$class'})):getLevel(This) + 1)) * 100)))) end)((get({This, '$class'})):getHealthInterface(This)).
+        (fun(Target_N70980) -> (get({Target_N70980, '$class'})):setMaxHealth(Target_N70980, ((fun(Target_N71004) -> (get({Target_N71004, '$class'})):getMaxHealth(Target_N71004) end)((get({This, '$class'})):getHealthInterface(This)) - (((((get({This, '$class'})):getLevel(This) + 1)) * 100)))) end)((get({This, '$class'})):getHealthInterface(This)).
 
 upgrade(This) ->
         'AdvancedRTSGameLayer':upgrade(This),
         (get({This, '$class'})):setProductivity(This, ((get({This, '$class'})):getProductivity(This) + 1)),
         (get({This, '$class'})):setEfficiency(This, ((get({This, '$class'})):getEfficiency(This) + (get({This, '$class'})):calculateEfficiency(This))),
-        (fun(Target_N71199) -> (get({Target_N71199, '$class'})):setMaxHealth(Target_N71199, ((fun(Target_N71223) -> (get({Target_N71223, '$class'})):getMaxHealth(Target_N71223) end)((get({This, '$class'})):getHealthInterface(This)) + (((get({This, '$class'})):getLevel(This) * 100)))) end)((get({This, '$class'})):getHealthInterface(This)).
+        (fun(Target_N71201) -> (get({Target_N71201, '$class'})):setMaxHealth(Target_N71201, ((fun(Target_N71225) -> (get({Target_N71225, '$class'})):getMaxHealth(Target_N71225) end)((get({This, '$class'})):getHealthInterface(This)) + (((get({This, '$class'})):getLevel(This) * 100)))) end)((get({This, '$class'})):getHealthInterface(This)).
 
 getBuildingLevelCost(This) ->
         get({This, buildingLevelCost}).
 
 setBuildingLevelCost(This, BuildingLevelCost) when is_integer(BuildingLevelCost) ->
-        put({This, buildingLevelCost}, BuildingLevelCost).
+        put({This, buildingLevelCost}, BuildingLevelCost);
+setBuildingLevelCost(This, Argument1) ->
+    'AdvancedRTSGameLayer':setBuildingLevelCost(This, Argument1).
 
 getProductivity(This) ->
         get({This, productivity}).
 
 setProductivity(This, Productivity) when is_integer(Productivity) ->
-        put({This, productivity}, Productivity).
+        put({This, productivity}, Productivity);
+setProductivity(This, Argument1) ->
+    'AdvancedRTSGameLayer':setProductivity(This, Argument1).
 
 getEfficiency(This) ->
         get({This, efficiency}).
 
 setEfficiency(This, Efficiency) when is_integer(Efficiency) ->
-        put({This, efficiency}, Efficiency).
+        put({This, efficiency}, Efficiency);
+setEfficiency(This, Argument1) ->
+    'AdvancedRTSGameLayer':setEfficiency(This, Argument1).
 
 % throws Exception
 generateMoveOutOfBuildAreaPaths(This) ->
@@ -273,45 +283,49 @@ damage(This, Damage, DamageType) when is_integer(Damage), is_integer(DamageType)
         (get({get({This, damageFloaters}), '$class'})):add(get({This, damageFloaters}), Damage),
         case (Damage > 0) of
             true ->
-            (fun(Target_N73087) -> (get({Target_N73087, '$class'})):damage(Target_N73087, Damage) end)((get({This, '$class'})):getHealthInterface(This));
+            (fun(Target_N73089) -> (get({Target_N73089, '$class'})):damage(Target_N73089, Damage) end)((get({This, '$class'})):getHealthInterface(This));
             false -> ok
-        end.
+        end;
+damage(This, Argument1, Argument2) ->
+    'AdvancedRTSGameLayer':damage(This, Argument1, Argument2).
 
 % throws Exception
 getDamage(This, DamageType) when is_integer(DamageType) ->
-        0.
+        0;
+getDamage(This, Argument1) ->
+    'AdvancedRTSGameLayer':getDamage(This, Argument1).
 
 addVisibility(This) ->
         GeographicMapCellPositionArea = get({This, geographicMapCellPositionAreaBase}),
         OccupyList = (get({GeographicMapCellPositionArea, '$class'})):getOccupyingGeographicMapCellPositionList(GeographicMapCellPositionArea),
-        (fun(Target_N73383) -> (get({Target_N73383, '$class'})):addStationaryCellPositions(Target_N73383, OccupyList) end)('VisibleCellPositionsSingleton':getInstance()),
+        (fun(Target_N73385) -> (get({Target_N73385, '$class'})):addStationaryCellPositions(Target_N73385, OccupyList) end)('VisibleCellPositionsSingleton':getInstance()),
         SurroundList = (get({GeographicMapCellPositionArea, '$class'})):getSurroundingGeographicMapCellPositionList(GeographicMapCellPositionArea),
-        (fun(Target_N73472) -> (get({Target_N73472, '$class'})):addStationaryCellPositions(Target_N73472, SurroundList) end)('VisibleCellPositionsSingleton':getInstance()).
+        (fun(Target_N73474) -> (get({Target_N73474, '$class'})):addStationaryCellPositions(Target_N73474, SurroundList) end)('VisibleCellPositionsSingleton':getInstance()).
 
 removeVisibility(This) ->
         OccupyList = (get({get({This, geographicMapCellPositionAreaBase}), '$class'})):getOccupyingGeographicMapCellPositionList(get({This, geographicMapCellPositionAreaBase})),
-        (fun(Target_N73589) -> (get({Target_N73589, '$class'})):removeStationaryCellPositions(Target_N73589, OccupyList) end)('VisibleCellPositionsSingleton':getInstance()),
+        (fun(Target_N73591) -> (get({Target_N73591, '$class'})):removeStationaryCellPositions(Target_N73591, OccupyList) end)('VisibleCellPositionsSingleton':getInstance()),
         SurroundList = (get({get({This, geographicMapCellPositionAreaBase}), '$class'})):getSurroundingGeographicMapCellPositionList(get({This, geographicMapCellPositionAreaBase})),
-        (fun(Target_N73681) -> (get({Target_N73681, '$class'})):removeStationaryCellPositions(Target_N73681, SurroundList) end)('VisibleCellPositionsSingleton':getInstance()).
+        (fun(Target_N73683) -> (get({Target_N73683, '$class'})):removeStationaryCellPositions(Target_N73683, SurroundList) end)('VisibleCellPositionsSingleton':getInstance()).
 
 % throws Exception
 setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
         'AdvancedRTSGameLayer':setDestroyed(This, Destroyed),
         case (get({This, '$class'})):isDestroyed(This) of
             true ->
-            (fun(Target_N73790) -> (get({Target_N73790, '$class'})):removeAll(Target_N73790, This) end)('DropCellPositionHistory':getInstance()),
-            (fun(Target_N73824) -> (get({Target_N73824, '$class'})):removeListener(Target_N73824, This) end)('TrackingEventHandler':getInstance()),
+            (fun(Target_N73792) -> (get({Target_N73792, '$class'})):removeAll(Target_N73792, This) end)('DropCellPositionHistory':getInstance()),
+            (fun(Target_N73826) -> (get({Target_N73826, '$class'})):removeListener(Target_N73826, This) end)('TrackingEventHandler':getInstance()),
             case get({This, local}) of
                 true ->
                 (get({This, '$class'})):removeVisibility(This);
                 false -> ok
             end,
-            case (not (fun(Target_N73899) -> (get({Target_N73899, '$class'})):isAlive(Target_N73899) end)((get({This, '$class'})):getHealthInterface(This))) of
+            case (not (fun(Target_N73901) -> (get({Target_N73901, '$class'})):isAlive(Target_N73901) end)((get({This, '$class'})):getHealthInterface(This))) of
                 true ->
-                Damage = (fun(Target_N73942) -> (get({Target_N73942, '$class'})):getMaxHealth(Target_N73942) end)((get({This, '$class'})):getHealthInterface(This)),
+                Damage = (fun(Target_N73944) -> (get({Target_N73944, '$class'})):getMaxHealth(Target_N73944) end)((get({This, '$class'})):getHealthInterface(This)),
                 case (Damage > 10) of
                     true ->
-                    (fun(Target_N74001) -> (get({Target_N74001, '$class'})):add(Target_N74001, 'ExplosionBasicSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance()),
+                    (fun(Target_N74003) -> (get({Target_N74003, '$class'})):add(Target_N74003, 'ExplosionBasicSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance()),
                     case (Damage < 100) of
                         true ->
                         (get({get({This, shakeListener}), '$class'})):onSmallShakeEvent(get({This, shakeListener})),
@@ -335,7 +349,9 @@ setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
                 false -> ok
             end;
             false -> ok
-        end.
+        end;
+setDestroyed(This, Argument1) ->
+    'AdvancedRTSGameLayer':setDestroyed(This, Argument1).
 
 createHudPaintable(This) ->
         BuildingInfoHudPaintable = 'BuildingInfoHudPaintable':getInstance(),
@@ -357,5 +373,7 @@ getRotationAnimationInterface(This) ->
         'AdvancedRTSGameLayer':getRotationAnimationInterface(This).
 
 setFrame(This, Index) when is_integer(Index) ->
-        'AdvancedRTSGameLayer':setFrame(This, Index).
+        'AdvancedRTSGameLayer':setFrame(This, Index);
+setFrame(This, Argument1) ->
+    'AdvancedRTSGameLayer':setFrame(This, Argument1).
 

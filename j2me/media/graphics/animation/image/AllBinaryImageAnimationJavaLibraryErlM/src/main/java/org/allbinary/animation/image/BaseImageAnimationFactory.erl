@@ -25,16 +25,18 @@
 % import org.allbinary.string.CommonSeps
 
 -module('BaseImageAnimationFactory').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AnimationInterfaceFactoryInterface
+-allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
     put({This, animationFactoryImageScaleUtil}, 'AnimationFactoryImageScaleUtil':getInstance()),
-    put({This, image}, undefined),
-    put({This, animationBehaviorFactory}, undefined),
-    put({This, sequenceArray}, undefined),
-    put({This, animationFactoryInitializationVisitor}, undefined),
-    put({This, scaleProperties}, get({'ScaleProperties', instance})),
+    allbinary_java:init_field(This, image, undefined),
+    allbinary_java:init_field(This, animationBehaviorFactory, undefined),
+    allbinary_java:init_field(This, sequenceArray, undefined),
+    allbinary_java:init_field(This, animationFactoryInitializationVisitor, undefined),
+    put({This, scaleProperties}, get(allbinary_java:static_key('ScaleProperties', instance))),
     ok.
 
 
@@ -43,6 +45,7 @@ createFactoryBase(Image, SequenceArray, Width, Height, AnimationBehaviorFactory)
         'BaseImageAnimationFactory':new(Image, SequenceArray, Width, Height, 0, 0, AnimationBehaviorFactory).
 
 new(Image, SequenceArray, Width, Height, Dx, Dy, AnimationBehaviorFactory) when (is_tuple(SequenceArray) orelse SequenceArray =:= undefined), is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, SequenceArray, Width, Height, Dx, Dy, AnimationBehaviorFactory),

@@ -20,18 +20,20 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('GameInput').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, gameKeyEventList}, undefined),
-    put({This, removalGameKeyEventList}, undefined),
-    put({This, isRemoveDuplicateKeyPresses}, false),
+    allbinary_java:init_field(This, gameKeyEventList, undefined),
+    allbinary_java:init_field(This, removalGameKeyEventList, undefined),
+    allbinary_java:init_field(This, isRemoveDuplicateKeyPresses, false),
     ok.
 
 
 new(GameKeyEventList, RemovalGameKeyEventList) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameKeyEventList, RemovalGameKeyEventList),

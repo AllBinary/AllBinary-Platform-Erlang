@@ -6,8 +6,8 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('PlacedLayerFactory').
+-allbinary_package('org.allbinary.game.layer.drop').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'PlacedLayerFactory':new()),
@@ -20,6 +20,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -33,7 +34,7 @@ clear(This) ->
         (get({get({This, list}), '$class'})):clear(get({This, list})).
 
 getInstance() ->
-        get({'PlacedLayerFactory', instance}).
+        get(allbinary_java:static_key('PlacedLayerFactory', instance)).
 
 getSize(This) ->
         (get({get({This, list}), '$class'})):size(get({This, list})).

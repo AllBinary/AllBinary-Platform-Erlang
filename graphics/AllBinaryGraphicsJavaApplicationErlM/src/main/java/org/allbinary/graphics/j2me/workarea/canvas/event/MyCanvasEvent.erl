@@ -13,9 +13,12 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.j2me.workarea.canvas.event
 % import javax.swing.tree.MutableTreeNode
+% import java.util.EventObject
 
 -module('MyCanvasEvent').
+-allbinary_package('org.allbinary.graphics.j2me.workarea.canvas.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['EventObject']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('EventObject', Function, Arguments).
@@ -25,6 +28,7 @@ init_fields(This) ->
 
 
 new(Source) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Source),

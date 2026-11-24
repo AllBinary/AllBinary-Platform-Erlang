@@ -18,11 +18,12 @@
 % import org.allbinary.logic.NullUtil
 
 -module('RaceTrackData').
+-allbinary_package('org.allbinary.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, tileSetImage}, get({'NullImage', 'NULL_IMAGE'})),
-    put({This, miniTileSetImage}, get({'NullImage', 'NULL_IMAGE'})),
+    put({This, tileSetImage}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
+    put({This, miniTileSetImage}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
     put({This, cellWidth}, 0),
     put({This, cellHeight}, 0),
     put({This, miniCellWidth}, 0),
@@ -31,11 +32,12 @@ init_fields(This) ->
     put({This, cellTypeIdToGeographicMapCellTypeArray}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
     put({This, 'NO_OVER_PASSES_ARRAY'}, array:new(0, {default, undefined})),
     put({This, overPassGeographicMapCellPositionArray}, get({This, 'NO_OVER_PASSES_ARRAY'})),
-    put({This, id}, undefined),
+    allbinary_java:init_field(This, id, undefined),
     ok.
 
 
 new(Id, CellWidth, CellHeight, MiniCellWidth, MiniCellHeight, CellTypeIdToGeographicMapCellTypeArray, MapArray) when is_integer(CellWidth), is_integer(CellHeight), is_integer(MiniCellWidth), is_integer(MiniCellHeight), (is_tuple(CellTypeIdToGeographicMapCellTypeArray) orelse CellTypeIdToGeographicMapCellTypeArray =:= undefined), (is_tuple(MapArray) orelse MapArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Id, CellWidth, CellHeight, MiniCellWidth, MiniCellHeight, CellTypeIdToGeographicMapCellTypeArray, MapArray),

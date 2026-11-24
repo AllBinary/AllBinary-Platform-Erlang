@@ -20,20 +20,23 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('TextFieldItemValidator').
+-allbinary_package('org.allbinary.graphics.form.item.validation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ValidatorBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ValidatorBase', Function, Arguments).
 
 init_fields(This) ->
-    put({This, textFieldItem}, undefined),
-    put({This, min}, 0),
-    put({This, max}, 0),
-    put({This, allowOnEmpty}, false),
+    allbinary_java:init_field(This, textFieldItem, undefined),
+    allbinary_java:init_field(This, min, 0),
+    allbinary_java:init_field(This, max, 0),
+    allbinary_java:init_field(This, allowOnEmpty, false),
     ok.
 
 
 new(TextFieldItem, Min, Max, AllowOnEmpty) when is_integer(Min), is_integer(Max), is_boolean(AllowOnEmpty) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TextFieldItem, Min, Max, AllowOnEmpty),

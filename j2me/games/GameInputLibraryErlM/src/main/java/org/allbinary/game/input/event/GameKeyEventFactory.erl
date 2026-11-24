@@ -19,8 +19,8 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('GameKeyEventFactory').
+-allbinary_package('org.allbinary.game.input.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -36,14 +36,15 @@ init_fields(This) ->
 
 
 getInstance() ->
-        case (get({'GameKeyEventFactory', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('GameKeyEventFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'GameKeyEventFactory', instance}, 'GameKeyEventFactory':new());
+            put(allbinary_java:static_key('GameKeyEventFactory', instance), 'GameKeyEventFactory':new());
             false -> ok
         end,
-        get({'GameKeyEventFactory', instance}).
+        get(allbinary_java:static_key('GameKeyEventFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

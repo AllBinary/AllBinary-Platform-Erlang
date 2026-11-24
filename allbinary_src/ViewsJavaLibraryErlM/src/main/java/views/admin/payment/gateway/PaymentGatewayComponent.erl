@@ -20,20 +20,25 @@
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 % import views.business.context.modules.storefront.HttpStoreComponentView
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('PaymentGatewayComponent').
+-allbinary_package('views.admin.payment.gateway').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['HttpStoreComponentView']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HttpStoreComponentView', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, paymentGatewayInterface}, undefined),
+    allbinary_java:init_field(This, paymentGatewayInterface, undefined),
     ok.
 
 
 new(TransformInfoInterface, PaymentGatewayInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, PaymentGatewayInterface),
@@ -46,22 +51,24 @@ new(TransformInfoInterface, PaymentGatewayInterface) ->
 
 % throws Exception
 addDomNodeInterfaces(This) ->
-        PaymentType = (fun(Target_N66162) -> (get({Target_N66162, '$class'})):get(Target_N66162, (get({get({This, paymentGatewayInterface}), '$class'})):getName(get({This, paymentGatewayInterface}))) end)('BasicPaymentTypeUtil':getInstance()),
+        PaymentType = (fun(Target_N66252) -> (get({Target_N66252, '$class'})):get(Target_N66252, (get({get({This, paymentGatewayInterface}), '$class'})):getName(get({This, paymentGatewayInterface}))) end)('BasicPaymentTypeUtil':getInstance()),
         PaymentGatewayDomNodeFactoryInterface = (get({PaymentType, '$class'})):getPaymentGatewayDomNodeFactoryInterface(PaymentType),
         DomNodeInterface = (get({PaymentGatewayDomNodeFactoryInterface, '$class'})):getInstance(PaymentGatewayDomNodeFactoryInterface, get({This, paymentGatewayInterface})),
         (get({This, '$class'})):addDomNodeInterface(This, DomNodeInterface).
 
 view(This) ->
         try
+        try
             (get({This, '$class'})):addDomNodeInterfaces(This),
-            'HttpStoreComponentView':view(This)
+            throw({'$return', 'HttpStoreComponentView':view(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to view payment gateway",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
+            case (fun(Target_N66572) -> (get({Target_N66572, '$class'})):contains(Target_N66572, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -23,8 +23,11 @@
 % import org.allbinary.graphics.paint.InitUpdatePaintable
 
 -module('GamePerformanceInitUpdatePaintable').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['InitUpdatePaintable']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('InitUpdatePaintable', Function, Arguments).
@@ -34,11 +37,12 @@ init_fields(This) ->
     put({This, yArray}, array:from_list([(get({This, halfHeight}) + 30), (get({This, halfHeight}) + 30), ((get({This, halfHeight}) + 30) + 15), ((get({This, halfHeight}) + 30) + 15), ((get({This, halfHeight}) + 30) + 30), ((get({This, halfHeight}) + 30) + 30), ((get({This, halfHeight}) + 30) + 45), ((get({This, halfHeight}) + 30) + 45)])),
     put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     put({This, baseRefreshHelperCharArray}, array:new(0, {default, array:new(0, {default, 0})})),
-    put({This, defaultStringWidth}, 0),
+    allbinary_java:init_field(This, defaultStringWidth, 0),
     put({This, 'RED'}, (fun(Target_N66655) -> (get({Target_N66655, '$class'})):intValue(Target_N66655) end)(get({'BasicColorFactory':getInstance(), 'RED'}))),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

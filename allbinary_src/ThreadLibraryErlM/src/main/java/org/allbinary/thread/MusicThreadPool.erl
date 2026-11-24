@@ -17,14 +17,15 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('MusicThreadPool').
+-allbinary_package('org.allbinary.thread').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['ThreadPool']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ThreadPool', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'THREAD_POOL'}, 'ThreadPool':new("Music", 2, get({'ThreadPool', 'NORMAL_PRIORITY'}))),
+    put({?MODULE, 'THREAD_POOL'}, 'ThreadPool':new("Music", 2, get(allbinary_java:static_key('ThreadPool', 'NORMAL_PRIORITY')))),
     ok.
 
 init_fields(This) ->
@@ -32,9 +33,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'MusicThreadPool', 'THREAD_POOL'}).
+        get(allbinary_java:static_key('MusicThreadPool', 'THREAD_POOL')).
 
 new(PoolName, NumThreads, Priority) when (is_list(PoolName) orelse PoolName =:= undefined), is_integer(NumThreads), is_integer(Priority) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PoolName, NumThreads, Priority),

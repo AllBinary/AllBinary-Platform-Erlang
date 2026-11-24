@@ -16,6 +16,7 @@
 % import org.allbinary.logic.string.StringMaker
 
 -module('MethodUtil').
+-allbinary_package('org.allbinary.logic.java.anyType').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -23,6 +24,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -34,7 +36,7 @@ new() ->
 
 viewAll(MyClass, LineBreak) when (is_list(LineBreak) orelse LineBreak =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
-        Method = (get({MyClass, '$class'})):getMethods(MyClass),
+        Method = 'Class':getMethods(MyClass),
         (get({StringBuffer, '$class'})):append(StringBuffer, "Methods: "),
         (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
         lists:foreach(fun(Index) ->

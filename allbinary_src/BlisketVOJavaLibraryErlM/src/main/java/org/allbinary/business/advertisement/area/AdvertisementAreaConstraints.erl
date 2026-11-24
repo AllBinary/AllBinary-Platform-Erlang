@@ -21,16 +21,19 @@
 % import org.w3c.dom.Node
 
 -module('AdvertisementAreaConstraints').
+-allbinary_package('org.allbinary.business.advertisement.area').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AdvertisementAreaConstraintsInterface
+-allbinary_implements(['AdvertisementAreaConstraintsInterface']).
 
 init_fields(This) ->
-    put({This, displayInBrowserContraintsInterface}, undefined),
-    put({This, twoDimensionConstraintsInterface}, undefined),
+    allbinary_java:init_field(This, displayInBrowserContraintsInterface, undefined),
+    allbinary_java:init_field(This, twoDimensionConstraintsInterface, undefined),
     ok.
 
 
 new(Document) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Document),

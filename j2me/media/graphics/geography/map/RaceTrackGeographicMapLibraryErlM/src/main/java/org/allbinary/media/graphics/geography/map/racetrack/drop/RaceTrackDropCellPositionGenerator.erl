@@ -33,22 +33,25 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('RaceTrackDropCellPositionGenerator').
+-allbinary_package('org.allbinary.media.graphics.geography.map.racetrack.drop').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BaseDropCellPositionGenerator']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseDropCellPositionGenerator', Function, Arguments).
 
 init_fields(This) ->
     put({This, list}, 'BasicArrayListD':new()),
-    put({This, timeDelayHelper}, undefined),
+    allbinary_java:init_field(This, timeDelayHelper, undefined),
     put({This, 'STRAIGHTAWAY'}, 4),
-    put({This, raceTrackGeographicMap}, get({'NullRaceTrackGeographicMap', 'NULL_RACE_TRACK_GEOGRAPHIC_MAP'})),
+    put({This, raceTrackGeographicMap}, get(allbinary_java:static_key('NullRaceTrackGeographicMap', 'NULL_RACE_TRACK_GEOGRAPHIC_MAP'))),
     put({This, raceTrackGeographicMapCellTypeFactory}, 'GeographicMapCellTypeFactory':getInstance()),
     put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -91,7 +94,7 @@ update(This, AllBinaryGameLayerManager, GeographicMapInterface) ->
             put({local, geographicMapCellPosition}, (get({TrackedList, '$class'})):get(TrackedList, Index)),
             put({local, total}, 0),
             put({local, ahead}, Index),
-            (fun Loop() -> case (get({This, '$class'})):isDropAllowedAt(This, (get({TrackedList, '$class'})):get(TrackedList, get({local, ahead}))) of true ->
+            try (fun Loop() -> case (get({This, '$class'})):isDropAllowedAt(This, (get({TrackedList, '$class'})):get(TrackedList, get({local, ahead}))) of true ->
                 put({local, total}, get({local, total}) + 1),
                 case (get({local, total}) > get({This, 'STRAIGHTAWAY'})) of
                     true ->
@@ -106,7 +109,7 @@ update(This, AllBinaryGameLayerManager, GeographicMapInterface) ->
                     false -> ok
                 end,
                 Loop();
-            false -> ok end end)()
+            false -> ok end end)() catch throw:'$break' -> ok end
         end, lists:seq(LastIndex, 0 + 1, -1)),
         Size = (get({get({This, list}), '$class'})):size(get({This, list})),
         lists:foreach(fun(Index) ->
@@ -124,5 +127,7 @@ processTick(This, AllBinaryLayerManager) ->
 
 % throws Exception
 drop(This, AllBinaryLayerManager, Index) when is_integer(Index) ->
-        erlang:error({'Exception', get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})});
+drop(This, Argument1, Argument2) ->
+    'BaseDropCellPositionGenerator':drop(This, Argument1, Argument2).
 

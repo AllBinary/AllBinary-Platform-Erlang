@@ -8,8 +8,8 @@
 % import org.allbinary.logic.communication.log.PreLogUtil
 
 -module('OpenGLLogUtil').
+-allbinary_package('org.allbinary.graphics.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'OpenGLLogUtil':new()),
@@ -22,6 +22,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -32,11 +33,11 @@ new() ->
 
 
 getInstance() ->
-        get({'OpenGLLogUtil', instance}).
+        get(allbinary_java:static_key('OpenGLLogUtil', instance)).
 
 logError(This, Gl) ->
         Error = (get({Gl, '$class'})):glGetError(Gl),
-        case (Error =/= get({get({'OpenGLLogUtil', 'GL10'}), 'GL_NO_ERROR'})) of
+        case (Error =/= get(allbinary_java:static_key('GL10', 'GL_NO_ERROR'))) of
             true ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({'OpenGLStrings':getInstance(), 'GL_ERROR_LABEL'})),
@@ -45,7 +46,7 @@ logError(This, Gl) ->
                 true ->
                 (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'MAX_TEXTURE'})),
                 MaxTextureSize = array:new(1, {default, 0}),
-                (get({Gl, '$class'})):glGetIntegerv(Gl, get({get({'OpenGLLogUtil', 'GL10'}), 'GL_MAX_TEXTURE_SIZE'}), MaxTextureSize, 0),
+                (get({Gl, '$class'})):glGetIntegerv(Gl, get(allbinary_java:static_key('GL10', 'GL_MAX_TEXTURE_SIZE')), MaxTextureSize, 0),
                 (get({StringBuffer, '$class'})):appendint(StringBuffer, array:get(0, MaxTextureSize));
                 false -> ok
             end,
@@ -60,7 +61,7 @@ logError(This, Gl) ->
 
 logError(This, Gl, Image) ->
         Error = (get({Gl, '$class'})):glGetError(Gl),
-        case (Error =/= get({get({'OpenGLLogUtil', 'GL10'}), 'GL_NO_ERROR'})) of
+        case (Error =/= get(allbinary_java:static_key('GL10', 'GL_NO_ERROR'))) of
             true ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, get({'OpenGLStrings':getInstance(), 'GL_ERROR_LABEL'})),
@@ -69,7 +70,7 @@ logError(This, Gl, Image) ->
                 true ->
                 (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'MAX_TEXTURE'})),
                 MaxTextureSize = array:new(1, {default, 0}),
-                (get({Gl, '$class'})):glGetIntegerv(Gl, get({get({'OpenGLLogUtil', 'GL10'}), 'GL_MAX_TEXTURE_SIZE'}), MaxTextureSize, 0),
+                (get({Gl, '$class'})):glGetIntegerv(Gl, get(allbinary_java:static_key('GL10', 'GL_MAX_TEXTURE_SIZE')), MaxTextureSize, 0),
                 (get({StringBuffer, '$class'})):appendint(StringBuffer, array:get(0, MaxTextureSize));
                 false -> ok
             end,

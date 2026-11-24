@@ -14,8 +14,8 @@
 % package org.allbinary.business.user.role
 
 -module('BasicUserRoleFactory').
+-allbinary_package('org.allbinary.business.user.role').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'BasicUserRoleFactory':new()),
@@ -46,6 +46,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -56,5 +57,5 @@ new() ->
 
 
 getInstance() ->
-        get({'BasicUserRoleFactory', instance}).
+        get(allbinary_java:static_key('BasicUserRoleFactory', instance)).
 

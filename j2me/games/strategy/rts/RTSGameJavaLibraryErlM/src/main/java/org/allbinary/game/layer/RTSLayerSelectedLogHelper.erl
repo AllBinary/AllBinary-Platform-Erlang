@@ -25,8 +25,9 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('RTSLayerSelectedLogHelper').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['RTSLayerLogHelper']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RTSLayerLogHelper', Function, Arguments).
@@ -43,6 +44,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -54,7 +56,7 @@ new() ->
 
 
 getInstance() ->
-        get({'RTSLayerSelectedLogHelper', instanceC}).
+        get(allbinary_java:static_key('RTSLayerSelectedLogHelper', instanceC)).
 
 setClosestGeographicMapCellHistory(This, AssociatedAdvancedRTSGameLayer, PathsList) ->
         StringBuffer = 'StringMaker':new(),
@@ -78,7 +80,9 @@ trackTo(This, AssociatedAdvancedRTSGameLayer, NextUnvisitedPathGeographicMapCell
         (get({StringBuffer, '$class'})):appendint(StringBuffer, Dy),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
         (get({StringBuffer, '$class'})):append(StringBuffer, Reason),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: trackTo").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: trackTo");
+trackTo(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
+    'RTSLayerLogHelper':trackTo(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 turnTo(This, AssociatedAdvancedRTSGameLayer, Dx, Dy, AngleInfo, Angle, MovementAngle, Evading, TargetAngle) when is_integer(Dx), is_integer(Dy), is_integer(Angle), is_boolean(Evading), is_integer(TargetAngle) ->
         StringBuffer = 'StringMaker':new(),
@@ -104,7 +108,9 @@ turnTo(This, AssociatedAdvancedRTSGameLayer, Dx, Dy, AngleInfo, Angle, MovementA
         end,
         (get({StringBuffer, '$class'})):append(StringBuffer, " Evading: "),
         (get({StringBuffer, '$class'})):appendboolean(StringBuffer, Evading),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({This, 'TRACKTO_TURNTO'})).
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({This, 'TRACKTO_TURNTO'}));
+turnTo(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8) ->
+    'RTSLayerLogHelper':turnTo(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8).
 
 doneMoving(This, AssociatedAdvancedRTSGameLayer) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68296) -> (get({Target_N68296, '$class'})):toString(Target_N68296) end)((fun(Target_N68303) -> (get({Target_N68303, '$class'})):append(Target_N68303, " steering - done moving 0,0") end)((fun(Target_N68310) -> (get({Target_N68310, '$class'})):append(Target_N68310, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new()))), This, get({This, 'TRACKTO_TURNTO'})).

@@ -25,8 +25,9 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
 
 -module('RaceTrackRandomDropCellPositionGenerator').
+-allbinary_package('org.allbinary.media.graphics.geography.map.racetrack.drop').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['RaceTrackDropCellPositionGenerator']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RaceTrackDropCellPositionGenerator', Function, Arguments).
@@ -41,15 +42,16 @@ init_fields(This) ->
     put({This, totalCells}, (get({This, cellsPerRowOrColumn}) * get({This, cellsPerRowOrColumn}))),
     put({This, rowArray}, array:from_list([0, 1, 2, 0, 1, 2, 0, 1, 2])),
     put({This, columnArray}, array:from_list([0, 0, 0, 1, 1, 1, 2, 2, 2])),
-    put({This, cellWidth}, 0),
-    put({This, cellHeight}, 0),
+    allbinary_java:init_field(This, cellWidth, 0),
+    allbinary_java:init_field(This, cellHeight, 0),
     ok.
 
 
 getInstance() ->
-        get({'RaceTrackRandomDropCellPositionGenerator', 'SINGLETON'}).
+        get(allbinary_java:static_key('RaceTrackRandomDropCellPositionGenerator', 'SINGLETON')).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -80,5 +82,7 @@ drop(This, AllBinaryLayerManager, Index) when is_integer(Index) ->
         TiledLayer = (get({get({This, raceTrackGeographicMap}), '$class'})):getAllBinaryTiledLayer(get({This, raceTrackGeographicMap})),
         PickupLayer = (fun(Target_N67241) -> (get({Target_N67241, '$class'})):getInstanceXYZ(Target_N67241, PickedUpLayerInterfaceFactory, X, Y, ((get({TiledLayer, '$class'})):getZP(TiledLayer) + 3)) end)('PickupLayerCircularStaticPool':getInstance()),
         (get({PickupLayer, '$class'})):setTiledLayer(PickupLayer, TiledLayer),
-        (get({AllBinaryLayerManager, '$class'})):append(AllBinaryLayerManager, PickupLayer).
+        (get({AllBinaryLayerManager, '$class'})):append(AllBinaryLayerManager, PickupLayer);
+drop(This, Argument1, Argument2) ->
+    'RaceTrackDropCellPositionGenerator':drop(This, Argument1, Argument2).
 

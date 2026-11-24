@@ -16,19 +16,22 @@
 % import org.allbinary.game.physics.friction.FrictionData
 
 -module('CharacterFrictionProperties').
+-allbinary_package('org.allbinary.game.behavior.topview').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['FrictionProperties']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('FrictionProperties', Function, Arguments).
 
 init_fields(This) ->
-    put({This, 'WATER_FRICTION_NOMINATOR'}, 0),
-    put({This, 'AIR_FRICTION_NOMINATOR'}, 0),
-    put({This, 'COLLISION_FRICTION_NOMINATOR'}, 0),
+    allbinary_java:init_field(This, 'WATER_FRICTION_NOMINATOR', 0),
+    allbinary_java:init_field(This, 'AIR_FRICTION_NOMINATOR', 0),
+    allbinary_java:init_field(This, 'COLLISION_FRICTION_NOMINATOR', 0),
     ok.
 
 
 new(AirFriction, WaterFriction, CollisionFriction) when is_integer(AirFriction), is_integer(WaterFriction), is_integer(CollisionFriction) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AirFriction, WaterFriction, CollisionFriction),

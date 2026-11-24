@@ -32,9 +32,13 @@
 % import org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig
 % import org.allbinary.string.CommonSeps
 % import org.w3c.dom.Document
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('CompoundContextTransformInfoObjectConfig').
+-allbinary_package('views.compound.objectConfig').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GenericStoreTransformInfoObjectConfig']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GenericStoreTransformInfoObjectConfig', Function, Arguments).
@@ -45,6 +49,7 @@ init_fields(This) ->
 
 
 new(AbeClientInformation, TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, TransformInfoInterface),
@@ -55,6 +60,7 @@ new(AbeClientInformation, TransformInfoInterface) ->
         init_fields(This).
 
 new(AbeClientInformation, TransformInfoInterface, Document) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, TransformInfoInterface, Document),
@@ -66,6 +72,7 @@ new(AbeClientInformation, TransformInfoInterface, Document) ->
         (get({This, '$class'})):setDocument(This, (get({This, '$class'})):generate(This, (get({This, '$class'})):toXmlDoc(This))).
 
 new(AbeClientInformation, TransformInfoInterface, Name, Type) when (is_list(Name) orelse Name =:= undefined), (is_list(Type) orelse Type =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, TransformInfoInterface, Name, Type),
@@ -78,19 +85,19 @@ new(AbeClientInformation, TransformInfoInterface, Name, Type) when (is_list(Name
 
 % throws Exception
 get(This) ->
-        StoreName = (fun(Target_N66792) -> (get({Target_N66792, '$class'})):getStoreName(Target_N66792) end)((get({This, '$class'})):getTransformInfoInterface(This)),
+        StoreName = (fun(Target_N66882) -> (get({Target_N66882, '$class'})):getStoreName(Target_N66882) end)((get({This, '$class'})):getTransformInfoInterface(This)),
         HttpTransformInfoInterface = (get({This, '$class'})):getTransformInfoInterface(This),
-        TemplateNameOverride = (fun(Target_N66892) -> (get({Target_N66892, '$class'})):getNonNull(Target_N66892, (fun(Target_N66920) -> (get({Target_N66920, '$class'})):get(Target_N66920, get({'TransformInfoData':getInstance(), 'PARTIAL'})) end)((get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface))) end)('StringUtil':getInstance()),
+        TemplateNameOverride = (fun(Target_N66982) -> (get({Target_N66982, '$class'})):getNonNull(Target_N66982, (fun(Target_N67010) -> (get({Target_N67010, '$class'})):get(Target_N67010, get({'TransformInfoData':getInstance(), 'PARTIAL'})) end)((get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface))) end)('StringUtil':getInstance()),
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, StoreName),
         (get({StringBuffer, '$class'})):append(StringBuffer, TemplateNameOverride),
         (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'RootTransformInfoData', 'NAME'})),
-        RootComponentInterface = (fun(Target_N67196) -> (get({Target_N67196, '$class'})):getInstance(Target_N67196, get({This, abeClientInformation}), (get({StringBuffer, '$class'})):toString(StringBuffer), (get({This, '$class'})):getTransformInfoInterface(This)) end)('TransformFactory':getInstance()),
+        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('RootTransformInfoData', 'NAME'))),
+        RootComponentInterface = (fun(Target_N67286) -> (get({Target_N67286, '$class'})):getInstance(Target_N67286, get({This, abeClientInformation}), (get({StringBuffer, '$class'})):toString(StringBuffer), (get({This, '$class'})):getTransformInfoInterface(This)) end)('TransformFactory':getInstance()),
         ViewVector = (get({This, '$class'})):getTransformDomNodes(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N67409) -> (get({Target_N67409, '$class'})):contains(Target_N67409, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Root View Called with: ", (get({ViewVector, '$class'})):size(ViewVector)]), This, "get(transformInfoInterface)");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Root View Called with: ", (get({ViewVector, '$class'})):size(ViewVector)]), This, "get(transformInfoInterface)");
             false -> ok
         end,
         put({local, rootView}, (get({RootComponentInterface, '$class'})):view(RootComponentInterface)),
@@ -100,7 +107,7 @@ get(This) ->
         lists:foreach(fun(Index) ->
             ObjectConfigTransformInfoDomNode = (get({ViewVector, '$class'})):get(ViewVector, Index),
             TemplateKey = (get({ObjectConfigTransformInfoDomNode, '$class'})):getReplaceKey(ObjectConfigTransformInfoDomNode),
-            ComponentInterface = (fun(Target_N67845) -> (get({Target_N67845, '$class'})):getInstance(Target_N67845, get({This, abeClientInformation}), (fun(Target_N67878) -> (get({Target_N67878, '$class'})):getName(Target_N67878) end)((get({ObjectConfigTransformInfoDomNode, '$class'})):getTransformInfoInterface(ObjectConfigTransformInfoDomNode)), (get({This, '$class'})):getTransformInfoInterface(This)) end)('TransformFactory':getInstance()),
+            ComponentInterface = (fun(Target_N67823) -> (get({Target_N67823, '$class'})):getInstance(Target_N67823, get({This, abeClientInformation}), (fun(Target_N67856) -> (get({Target_N67856, '$class'})):getName(Target_N67856) end)((get({ObjectConfigTransformInfoDomNode, '$class'})):getTransformInfoInterface(ObjectConfigTransformInfoDomNode)), (get({This, '$class'})):getTransformInfoInterface(This)) end)('TransformFactory':getInstance()),
             put({local, replacementViewString}, (get({ComponentInterface, '$class'})):view(ComponentInterface)),
             put({local, replacementViewString}, 'DocumentToNode':convertDocumentToNodeString(get({local, replacementViewString}))),
             (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
@@ -108,7 +115,7 @@ get(This) ->
             (get({StringBuffer, '$class'})):append(StringBuffer, get({local, replacementViewString})),
             (get({StringBuffer, '$class'})):append(StringBuffer, EndXMLHeader),
             TemplateValue = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+            case (fun(Target_N68178) -> (get({Target_N68178, '$class'})):contains(Target_N68178, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
                 (get({StringBuffer, '$class'})):append(StringBuffer, "Replacing: "),
@@ -121,20 +128,20 @@ get(This) ->
             Replace = 'Replace':new(TemplateKey, TemplateValue),
             put({local, rootView}, (get({Replace, '$class'})):all(Replace, get({local, rootView})))
         end, lists:seq(0, Size - 1)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N68616) -> (get({Target_N68616, '$class'})):contains(Target_N68616, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["End: Result of a compound view: ", get({local, rootView})]), This, "get()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["End: Result of a compound view: ", get({local, rootView})]), This, "get()");
             false -> ok
         end,
         get({local, rootView}).
 
 % throws Exception
 createInputStream(This) ->
-        CompleteTemplateViewBytes = (fun(Target_N69039) -> (get({Target_N69039, '$class'})):getBytes(Target_N69039) end)((get({This, '$class'})):get(This)),
+        CompleteTemplateViewBytes = (fun(Target_N68793) -> (get({Target_N68793, '$class'})):getBytes(Target_N68793) end)((get({This, '$class'})):get(This)),
         Bais = 'ByteArrayInputStream':new(CompleteTemplateViewBytes),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N68882) -> (get({Target_N68882, '$class'})):contains(Target_N68882, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Template: ", (fun(Target_N69327) -> (get({Target_N69327, '$class'})):toString(Target_N69327) end)(allbinary_java:to_string(CompleteTemplateViewBytes))]), This, "createInputStream()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Template: ", (fun(Target_N68969) -> (get({Target_N68969, '$class'})):toString(Target_N68969) end)(allbinary_java:to_string(CompleteTemplateViewBytes))]), This, "createInputStream()");
             false -> ok
         end,
         Bais.

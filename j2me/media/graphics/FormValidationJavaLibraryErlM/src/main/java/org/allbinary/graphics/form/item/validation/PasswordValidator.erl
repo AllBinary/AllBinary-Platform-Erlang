@@ -15,7 +15,9 @@
 % import org.allbinary.graphics.form.item.ABTextFieldItem
 
 -module('PasswordValidator').
+-allbinary_package('org.allbinary.graphics.form.item.validation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TextFieldItemValidator']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('TextFieldItemValidator', Function, Arguments).
@@ -25,6 +27,7 @@ init_fields(This) ->
 
 
 new(TextFieldItem, Min, Max, AllowOnEmpty) when is_integer(Min), is_integer(Max), is_boolean(AllowOnEmpty) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TextFieldItem, Min, Max, AllowOnEmpty),

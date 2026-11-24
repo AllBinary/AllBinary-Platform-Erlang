@@ -19,17 +19,20 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory
 
 -module('RaceTrackGeographicMap').
+-allbinary_package('org.allbinary.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BaseRaceTrackGeographicMap']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseRaceTrackGeographicMap', Function, Arguments).
 
 init_fields(This) ->
-    put({This, customMapGenerator}, undefined),
+    allbinary_java:init_field(This, customMapGenerator, undefined),
     ok.
 
 
 new(RaceTrackInfo, RaceTrackData, TiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory, CustomMapGeneratorBaseFactory) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RaceTrackInfo, RaceTrackData, TiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory, CustomMapGeneratorBaseFactory),

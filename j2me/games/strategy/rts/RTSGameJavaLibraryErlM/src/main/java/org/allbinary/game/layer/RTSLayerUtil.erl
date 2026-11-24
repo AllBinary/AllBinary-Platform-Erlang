@@ -28,8 +28,8 @@
 % import org.allbinary.util.ABHashtable
 
 -module('RTSLayerUtil').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'RTSLayerUtil':new()),
@@ -38,10 +38,11 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, groupCommonFactory}, 'GroupCommonFactory':getInstance()),
-    put({This, 'MAX_RELOAD_TIME'}, (trunc(get({'Integer', 'MAX_VALUE'})) div 100000)),
+    put({This, 'MAX_RELOAD_TIME'}, (trunc('Integer':'MAX_VALUE'()) div 100000)),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -52,7 +53,7 @@ new() ->
 
 
 getInstance() ->
-        get({'RTSLayerUtil', instance}).
+        get(allbinary_java:static_key('RTSLayerUtil', instance)).
 
 createWeaponProperties(This, WeaponProperties, CurrentLevel, LastLevel) when is_integer(CurrentLevel), is_integer(LastLevel) ->
         put({local, reloadTime}, (get({WeaponProperties, '$class'})):getReloadTime(WeaponProperties)),
@@ -164,9 +165,9 @@ destroyAndClear(This, List) ->
 
 createFakeRTSLayerHashtable(This, BaseRaceTrackGeographicMap) ->
         Hashtable = (fun(Target_N70237) -> (get({Target_N70237, '$class'})):createHashtable(Target_N70237) end)('StdUtil':getInstance()),
-        LayerManager = 'FakeLayerManager':new(get({'GameInfo', 'NONE'})),
+        LayerManager = 'FakeLayerManager':new(get(allbinary_java:static_key('GameInfo', 'NONE'))),
         (get({LayerManager, '$class'})):setGeographicMapInterface(LayerManager, array:from_list([BaseRaceTrackGeographicMap])),
-        (get({Hashtable, '$class'})):put(Hashtable, get({'AllBinaryGameLayerManager', 'ID'}), LayerManager),
+        (get({Hashtable, '$class'})):put(Hashtable, get(allbinary_java:static_key('AllBinaryGameLayerManager', 'ID')), LayerManager),
         (get({Hashtable, '$class'})):put(Hashtable, get({'DirectionFactory':getInstance(), 'NAME'}), get({'DirectionFactory':getInstance(), 'LEFT'})),
         (get({Hashtable, '$class'})):put(Hashtable, get({get({This, groupCommonFactory}), 'ID'}), get({'BasicGroupFactory':getInstance(), 'NONE_ARRAY'})),
         Hashtable.

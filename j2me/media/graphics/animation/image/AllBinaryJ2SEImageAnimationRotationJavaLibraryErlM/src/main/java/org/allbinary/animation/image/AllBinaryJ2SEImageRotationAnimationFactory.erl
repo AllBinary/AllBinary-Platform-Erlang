@@ -24,14 +24,16 @@
 % import org.allbinary.media.image.ImageCopyUtil
 
 -module('AllBinaryJ2SEImageRotationAnimationFactory').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BaseImageAnimationFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BaseImageAnimationFactory', Function, Arguments).
 
 init_fields(This) ->
-    put({This, angleIncrementP}, 0),
-    put({This, resizeCanvasForRotation}, false),
+    allbinary_java:init_field(This, angleIncrementP, 0),
+    allbinary_java:init_field(This, resizeCanvasForRotation, false),
     ok.
 
 
@@ -42,9 +44,12 @@ createDXY(Image, Width, Height, Dx, Dy, AngleIncrement, AnimationBehaviorFactory
         put({get({ImageRotationAnimationFactory, animationFactoryInitializationVisitor}), dy}, Dy),
         put({get({ImageRotationAnimationFactory, animationFactoryInitializationVisitor}), originalDx}, Dx),
         put({get({ImageRotationAnimationFactory, animationFactoryInitializationVisitor}), originalDy}, Dy),
-        ImageRotationAnimationFactory.
+        ImageRotationAnimationFactory;
+createDXY(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8) ->
+    'BaseImageAnimationFactory':createDXY(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8).
 
 new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement), is_boolean(ResizeCanvasForRotation) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation),
@@ -84,7 +89,9 @@ getInstance(This, InstanceId) when is_integer(InstanceId) ->
             false ->
             throw({'$return', 'AllBinaryJ2SEImageRotationAnimation':new(get({local, scaledImage}), CopyOfScaledImage, 'AngleInfo':getInstance(get({This, angleIncrementP})), get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getInstance(This, Argument1) ->
+    'BaseImageAnimationFactory':getInstance(This, Argument1).
 
 getAngleIncrement(This) ->
         get({This, angleIncrementP}).

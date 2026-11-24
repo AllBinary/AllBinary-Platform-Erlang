@@ -17,16 +17,18 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('Shader').
+-allbinary_package('org.allbinary.graphics.opengles.shader').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, shaderName}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     put({This, shaderStringList}, (fun(Target_N65741) -> (get({Target_N65741, '$class'})):getImmutableInstance(Target_N65741) end)('BasicArrayListUtil':getInstance())),
     put({This, shaderAsString}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, shaderHandle}, 0),
+    allbinary_java:init_field(This, shaderHandle, 0),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

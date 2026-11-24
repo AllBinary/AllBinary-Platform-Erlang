@@ -16,7 +16,9 @@
 % import org.allbinary.graphics.color.BasicColorFactory
 
 -module('ColorLessVectorAnimation').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['VectorAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('VectorAnimation', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new(CurrentPoints, AnimationBehavior) when (is_tuple(CurrentPoints) orelse CurrentPoints =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CurrentPoints, AnimationBehavior),
@@ -35,5 +38,7 @@ new(CurrentPoints, AnimationBehavior) when (is_tuple(CurrentPoints) orelse Curre
         'VectorAnimation':'$init'(This, CurrentPoints, get({'BasicColorFactory':getInstance(), 'WHITE'}), AnimationBehavior).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({This, '$class'})):paintVectors(This, Graphics, X, Y).
+        (get({This, '$class'})):paintVectors(This, Graphics, X, Y);
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'VectorAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

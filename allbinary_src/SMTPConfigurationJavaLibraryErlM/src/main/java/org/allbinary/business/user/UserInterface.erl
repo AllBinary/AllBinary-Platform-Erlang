@@ -20,7 +20,9 @@
 % import org.allbinary.logic.control.validate.ValidationInterface
 
 -module('UserInterface').
+-allbinary_package('org.allbinary.business.user').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['TableMappingInterface', 'ValidationInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

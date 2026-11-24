@@ -25,32 +25,36 @@
 % import org.allbinary.logic.math.PrimitiveLongUtil
 
 -module('TechnologyRTSInterfaceImageItem').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['ABCustomImageItem']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ABCustomImageItem', Function, Arguments).
 
 init_fields(This) ->
-    put({This, rtsInterface}, undefined),
+    allbinary_java:init_field(This, rtsInterface, undefined),
     put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(10000)),
     put({This, 'LEVEL'}, "Level"),
     put({This, 'COST'}, "Cost"),
     put({This, 'DOLLAR'}, "$"),
     put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     put({This, costString}, (fun(Target_N66201) -> (get({Target_N66201, '$class'})):getZeroCharArray(Target_N66201) end)('CharArrayFactory':getInstance())),
-    put({This, costLength}, 0),
+    allbinary_java:init_field(This, costLength, 0),
     put({This, levelString}, (fun(Target_N66286) -> (get({Target_N66286, '$class'})):getZeroCharArray(Target_N66286) end)('CharArrayFactory':getInstance())),
-    put({This, levelLength}, 0),
-    put({This, adjustedCostLabelY}, 0),
-    put({This, adjustedCostX}, 0),
-    put({This, adjustedCostY}, 0),
-    put({This, adjustedLevelX}, 0),
-    put({This, adjustedLevelY}, 0),
+    allbinary_java:init_field(This, levelLength, 0),
+    allbinary_java:init_field(This, adjustedCostLabelY, 0),
+    allbinary_java:init_field(This, adjustedCostX, 0),
+    allbinary_java:init_field(This, adjustedCostY, 0),
+    allbinary_java:init_field(This, adjustedLevelX, 0),
+    allbinary_java:init_field(This, adjustedLevelY, 0),
     ok.
 
 
 new(Label, Img, Layout, AltText, BasicColor, RtsInterface) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Img, Layout, AltText, BasicColor, RtsInterface),
@@ -67,7 +71,7 @@ updateMeasurement(This, Graphics) ->
         FontHeight = (get({Font, '$class'})):getHeight(Font),
         put({local, imageHeight}, 0),
         Image = (get({This, '$class'})):getImage(This),
-        case (Image =/= get({'NullImage', 'NULL_IMAGE'})) of
+        case (Image =/= get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
             true ->
             put({local, imageHeight}, (get({Image, '$class'})):getHeight(Image));
             false -> ok
@@ -94,5 +98,7 @@ paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         (get({Graphics, '$class'})):drawString(Graphics, get({This, 'DOLLAR'}), Xa, (Y + get({This, adjustedCostY})), 0),
         (get({Graphics, '$class'})):drawChars(Graphics, get({This, costString}), 0, get({This, costLength}), (X + get({This, adjustedCostX})), (Y + get({This, adjustedCostY})), 0),
         (get({Graphics, '$class'})):drawString(Graphics, get({This, 'LEVEL'}), Xa, (Y + get({This, adjustedLevelY})), 0),
-        (get({Graphics, '$class'})):drawChars(Graphics, get({This, levelString}), 0, get({This, levelLength}), (X + get({This, adjustedLevelX})), (Y + get({This, adjustedLevelY})), 0).
+        (get({Graphics, '$class'})):drawChars(Graphics, get({This, levelString}), 0, get({This, levelLength}), (X + get({This, adjustedLevelX})), (Y + get({This, adjustedLevelY})), 0);
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'ABCustomImageItem':paintXY(This, Argument1, Argument2, Argument3).
 

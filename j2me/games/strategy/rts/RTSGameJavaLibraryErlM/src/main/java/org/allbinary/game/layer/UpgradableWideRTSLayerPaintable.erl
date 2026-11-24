@@ -18,7 +18,9 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('UpgradableWideRTSLayerPaintable').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['RTSLayerCompositePaintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('RTSLayerCompositePaintable', Function, Arguments).
@@ -29,6 +31,7 @@ init_fields(This) ->
 
 
 new(UpgradableRTSLayerHudPaintable) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, UpgradableRTSLayerHudPaintable),
@@ -46,7 +49,9 @@ paint(This, Graphics) ->
         (get({Graphics, '$class'})):drawString(Graphics, (get({This, '$class'})):getCost(This), get({get({This, upgradableRTSLayerHudPaintable}), textX}), get({get({This, upgradableRTSLayerHudPaintable}), costY}), 0).
 
 setCost(This, Cost) when (is_list(Cost) orelse Cost =:= undefined) ->
-        put({This, cost}, Cost).
+        put({This, cost}, Cost);
+setCost(This, Argument1) ->
+    'RTSLayerCompositePaintable':setCost(This, Argument1).
 
 getCost(This) ->
         get({This, cost}).

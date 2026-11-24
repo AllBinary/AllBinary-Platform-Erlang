@@ -19,18 +19,21 @@
 % import org.allbinary.graphics.Anchor
 
 -module('TopToBottomImageAnimation').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ImageSegmentAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ImageSegmentAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, currentHeight}, 0),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
+    allbinary_java:init_field(This, currentHeight, 0),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(Image, SequenceArray, AnimationBehavior) when (is_tuple(SequenceArray) orelse SequenceArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, SequenceArray, AnimationBehavior),
@@ -66,11 +69,15 @@ previousFrame(This) ->
 
 setFrame(This, Index) when is_integer(Index) ->
         'ImageSegmentAnimation':setFrame(This, Index),
-        (get({This, '$class'})):update(This).
+        (get({This, '$class'})):update(This);
+setFrame(This, Argument1) ->
+    'ImageSegmentAnimation':setFrame(This, Argument1).
 
 update(This) ->
         put({This, currentHeight}, (((get({This, '$class'})):getDrawHeight(This) * (get({This, '$class'})):getFrame(This)) / (get({This, '$class'})):getSize(This))).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({Graphics, '$class'})):drawRegion(Graphics, (get({This, '$class'})):getImage(This), (get({This, '$class'})):getStartX(This), (get({This, '$class'})):getStartY(This), (get({This, '$class'})):getDrawWidth(This), get({This, currentHeight}), get({'Sprite', 'TRANS_NONE'}), X, Y, get({This, anchor})).
+        (get({Graphics, '$class'})):drawRegion(Graphics, (get({This, '$class'})):getImage(This), (get({This, '$class'})):getStartX(This), (get({This, '$class'})):getStartY(This), (get({This, '$class'})):getDrawWidth(This), get({This, currentHeight}), get(allbinary_java:static_key('Sprite', 'TRANS_NONE')), X, Y, get({This, anchor}));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'ImageSegmentAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

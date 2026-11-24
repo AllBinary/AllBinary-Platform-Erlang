@@ -21,8 +21,8 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('ImageCopyUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImageCopyUtil':new()),
@@ -31,14 +31,15 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, imageCreationUtil}, 'ImageCreationUtil':getInstance()),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 getInstance() ->
-        get({'ImageCopyUtil', instance}).
+        get(allbinary_java:static_key('ImageCopyUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

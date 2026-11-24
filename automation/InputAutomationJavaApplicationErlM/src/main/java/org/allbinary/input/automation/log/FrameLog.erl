@@ -22,8 +22,8 @@
 % import org.allbinary.string.CommonSeps
 
 -module('FrameLog').
+-allbinary_package('org.allbinary.input.automation.log').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, frameBytes}, (fun(Target_N65817) -> (get({Target_N65817, '$class'})):getBytes(Target_N65817) end)(allbinary_java:to_string("Frame: "))),
@@ -32,13 +32,14 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, frame}, undefined),
+    allbinary_java:init_field(This, frame, undefined),
     put({This, infoStringBuffer}, 'StringMaker':new()),
     put({This, actionsStringBuffer}, 'StringMaker':new()),
     ok.
 
 
 new(Frame) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Frame),
@@ -64,18 +65,18 @@ addAction(This, Action) when (is_list(Action) orelse Action =:= undefined) ->
 % throws Exception
 write(This) ->
         FilePathStringBuffer = 'StringMaker':new(),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, get({'ImageOutputData', 'SAVE_PATH'})),
+        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, get(allbinary_java:static_key('ImageOutputData', 'SAVE_PATH'))),
         (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, 'LongUtil':fillIn((get({get({This, frame}), '$class'})):toString(get({This, frame})))),
         (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, ".txt"),
         FilePath = (get({FilePathStringBuffer, '$class'})):toString(FilePathStringBuffer),
-        FileOutputStream = 'FileOutputStream':new('File':new(FilePath)),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, get({'FrameLog', frameBytes})),
+        FileOutputStream = 'FileOutputStream':new('JavaFile':new(FilePath)),
+        (get({FileOutputStream, '$class'})):write(FileOutputStream, get(allbinary_java:static_key('FrameLog', frameBytes))),
         (get({FileOutputStream, '$class'})):write(FileOutputStream, (fun(Target_N66954) -> (get({Target_N66954, '$class'})):getBytes(Target_N66954) end)((fun(Target_N66961) -> (get({Target_N66961, '$class'})):toString(Target_N66961) end)((get({This, '$class'})):getFrame(This)))),
         (get({FileOutputStream, '$class'})):write(FileOutputStream, $\n),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, get({'FrameLog', info})),
+        (get({FileOutputStream, '$class'})):write(FileOutputStream, get(allbinary_java:static_key('FrameLog', info))),
         (get({FileOutputStream, '$class'})):write(FileOutputStream, (fun(Target_N67067) -> (get({Target_N67067, '$class'})):getBytes(Target_N67067) end)((get({get({This, infoStringBuffer}), '$class'})):toString(get({This, infoStringBuffer})))),
         (get({FileOutputStream, '$class'})):write(FileOutputStream, $\n),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, get({'FrameLog', actions})),
+        (get({FileOutputStream, '$class'})):write(FileOutputStream, get(allbinary_java:static_key('FrameLog', actions))),
         (get({FileOutputStream, '$class'})):write(FileOutputStream, (fun(Target_N67183) -> (get({Target_N67183, '$class'})):getBytes(Target_N67183) end)((get({get({This, actionsStringBuffer}), '$class'})):toString(get({This, actionsStringBuffer})))),
         (get({FileOutputStream, '$class'})):close(FileOutputStream).
 

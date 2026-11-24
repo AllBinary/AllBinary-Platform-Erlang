@@ -14,8 +14,9 @@
 % package org.allbinary.game.score
 
 -module('NoScoreable').
+-allbinary_package('org.allbinary.game.score').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['Scoreable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Scoreable', Function, Arguments).
@@ -29,9 +30,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'NoScoreable', 'SINGLETON'}).
+        get(allbinary_java:static_key('NoScoreable', 'SINGLETON')).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,8 +43,12 @@ new() ->
         'Scoreable':'$init'(This, 0).
 
 addPoints(This, Points) when is_integer(Points) ->
-        ok.
+        ok;
+addPoints(This, Argument1) ->
+    'Scoreable':addPoints(This, Argument1).
 
 removePoints(This, Points) when is_integer(Points) ->
-        ok.
+        ok;
+removePoints(This, Argument1) ->
+    'Scoreable':removePoints(This, Argument1).
 

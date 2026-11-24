@@ -25,8 +25,11 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('HelpPaintable').
+-allbinary_package('org.allbinary.game.paint.help').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UpdateMyFontInterface
+-allbinary_super(['Paintable']).
+-allbinary_implements(['UpdateMyFontInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Paintable', Function, Arguments).
@@ -35,17 +38,18 @@ init_fields(This) ->
     put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
     put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
-    put({This, title}, undefined),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    allbinary_java:init_field(This, title, undefined),
     put({This, inputInfo}, (fun(Target_N66154) -> (get({Target_N66154, '$class'})):getArrayInstance(Target_N66154) end)('StringUtil':getInstance())),
-    put({This, basicColor}, undefined),
-    put({This, titleBeginWidth}, 0),
+    allbinary_java:init_field(This, basicColor, undefined),
+    allbinary_java:init_field(This, titleBeginWidth, 0),
     put({This, beginWidthArray}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
-    put({This, charHeight}, 0),
+    allbinary_java:init_field(This, charHeight, 0),
     ok.
 
 
 new(Title, BackgroundBasicColor, BasicColor) when (is_list(Title) orelse Title =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Title, BackgroundBasicColor, BasicColor),
@@ -70,7 +74,9 @@ updateMeasurement(This, Graphics) ->
 setInputInfoP(This, InputInfo) when (is_tuple(InputInfo) orelse InputInfo =:= undefined) ->
         put({This, inputInfo}, InputInfo),
         put({This, beginWidthArray}, array:new(array:size(get({This, inputInfo})), {default, 0})),
-        put({This, myFontProcessor}, get({This, updateMyFontProcessor})).
+        put({This, myFontProcessor}, get({This, updateMyFontProcessor}));
+setInputInfoP(This, Argument1) ->
+    'Paintable':setInputInfoP(This, Argument1).
 
 paint(This, Graphics) ->
         (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),

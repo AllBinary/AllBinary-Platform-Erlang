@@ -24,8 +24,8 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('DrawVerticalStringUtil').
+-allbinary_package('org.allbinary.graphics.draw').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'DrawVerticalStringUtil':new()),
@@ -33,13 +33,14 @@ static_init() ->
 
 init_fields(This) ->
     put({This, 'EMPTY_STRING'}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
-    put({This, charHeight}, 0),
-    put({This, offsetY}, 0),
+    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    allbinary_java:init_field(This, charHeight, 0),
+    allbinary_java:init_field(This, offsetY, 0),
     put({This, offsetXArray}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -50,7 +51,7 @@ new() ->
 
 
 getInstance() ->
-        get({'DrawVerticalStringUtil', instance}).
+        get(allbinary_java:static_key('DrawVerticalStringUtil', instance)).
 
 updateMeasurement(This, Graphics, String) when (is_list(String) orelse String =:= undefined) ->
         OpenGLFeatureUtil = 'OpenGLFeatureUtil':getInstance(),

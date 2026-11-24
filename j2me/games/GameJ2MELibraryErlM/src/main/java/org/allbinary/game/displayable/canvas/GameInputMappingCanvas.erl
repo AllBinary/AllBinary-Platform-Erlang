@@ -35,26 +35,28 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('GameInputMappingCanvas').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements InputMappingInterface
+-allbinary_super(['GameCommandCanvas']).
+-allbinary_implements(['InputMappingInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GameCommandCanvas', Function, Arguments).
 
 static_init() ->
     put({?MODULE, 'NAME'}, "GameInputMappingCanvas"),
-    put({?MODULE, 'DISPLAY'}, 'Command':new("Controls", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Command', 'SCREEN'}), 2)),
-    put({?MODULE, 'DEFAULT'}, 'Command':new("Default", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Command', 'SCREEN'}), 2)),
+    put({?MODULE, 'DISPLAY'}, 'Command':new("Controls", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 2)),
+    put({?MODULE, 'DEFAULT'}, 'Command':new("Default", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 2)),
     ok.
 
 init_fields(This) ->
-    put({This, paintable}, undefined),
-    put({This, helpPaintable}, undefined),
-    put({This, colorFillPaintable}, undefined),
-    put({This, inputMapping}, undefined),
+    allbinary_java:init_field(This, paintable, undefined),
+    allbinary_java:init_field(This, helpPaintable, undefined),
+    allbinary_java:init_field(This, colorFillPaintable, undefined),
+    allbinary_java:init_field(This, inputMapping, undefined),
     put({This, 'NONE'}, get({'GameKeyFactory':getInstance(), 'NONE'})),
-    put({This, abeClientInformation}, undefined),
+    allbinary_java:init_field(This, abeClientInformation, undefined),
     put({This, selectedGameKey}, get({This, 'NONE'})),
     put({This, selectedInput}, get({This, 'NONE'})),
     put({This, inputFactory}, 'InputFactory':getInstance()),
@@ -62,13 +64,14 @@ init_fields(This) ->
 
 
 new(AbeClientInformation, CommandListener, AllBinaryGameLayerManager, HelpPaintable) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, CommandListener, AllBinaryGameLayerManager, HelpPaintable),
     This.
 
 '$init'(This, AbeClientInformation, CommandListener, AllBinaryGameLayerManager, HelpPaintable) ->
-        'GameCommandCanvas':'$init'(This, CommandListener, get({'GameInputMappingCanvas', 'NAME'}), (get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), (get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)),
+        'GameCommandCanvas':'$init'(This, CommandListener, get(allbinary_java:static_key('GameInputMappingCanvas', 'NAME')), (get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), (get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)),
         init_fields(This),
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
         case (HelpPaintable =:= undefined) of
@@ -93,22 +96,30 @@ close(This) ->
 initCommands(This, CmdListener) ->
         (get({This, '$class'})):removeAllCommands(This),
         (get({This, '$class'})):addCommand(This, get({'GameCommandsFactory':getInstance(), 'CLOSE_AND_SHOW_GAME_CANVAS'})),
-        (get({This, '$class'})):addCommand(This, get({'GameInputMappingCanvas', 'DEFAULT'})),
-        (get({This, '$class'})):addCommand(This, get({'GameInputMappingInstructionsCanvas', 'DISPLAY'})),
+        (get({This, '$class'})):addCommand(This, get(allbinary_java:static_key('GameInputMappingCanvas', 'DEFAULT'))),
+        (get({This, '$class'})):addCommand(This, get(allbinary_java:static_key('GameInputMappingInstructionsCanvas', 'DISPLAY'))),
         (get({This, '$class'})):setCommandListener(This, CmdListener).
 
 keyPressed(This, KeyCode) when is_integer(KeyCode) ->
-        (get({This, '$class'})):keyPressedByDevice(This, KeyCode, 0).
+        (get({This, '$class'})):keyPressedByDevice(This, KeyCode, 0);
+keyPressed(This, Argument1) ->
+    'GameCommandCanvas':keyPressed(This, Argument1).
 
 keyReleased(This, KeyCode) when is_integer(KeyCode) ->
-        (get({This, '$class'})):keyReleasedByDevice(This, KeyCode, 0).
+        (get({This, '$class'})):keyReleasedByDevice(This, KeyCode, 0);
+keyReleased(This, Argument1) ->
+    'GameCommandCanvas':keyReleased(This, Argument1).
 
 keyRepeated(This, KeyCode) when is_integer(KeyCode) ->
-        (get({This, '$class'})):keyRepeatedByDevice(This, KeyCode, 0).
+        (get({This, '$class'})):keyRepeatedByDevice(This, KeyCode, 0);
+keyRepeated(This, Argument1) ->
+    'GameCommandCanvas':keyRepeated(This, Argument1).
 
 keyPressedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
         (get({This, '$class'})):addGameKey(This, KeyCode, false),
-        'GameCommandCanvas':keyPressedByDevice(This, KeyCode, 0).
+        'GameCommandCanvas':keyPressedByDevice(This, KeyCode, 0);
+keyPressedByDevice(This, Argument1, Argument2) ->
+    'GameCommandCanvas':keyPressedByDevice(This, Argument1, Argument2).
 
 addGameKey(This, KeyCode, Repeated) when is_integer(KeyCode), is_boolean(Repeated) ->
         try
@@ -118,7 +129,9 @@ addGameKey(This, KeyCode, Repeated) when is_integer(KeyCode), is_boolean(Repeate
             (get({This, '$class'})):processInputMapping(This, GameKey, Input)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Key Event Error", This, get({get({This, gameInputStrings}), 'ADD_KEY_EVENT'}), E)
-        end.
+        end;
+addGameKey(This, Argument1, Argument2) ->
+    'GameCommandCanvas':addGameKey(This, Argument1, Argument2).
 
 % throws Exception
 processInputMapping(This, GameKey, Input) ->

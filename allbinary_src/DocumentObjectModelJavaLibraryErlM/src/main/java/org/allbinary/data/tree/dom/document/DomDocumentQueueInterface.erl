@@ -15,6 +15,7 @@
 % import org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface
 
 -module('DomDocumentQueueInterface').
+-allbinary_package('org.allbinary.data.tree.dom.document').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % Java interface
 

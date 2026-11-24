@@ -14,14 +14,16 @@
 % package org.allbinary.logic.system.hardware.components
 
 -module('Component').
+-allbinary_package('org.allbinary.logic.system.hardware.components').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, name}, undefined),
+    allbinary_java:init_field(This, name, undefined),
     ok.
 
 
 new(ComponentName) when (is_list(ComponentName) orelse ComponentName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ComponentName),

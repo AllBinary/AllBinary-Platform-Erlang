@@ -21,8 +21,11 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('ImageArraySpecialAnimation').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements SpecialAnimationInterface
+-allbinary_super(['ImageArrayAnimation']).
+-allbinary_implements(['SpecialAnimationInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ImageArrayAnimation', Function, Arguments).
@@ -35,6 +38,7 @@ init_fields(This) ->
 
 
 new(ImageArray, AnimationBehavior) when (is_tuple(ImageArray) orelse ImageArray =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ImageArray, AnimationBehavior),
@@ -86,5 +90,7 @@ paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         put({local, y}, Y),
         put({local, x}, ((fun(Target_N66608) -> (get({Target_N66608, '$class'})):getLastHalfWidth(Target_N66608) end)('DisplayInfoSingleton':getInstance()) - (((fun(Target_N66639) -> (get({Target_N66639, '$class'})):getWidth(Target_N66639) end)((get({This, '$class'})):getImage(This, (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})))) bsr 1)))),
         put({local, y}, 5),
-        'ImageArrayAnimation':paintXY(This, Graphics, get({local, x}), get({local, y})).
+        'ImageArrayAnimation':paintXY(This, Graphics, get({local, x}), get({local, y}));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'ImageArrayAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

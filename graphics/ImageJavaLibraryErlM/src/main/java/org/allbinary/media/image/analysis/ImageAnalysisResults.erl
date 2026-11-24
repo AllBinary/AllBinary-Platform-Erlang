@@ -14,16 +14,18 @@
 % package org.allbinary.media.image.analysis
 
 -module('ImageAnalysisResults').
+-allbinary_package('org.allbinary.media.image.analysis').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, imageColorRangeResults}, undefined),
-    put({This, imageColorResults}, undefined),
-    put({This, averageAmbientLevel}, 0.0),
+    allbinary_java:init_field(This, imageColorRangeResults, undefined),
+    allbinary_java:init_field(This, imageColorResults, undefined),
+    allbinary_java:init_field(This, averageAmbientLevel, 0.0),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

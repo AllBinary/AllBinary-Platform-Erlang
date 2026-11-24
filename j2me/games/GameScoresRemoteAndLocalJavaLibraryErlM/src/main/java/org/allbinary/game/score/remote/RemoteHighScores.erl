@@ -29,8 +29,9 @@
 % import org.allbinary.util.EnumerationUtil
 
 -module('RemoteHighScores').
+-allbinary_package('org.allbinary.game.score.remote').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['HighScores']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('HighScores', Function, Arguments).
@@ -42,14 +43,15 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, enumerationUtil}, 'EnumerationUtil':getInstance()),
-    put({This, abeClientInformation}, undefined),
-    put({This, softwareInformation}, undefined),
-    put({This, ascending}, undefined),
+    allbinary_java:init_field(This, abeClientInformation, undefined),
+    allbinary_java:init_field(This, softwareInformation, undefined),
+    allbinary_java:init_field(This, ascending, undefined),
     put({This, 'ASCENDING'}, "ASCENDING"),
     ok.
 
 
 new(AbeClientInformation, SoftwareInformation, GameInfo, Heading, ColumnTwoHeading, Ascending, Preload) when (is_list(Heading) orelse Heading =:= undefined), (is_list(ColumnTwoHeading) orelse ColumnTwoHeading =:= undefined), is_boolean(Preload) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, SoftwareInformation, GameInfo, Heading, ColumnTwoHeading, Ascending, Preload),
@@ -68,24 +70,30 @@ new(AbeClientInformation, SoftwareInformation, GameInfo, Heading, ColumnTwoHeadi
         end.
 
 getInstance(AbeClientInformation, SoftwareInformation, GameInfo, Heading, ColumnTwoHeading, IsAscending) when (is_list(Heading) orelse Heading =:= undefined), (is_list(ColumnTwoHeading) orelse ColumnTwoHeading =:= undefined) ->
-        'RemoteHighScores':getInstancePreload(AbeClientInformation, SoftwareInformation, GameInfo, Heading, ColumnTwoHeading, IsAscending, true).
+        'RemoteHighScores':getInstancePreload(AbeClientInformation, SoftwareInformation, GameInfo, Heading, ColumnTwoHeading, IsAscending, true);
+getInstance(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6) ->
+    'HighScores':getInstance(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6).
 
 getInstancePreload(AbeClientInformation, SoftwareInformation, GameInfo, Heading, ColumnTwoHeading, IsAscending, Preload) when (is_list(Heading) orelse Heading =:= undefined), (is_list(ColumnTwoHeading) orelse ColumnTwoHeading =:= undefined), is_boolean(Preload) ->
+        try
         LogUtil = 'LogUtil':getInstance(),
         try
-            put({local, highScores}, (get({get({'RemoteHighScores', hashTable}), '$class'})):get(get({'RemoteHighScores', hashTable}), GameInfo)),
+            put({local, highScores}, (fun(Target_N67070) -> (get({Target_N67070, '$class'})):get(Target_N67070, GameInfo) end)(get(allbinary_java:static_key('RemoteHighScores', hashTable)))),
             case (get({local, highScores}) =:= undefined) of
                 true ->
                 put({local, highScores}, 'RemoteHighScores':new(AbeClientInformation, SoftwareInformation, GameInfo, Heading, ColumnTwoHeading, IsAscending, Preload)),
-                (get({get({'RemoteHighScores', hashTable}), '$class'})):put(get({'RemoteHighScores', hashTable}), GameInfo, get({local, highScores}));
+                (fun(Target_N67245) -> (get({Target_N67245, '$class'})):put(Target_N67245, GameInfo, get({local, highScores})) end)(get(allbinary_java:static_key('RemoteHighScores', hashTable)));
                 false -> ok
             end,
-            get({local, highScores})
+            throw({'$return', get({local, highScores})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), 'RemoteErrorHighScoresSingletonFactory':getInstance(), get({CommonStrings, 'GET_INSTANCE'}), E),
-            'RemoteErrorHighScoresSingletonFactory':getInstance()
-        end.
+            throw({'$return', 'RemoteErrorHighScoresSingletonFactory':getInstance()})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+getInstancePreload(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7) ->
+    'HighScores':getInstancePreload(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7).
 
 addHighScore(This, NewHighScore) ->
         (fun(Target_N67695) -> (get({Target_N67695, '$class'})):process(Target_N67695, This, get({This, abeClientInformation}), NewHighScore) end)('RemoteHighScoresSubmissionProcessorFactory':getInstance()).
@@ -111,7 +119,7 @@ update(This, Hashtable) ->
             put({local, nextElement}, undefined),
             (fun Loop() -> case (get({get({This, enumerationUtil}), '$class'})):hasMoreElements(get({This, enumerationUtil}), Enumeration) of true ->
                 put({local, nextElement}, (get({get({This, enumerationUtil}), '$class'})):nextElement(get({This, enumerationUtil}), Enumeration)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([NEXT_ELEMENT, get({local, nextElement})]), This, get({CommonStrings, 'PROCESS'})),
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([NEXT_ELEMENT, get({local, nextElement})]), This, get({CommonStrings, 'PROCESS'})),
                 Loop();
             false -> ok end end)()
         end.

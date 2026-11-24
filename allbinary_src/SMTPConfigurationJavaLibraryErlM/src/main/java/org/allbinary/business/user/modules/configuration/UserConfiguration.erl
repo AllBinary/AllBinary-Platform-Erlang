@@ -20,17 +20,20 @@
 % import org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface
 
 -module('UserConfiguration').
+-allbinary_package('org.allbinary.business.user.modules.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements UserConfigurationInterface
+-allbinary_implements(['UserConfigurationInterface']).
 
 init_fields(This) ->
-    put({This, userEmailConfigurationInterface}, undefined),
-    put({This, timeCreated}, undefined),
-    put({This, timeLastModified}, undefined),
+    allbinary_java:init_field(This, userEmailConfigurationInterface, undefined),
+    allbinary_java:init_field(This, timeCreated, undefined),
+    allbinary_java:init_field(This, timeLastModified, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -43,6 +46,7 @@ new() ->
         put({This, timeLastModified}, 'TimeLastModified':new(0)).
 
 new(HashMap) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),

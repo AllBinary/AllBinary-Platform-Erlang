@@ -19,8 +19,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('AbSqlTableUtil').
+-allbinary_package('org.allbinary.logic.communication.sql').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AbSqlTableUtil':new()),
@@ -35,6 +35,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,11 +46,11 @@ new() ->
 
 
 getInstance() ->
-        get({'AbSqlTableUtil', instance}).
+        get(allbinary_java:static_key('AbSqlTableUtil', instance)).
 
 backupTable(This, AbSqlTable) ->
         TableName = (get({AbSqlTable, '$class'})):getTableName(AbSqlTable),
-        lists:concat([lists:concat([get({This, 'TABLE_LABEL'}), TableName]), " Backup Failed"]).
+        allbinary_java:string_concat([allbinary_java:string_concat([get({This, 'TABLE_LABEL'}), TableName]), " Backup Failed"]).
 
 restoreTable(This, AbSqlTable, Portion) ->
         TableName = (get({AbSqlTable, '$class'})):getTableName(AbSqlTable),

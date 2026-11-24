@@ -21,6 +21,7 @@
 % import org.allbinary.input.media.image.capture.ScreenCaptureImagesWorker
 
 -module('GenericProfileCaptureWorkerFactory').
+-allbinary_package('org.allbinary.input.automation.module.generic').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -28,6 +29,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -44,11 +46,11 @@ getInstance(GenericProfile) ->
         Size = (get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->
             GenericProfileDataWorkerType = (get({Vector, '$class'})):get(Vector, Index),
-            case (GenericProfileDataWorkerType =:= get({'GenericProfileDataWorkerType', 'SCREEN_CAPTURE'})) of
+            case (GenericProfileDataWorkerType =:= get(allbinary_java:static_key('GenericProfileDataWorkerType', 'SCREEN_CAPTURE'))) of
                 true ->
                 throw({'$return', 'ScreenCaptureImagesWorker':new()});
                 false ->
-                case (GenericProfileDataWorkerType =:= get({'GenericProfileDataWorkerType', 'SAVED_CAPTURE'})) of
+                case (GenericProfileDataWorkerType =:= get(allbinary_java:static_key('GenericProfileDataWorkerType', 'SAVED_CAPTURE'))) of
                 true ->
                 throw({'$return', 'SavedCaptureImagesWorker':new(GenericProfileDataWorkerType)});
                 false -> ok

@@ -18,19 +18,22 @@
 % import org.allbinary.thread.RunnableInterface
 
 -module('WaypointPathRunnableBase').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements RunnableInterface
 % implements PriorityRunnable
+-allbinary_implements(['RunnableInterface', 'PriorityRunnable']).
 
 init_fields(This) ->
     put({This, layerDistanceUtil}, 'LayerDistanceUtil':getInstance()),
-    put({This, pathFindingLayer}, get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'})),
-    put({This, targetPathFindingLayer}, get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'})),
-    put({This, priorityP}, get({'Integer', 'MAX_VALUE'})),
-    put({This, runningP}, false),
+    put({This, pathFindingLayer}, get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
+    put({This, targetPathFindingLayer}, get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
+    put({This, priorityP}, 'Integer':'MAX_VALUE'()),
+    allbinary_java:init_field(This, runningP, false),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

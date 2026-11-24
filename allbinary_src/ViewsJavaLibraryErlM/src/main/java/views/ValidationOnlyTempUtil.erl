@@ -16,10 +16,12 @@
 % import org.allbinary.logic.control.validate.ValidationComponentInterface
 % import org.allbinary.logic.string.StringUtil
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('ValidationOnlyTempUtil').
+-allbinary_package('views').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ValidationOnlyTempUtil':new()),
@@ -31,9 +33,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'ValidationOnlyTempUtil', instance}).
+        get(allbinary_java:static_key('ValidationOnlyTempUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,20 +48,22 @@ new() ->
 
 % throws Exception
 view(This, ValidationComponentInterface) ->
+        try
         CommonStrings = 'CommonStrings':getInstance(),
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+            case (fun(Target_N66028) -> (get({Target_N66028, '$class'})):contains(Target_N66028, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["View Name: ", (fun(Target_N66137) -> (get({Target_N66137, '$class'})):getName(Target_N66137) end)((get({ValidationComponentInterface, '$class'})):getTransformInfoInterface(ValidationComponentInterface))]), This, "view()");
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View Name: ", (fun(Target_N66115) -> (get({Target_N66115, '$class'})):getName(Target_N66115) end)((get({ValidationComponentInterface, '$class'})):getTransformInfoInterface(ValidationComponentInterface))]), This, "view()");
                 false -> ok
             end,
-            get({'StringUtil':getInstance(), 'EMPTY_STRING'})
+            throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N66200) -> (get({Target_N66200, '$class'})):contains(Target_N66200, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "view()", E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

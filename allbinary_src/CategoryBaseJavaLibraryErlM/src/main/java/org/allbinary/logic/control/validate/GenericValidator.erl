@@ -16,7 +16,9 @@
 % import org.w3c.dom.Node
 
 -module('GenericValidator').
+-allbinary_package('org.allbinary.logic.control.validate').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ValidatorBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ValidatorBase', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

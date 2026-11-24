@@ -12,14 +12,14 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.animation
-% import javax.microedition.lcdui.Graphics
 % import org.allbinary.media.ScaleProperties
 
 -module('NullIndexedAnimationFactory').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements AnimationInterfaceFactoryInterface
 % implements ProceduralAnimationInterfaceFactoryInterface
+-allbinary_implements(['AnimationInterfaceFactoryInterface', 'ProceduralAnimationInterfaceFactoryInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_INDEXED_ANIMATION_ARRAY'}, array:new(0, {default, undefined})),
@@ -32,6 +32,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -42,7 +43,7 @@ new() ->
         ok.
 
 getFactoryInstance() ->
-        get({'NullIndexedAnimationFactory', 'NULL_INDEXED_ANIMATION_FACTORY'}).
+        get(allbinary_java:static_key('NullIndexedAnimationFactory', 'NULL_INDEXED_ANIMATION_FACTORY')).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
@@ -54,5 +55,4 @@ getInstanceAnimation(This, AnimationInterface) ->
 
 setInitialScale(This, ScaleProperties) ->
         ok.
-% Java nested class NullIndexedAnimationInner: move it to its own module 'NullIndexedAnimationInner'
 

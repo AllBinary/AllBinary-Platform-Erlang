@@ -15,8 +15,8 @@
 % import org.allbinary.logic.string.StringUtil
 
 -module('MultiplayerBehavior').
+-allbinary_package('org.allbinary.game.multiplayer.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'NULL_MULTIPLAYER_BEHAVIOR'}, 'MultiplayerBehavior':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
@@ -27,6 +27,7 @@ init_fields(This) ->
 
 
 new(Username) when (is_list(Username) orelse Username =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Username),

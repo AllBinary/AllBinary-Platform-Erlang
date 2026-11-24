@@ -17,8 +17,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('CellPositionFactory').
+-allbinary_package('org.allbinary.graphics').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'SINGLETON'}, 'CellPositionFactory':new()),
@@ -28,15 +28,16 @@ init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, 'NONE'}, 'CellPosition':new((-1), (-1), (-1), (-1))),
     put({This, cellPositionArray}, array:new(0, {default, array:new(0, {default, undefined})})),
-    put({This, columns}, 0),
-    put({This, rows}, 0),
+    allbinary_java:init_field(This, columns, 0),
+    allbinary_java:init_field(This, rows, 0),
     ok.
 
 
 getInstance() ->
-        get({'CellPositionFactory', 'SINGLETON'}).
+        get(allbinary_java:static_key('CellPositionFactory', 'SINGLETON')).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -65,12 +66,14 @@ init(This, Columns, Rows) when is_integer(Columns), is_integer(Rows) ->
 
 getInstanceColRow(This, I_column, I_row) when is_integer(I_column), is_integer(I_row) ->
         try
-            array:get(I_row, array:get(I_column, get({This, cellPositionArray})))
+        try
+            throw({'$return', array:get(I_row, array:get(I_column, get({This, cellPositionArray})))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (fun(Target_N66816) -> (get({Target_N66816, '$class'})):toString(Target_N66816) end)((fun(Target_N66823) -> (get({Target_N66823, '$class'})):appendint(Target_N66823, I_row) end)((fun(Target_N66830) -> (get({Target_N66830, '$class'})):append(Target_N66830, " row: ") end)((fun(Target_N66837) -> (get({Target_N66837, '$class'})):appendint(Target_N66837, I_column) end)((fun(Target_N66844) -> (get({Target_N66844, '$class'})):append(Target_N66844, " col: ") end)((fun(Target_N66851) -> (get({Target_N66851, '$class'})):appendint(Target_N66851, (get({This, '$class'})):getRows(This)) end)((fun(Target_N66858) -> (get({Target_N66858, '$class'})):append(Target_N66858, " rows: ") end)((fun(Target_N66865) -> (get({Target_N66865, '$class'})):appendint(Target_N66865, (get({This, '$class'})):getColumns(This)) end)((fun(Target_N66872) -> (get({Target_N66872, '$class'})):append(Target_N66872, "columns: ") end)('StringMaker':new()))))))))), This, get({CommonStrings, 'GET_INSTANCE'}), E),
-            get({This, 'NONE'})
-        end.
+            throw({'$return', get({This, 'NONE'})})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 createInstance(This, I_column, I_row) when is_integer(I_column), is_integer(I_row) ->
         put({local, cellPositionCanBeNull}, array:get(I_row, array:get(I_column, get({This, cellPositionArray})))),

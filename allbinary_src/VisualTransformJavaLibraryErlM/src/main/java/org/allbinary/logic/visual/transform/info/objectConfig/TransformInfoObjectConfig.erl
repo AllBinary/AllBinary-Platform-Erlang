@@ -33,21 +33,26 @@
 % import org.w3c.dom.NamedNodeMap
 % import org.w3c.dom.Node
 % import org.w3c.dom.NodeList
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('TransformInfoObjectConfig').
+-allbinary_package('org.allbinary.logic.visual.transform.info.objectConfig').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TransformInfoObjectConfigInterface
+-allbinary_implements(['TransformInfoObjectConfigInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, ownerTransformInfoInterface}, undefined),
-    put({This, document}, undefined),
-    put({This, outputTypeName}, undefined),
+    allbinary_java:init_field(This, ownerTransformInfoInterface, undefined),
+    allbinary_java:init_field(This, document, undefined),
+    allbinary_java:init_field(This, outputTypeName, undefined),
     ok.
 
 
 new(TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
@@ -57,7 +62,7 @@ new(TransformInfoInterface) ->
     init_fields(This),
         put({This, ownerTransformInfoInterface}, TransformInfoInterface),
         (get({This, '$class'})):createDocument(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N66626) -> (get({Target_N66626, '$class'})):contains(Target_N66626, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, "TransformInfo: "),
@@ -74,6 +79,7 @@ new(TransformInfoInterface) ->
         end.
 
 new(TransformInfoInterface, Document) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, Document),
@@ -83,13 +89,13 @@ new(TransformInfoInterface, Document) ->
     init_fields(This),
         put({This, ownerTransformInfoInterface}, TransformInfoInterface),
         put({This, document}, Document),
-        Node = 'DomSearchHelper':getNodeNoThrow(get({'OutputTypeData':getInstance(), 'NAME'}), (fun(Target_N67154) -> (get({Target_N67154, '$class'})):getChildNodes(Target_N67154) end)((get({This, '$class'})):getRootNode(This))),
+        Node = 'DomSearchHelper':getNodeNoThrow(get({'OutputTypeData':getInstance(), 'NAME'}), (fun(Target_N67132) -> (get({Target_N67132, '$class'})):getChildNodes(Target_N67132) end)((get({This, '$class'})):getRootNode(This))),
         case (Node =/= undefined) of
             true ->
             (get({This, '$class'})):setOutputTypeName(This, 'DomNodeHelper':getTextNodeValue(Node));
             false -> ok
         end,
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N67244) -> (get({Target_N67244, '$class'})):contains(Target_N67244, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, "TransformInfo: "),
@@ -106,6 +112,7 @@ new(TransformInfoInterface, Document) ->
         end.
 
 new(TransformInfoInterface, Name, Type) when (is_list(Name) orelse Name =:= undefined), (is_list(Type) orelse Type =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, Name, Type),
@@ -117,9 +124,9 @@ new(TransformInfoInterface, Name, Type) when (is_list(Name) orelse Name =:= unde
         (get({This, '$class'})):createDocument(This),
         ConfigNameAttr = (get({get({This, document}), '$class'})):createAttribute(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'})),
         (get({ConfigNameAttr, '$class'})):setValue(ConfigNameAttr, Name),
-        ObjectConfigNode = (fun(Target_N67947) -> (get({Target_N67947, '$class'})):item(Target_N67947, 0) end)((get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'}))),
+        ObjectConfigNode = (fun(Target_N67813) -> (get({Target_N67813, '$class'})):item(Target_N67813, 0) end)((get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'}))),
         (get({ObjectConfigNode, '$class'})):appendChild(ObjectConfigNode, ConfigNameAttr),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N67924) -> (get({Target_N67924, '$class'})):contains(Target_N67924, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, "TransformInfo: "),
@@ -152,14 +159,14 @@ setDocument(This, Document) ->
 
 containsView(This, TransformInfoInterface) ->
         try
-        ObjectConfigNode = (fun(Target_N68951) -> (get({Target_N68951, '$class'})):item(Target_N68951, 0) end)((get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'}))),
+        ObjectConfigNode = (fun(Target_N68705) -> (get({Target_N68705, '$class'})):item(Target_N68705, 0) end)((get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'}))),
         ViewNodeList = (get({ObjectConfigNode, '$class'})):getChildNodes(ObjectConfigNode),
         NumberOfViews = (get({ViewNodeList, '$class'})):getLength(ViewNodeList),
         lists:foreach(fun(Index) ->
             ViewNode = (get({ViewNodeList, '$class'})):item(ViewNodeList, Index),
             ViewAttributes = (get({ViewNode, '$class'})):getAttributes(ViewNode),
             AttrNode = (get({ViewAttributes, '$class'})):getNamedItem(ViewAttributes, get({'TransformInfoData':getInstance(), 'NAME'})),
-            case ((fun(Target_N69304) -> (get({Target_N69304, '$class'})):compareTo(Target_N69304, (get({AttrNode, '$class'})):getValue(AttrNode)) end)((get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)) =:= 0) of
+            case ((fun(Target_N69058) -> (get({Target_N69058, '$class'})):compareTo(Target_N69058, (get({AttrNode, '$class'})):getValue(AttrNode)) end)((get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)) =:= 0) of
                 true ->
                 throw({'$return', true});
                 false -> ok
@@ -170,17 +177,17 @@ containsView(This, TransformInfoInterface) ->
 
 % throws Exception
 getTemplateAttributes(This) ->
-        ComponentNode = (fun(Target_N69503) -> (get({Target_N69503, '$class'})):item(Target_N69503, 0) end)((get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'}))),
+        ComponentNode = (fun(Target_N69257) -> (get({Target_N69257, '$class'})):item(Target_N69257, 0) end)((get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'}))),
         (get({ComponentNode, '$class'})):getAttributes(ComponentNode).
 
 % throws Exception
 getName(This) ->
-        AttrNode = (fun(Target_N69655) -> (get({Target_N69655, '$class'})):getNamedItem(Target_N69655, get({'TransformInfoObjectConfigData':getInstance(), 'NAME'})) end)((get({This, '$class'})):getTemplateAttributes(This)),
+        AttrNode = (fun(Target_N69409) -> (get({Target_N69409, '$class'})):getNamedItem(Target_N69409, get({'TransformInfoObjectConfigData':getInstance(), 'NAME'})) end)((get({This, '$class'})):getTemplateAttributes(This)),
         (get({AttrNode, '$class'})):getValue(AttrNode).
 
 % throws Exception
 setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        AttrNode = (fun(Target_N69801) -> (get({Target_N69801, '$class'})):getNamedItem(Target_N69801, get({'TransformInfoObjectConfigData':getInstance(), 'NAME'})) end)((get({This, '$class'})):getTemplateAttributes(This)),
+        AttrNode = (fun(Target_N69555) -> (get({Target_N69555, '$class'})):getNamedItem(Target_N69555, get({'TransformInfoObjectConfigData':getInstance(), 'NAME'})) end)((get({This, '$class'})):getTemplateAttributes(This)),
         (get({AttrNode, '$class'})):setValue(AttrNode, Name).
 
 % throws Exception
@@ -189,9 +196,9 @@ getNodeVector(This, NodeName) when (is_list(NodeName) orelse NodeName =:= undefi
         ComponentsNodeList = (get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), NodeName),
         case ((ComponentsNodeList =/= undefined) andalso ((get({ComponentsNodeList, '$class'})):getLength(ComponentsNodeList) > 0)) of
             true ->
-            ViewNodeVector = 'DomSearchHelper':getAllNodes(get({'TransformInfoData':getInstance(), 'NAME'}), (fun(Target_N70122) -> (get({Target_N70122, '$class'})):getChildNodes(Target_N70122) end)((get({ComponentsNodeList, '$class'})):item(ComponentsNodeList, 0))),
+            ViewNodeVector = 'DomSearchHelper':getAllNodes(get({'TransformInfoData':getInstance(), 'NAME'}), (fun(Target_N69876) -> (get({Target_N69876, '$class'})):getChildNodes(Target_N69876) end)((get({ComponentsNodeList, '$class'})):item(ComponentsNodeList, 0))),
             NumberOfViews = (get({ViewNodeVector, '$class'})):size(ViewNodeVector),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+            case (fun(Target_N69967) -> (get({Target_N69967, '$class'})):contains(Target_N69967, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 StringBuffer = 'StringMaker':new(),
                 (get({StringBuffer, '$class'})):append(StringBuffer, "Number Of "),
@@ -225,15 +232,15 @@ getTransforms(This, NodeName) when (is_list(NodeName) orelse NodeName =:= undefi
         Size = (get({ViewNodeVector, '$class'})):size(ViewNodeVector),
         lists:foreach(fun(Index) ->
             ViewNode = (get({ViewNodeVector, '$class'})):get(ViewNodeVector, Index),
-            (get({ViewVector, '$class'})):add(ViewVector, (fun(Target_N71305) -> (get({Target_N71305, '$class'})):getTransformInfoInterface(Target_N71305) end)('TransformInfoDomNode':new(ViewNode)))
+            (get({ViewVector, '$class'})):add(ViewVector, (fun(Target_N70947) -> (get({Target_N70947, '$class'})):getTransformInfoInterface(Target_N70947) end)('TransformInfoDomNode':new(ViewNode)))
         end, lists:seq(0, Size - 1)),
         ViewVector.
 
 % throws Exception
 getTransformsGroup(This, Group) when (is_list(Group) orelse Group =:= undefined) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N71123) -> (get({Target_N71123, '$class'})):contains(Target_N71123, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Started: ", Group]), This, "getTransformsGroup()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Started: ", Group]), This, "getTransformsGroup()");
             false -> ok
         end,
         ViewVector = 'BasicArrayListD':new(),
@@ -243,7 +250,7 @@ getTransformsGroup(This, Group) when (is_list(Group) orelse Group =:= undefined)
             true ->
             put({local, componentsNode}, (get({ComponentsNodeList, '$class'})):item(ComponentsNodeList, 0)),
             Length = (get({ComponentsNodeList, '$class'})):getLength(ComponentsNodeList),
-            lists:foreach(fun(Index) ->
+            try lists:foreach(fun(Index) ->
                 Node = (get({ComponentsNodeList, '$class'})):item(ComponentsNodeList, Index),
                 Attributes = (get({Node, '$class'})):getAttributes(Node),
                 AttrNode = (get({Attributes, '$class'})):getNamedItem(Attributes, GROUP),
@@ -254,12 +261,12 @@ getTransformsGroup(This, Group) when (is_list(Group) orelse Group =:= undefined)
                     throw('$break');
                     false -> ok
                 end
-            end, lists:seq(0, Length - 1)),
+            end, lists:seq(0, Length - 1)) catch throw:'$break' -> ok end,
             ViewNodeVector = 'DomSearchHelper':getAllNodes(get({'TransformInfoData':getInstance(), 'NAME'}), (get({get({local, componentsNode}), '$class'})):getChildNodes(get({local, componentsNode}))),
             NumberOfViews = (get({ViewNodeVector, '$class'})):size(ViewNodeVector),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+            case (fun(Target_N72189) -> (get({Target_N72189, '$class'})):contains(Target_N72189, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Number Of Nodes: ", NumberOfViews]), This, "getTransformsGroup()");
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Number Of Nodes: ", NumberOfViews]), This, "getTransformsGroup()");
                 false -> ok
             end,
             Size = (get({ViewNodeVector, '$class'})):size(ViewNodeVector),
@@ -268,7 +275,7 @@ getTransformsGroup(This, Group) when (is_list(Group) orelse Group =:= undefined)
                 (get({ViewVector, '$class'})):add(ViewVector, 'TransformInfoDomNode':new(ViewNode))
             end, lists:seq(0, Size - 1));
             false ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+            case (fun(Target_N71443) -> (get({Target_N71443, '$class'})):contains(Target_N71443, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 case (ComponentsNodeList =:= undefined) of
                     true ->
@@ -298,7 +305,7 @@ getParentTransforms(This) ->
         (get({This, '$class'})):getTransforms(This, get({'TransformInfoData':getInstance(), 'PARENT'})).
 
 getRootNode(This) ->
-        (fun(Target_N73635) -> (get({Target_N73635, '$class'})):item(Target_N73635, 0) end)((get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'}))).
+        (fun(Target_N72941) -> (get({Target_N72941, '$class'})):item(Target_N72941, 0) end)((get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'}))).
 
 setOutputTypeName(This, OutputTypeName) when (is_list(OutputTypeName) orelse OutputTypeName =:= undefined) ->
         put({This, outputTypeName}, OutputTypeName).
@@ -309,17 +316,17 @@ getOutputTypeName(This) ->
 
 % throws Exception
 getInputOutputTypeName(This) ->
-        Node = 'DomSearchHelper':getNode(get({'InputOutputTypeData':getInstance(), 'NAME'}), (fun(Target_N73908) -> (get({Target_N73908, '$class'})):getChildNodes(Target_N73908) end)((get({This, '$class'})):getRootNode(This))),
+        Node = 'DomSearchHelper':getNode(get({'InputOutputTypeData':getInstance(), 'NAME'}), (fun(Target_N73214) -> (get({Target_N73214, '$class'})):getChildNodes(Target_N73214) end)((get({This, '$class'})):getRootNode(This))),
         'DomNodeHelper':getTextNodeValue(Node).
 
 % throws Exception
 getInputOutputTypeFile(This) ->
-        Node = 'DomSearchHelper':getNode(get({'InputOutputTypeData':getInstance(), 'FILE'}), (fun(Target_N74069) -> (get({Target_N74069, '$class'})):getChildNodes(Target_N74069) end)((get({This, '$class'})):getRootNode(This))),
+        Node = 'DomSearchHelper':getNode(get({'InputOutputTypeData':getInstance(), 'FILE'}), (fun(Target_N73375) -> (get({Target_N73375, '$class'})):getChildNodes(Target_N73375) end)((get({This, '$class'})):getRootNode(This))),
         'DomNodeHelper':getTextNodeValue(Node).
 
 % throws Exception
 getImportUriPath(This) ->
-        Node = 'DomSearchHelper':getNode(get({'XslData':getInstance(), 'ROOT_IMPORT_URI'}), (fun(Target_N74230) -> (get({Target_N74230, '$class'})):getChildNodes(Target_N74230) end)((get({This, '$class'})):getRootNode(This))),
+        Node = 'DomSearchHelper':getNode(get({'XslData':getInstance(), 'ROOT_IMPORT_URI'}), (fun(Target_N73536) -> (get({Target_N73536, '$class'})):getChildNodes(Target_N73536) end)((get({This, '$class'})):getRootNode(This))),
         'DomNodeHelper':getTextNodeValue(Node).
 
 toString(This) ->
@@ -332,12 +339,12 @@ toString(This) ->
                 throw({'$return', undefined})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N73746) -> (get({Target_N73746, '$class'})):contains(Target_N73746, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "DOM Document error", This, get({get({This, commonStrings}), 'TOSTRING'}));
                 false -> ok
             end,
-            undefined
+            throw({'$return', undefined})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

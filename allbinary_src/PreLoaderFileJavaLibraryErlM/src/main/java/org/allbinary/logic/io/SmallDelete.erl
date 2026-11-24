@@ -17,19 +17,23 @@
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.io.file.AbFileSystem
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('SmallDelete').
+-allbinary_package('org.allbinary.logic.io').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, fileName}, undefined),
-    put({This, string}, undefined),
+    allbinary_java:init_field(This, fileName, undefined),
+    allbinary_java:init_field(This, string, undefined),
     ok.
 
 
 new(FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, FileName),
@@ -38,7 +42,7 @@ new(FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
 '$init'(This, FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
     init_fields(This),
         put({This, fileName}, FileName),
-        put({This, string}, (fun(Target_N65932) -> (get({Target_N65932, '$class'})):readAsString(Target_N65932, FileName) end)('AbFileSystem':getInstance())).
+        put({This, string}, (fun(Target_N66022) -> (get({Target_N66022, '$class'})):readAsString(Target_N66022, FileName) end)('AbFileSystem':getInstance())).
 
 deleteAtStart(This, Start, End) when (is_list(Start) orelse Start =:= undefined), (is_list(End) orelse End =:= undefined) ->
         try
@@ -56,14 +60,14 @@ deleteAtStart(This, Start, End) when (is_list(Start) orelse Start =:= undefined)
                 throw({'$return', true});
                 false -> ok
             end,
-            false
+            throw({'$return', false})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'IDLOGGING'})) of
+            case (fun(Target_N66610) -> (get({Target_N66610, '$class'})):contains(Target_N66610, get({'LogConfigTypeFactory':getInstance(), 'IDLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "deleteAtStart", E);
                 false -> ok
             end,
-            false
+            throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -80,18 +84,18 @@ deleteBetween(This, Start, End, NewText) when (is_list(Start) orelse Start =:= u
                 Text = string:slice(get({This, string}), (get({local, endIndex}) + string:length(End)), (string:length(get({This, string}))) - ((get({local, endIndex}) + string:length(End)))),
                 IdFile = 'FileOutputStream':new(get({This, fileName})),
                 IdOutData = 'DataOutputStream':new(IdFile),
-                (get({IdOutData, '$class'})):writeBytes(IdOutData, lists:concat([lists:concat([NewStart, NewText]), Text])),
+                (get({IdOutData, '$class'})):writeBytes(IdOutData, allbinary_java:string_concat([allbinary_java:string_concat([NewStart, NewText]), Text])),
                 throw({'$return', true});
                 false -> ok
             end,
-            false
+            throw({'$return', false})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'IDLOGGING'})) of
+            case (fun(Target_N67450) -> (get({Target_N67450, '$class'})):contains(Target_N67450, get({'LogConfigTypeFactory':getInstance(), 'IDLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "deleteAtStart", E);
                 false -> ok
             end,
-            false
+            throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

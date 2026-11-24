@@ -20,6 +20,7 @@
 % import org.allbinary.logic.visual.dhtml.html.table.HtmlTable
 
 -module('HtmlForm').
+-allbinary_package('org.allbinary.logic.visual.dhtml.html').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -31,13 +32,14 @@ init_fields(This) ->
     put({This, 'POST'}, "POST\""),
     put({This, 'METHODS'}, array:from_list([get({This, 'GET'}), get({This, 'POST'})])),
     put({This, 'METHOD'}, "METHOD=\""),
-    put({This, method}, undefined),
-    put({This, action}, undefined),
-    put({This, inputs}, undefined),
+    allbinary_java:init_field(This, method, undefined),
+    allbinary_java:init_field(This, action, undefined),
+    allbinary_java:init_field(This, inputs, undefined),
     ok.
 
 
 new(Action) when (is_list(Action) orelse Action =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Action),
@@ -66,17 +68,17 @@ toString(This) ->
         InputArray = (get({get({This, inputs}), '$class'})):toArray(get({This, inputs})),
         InputSize = array:size(InputArray),
         put({local, result}, get({This, 'FORMBEGIN'})),
-        put({local, result}, lists:concat([get({local, result}), get({This, 'METHOD'})])),
-        put({local, result}, lists:concat([get({local, result}), get({This, method})])),
-        put({local, result}, lists:concat([get({local, result}), "\" "])),
-        put({local, result}, lists:concat([get({local, result}), get({This, 'ACTION'})])),
-        put({local, result}, lists:concat([get({local, result}), get({This, action})])),
-        put({local, result}, lists:concat([get({local, result}), "\" "])),
-        put({local, result}, lists:concat([get({local, result}), get({This, 'END'})])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'METHOD'})])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, method})])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), "\" "])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'ACTION'})])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, action})])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), "\" "])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'END'})])),
         lists:foreach(fun(I) ->
-            put({local, result}, lists:concat([get({local, result}), (fun(Target_N67005) -> (get({Target_N67005, '$class'})):toString(Target_N67005) end)(array:get(I, InputArray))])),
-            put({local, result}, lists:concat([get({local, result}), " "]))
+            put({local, result}, allbinary_java:string_concat([get({local, result}), (fun(Target_N67005) -> (get({Target_N67005, '$class'})):toString(Target_N67005) end)(array:get(I, InputArray))])),
+            put({local, result}, allbinary_java:string_concat([get({local, result}), " "]))
         end, lists:seq(0, InputSize - 1)),
-        put({local, result}, lists:concat([get({local, result}), get({This, 'FORMEND'})])),
+        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'FORMEND'})])),
         get({local, result}).
 

@@ -22,13 +22,16 @@
 % import org.allbinary.util.ABHashtable
 
 -module('BasicRandomAIFactory').
+-allbinary_package('org.allbinary.game.ag.ai.tactical').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ArtificialIntelligenceInterfaceFactoryInterface
+-allbinary_implements(['ArtificialIntelligenceInterfaceFactoryInterface']).
 
 init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,12 +43,12 @@ new() ->
 
 % throws Exception
 getInstance(This, Hashtable, OwnerLayerInterface, GameInput) ->
-        Visitor = (get({Hashtable, '$class'})):get(Hashtable, get({'BasicAI', 'AI_VISITOR'})),
+        Visitor = (get({Hashtable, '$class'})):get(Hashtable, get(allbinary_java:static_key('BasicAI', 'AI_VISITOR'))),
         case (Visitor =:= undefined) of
             true ->
             erlang:error({'Exception', "No Visitor Provided"});
             false -> ok
         end,
-        InputProbability = (get({Hashtable, '$class'})):get(Hashtable, get({'InputProbability', 'INPUT_PROBABILITY'})),
+        InputProbability = (get({Hashtable, '$class'})):get(Hashtable, get(allbinary_java:static_key('InputProbability', 'INPUT_PROBABILITY'))),
         'BasicRandomAI':new(OwnerLayerInterface, GameInput, InputProbability, Visitor).
 

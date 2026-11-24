@@ -20,8 +20,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ConstrainedMotionRectanglesResultsCacheSingleton').
+-allbinary_package('org.allbinary.media.image.comparison.motion').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, cacheInterface}, undefined),
@@ -31,7 +31,7 @@ static_init() ->
         Instance = "MotionRectanglesResultsCacheSingleton",
         try
             (get({LogUtil, '$class'})):putF(LogUtil, get({CommonStrings, 'START'}), Instance, STATIC_BLOCK),
-            put({'ConstrainedMotionRectanglesResultsCacheSingleton', cacheInterface}, 'CacheInterfaceFactory':getInstance(get({'CacheTypeFactory':getInstance(), 'CACHE'}), get({'CachePolicyFactory':getInstance(), 'ONE_MINUTE_FIVE_MAX'}))),
+            put(allbinary_java:static_key('ConstrainedMotionRectanglesResultsCacheSingleton', cacheInterface), 'CacheInterfaceFactory':getInstance(get({'CacheTypeFactory':getInstance(), 'CACHE'}), get({'CachePolicyFactory':getInstance(), 'ONE_MINUTE_FIVE_MAX'}))),
             (get({LogUtil, '$class'})):putF(LogUtil, get({CommonStrings, 'END'}), Instance, STATIC_BLOCK)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), Instance, STATIC_BLOCK, E)
@@ -45,6 +45,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -55,5 +56,5 @@ new() ->
         ok.
 
 getInstance() ->
-        get({'ConstrainedMotionRectanglesResultsCacheSingleton', cacheInterface}).
+        get(allbinary_java:static_key('ConstrainedMotionRectanglesResultsCacheSingleton', cacheInterface)).
 

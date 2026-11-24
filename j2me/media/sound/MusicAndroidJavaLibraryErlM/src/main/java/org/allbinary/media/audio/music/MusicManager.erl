@@ -19,6 +19,7 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('MusicManager').
+-allbinary_package('org.allbinary.media.audio.music').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -33,17 +34,18 @@ init_fields(This) ->
     put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
     put({This, timeDelayHelper}, 'TimeDelayHelper':new(0)),
     put({This, timeDelayHelper2}, 'TimeDelayHelper':new(1200)),
-    put({This, songList}, undefined),
+    allbinary_java:init_field(This, songList, undefined),
     put({This, currentSongSound}, 'NoSound':getInstance()),
     put({This, nextSongSound}, 'NoSound':getInstance()),
     put({This, leftVolume}, 100),
     put({This, rightVolume}, 100),
-    put({This, musicServiceClass}, undefined),
-    put({This, currentIntent}, undefined),
+    allbinary_java:init_field(This, musicServiceClass, undefined),
+    allbinary_java:init_field(This, currentIntent, undefined),
     ok.
 
 
 new(MusicServiceClass, SongList) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MusicServiceClass, SongList),
@@ -86,7 +88,7 @@ process(This) ->
         end,
         case (get({get({This, timeDelayHelper2}), '$class'})):isTime(get({This, timeDelayHelper2}), get({get({This, gameTickTimeDelayHelper}), startTime})) of
             true ->
-            case (get({get({This, androidServicesUtil}), '$class'})):isServiceRunning(get({This, androidServicesUtil}), (get({get({This, musicServiceClass}), '$class'})):getName(get({This, musicServiceClass}))) of
+            case (get({get({This, androidServicesUtil}), '$class'})):isServiceRunning(get({This, androidServicesUtil}), 'Class':getName(get({This, musicServiceClass}))) of
                 true ->
                 ok;
                 false ->
@@ -129,7 +131,7 @@ startNewSong(This) ->
                 put({local, resource}, (get({get({This, currentSongSound}), '$class'})):getResource(get({This, currentSongSound})));
                 false -> ok
             end,
-            'PreLogUtil':putOE(lists:concat([get({get({This, commonStrings}), 'EXCEPTION_LABEL'}), get({local, resource})]), This, get({get({This, commonStrings}), 'PROCESS'}), E)
+            'PreLogUtil':putOE(allbinary_java:string_concat([get({get({This, commonStrings}), 'EXCEPTION_LABEL'}), get({local, resource})]), This, get({get({This, commonStrings}), 'PROCESS'}), E)
         end.
 
 % throws Exception
@@ -143,7 +145,7 @@ pause(Activity, MusicServiceClass) ->
         (get({Activity, '$class'})):startService(Activity, MusicPauseIntent).
 
 resume(Activity, MusicServiceClass) ->
-        case (fun(Target_N69442) -> (get({Target_N69442, '$class'})):isServiceRunning(Target_N69442, (get({MusicServiceClass, '$class'})):getName(MusicServiceClass)) end)('AndroidServicesUtil':getInstance()) of
+        case (fun(Target_N69442) -> (get({Target_N69442, '$class'})):isServiceRunning(Target_N69442, 'Class':getName(MusicServiceClass)) end)('AndroidServicesUtil':getInstance()) of
             true ->
             CommonStateStrings = 'CommonStateStrings':getInstance(),
             MusicResumeIntent = 'Intent':new(Activity, MusicServiceClass),

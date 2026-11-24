@@ -17,18 +17,21 @@
 % import org.allbinary.string.CommonStrings
 
 -module('RunnableCanvasSingleThreadStartRunnable').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GameRunnable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GameRunnable', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, runnableCanvas}, undefined),
+    allbinary_java:init_field(This, runnableCanvas, undefined),
     ok.
 
 
 new(DemoCanvas) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, DemoCanvas),

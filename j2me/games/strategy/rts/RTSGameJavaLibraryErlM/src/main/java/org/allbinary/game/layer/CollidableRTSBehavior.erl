@@ -17,7 +17,9 @@
 % import org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior
 
 -module('CollidableRTSBehavior').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CollidableDestroyableDamageableBehavior']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CollidableDestroyableDamageableBehavior', Function, Arguments).
@@ -27,6 +29,7 @@ init_fields(This) ->
 
 
 new(Collidable) when is_boolean(Collidable) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Collidable),

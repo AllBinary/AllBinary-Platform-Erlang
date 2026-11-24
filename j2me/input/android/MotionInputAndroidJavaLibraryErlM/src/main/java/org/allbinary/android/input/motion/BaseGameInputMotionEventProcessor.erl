@@ -19,18 +19,21 @@
 % import org.allbinary.string.CommonStrings
 
 -module('BaseGameInputMotionEventProcessor').
+-allbinary_package('org.allbinary.android.input.motion').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['MotionEventProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MotionEventProcessor', Function, Arguments).
 
 init_fields(This) ->
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, gameMotionGestureListener}, undefined),
+    allbinary_java:init_field(This, gameMotionGestureListener, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

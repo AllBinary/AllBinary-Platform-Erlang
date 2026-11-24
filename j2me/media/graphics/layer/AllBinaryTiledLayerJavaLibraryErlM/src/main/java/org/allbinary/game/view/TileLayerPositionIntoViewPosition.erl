@@ -18,7 +18,9 @@
 % import org.allbinary.view.ViewPosition
 
 -module('TileLayerPositionIntoViewPosition').
+-allbinary_package('org.allbinary.game.view').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ViewPosition']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ViewPosition', Function, Arguments).
@@ -29,6 +31,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

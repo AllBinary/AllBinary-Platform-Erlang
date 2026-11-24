@@ -29,28 +29,31 @@
 % import org.allbinary.media.audio.Sound
 
 -module('ImageCaptionIndexedAnimationFactory').
+-allbinary_package('org.allbinary.animation.image.sprite').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AnimationInterfaceFactoryInterface
+-allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
     put({This, animationFactoryImageScaleUtil}, 'AnimationFactoryImageScaleUtil':getInstance()),
     put({This, animationFactorySpriteScaleUtil}, 'AnimationFactorySpriteScaleUtil':getInstance()),
-    put({This, captionImage}, undefined),
-    put({This, spriteMovieImage}, undefined),
-    put({This, frameWidth}, 0),
-    put({This, frameHeight}, 0),
-    put({This, captionDx}, 0),
-    put({This, captionDy}, 0),
-    put({This, dx}, 0),
-    put({This, dy}, 0),
-    put({This, time}, 0),
-    put({This, soundInterface}, undefined),
-    put({This, scaleProperties}, get({'ScaleProperties', instance})),
-    put({This, animationBehaviorFactory}, undefined),
+    allbinary_java:init_field(This, captionImage, undefined),
+    allbinary_java:init_field(This, spriteMovieImage, undefined),
+    allbinary_java:init_field(This, frameWidth, 0),
+    allbinary_java:init_field(This, frameHeight, 0),
+    allbinary_java:init_field(This, captionDx, 0),
+    allbinary_java:init_field(This, captionDy, 0),
+    allbinary_java:init_field(This, dx, 0),
+    allbinary_java:init_field(This, dy, 0),
+    allbinary_java:init_field(This, time, 0),
+    allbinary_java:init_field(This, soundInterface, undefined),
+    put({This, scaleProperties}, get(allbinary_java:static_key('ScaleProperties', instance))),
+    allbinary_java:init_field(This, animationBehaviorFactory, undefined),
     ok.
 
 
 new(CaptionImage, SpriteMovieImage, SoundInterface, FrameWidth, FrameHeight, CaptionDx, CaptionDy, Dx, Dy, Time, AnimationBehaviorFactory) when is_integer(FrameWidth), is_integer(FrameHeight), is_integer(CaptionDx), is_integer(CaptionDy), is_integer(Dx), is_integer(Dy), is_integer(Time) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CaptionImage, SpriteMovieImage, SoundInterface, FrameWidth, FrameHeight, CaptionDx, CaptionDy, Dx, Dy, Time, AnimationBehaviorFactory),

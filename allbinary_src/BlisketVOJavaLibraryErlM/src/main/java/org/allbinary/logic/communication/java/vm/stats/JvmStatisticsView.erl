@@ -19,8 +19,11 @@
 % import org.w3c.dom.Node
 
 -module('JvmStatisticsView').
+-allbinary_package('org.allbinary.logic.communication.java.vm.stats').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_super(['JvmStatisticsMapping']).
+-allbinary_implements(['DomNodeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('JvmStatisticsMapping', Function, Arguments).
@@ -30,6 +33,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,6 +45,6 @@ new() ->
 % throws Exception
 toXmlNode(This, Document) ->
         HashMap = (get({This, '$class'})):toHashMap(This),
-        Node = 'ModDomHelper':createNameValueNodes(Document, get({'JvmStatisticsData', 'NAME'}), HashMap),
+        Node = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('JvmStatisticsData', 'NAME')), HashMap),
         Node.
 

@@ -25,7 +25,7 @@
 % import org.allbinary.animation.caption.CaptionAnimationHelperBase
 % import org.allbinary.game.combat.destroy.DestroyedLayerProcessor
 % import org.allbinary.game.health.Health
-% import org.allbinary.game.identification.Group
+% import org.allbinary.game.identification.JGroup
 % import org.allbinary.game.identification.GroupFactory
 % import org.allbinary.game.input.GameInputInterface
 % import org.allbinary.game.input.GameInputProcessor
@@ -59,13 +59,15 @@
 % import org.allbinary.view.ViewPositionBase
 
 -module('RTSLayer').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements TickableInterface
 % implements GameInputInterface
 % implements GameKeyEventSourceInterface
 % implements RTSInterface
 % implements PathFindingLayerInterface
+-allbinary_super(['MultiPlayerGameLayer']).
+-allbinary_implements(['TickableInterface', 'GameInputInterface', 'GameKeyEventSourceInterface', 'RTSInterface', 'PathFindingLayerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MultiPlayerGameLayer', Function, Arguments).
@@ -84,31 +86,31 @@ init_fields(This) ->
     put({This, waypointLogHelperP}, 'WaypointLogHelper':getInstance()),
     put({This, waypoint2LogHelperP}, 'Waypoint2LogHelper':getInstance()),
     put({This, waypointRunnableLogHelperP}, 'WaypointRunnableLogHelper':getInstance()),
-    put({This, rtsFormInput}, undefined),
-    put({This, verticleBuildAnimationInterface}, undefined),
-    put({This, rangeAnimation}, undefined),
-    put({This, initRangeAnimation}, undefined),
-    put({This, sensorRangeAnimation}, undefined),
-    put({This, initSensorRangeAnimation}, undefined),
-    put({This, baseAnimationInterface}, undefined),
+    allbinary_java:init_field(This, rtsFormInput, undefined),
+    allbinary_java:init_field(This, verticleBuildAnimationInterface, undefined),
+    allbinary_java:init_field(This, rangeAnimation, undefined),
+    allbinary_java:init_field(This, initRangeAnimation, undefined),
+    allbinary_java:init_field(This, sensorRangeAnimation, undefined),
+    allbinary_java:init_field(This, initSensorRangeAnimation, undefined),
+    allbinary_java:init_field(This, baseAnimationInterface, undefined),
     put({This, buildFrameTimeHelper}, 'TimeDelayHelper':new(50)),
-    put({This, buildAnimationInterface}, undefined),
-    put({This, animationInterface}, undefined),
-    put({This, initAnimationInterface}, undefined),
-    put({This, indexedButShouldBeRotationAnimationInterface}, undefined),
-    put({This, emptyAnimationInterface}, undefined),
-    put({This, destroyAnimationInterface}, undefined),
+    allbinary_java:init_field(This, buildAnimationInterface, undefined),
+    allbinary_java:init_field(This, animationInterface, undefined),
+    allbinary_java:init_field(This, initAnimationInterface, undefined),
+    allbinary_java:init_field(This, indexedButShouldBeRotationAnimationInterface, undefined),
+    allbinary_java:init_field(This, emptyAnimationInterface, undefined),
+    allbinary_java:init_field(This, destroyAnimationInterface, undefined),
     put({This, fireTimeHelper}, 'TimeDelayHelper':new(700)),
-    put({This, rootName}, undefined),
-    put({This, hashtable}, (fun(Target_N68306) -> (get({Target_N68306, '$class'})):createHashtable(Target_N68306) end)('StdUtil':getInstance())),
+    allbinary_java:init_field(This, rootName, undefined),
+    put({This, hashtable}, (fun(Target_N68307) -> (get({Target_N68307, '$class'})):createHashtable(Target_N68307) end)('StdUtil':getInstance())),
     put({This, 'BUILD_VALUE'}, 63),
-    put({This, geographicMapCellPositionAreaBase}, undefined),
-    put({This, healthInterface}, get({'Health', 'NULL_HEALTH'})),
+    allbinary_java:init_field(This, geographicMapCellPositionAreaBase, undefined),
+    put({This, healthInterface}, get(allbinary_java:static_key('Health', 'NULL_HEALTH'))),
     put({This, level}, 1),
     put({This, maxLevel}, 1),
     put({This, hackVerticleBuild}, get({This, 'BUILD_VALUE'})),
     put({This, slightAngle}, 0),
-    put({This, percentCompleteP}, 0),
+    allbinary_java:init_field(This, percentCompleteP, 0),
     put({This, destroyed}, false),
     put({This, selected}, false),
     put({This, rtsLayerUtil}, 'RTSLayerUtil':getInstance()),
@@ -120,9 +122,10 @@ init_fields(This) ->
 createSimulatedInstance(RemoteInfo) ->
         NullAnimationInterfaceFactoryInterface = 'NullAnimationFactory':getFactoryInstance(),
         NullIndexedAnimationInterfaceFactoryInterface = 'NullIndexedAnimationFactory':getFactoryInstance(),
-        'RTSLayer':new(get({'RemoteInfo', 'REMOTE_INFO'}), get({'GroupFactory':getInstance(), 'NULL_GROUP_ARRAY'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'Health', 'NULL_HEALTH'}), 'NullRTSFormInputFactory':getInstance(), NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, 'NullIndexedAnimationFactory':getFactoryInstance(), get({'RectangleFactory', 'SINGLETON'}), 0, 0, 'TileLayerPositionIntoViewPosition':new()).
+        'RTSLayer':new(get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO')), get({'GroupFactory':getInstance(), 'NULL_GROUP_ARRAY'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Health', 'NULL_HEALTH')), 'NullRTSFormInputFactory':getInstance(), NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, 'NullIndexedAnimationFactory':getFactoryInstance(), get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), 0, 0, 'TileLayerPositionIntoViewPosition':new()).
 
 new(RemoteInfo, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, ViewPosition) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RemoteInfo, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, ViewPosition),
@@ -143,7 +146,7 @@ new(RemoteInfo, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, A
         put({This, indexedButShouldBeRotationAnimationInterface}, (get({AnimationInterfaceFactoryInterface, '$class'})):getInstance(AnimationInterfaceFactoryInterface, 0)),
         put({This, initAnimationInterface}, get({This, indexedButShouldBeRotationAnimationInterface})),
         put({This, destroyAnimationInterface}, (get({ProceduralAnimationInterfaceFactoryInterface, '$class'})):getInstanceAnimation(ProceduralAnimationInterfaceFactoryInterface, get({This, indexedButShouldBeRotationAnimationInterface}))),
-        Animation = (fun(Target_N69379) -> (get({Target_N69379, '$class'})):getInstance(Target_N69379, 0) end)('NullAnimationFactory':getFactoryInstance()),
+        Animation = (fun(Target_N69380) -> (get({Target_N69380, '$class'})):getInstance(Target_N69380, 0) end)('NullAnimationFactory':getFactoryInstance()),
         put({This, rangeAnimation}, Animation),
         put({This, initRangeAnimation}, Animation),
         put({This, sensorRangeAnimation}, Animation),
@@ -167,7 +170,7 @@ updateWaypointBehavior(This, GeographicMapInterface) ->
 
 % throws Exception
 construct(This, RtsPlayerLayerInterface) ->
-        (fun(Target_N70503) -> (get({Target_N70503, '$class'})):addListener(Target_N70503, This) end)('ViewPositionEventHandler':getInstance()),
+        (fun(Target_N70505) -> (get({Target_N70505, '$class'})):addListener(Target_N70505, This) end)('ViewPositionEventHandler':getInstance()),
         put({This, animationInterface}, get({This, buildAnimationInterface})),
         put({This, hackVerticleBuild}, 0).
 
@@ -177,13 +180,15 @@ select(This) ->
         (get({This, '$class'})):setSelected(This, true).
 
 deselect(This) ->
-        Animation = (fun(Target_N70795) -> (get({Target_N70795, '$class'})):getInstance(Target_N70795, 0) end)('NullAnimationFactory':getFactoryInstance()),
+        Animation = (fun(Target_N70797) -> (get({Target_N70797, '$class'})):getInstance(Target_N70797, 0) end)('NullAnimationFactory':getFactoryInstance()),
         put({This, rangeAnimation}, Animation),
         put({This, sensorRangeAnimation}, Animation),
         (get({This, '$class'})):setSelected(This, false).
 
 setSelected(This, Selected) when is_boolean(Selected) ->
-        put({This, selected}, Selected).
+        put({This, selected}, Selected);
+setSelected(This, Argument1) ->
+    'MultiPlayerGameLayer':setSelected(This, Argument1).
 
 isSelected(This) ->
         get({This, selected}).
@@ -232,14 +237,16 @@ paint(This, Graphics) ->
         ViewPosition = (get({This, '$class'})):getViewPosition(This),
         ViewX = (get({ViewPosition, '$class'})):getX(ViewPosition),
         ViewY = (get({ViewPosition, '$class'})):getY(ViewPosition),
-        (fun(Target_N71931) -> (get({Target_N71931, '$class'})):paintXY(Target_N71931, Graphics, ViewX, ViewY) end)((get({This, '$class'})):getAnimationInterface(This)).
+        (fun(Target_N71933) -> (get({Target_N71933, '$class'})):paintXY(Target_N71933, Graphics, ViewX, ViewY) end)((get({This, '$class'})):getAnimationInterface(This)).
 
 % throws Exception
 damage(This, Damage, DamageType) when is_integer(Damage), is_integer(DamageType) ->
-        ok.
+        ok;
+damage(This, Argument1, Argument2) ->
+    'MultiPlayerGameLayer':damage(This, Argument1, Argument2).
 
 getSourceId(This) ->
-        get({'RTSLayer', id}).
+        get(allbinary_java:static_key('RTSLayer', id)).
 
 downgrade(This) ->
         (get({get({This, rtsLayerUtil}), '$class'})):downgrade(get({This, rtsLayerUtil}), This).
@@ -267,7 +274,7 @@ build(This) ->
             false -> ok
         end,
         put({This, percentCompleteP}, ((100 * get({This, hackVerticleBuild})) div get({This, 'BUILD_VALUE'}))),
-        (fun(Target_N72629) -> (get({Target_N72629, '$class'})):updateInfo(Target_N72629) end)((get({This, '$class'})):getHudPaintable(This)).
+        (fun(Target_N72631) -> (get({Target_N72631, '$class'})):updateInfo(Target_N72631) end)((get({This, '$class'})):getHudPaintable(This)).
 
 isSelfUpgradeable(This) ->
         true.
@@ -305,7 +312,9 @@ getLevel(This) ->
         get({This, level}).
 
 setLevel(This, Level) when is_integer(Level) ->
-        put({This, level}, Level).
+        put({This, level}, Level);
+setLevel(This, Argument1) ->
+    'MultiPlayerGameLayer':setLevel(This, Argument1).
 
 getVerticleBuildAnimationInterface(This) ->
         get({This, verticleBuildAnimationInterface}).
@@ -332,7 +341,9 @@ getMaxLevel(This) ->
         get({This, maxLevel}).
 
 setMaxLevel(This, MaxLevel) when is_integer(MaxLevel) ->
-        put({This, maxLevel}, MaxLevel).
+        put({This, maxLevel}, MaxLevel);
+setMaxLevel(This, Argument1) ->
+    'MultiPlayerGameLayer':setMaxLevel(This, Argument1).
 
 getHealthInterface(This) ->
         get({This, healthInterface}).
@@ -352,10 +363,12 @@ setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
         put({This, destroyed}, Destroyed),
         case (get({This, '$class'})):isDestroyed(This) of
             true ->
-            (fun(Target_N74269) -> (get({Target_N74269, '$class'})):add(Target_N74269, This) end)('DestroyedLayerProcessor':getInstance()),
-            (fun(Target_N74307) -> (get({Target_N74307, '$class'})):removeListener(Target_N74307, This) end)('ViewPositionEventHandler':getInstance());
+            (fun(Target_N74271) -> (get({Target_N74271, '$class'})):add(Target_N74271, This) end)('DestroyedLayerProcessor':getInstance()),
+            (fun(Target_N74309) -> (get({Target_N74309, '$class'})):removeListener(Target_N74309, This) end)('ViewPositionEventHandler':getInstance());
             false -> ok
-        end.
+        end;
+setDestroyed(This, Argument1) ->
+    'MultiPlayerGameLayer':setDestroyed(This, Argument1).
 
 getEndGeographicMapCellPositionList(This) ->
         (get({get({This, geographicMapCellPositionAreaBase}), '$class'})):getOccupyingGeographicMapCellPositionList(get({This, geographicMapCellPositionAreaBase})).
@@ -421,7 +434,9 @@ teleportTo(This, GeographicMapCellPosition) ->
 
 % throws Exception
 setLoad(This, Resource) when is_integer(Resource) ->
-        ok.
+        ok;
+setLoad(This, Argument1) ->
+    'MultiPlayerGameLayer':setLoad(This, Argument1).
 
 % throws Exception
 getSurroundingGeographicMapCellPositionList(This) ->
@@ -429,11 +444,15 @@ getSurroundingGeographicMapCellPositionList(This) ->
 
 % throws Exception
 trackTo(This, Reason) when (is_list(Reason) orelse Reason =:= undefined) ->
-        ok.
+        ok;
+trackTo(This, Argument1) ->
+    'MultiPlayerGameLayer':trackTo(This, Argument1).
 
 % throws Exception
 trackToDXY(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-        ok.
+        ok;
+trackToDXY(This, Argument1, Argument2) ->
+    'MultiPlayerGameLayer':trackToDXY(This, Argument1, Argument2).
 
 isWaypointListEmptyOrOnlyTargets(This) ->
         false.
@@ -477,7 +496,9 @@ getRotationAnimationInterface(This) ->
         get({This, indexedButShouldBeRotationAnimationInterface}).
 
 setFrame(This, Index) when is_integer(Index) ->
-        (fun(Target_N76525) -> (get({Target_N76525, '$class'})):setFrame(Target_N76525, Index) end)((get({This, '$class'})):getRotationAnimationInterface(This)).
+        (fun(Target_N76527) -> (get({Target_N76527, '$class'})):setFrame(Target_N76527, Index) end)((get({This, '$class'})):getRotationAnimationInterface(This));
+setFrame(This, Argument1) ->
+    'MultiPlayerGameLayer':setFrame(This, Argument1).
 
 setRotationAnimationInterface(This, RotationAnimationInterface) ->
         put({This, indexedButShouldBeRotationAnimationInterface}, RotationAnimationInterface).

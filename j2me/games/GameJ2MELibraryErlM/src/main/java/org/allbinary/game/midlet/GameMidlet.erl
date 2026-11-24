@@ -103,8 +103,11 @@
 % import org.allbinary.util.ABHashtable
 
 -module('GameMidlet').
+-allbinary_package('org.allbinary.game.midlet').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements CommandListener
+-allbinary_super(['ProgressMidlet']).
+-allbinary_implements(['CommandListener']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ProgressMidlet', Function, Arguments).
@@ -131,17 +134,18 @@ init_fields(This) ->
     put({This, gameMidletStateFactory}, 'GameMidletStateFactory':getInstance()),
     put({This, gameStartTimeHelper}, 'TimeDelayHelper':new(240)),
     put({This, fullScreenUtil}, 'FullScreenUtil':getInstance()),
-    put({This, debugInterface}, undefined),
-    put({This, allbinaryGameCanvasRunnableInterface}, get({'NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'})),
-    put({This, thread}, get({'NullThread', 'NULL_THREAD'})),
-    put({This, loadGameForm}, undefined),
-    put({This, isFullScreen}, false),
-    put({This, resized}, false),
+    allbinary_java:init_field(This, debugInterface, undefined),
+    put({This, allbinaryGameCanvasRunnableInterface}, get(allbinary_java:static_key('NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'))),
+    put({This, thread}, get(allbinary_java:static_key('NullThread', 'NULL_THREAD'))),
+    allbinary_java:init_field(This, loadGameForm, undefined),
+    allbinary_java:init_field(This, isFullScreen, false),
+    allbinary_java:init_field(This, resized, false),
     put({This, startedBefore}, false),
     ok.
 
 
 new(ClientInformationFactory) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ClientInformationFactory),
@@ -184,13 +188,15 @@ pauseApp(This) ->
 
 pauseAppBackground(This, Background) when is_boolean(Background) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({This, 'PAUSE_APP_BACKGROUND'})),
-        case (get({This, allbinaryGameCanvasRunnableInterface}) =/= get({'NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'})) of
+        case (get({This, allbinaryGameCanvasRunnableInterface}) =/= get(allbinary_java:static_key('NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'))) of
             true ->
             (get({get({This, allbinaryGameCanvasRunnableInterface}), '$class'})):pause(get({This, allbinaryGameCanvasRunnableInterface}));
             false ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "<<<<<< Null", This, get({This, 'PAUSE_APP_BACKGROUND'}))
         end,
-        (fun(Target_N70528) -> (get({Target_N70528, '$class'})):shutdown(Target_N70528) end)('AllBinarySensorManager':getInstance()).
+        (fun(Target_N70528) -> (get({Target_N70528, '$class'})):shutdown(Target_N70528) end)('AllBinarySensorManager':getInstance());
+pauseAppBackground(This, Argument1) ->
+    'ProgressMidlet':pauseAppBackground(This, Argument1).
 
 unPauseApp(This) ->
         (get({This, '$class'})):unPauseAppBackground(This, true),
@@ -201,12 +207,14 @@ unPauseAppBackground(This, Background) when is_boolean(Background) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({This, 'UN_PAUSE_APP_BACKGROUND'})),
         (fun(Target_N70791) -> (get({Target_N70791, '$class'})):init(Target_N70791) end)('AllBinarySensorManager':getInstance()),
         GameCanvasRunnableInterface = get({This, allbinaryGameCanvasRunnableInterface}),
-        case (GameCanvasRunnableInterface =/= get({'NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'})) of
+        case (GameCanvasRunnableInterface =/= get(allbinary_java:static_key('NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'))) of
             true ->
             (get({GameCanvasRunnableInterface, '$class'})):unPause(GameCanvasRunnableInterface);
             false ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "<<<<<< Null", This, get({This, 'UN_PAUSE_APP_BACKGROUND'}))
-        end.
+        end;
+unPauseAppBackground(This, Argument1) ->
+    'ProgressMidlet':unPauseAppBackground(This, Argument1).
 
 destroyAppInRunnable(This, Unconditional, IsProgress) when is_boolean(Unconditional), is_boolean(IsProgress) ->
         ProgressCanvas = 'ProgressCanvasFactory':getInstance(),
@@ -221,7 +229,9 @@ destroyAppInRunnable(This, Unconditional, IsProgress) when is_boolean(Unconditio
             true ->
             (get({ProgressCanvas, '$class'})):'end'(ProgressCanvas);
             false -> ok
-        end.
+        end;
+destroyAppInRunnable(This, Argument1, Argument2) ->
+    'ProgressMidlet':destroyAppInRunnable(This, Argument1, Argument2).
 
 destroyApp(This, Unconditional) when is_boolean(Unconditional) ->
         METHOD_NAME = "GameMidlet::destroyApp",
@@ -232,7 +242,7 @@ destroyApp(This, Unconditional) when is_boolean(Unconditional) ->
             case (not (get({This, '$class'})):isDestroyed(This)) of
                 true ->
                 (get({This, '$class'})):stopGameCanvasRunnableInterface(This),
-                (get({This, '$class'})):setGameCanvasRunnableInterface(This, get({'NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'})),
+                (get({This, '$class'})):setGameCanvasRunnableInterface(This, get(allbinary_java:static_key('NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'))),
                 (get({This, '$class'})):mediaShutdown(This);
                 false ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Midlet Managment Error: Midlet Should Only Be Destroyed Once", This, METHOD_NAME)
@@ -242,7 +252,9 @@ destroyApp(This, Unconditional) when is_boolean(Unconditional) ->
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, METHOD_NAME, E)
         end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, METHOD_NAME).
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, METHOD_NAME);
+destroyApp(This, Argument1) ->
+    'ProgressMidlet':destroyApp(This, Argument1).
 
 % throws MIDletStateChangeException
 startApp(This) ->
@@ -252,7 +264,7 @@ startApp(This) ->
             START_APP = "startApp",
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, START_APP),
             GameCanvasRunnableInterface = get({This, allbinaryGameCanvasRunnableInterface}),
-            case (GameCanvasRunnableInterface =:= get({'NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'})) of
+            case (GameCanvasRunnableInterface =:= get(allbinary_java:static_key('NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'))) of
                 true ->
                 (get({get({This, gameMidletStateFactory}), '$class'})):setCurrentGameState(get({This, gameMidletStateFactory}), get({get({This, gameStateFactory}), 'NO_GAME_STATE'})),
                 (get({This, '$class'})):setDemo(This);
@@ -291,7 +303,7 @@ commandAction(This, Command, Displayable) ->
             GameCanvasRunnableInterface = AllbinaryGameCanvasRunnableInterface,
             case (Command =:= get({GameCommandsFactory, 'SHOW_GAME_CANVAS'})) of
                 true ->
-                case (((fun(Target_N80441) -> (get({Target_N80441, '$class'})):getCurrent(Target_N80441) end)((get({This, '$class'})):getDisplay(This)) =/= GameCanvasRunnableInterface) andalso ((get({AllbinaryGameCanvasRunnableInterface, '$class'})):getType(AllbinaryGameCanvasRunnableInterface) =/= (get({get({'NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'}), '$class'})):getType(get({'NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'})))) of
+                case (((fun(Target_N80441) -> (get({Target_N80441, '$class'})):getCurrent(Target_N80441) end)((get({This, '$class'})):getDisplay(This)) =/= GameCanvasRunnableInterface) andalso ((get({AllbinaryGameCanvasRunnableInterface, '$class'})):getType(AllbinaryGameCanvasRunnableInterface) =/= (fun(Target_N80489) -> (get({Target_N80489, '$class'})):getType(Target_N80489) end)(get(allbinary_java:static_key('NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'))))) of
                     true ->
                     (get({This, '$class'})):setDisplay(This, GameCanvasRunnableInterface);
                     false -> ok
@@ -412,7 +424,7 @@ commandAction(This, Command, Displayable) ->
                     false -> ok
                 end;
                 false ->
-                case (Command =:= get({'GameInputMappingInstructionsCanvas', 'DISPLAY'})) of
+                case (Command =:= get(allbinary_java:static_key('GameInputMappingInstructionsCanvas', 'DISPLAY'))) of
                 true ->
                 put({local, tempDisplayable}, Displayable),
                 case allbinary_java:instance_of(get({local, tempDisplayable}), 'GameInputMappingCanvas') of
@@ -437,13 +449,13 @@ commandAction(This, Command, Displayable) ->
                 true ->
                 (get({This, '$class'})):commandAction(This, get({GameCommandsFactory, 'SET_MENU_DISPLAYABLE'}), (get({This, '$class'})):createHighScoresCanvas(This));
                 false ->
-                case (Command =:= get({'GameInputMappingInstructionsCanvas', 'CLOSE'})) of
+                case (Command =:= get(allbinary_java:static_key('GameInputMappingInstructionsCanvas', 'CLOSE'))) of
                 true ->
                 put({local, menuListener}, Displayable),
                 (get({get({local, menuListener}), '$class'})):close(get({local, menuListener})),
-                (get({This, '$class'})):commandAction(This, get({'GameInputMappingCanvas', 'DISPLAY'}), get({'NullCanvas', 'NULL_CANVAS'}));
+                (get({This, '$class'})):commandAction(This, get(allbinary_java:static_key('GameInputMappingCanvas', 'DISPLAY')), get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS')));
                 false ->
-                case (Command =:= get({'GameInputMappingCanvas', 'DISPLAY'})) of
+                case (Command =:= get(allbinary_java:static_key('GameInputMappingCanvas', 'DISPLAY'))) of
                 true ->
                 case 'J2MEUtil':isHTML() of
                     true ->
@@ -452,7 +464,7 @@ commandAction(This, Command, Displayable) ->
                 end,
                 (get({This, '$class'})):commandAction(This, get({GameCommandsFactory, 'SET_MENU_DISPLAYABLE'}), (get({This, '$class'})):getInputMappingCanvas(This));
                 false ->
-                case (Command =:= get({'GameInputMappingCanvas', 'DEFAULT'})) of
+                case (Command =:= get(allbinary_java:static_key('GameInputMappingCanvas', 'DEFAULT'))) of
                 true ->
                 put({local, tempDisplayable}, Displayable),
                 case allbinary_java:instance_of(get({local, tempDisplayable}), 'GameInputMappingCanvas') of
@@ -462,7 +474,7 @@ commandAction(This, Command, Displayable) ->
                     false -> ok
                 end;
                 false ->
-                case (Command =:= get({'InGameOptionsForm', 'DISPLAY'})) of
+                case (Command =:= get(allbinary_java:static_key('InGameOptionsForm', 'DISPLAY'))) of
                 true ->
                 (get({This, '$class'})):pauseAppBackground(This, false),
                 ProgressCanvas = 'ProgressCanvasFactory':getInstance(),
@@ -474,7 +486,7 @@ commandAction(This, Command, Displayable) ->
                 (get({get({local, inGameOptionsForm}), '$class'})):setItemStateListener(get({local, inGameOptionsForm}), AllbinaryGameCanvasRunnableInterface),
                 (get({This, '$class'})):commandAction(This, get({GameCommandsFactory, 'SET_MENU_DISPLAYABLE'}), get({local, inGameOptionsForm}));
                 false ->
-                case (Command =:= get({'InGameOptionsForm', 'DEFAULT'})) of
+                case (Command =:= get(allbinary_java:static_key('InGameOptionsForm', 'DEFAULT'))) of
                 true ->
                 put({local, inGameOptionsForm}, (fun(Target_N77049) -> (get({Target_N77049, '$class'})):get(Target_N77049) end)('InGameOptionsFormFactory':getInstance())),
                 (fun(Target_N77101) -> (get({Target_N77101, '$class'})):setDefault(Target_N77101, get({local, inGameOptionsForm})) end)('GameFeatureFormUtil':getInstance());
@@ -533,7 +545,7 @@ commandAction(This, Command, Displayable) ->
                     put({local, menuListener}, (get({This, '$class'})):getLoadGameForm(This)),
                     (get({get({local, menuListener}), '$class'})):close(get({local, menuListener})),
                     'PreLogUtil':put((fun(Target_N75756) -> (get({Target_N75756, '$class'})):toString(Target_N75756) end)('BasicMotionGesturesHandler':getInstance()), This, get({This, 'COMMAND_ACTION'})),
-                    (get({This, '$class'})):commandAction(This, get({GameCommandsFactory, 'START_COMMAND'}), get({'NullCanvas', 'NULL_CANVAS'})),
+                    (get({This, '$class'})):commandAction(This, get({GameCommandsFactory, 'START_COMMAND'}), get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))),
                     'PreLogUtil':put((fun(Target_N75867) -> (get({Target_N75867, '$class'})):toString(Target_N75867) end)('BasicMotionGesturesHandler':getInstance()), This, get({This, 'COMMAND_ACTION'}));
                     false -> ok
                 end;
@@ -559,7 +571,7 @@ commandAction(This, Command, Displayable) ->
                 (get({get({local, keyValuePersistance}), '$class'})):save(get({local, keyValuePersistance}), get({This, abeClientInformation}), (get({This, '$class'})):getCurrentStateHashtable(This)),
                 (get({This, '$class'})):unPauseAppBackground(This, false);
                 false ->
-                case (Command =:= get({'HighScoreUtil', 'SUBMIT_TEXTBOX_COMMAND'})) of
+                case (Command =:= get(allbinary_java:static_key('HighScoreUtil', 'SUBMIT_TEXTBOX_COMMAND'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Submitted Score", This, get({This, 'COMMAND_ACTION'})),
                 case allbinary_java:instance_of(Displayable, 'HighScoreTextBox') of
@@ -577,7 +589,7 @@ commandAction(This, Command, Displayable) ->
                 false ->
                 case (Command =:= get({GameCommandsFactory, 'OPEN_WEB_URL'})) of
                 true ->
-                (get({get({This, webCommandProcessor}), '$class'})):process(get({This, webCommandProcessor}), This, get({GameCommandsFactory, 'OPEN_WEB_URL'}), get({'NullCanvas', 'NULL_CANVAS'}));
+                (get({get({This, webCommandProcessor}), '$class'})):process(get({This, webCommandProcessor}), This, get({GameCommandsFactory, 'OPEN_WEB_URL'}), get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS')));
                 false ->
                 case (Command =:= get({GameCommandsFactory, 'TOGGLE_KEYBOARD'})) of
                 true ->
@@ -687,7 +699,7 @@ stopGameCanvasRunnableInterface(This) ->
         (fun(Target_N82217) -> (get({Target_N82217, '$class'})):removeAllListeners(Target_N82217) end)('ColorChangeEventHandler':getInstance()),
         'GameEventHandlerUtil':removeAllListeners(),
         GameCanvasRunnableInterface = get({This, allbinaryGameCanvasRunnableInterface}),
-        case (GameCanvasRunnableInterface =/= get({'NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'})) of
+        case (GameCanvasRunnableInterface =/= get(allbinary_java:static_key('NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N82430) -> (get({Target_N82430, '$class'})):toString(Target_N82430) end)((fun(Target_N82437) -> (get({Target_N82437, '$class'})):append(Target_N82437, (get({GameCanvasRunnableInterface, '$class'})):toString(GameCanvasRunnableInterface)) end)((fun(Target_N82444) -> (get({Target_N82444, '$class'})):append(Target_N82444, "Set Running False: ") end)('StringMaker':new()))), This, get({get({This, gameStrings}), 'STOP_GAME_CANVAS_RUNNABLE_INTERFACE'})),
             (get({GameCanvasRunnableInterface, '$class'})):setRunning(GameCanvasRunnableInterface, false);
@@ -711,7 +723,7 @@ setGameCanvasRunnableInterface(This, GameCanvasRunnableInterface) ->
         put({This, allbinaryGameCanvasRunnableInterface}, GameCanvasRunnableInterface).
 
 createGameLayerManager(This) ->
-        GameInfo = 'GameInfo':new(get({'GameTypeFactory':getInstance(), 'SINGLE_PLAYER'}), get({'GameMode', 'SERVER'}), get({'PlayerTypesFactory':getInstance(), 'PLAYER_TYPE_ONE'}), 1, 1),
+        GameInfo = 'GameInfo':new(get({'GameTypeFactory':getInstance(), 'SINGLE_PLAYER'}), get(allbinary_java:static_key('GameMode', 'SERVER')), get({'PlayerTypesFactory':getInstance(), 'PLAYER_TYPE_ONE'}), 1, 1),
         'AllBinaryGameLayerManager':new(get({get({This, basicColorFactory}), 'BLACK'}), get({get({This, basicColorFactory}), 'WHITE'}), GameInfo).
 
 getGameOptionsForm(This) ->
@@ -728,7 +740,7 @@ save(This) ->
 getCurrentStateHashtable(This) ->
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "getCurrentStateHashtable"),
         Hashtable = (fun(Target_N83653) -> (get({Target_N83653, '$class'})):createHashtable(Target_N83653) end)('StdUtil':getInstance()),
-        case (get({This, allbinaryGameCanvasRunnableInterface}) =/= get({'NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'})) of
+        case (get({This, allbinaryGameCanvasRunnableInterface}) =/= get(allbinary_java:static_key('NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'))) of
             true ->
             CurrentHashtable = (get({get({This, allbinaryGameCanvasRunnableInterface}), '$class'})):getCurrentStateHashtable(get({This, allbinaryGameCanvasRunnableInterface})),
             Enumeration = (get({CurrentHashtable, '$class'})):keys(CurrentHashtable),
@@ -749,7 +761,9 @@ getLoadGameForm(This) ->
         get({This, loadGameForm}).
 
 setResized(This, Resized) when is_boolean(Resized) ->
-        put({This, resized}, Resized).
+        put({This, resized}, Resized);
+setResized(This, Argument1) ->
+    'ProgressMidlet':setResized(This, Argument1).
 
 isResized(This) ->
         get({This, resized}).

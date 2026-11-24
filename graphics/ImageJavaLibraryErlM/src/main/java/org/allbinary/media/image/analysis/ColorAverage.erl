@@ -16,16 +16,18 @@
 % import org.allbinary.string.CommonSeps
 
 -module('ColorAverage').
+-allbinary_package('org.allbinary.media.image.analysis').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, avgRed}, 0.0),
-    put({This, avgGreen}, 0.0),
-    put({This, avgBlue}, 0.0),
+    allbinary_java:init_field(This, avgRed, 0.0),
+    allbinary_java:init_field(This, avgGreen, 0.0),
+    allbinary_java:init_field(This, avgBlue, 0.0),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

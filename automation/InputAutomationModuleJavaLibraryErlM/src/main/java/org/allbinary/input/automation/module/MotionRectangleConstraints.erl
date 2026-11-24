@@ -12,23 +12,27 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.input.automation.module
-% import java.awt
+% import java.awt.Dimension
+% import java.awt.Rectangle
 % import java.awt.image.BufferedImage
 % import org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface
 
 -module('MotionRectangleConstraints').
+-allbinary_package('org.allbinary.input.automation.module').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements MotionRectangleConstraintsInterface
+-allbinary_implements(['MotionRectangleConstraintsInterface']).
 
 init_fields(This) ->
-    put({This, minDimension}, undefined),
-    put({This, maxDimension}, undefined),
-    put({This, maxMotionRectangles}, 0),
-    put({This, minArea}, 0),
+    allbinary_java:init_field(This, minDimension, undefined),
+    allbinary_java:init_field(This, maxDimension, undefined),
+    allbinary_java:init_field(This, maxMotionRectangles, 0),
+    allbinary_java:init_field(This, minArea, 0),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

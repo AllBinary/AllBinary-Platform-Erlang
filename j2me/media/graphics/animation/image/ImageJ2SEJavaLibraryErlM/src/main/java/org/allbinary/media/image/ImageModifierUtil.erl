@@ -22,8 +22,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ImageModifierUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImageModifierUtil':new()),
@@ -35,6 +35,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,7 +46,7 @@ new() ->
 
 
 getInstanceOrCreate() ->
-        get({'ImageModifierUtil', instance}).
+        get(allbinary_java:static_key('ImageModifierUtil', instance)).
 
 setBasicColorP(This, BasicColor) ->
         ok.
@@ -124,21 +125,23 @@ setAlpha(This, UnusedOriginalImage, Image, ImageIndex, AlphaInt) when is_integer
 
 getImageArray(This, OriginalImageArray) when (is_tuple(OriginalImageArray) orelse OriginalImageArray =:= undefined) ->
         try
+        try
             NewImageArray = array:new(array:size(OriginalImageArray), {default, undefined}),
             Size = array:size(NewImageArray),
             put({local, originalImage}, undefined),
             lists:foreach(fun(Index) ->
                 put({local, originalImage}, array:get(Index, OriginalImageArray)),
                 Image = (fun(Target_N69459) -> (get({Target_N69459, '$class'})):createImageWH(Target_N69459, (get({get({local, originalImage}), '$class'})):getWidth(get({local, originalImage})), (get({get({local, originalImage}), '$class'})):getHeight(get({local, originalImage}))) end)('ImageCreationUtil':getInstance()),
-                (fun(Target_N69537) -> (get({Target_N69537, '$class'})):drawImage(Target_N69537, get({local, originalImage}), 0, 0, get({'Anchor', 'TOP_LEFT'})) end)((get({Image, '$class'})):getGraphics(Image)),
+                (fun(Target_N69537) -> (get({Target_N69537, '$class'})):drawImage(Target_N69537, get({local, originalImage}), 0, 0, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))) end)((get({Image, '$class'})):getGraphics(Image)),
                 array:set(Index, Image, NewImageArray)
             end, lists:seq(0, Size - 1)),
-            NewImageArray
+            throw({'$return', NewImageArray})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             'PreLogUtil':putOE(get({CommonStrings, 'EXCEPTION'}), This, "getImageArray", E),
-            OriginalImageArray
-        end.
+            throw({'$return', OriginalImageArray})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 handleImage(This, ImageArray, Index, Image) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(Index) ->
         ok.

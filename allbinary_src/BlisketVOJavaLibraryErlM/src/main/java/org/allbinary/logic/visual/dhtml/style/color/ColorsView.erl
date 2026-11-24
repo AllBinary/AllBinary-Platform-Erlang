@@ -20,8 +20,10 @@
 % import org.w3c.dom.Node
 
 -module('ColorsView').
+-allbinary_package('org.allbinary.logic.visual.dhtml.style.color').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
     put({This, commonPhoneStrings}, 'CommonPhoneStrings':getInstance()),
@@ -32,6 +34,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

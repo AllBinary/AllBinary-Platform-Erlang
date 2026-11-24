@@ -17,9 +17,10 @@
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('SpriteFactory').
+-allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements SpriteFactoryInterface
+-allbinary_implements(['SpriteFactoryInterface']).
 
 static_init() ->
     put({?MODULE, instance}, 'SpriteFactory':new()),
@@ -30,6 +31,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -40,7 +42,7 @@ new() ->
 
 
 getInstance() ->
-        get({'SpriteFactory', instance}).
+        get(allbinary_java:static_key('SpriteFactory', instance)).
 
 createSprite(This, Image, FrameWidth, FrameHeight) when is_integer(FrameWidth), is_integer(FrameHeight) ->
         'Sprite':new(Image, FrameWidth, FrameHeight).

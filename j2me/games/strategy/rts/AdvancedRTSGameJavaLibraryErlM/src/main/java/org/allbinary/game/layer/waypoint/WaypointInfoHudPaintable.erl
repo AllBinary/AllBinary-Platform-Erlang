@@ -21,19 +21,22 @@
 % import org.allbinary.graphics.draw.KeyValueDrawString
 
 -module('WaypointInfoHudPaintable').
+-allbinary_package('org.allbinary.game.layer.waypoint').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['SelectionHudPaintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('SelectionHudPaintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, keyvalueDrawString}, undefined),
-    put({This, rtsLayerP}, get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'})),
-    put({This, textLine2Y}, 0),
+    allbinary_java:init_field(This, keyvalueDrawString, undefined),
+    put({This, rtsLayerP}, get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
+    allbinary_java:init_field(This, textLine2Y, 0),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

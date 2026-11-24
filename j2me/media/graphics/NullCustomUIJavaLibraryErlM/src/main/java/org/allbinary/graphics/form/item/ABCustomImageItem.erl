@@ -5,7 +5,9 @@
 % import org.allbinary.graphics.color.BasicColor
 
 -module('ABCustomImageItem').
+-allbinary_package('org.allbinary.graphics.form.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ABCustomItem']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ABCustomItem', Function, Arguments).
@@ -16,6 +18,7 @@ init_fields(This) ->
 
 
 new(Label, Image, Layout, AltText, BasicColor, YOffset) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined), is_integer(YOffset) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Image, Layout, AltText, BasicColor, YOffset),
@@ -26,5 +29,5 @@ new(Label, Image, Layout, AltText, BasicColor, YOffset) when (is_list(Label) ore
         init_fields(This).
 
 getImage(This) ->
-        get({'NullImage', 'NULL_IMAGE'}).
+        get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')).
 

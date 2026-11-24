@@ -20,10 +20,12 @@
 % import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 % import org.allbinary.logic.visual.transform.info.TransformInfoObjectFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('TransformTemplateFactory').
+-allbinary_package('org.allbinary.logic.visual.transform.template').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'TransformTemplateFactory':new()),
@@ -35,9 +37,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'TransformTemplateFactory', instance}).
+        get(allbinary_java:static_key('TransformTemplateFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -50,16 +53,18 @@ new() ->
 % throws Exception
 getInstance(This, AbeClientInformation, TemplateName, PropertiesHashMap, PageContext) when (is_list(TemplateName) orelse TemplateName =:= undefined) ->
         try
+        try
             TransformInfoEntity = 'TransformInfoEntityBuilder':getInstance(),
             TransformInfoInterface = (get({TransformInfoEntity, '$class'})):get(TransformInfoEntity, TemplateName, PropertiesHashMap, PageContext),
-            (fun(Target_N66198) -> (get({Target_N66198, '$class'})):getInstance(Target_N66198, AbeClientInformation, TransformInfoInterface) end)('TransformInfoObjectFactory':getInstance())
+            throw({'$return', (fun(Target_N66288) -> (get({Target_N66288, '$class'})):getInstance(Target_N66288, AbeClientInformation, TransformInfoInterface) end)('TransformInfoObjectFactory':getInstance())})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed To Get Instance",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORYERROR'})) of
+            case (fun(Target_N66387) -> (get({Target_N66387, '$class'})):contains(Target_N66387, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([lists:concat([Error, TemplateName]), "->TemplateFactory"]), This, "getInstance(viewName, HashMap, PageContext)", E);
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([Error, TemplateName]), "->TemplateFactory"]), This, "getInstance(viewName, HashMap, PageContext)", E);
                 false -> ok
             end,
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

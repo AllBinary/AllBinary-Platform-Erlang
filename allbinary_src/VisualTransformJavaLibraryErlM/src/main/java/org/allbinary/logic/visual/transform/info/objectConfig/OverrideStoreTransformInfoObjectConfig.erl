@@ -17,7 +17,9 @@
 % import org.w3c.dom.Document
 
 -module('OverrideStoreTransformInfoObjectConfig').
+-allbinary_package('org.allbinary.logic.visual.transform.info.objectConfig').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GenericStoreTransformInfoObjectConfig']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GenericStoreTransformInfoObjectConfig', Function, Arguments).
@@ -27,6 +29,7 @@ init_fields(This) ->
 
 
 new(AbeClientInformation, TransformInfoInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, TransformInfoInterface),
@@ -36,6 +39,7 @@ new(AbeClientInformation, TransformInfoInterface) ->
         'GenericStoreTransformInfoObjectConfig':'$init'(This, AbeClientInformation, TransformInfoInterface).
 
 new(AbeClientInformation, TransformInfoInterface, Document) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, TransformInfoInterface, Document),
@@ -46,6 +50,7 @@ new(AbeClientInformation, TransformInfoInterface, Document) ->
         (get({This, '$class'})):setDocument(This, (get({This, '$class'})):generate(This, (get({This, '$class'})):toXmlDoc(This))).
 
 new(AbeClientInformation, TransformInfoInterface, Name, Type) when (is_list(Name) orelse Name =:= undefined), (is_list(Type) orelse Type =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, TransformInfoInterface, Name, Type),

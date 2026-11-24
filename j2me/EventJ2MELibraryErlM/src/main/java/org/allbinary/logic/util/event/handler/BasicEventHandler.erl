@@ -26,18 +26,21 @@
 % import jsinterop.annotations.JsProperty
 
 -module('BasicEventHandler').
+-allbinary_package('org.allbinary.logic.util.event.handler').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements BasicEventHandlerInterface
+-allbinary_implements(['BasicEventHandlerInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, eventStrings}, 'EventStrings':getInstance()),
-    put({This, eventListenerInterfaceList}, undefined),
+    allbinary_java:init_field(This, eventListenerInterfaceList, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

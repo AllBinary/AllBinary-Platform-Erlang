@@ -29,25 +29,30 @@
 % import org.w3c.dom.Document
 % import org.w3c.dom.Node
 % import org.w3c.dom.NodeList
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('CssElementView').
+-allbinary_package('org.allbinary.logic.visual.dhtml.style.css').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements DomNodeInterface
+-allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, 'TITLE'}, "title"),
     put({This, 'DESCRIPTION'}, "description"),
-    put({This, value}, undefined),
-    put({This, title}, undefined),
-    put({This, description}, undefined),
-    put({This, cssElementVector}, undefined),
-    put({This, cssPropertyVector}, undefined),
+    allbinary_java:init_field(This, value, undefined),
+    allbinary_java:init_field(This, title, undefined),
+    allbinary_java:init_field(This, description, undefined),
+    allbinary_java:init_field(This, cssElementVector, undefined),
+    allbinary_java:init_field(This, cssPropertyVector, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -62,6 +67,7 @@ new() ->
         put({This, value}, get({StringUtil, 'EMPTY_STRING'})).
 
 new(Node) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
@@ -70,7 +76,7 @@ new(Node) ->
 '$init'(This, Node) ->
     init_fields(This),
         try
-            ValueNode = 'DomSearchHelper':getNode(get({'DomData', 'VALUE'}), (get({Node, '$class'})):getChildNodes(Node)),
+            ValueNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('DomData', 'VALUE')), (get({Node, '$class'})):getChildNodes(Node)),
             put({This, value}, 'DomNodeHelper':getTextNodeValue(ValueNode)),
             TitleValueNode = 'DomSearchHelper':getNodeNoThrow(get({This, 'TITLE'}), (get({Node, '$class'})):getChildNodes(Node)),
             case (TitleValueNode =/= undefined) of
@@ -87,24 +93,24 @@ new(Node) ->
                 false ->
                 put({This, description}, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
             end,
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+            case (fun(Target_N67355) -> (get({Target_N67355, '$class'})):contains(Target_N67355, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67456) -> (get({Target_N67456, '$class'})):toString(Target_N67456) end)((fun(Target_N67463) -> (get({Target_N67463, '$class'})):append(Target_N67463, get({This, description})) end)((fun(Target_N67470) -> (get({Target_N67470, '$class'})):append(Target_N67470, "\nDescription: ") end)((fun(Target_N67477) -> (get({Target_N67477, '$class'})):append(Target_N67477, get({This, title})) end)((fun(Target_N67484) -> (get({Target_N67484, '$class'})):append(Target_N67484, "\nTitle: ") end)((fun(Target_N67491) -> (get({Target_N67491, '$class'})):append(Target_N67491, get({This, value})) end)((fun(Target_N67498) -> (get({Target_N67498, '$class'})):append(Target_N67498, "Value: ") end)('StringMaker':new()))))))), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67434) -> (get({Target_N67434, '$class'})):toString(Target_N67434) end)((fun(Target_N67441) -> (get({Target_N67441, '$class'})):append(Target_N67441, get({This, description})) end)((fun(Target_N67448) -> (get({Target_N67448, '$class'})):append(Target_N67448, "\nDescription: ") end)((fun(Target_N67455) -> (get({Target_N67455, '$class'})):append(Target_N67455, get({This, title})) end)((fun(Target_N67462) -> (get({Target_N67462, '$class'})):append(Target_N67462, "\nTitle: ") end)((fun(Target_N67469) -> (get({Target_N67469, '$class'})):append(Target_N67469, get({This, value})) end)((fun(Target_N67476) -> (get({Target_N67476, '$class'})):append(Target_N67476, "Value: ") end)('StringMaker':new()))))))), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
                 false -> ok
             end,
             CssElementStyleNodeVector = 'DomSearchHelper':getAllNodes(get({'CssElementData':getInstance(), 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+            case (fun(Target_N67686) -> (get({Target_N67686, '$class'})):contains(Target_N67686, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Child Css Elements: ", (get({CssElementStyleNodeVector, '$class'})):size(CssElementStyleNodeVector)]), This, "CssElementView()");
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Child Css Elements: ", (get({CssElementStyleNodeVector, '$class'})):size(CssElementStyleNodeVector)]), This, "CssElementView()");
                 false -> ok
             end,
-            put({This, cssElementVector}, 'CssElementsValidationFactory':getInstance(CssElementStyleNodeVector)),
+            put({This, cssElementVector}, 'CssElementsValidationFactory':getInstance__LBasicArrayList_2(CssElementStyleNodeVector)),
             NodeList = (get({Node, '$class'})):getChildNodes(Node),
-            put({This, cssPropertyVector}, 'CssPropertiesValidationFactory':getInstance(NodeList))
+            put({This, cssPropertyVector}, 'CssPropertiesValidationFactory':getInstance__LNodeList_2(NodeList))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+            case (fun(Target_N67962) -> (get({Target_N67962, '$class'})):contains(Target_N67962, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (fun(Target_N68287) -> (get({Target_N68287, '$class'})):toString(Target_N68287) end)((fun(Target_N68294) -> (get({Target_N68294, '$class'})):append(Target_N68294, get({This, description})) end)((fun(Target_N68301) -> (get({Target_N68301, '$class'})):append(Target_N68301, "\nDescription: ") end)((fun(Target_N68308) -> (get({Target_N68308, '$class'})):append(Target_N68308, get({This, title})) end)((fun(Target_N68315) -> (get({Target_N68315, '$class'})):append(Target_N68315, "\nTitle: ") end)((fun(Target_N68322) -> (get({Target_N68322, '$class'})):append(Target_N68322, get({This, value})) end)((fun(Target_N68329) -> (get({Target_N68329, '$class'})):append(Target_N68329, "Value: ") end)('StringMaker':new()))))))), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
+                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (fun(Target_N68041) -> (get({Target_N68041, '$class'})):toString(Target_N68041) end)((fun(Target_N68048) -> (get({Target_N68048, '$class'})):append(Target_N68048, get({This, description})) end)((fun(Target_N68055) -> (get({Target_N68055, '$class'})):append(Target_N68055, "\nDescription: ") end)((fun(Target_N68062) -> (get({Target_N68062, '$class'})):append(Target_N68062, get({This, title})) end)((fun(Target_N68069) -> (get({Target_N68069, '$class'})):append(Target_N68069, "\nTitle: ") end)((fun(Target_N68076) -> (get({Target_N68076, '$class'})):append(Target_N68076, get({This, value})) end)((fun(Target_N68083) -> (get({Target_N68083, '$class'})):append(Target_N68083, "Value: ") end)('StringMaker':new()))))))), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
                 false -> ok
             end,
             erlang:error({'Exception', "CssElementView"})
@@ -114,8 +120,8 @@ getValue(This) ->
         get({This, value}).
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N68608) -> (get({Target_N68608, '$class'})):createHashMap(Target_N68608) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'DomData', 'VALUE'}), get({This, value})),
+        HashMap = (fun(Target_N68362) -> (get({Target_N68362, '$class'})):createHashMap(Target_N68362) end)('StdUtil':getInstance()),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('DomData', 'VALUE')), get({This, value})),
         (get({HashMap, '$class'})):put(HashMap, get({This, 'TITLE'}), get({This, title})),
         (get({HashMap, '$class'})):put(HashMap, get({This, 'DESCRIPTION'}), get({This, description})),
         HashMap.
@@ -123,9 +129,9 @@ toHashMap(This) ->
 % throws Exception
 toXmlNode(This, Document) ->
         HashMap = (get({This, '$class'})):toHashMap(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N68629) -> (get({Target_N68629, '$class'})):contains(Target_N68629, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["CssView HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toXmlNode");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["CssView HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toXmlNode");
             false -> ok
         end,
         Node = 'ModDomHelper':createNodeWithValueNodes(Document, get({'CssElementData':getInstance(), 'NAME'}), HashMap),

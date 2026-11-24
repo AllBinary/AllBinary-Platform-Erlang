@@ -23,6 +23,7 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('DatabaseEncoder').
+-allbinary_package('org.allbinary.logic.system.security.crypt').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -30,6 +31,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,6 +43,7 @@ new() ->
 
 encode(Value) when (is_tuple(Value) orelse Value =:= undefined) ->
         try
+        try
             Array = Value,
             StringBuffer = 'StringMaker':new(),
             lists:foreach(fun(Index) ->
@@ -51,14 +54,16 @@ encode(Value) when (is_tuple(Value) orelse Value =:= undefined) ->
                     false -> ok
                 end
             end, lists:seq(0, array:size(Array) - 1)),
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
+            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             'PreLogUtil':putOE(get({CommonStrings, 'EXCEPTION'}), "DatabaseEncoder", "decode", E),
-            get({'StringUtil':getInstance(), 'EMPTY_STRING'})
-        end.
+            throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 decode(Value) when (is_list(Value) orelse Value =:= undefined) ->
+        try
         try
             Tokenizer = 'Tokenizer':new(get({'CommonSeps':getInstance(), 'SPACE'})),
             Vector = (get({Tokenizer, '$class'})):getTokensFromString(Tokenizer, Value, 'BasicArrayListD':new()),
@@ -69,10 +74,11 @@ decode(Value) when (is_list(Value) orelse Value =:= undefined) ->
                 put({local, byteOfData}, array:get(Index, get({Vector, objectArray}))),
                 array:set(Index, 'Byte':parseByte(get({local, byteOfData})), Decode)
             end, lists:seq(0, Size - 1)),
-            Decode
+            throw({'$return', Decode})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             'PreLogUtil':putSE(get({CommonStrings, 'EXCEPTION'}), "DatabaseEncoder", "decode", E),
-            get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})
-        end.
+            throw({'$return', get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

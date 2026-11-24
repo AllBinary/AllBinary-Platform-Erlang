@@ -18,7 +18,9 @@
 % import org.allbinary.logic.visual.transform.info.TransformInfoInterface
 
 -module('TransformInfoObjectConfigInterface').
+-allbinary_package('org.allbinary.logic.visual.transform.info.objectConfig').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['DomDocumentMappingInterface']).
 % Java interface
 
 '$handle_undefined_function'(Function, Arguments) ->

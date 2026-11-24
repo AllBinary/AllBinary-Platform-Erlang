@@ -24,25 +24,31 @@
 % import org.allbinary.logic.string.StringValidationUtil
 % import org.allbinary.logic.system.security.licensing.LicensingException
 % import tags.PropertiesTag
+% import org.allbinary.globals.GLOBALS2
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('TableTag').
+-allbinary_package('admin.tags').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['PropertiesTag']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PropertiesTag', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, enabled}, undefined),
-    put({This, tagHelperFactoryInterface}, undefined),
-    put({This, tagRequestHelperFactoryInterface}, undefined),
-    put({This, requestObject}, undefined),
-    put({This, current}, undefined),
-    put({This, total}, undefined),
+    allbinary_java:init_field(This, enabled, undefined),
+    allbinary_java:init_field(This, tagHelperFactoryInterface, undefined),
+    allbinary_java:init_field(This, tagRequestHelperFactoryInterface, undefined),
+    allbinary_java:init_field(This, requestObject, undefined),
+    allbinary_java:init_field(This, current, undefined),
+    allbinary_java:init_field(This, total, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -51,21 +57,23 @@ new() ->
 '$init'(This) ->
     'PropertiesTag':'$init'(This),
     init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
+        case (fun(Target_N66299) -> (get({Target_N66299, '$class'})):contains(Target_N66299, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
             false -> ok
         end.
 
 setIsSelected(This, Enabled) when (is_list(Enabled) orelse Enabled =:= undefined) ->
-        put({This, enabled}, Enabled).
+        put({This, enabled}, Enabled);
+setIsSelected(This, Argument1) ->
+    'PropertiesTag':setIsSelected(This, Argument1).
 
 % throws Exception
 isEnabled(This) ->
         try
-        case (not (fun(Target_N66524) -> (get({Target_N66524, '$class'})):isEmpty(Target_N66524, get({This, enabled})) end)('StringValidationUtil':getInstance())) of
+        case (not (fun(Target_N66527) -> (get({Target_N66527, '$class'})):isEmpty(Target_N66527, get({This, enabled})) end)('StringValidationUtil':getInstance())) of
             true ->
-            case ((fun(Target_N66575) -> (get({Target_N66575, '$class'})):getFromString(Target_N66575, get({This, enabled})) end)('BooleanUtil':getInstance()) orelse ((get({get({This, enabled}), '$class'})):compareTo(get({This, enabled}), "on") =:= 0)) of
+            case ((fun(Target_N66578) -> (get({Target_N66578, '$class'})):getFromString(Target_N66578, get({This, enabled})) end)('BooleanUtil':getInstance()) orelse ((get({get({This, enabled}), '$class'})):compareTo(get({This, enabled}), "on") =:= 0)) of
                 true ->
                 throw({'$return', true});
                 false -> ok
@@ -102,131 +110,145 @@ getTotal(This) ->
 % throws LicensingException
 drop(This) ->
         try
-            AnyType = (fun(Target_N67215) -> (get({Target_N67215, '$class'})):getInstance(Target_N67215, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)((get({This, '$class'})):getTagHelperFactoryInterface(This)),
+        try
+            AnyType = (fun(Target_N67218) -> (get({Target_N67218, '$class'})):getInstance(Target_N67218, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)((get({This, '$class'})):getTagHelperFactoryInterface(This)),
             AddressHelperClass = get({AnyType, '$class'}),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "drop", undefined),
+            Method = 'Class':getMethod(AddressHelperClass, "drop", undefined),
             Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to drop table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N67498) -> (get({Target_N67498, '$class'})):contains(Target_N67498, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'DROP'}), E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws LicensingException
 create(This) ->
         try
-            AnyType = (fun(Target_N67842) -> (get({Target_N67842, '$class'})):getInstance(Target_N67842, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)((get({This, '$class'})):getTagHelperFactoryInterface(This)),
+        try
+            AnyType = (fun(Target_N67733) -> (get({Target_N67733, '$class'})):getInstance(Target_N67733, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)((get({This, '$class'})):getTagHelperFactoryInterface(This)),
             AddressHelperClass = get({AnyType, '$class'}),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "create", undefined),
+            Method = 'Class':getMethod(AddressHelperClass, "create", undefined),
             Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to create table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N68013) -> (get({Target_N68013, '$class'})):contains(Target_N68013, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "create()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws LicensingException
 restore(This) ->
         try
-            AnyType = (fun(Target_N68454) -> (get({Target_N68454, '$class'})):getInstance(Target_N68454, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)((get({This, '$class'})):getTagHelperFactoryInterface(This)),
+        try
+            AnyType = (fun(Target_N68233) -> (get({Target_N68233, '$class'})):getInstance(Target_N68233, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)((get({This, '$class'})):getTagHelperFactoryInterface(This)),
             AddressHelperClass = get({AnyType, '$class'}),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "restore", undefined),
+            Method = 'Class':getMethod(AddressHelperClass, "restore", undefined),
             Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to restore backup",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N68513) -> (get({Target_N68513, '$class'})):contains(Target_N68513, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "restore()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws LicensingException
 backup(This) ->
         try
-            AnyType = (fun(Target_N69066) -> (get({Target_N69066, '$class'})):getInstance(Target_N69066, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)((get({This, '$class'})):getTagHelperFactoryInterface(This)),
+        try
+            AnyType = (fun(Target_N68733) -> (get({Target_N68733, '$class'})):getInstance(Target_N68733, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)((get({This, '$class'})):getTagHelperFactoryInterface(This)),
             AddressHelperClass = get({AnyType, '$class'}),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "backup", undefined),
+            Method = 'Class':getMethod(AddressHelperClass, "backup", undefined),
             Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to make backup",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N69013) -> (get({Target_N69013, '$class'})):contains(Target_N69013, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "backup()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws LicensingException
 insert(This) ->
         try
+        try
             HelperClass = get({get({This, requestObject}), '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, "insert", undefined),
+            Method = 'Class':getMethod(HelperClass, "insert", undefined),
             Result = (get({Method, '$class'})):invoke(Method, get({This, requestObject}), undefined),
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to insert",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N69444) -> (get({Target_N69444, '$class'})):contains(Target_N69444, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "insert()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws LicensingException
 delete(This) ->
         try
+        try
             HelperClass = get({get({This, requestObject}), '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, get({get({This, commonStrings}), delete}), undefined),
+            Method = 'Class':getMethod(HelperClass, get({get({This, commonStrings}), delete}), undefined),
             Result = (get({Method, '$class'})):invoke(Method, get({This, requestObject}), undefined),
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to delete",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N69887) -> (get({Target_N69887, '$class'})):contains(Target_N69887, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws LicensingException
 update(This) ->
         try
+        try
             HelperClass = get({get({This, requestObject}), '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, "update", undefined),
+            Method = 'Class':getMethod(HelperClass, "update", undefined),
             Result = (get({Method, '$class'})):invoke(Method, get({This, requestObject}), undefined),
-            Result
+            throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to update",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N70318) -> (get({Target_N70318, '$class'})):contains(Target_N70318, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws JspTagException
 doStartTag(This) ->
         try
         try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
+            case (fun(Target_N70527) -> (get({Target_N70527, '$class'})):contains(Target_N70527, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 Request = (get({get({This, pageContext}), '$class'})):getRequest(get({This, pageContext})),
                 StringBuffer = 'StringMaker':new(),
@@ -239,113 +261,113 @@ doStartTag(This) ->
             end,
             case ((get({This, '$class'})):getTagRequestHelperFactoryInterface(This) =/= undefined) of
                 true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
+                case (fun(Target_N71041) -> (get({Target_N71041, '$class'})):contains(Target_N71041, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["TableTag RequestHelper: ", atom_to_list(get({(get({This, '$class'})):getTagRequestHelperFactoryInterface(This), '$class'}))]), This, get({get({This, tagStrings}), 'DO_START_TAG'}));
+                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["TableTag RequestHelper: ", atom_to_list(get({(get({This, '$class'})):getTagRequestHelperFactoryInterface(This), '$class'}))]), This, get({get({This, tagStrings}), 'DO_START_TAG'}));
                     false -> ok
                 end;
                 false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
+                case (fun(Target_N70920) -> (get({Target_N70920, '$class'})):contains(Target_N70920, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "TableTag RequestHelper: null", This, get({get({This, tagStrings}), 'DO_START_TAG'}));
                     false -> ok
                 end
             end,
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
+            case (fun(Target_N71190) -> (get({Target_N71190, '$class'})):contains(Target_N71190, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["TableTag this.getCommand(): ", (get({This, '$class'})):getCommand(This)]), This, get({get({This, tagStrings}), 'DO_START_TAG'}));
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["TableTag this.getCommand(): ", (get({This, '$class'})):getCommand(This)]), This, get({get({This, tagStrings}), 'DO_START_TAG'}));
                 false -> ok
             end,
             case (get({This, '$class'})):isEnabled(This) of
                 true ->
                 case ((get({This, '$class'})):getCommand(This) =/= undefined) of
                     true ->
-                    case ((((((fun(Target_N72612) -> (get({Target_N72612, '$class'})):compareTo(Target_N72612, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N72662) -> (get({Target_N72662, '$class'})):compareTo(Target_N72662, get({'SqlStrings':getInstance(), 'INSERT_INTO'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) orelse ((fun(Target_N72718) -> (get({Target_N72718, '$class'})):compareTo(Target_N72718, get({get({This, commonStrings}), 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) orelse ((fun(Target_N72766) -> (get({Target_N72766, '$class'})):compareTo(Target_N72766, get({get({This, commonStrings}), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) orelse ((fun(Target_N72814) -> (get({Target_N72814, '$class'})):compareTo(Target_N72814, get({'SqlStrings':getInstance(), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) of
+                    case ((((((fun(Target_N71383) -> (get({Target_N71383, '$class'})):compareTo(Target_N71383, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N71433) -> (get({Target_N71433, '$class'})):compareTo(Target_N71433, get({'SqlStrings':getInstance(), 'INSERT_INTO'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) orelse ((fun(Target_N71489) -> (get({Target_N71489, '$class'})):compareTo(Target_N71489, get({get({This, commonStrings}), 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) orelse ((fun(Target_N71537) -> (get({Target_N71537, '$class'})):compareTo(Target_N71537, get({get({This, commonStrings}), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) orelse ((fun(Target_N71585) -> (get({Target_N71585, '$class'})):compareTo(Target_N71585, get({'SqlStrings':getInstance(), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) of
                         true ->
-                        put({This, requestObject}, (fun(Target_N72889) -> (get({Target_N72889, '$class'})):getInstance(Target_N72889, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)((get({This, '$class'})):getTagRequestHelperFactoryInterface(This)));
+                        put({This, requestObject}, (fun(Target_N71660) -> (get({Target_N71660, '$class'})):getInstance(Target_N71660, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)((get({This, '$class'})):getTagRequestHelperFactoryInterface(This)));
                         false -> ok
                     end,
-                    case (((fun(Target_N72950) -> (get({Target_N72950, '$class'})):compareTo(Target_N72950, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N73000) -> (get({Target_N73000, '$class'})):compareTo(Target_N73000, get({'SqlStrings':getInstance(), 'INSERT_INTO'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) of
+                    case (((fun(Target_N71721) -> (get({Target_N71721, '$class'})):compareTo(Target_N71721, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N71771) -> (get({Target_N71771, '$class'})):compareTo(Target_N71771, get({'SqlStrings':getInstance(), 'INSERT_INTO'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) of
                         true ->
                         (get({This, '$class'})):insert(This);
                         false ->
-                        case ((fun(Target_N73059) -> (get({Target_N73059, '$class'})):compareTo(Target_N73059, get({get({This, commonStrings}), 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                        case ((fun(Target_N71830) -> (get({Target_N71830, '$class'})):compareTo(Target_N71830, get({get({This, commonStrings}), 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                         true ->
                         (get({This, '$class'})):delete(This);
                         false ->
-                        case (((fun(Target_N73113) -> (get({Target_N73113, '$class'})):compareTo(Target_N73113, get({get({This, commonStrings}), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N73160) -> (get({Target_N73160, '$class'})):compareTo(Target_N73160, get({'SqlStrings':getInstance(), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) of
+                        case (((fun(Target_N71884) -> (get({Target_N71884, '$class'})):compareTo(Target_N71884, get({get({This, commonStrings}), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N71931) -> (get({Target_N71931, '$class'})):compareTo(Target_N71931, get({'SqlStrings':getInstance(), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) of
                         true ->
                         (get({This, '$class'})):update(This);
                         false -> ok
                     end
                     end
                     end,
-                    case ((fun(Target_N73288) -> (get({Target_N73288, '$class'})):compareTo(Target_N73288, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'BACKUP'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N72059) -> (get({Target_N72059, '$class'})):compareTo(Target_N72059, get(allbinary_java:static_key('GLOBALS2', 'BACKUP'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                         true ->
                         put({local, output}, (get({This, '$class'})):backup(This)),
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGEXTRAOUTPUT'})) of
+                        case (fun(Target_N73520) -> (get({Target_N73520, '$class'})):contains(Target_N73520, get({'LogConfigTypeFactory':getInstance(), 'JSPTAGEXTRAOUTPUT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                             true ->
-                            (fun(Target_N75640) -> (get({Target_N75640, '$class'})):print(Target_N75640, lists:concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
+                            (fun(Target_N73579) -> (get({Target_N73579, '$class'})):print(Target_N73579, allbinary_java:string_concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
                             false -> ok
                         end,
-                        throw({'$return', get({'TableTag', 'SKIP_BODY'})});
+                        throw({'$return', get(allbinary_java:static_key('PropertiesTag', 'SKIP_BODY'))});
                         false ->
-                        case ((fun(Target_N73362) -> (get({Target_N73362, '$class'})):compareTo(Target_N73362, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'RESTORE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                        case ((fun(Target_N72109) -> (get({Target_N72109, '$class'})):compareTo(Target_N72109, get(allbinary_java:static_key('GLOBALS2', 'RESTORE'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                         true ->
-                        (fun(Target_N75066) -> (get({Target_N75066, '$class'})):put(Target_N75066, "current", (get({This, '$class'})):getCurrent(This)) end)((get({This, '$class'})):getPropertiesHashMap(This)),
-                        (fun(Target_N75107) -> (get({Target_N75107, '$class'})):put(Target_N75107, "total", (get({This, '$class'})):getTotal(This)) end)((get({This, '$class'})):getPropertiesHashMap(This)),
+                        (fun(Target_N73229) -> (get({Target_N73229, '$class'})):put(Target_N73229, "current", (get({This, '$class'})):getCurrent(This)) end)((get({This, '$class'})):getPropertiesHashMap(This)),
+                        (fun(Target_N73270) -> (get({Target_N73270, '$class'})):put(Target_N73270, "total", (get({This, '$class'})):getTotal(This)) end)((get({This, '$class'})):getPropertiesHashMap(This)),
                         put({local, output}, (get({This, '$class'})):restore(This)),
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGEXTRAOUTPUT'})) of
+                        case (fun(Target_N73349) -> (get({Target_N73349, '$class'})):contains(Target_N73349, get({'LogConfigTypeFactory':getInstance(), 'JSPTAGEXTRAOUTPUT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                             true ->
-                            (fun(Target_N75357) -> (get({Target_N75357, '$class'})):print(Target_N75357, lists:concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
+                            (fun(Target_N73408) -> (get({Target_N73408, '$class'})):print(Target_N73408, allbinary_java:string_concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
                             false -> ok
                         end,
-                        throw({'$return', get({'TableTag', 'SKIP_BODY'})});
+                        throw({'$return', get(allbinary_java:static_key('PropertiesTag', 'SKIP_BODY'))});
                         false ->
-                        case ((fun(Target_N73436) -> (get({Target_N73436, '$class'})):compareTo(Target_N73436, get({get({This, commonStrings}), 'DROP'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                        case ((fun(Target_N72159) -> (get({Target_N72159, '$class'})):compareTo(Target_N72159, get({get({This, commonStrings}), 'DROP'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                         true ->
                         put({local, output}, (get({This, '$class'})):drop(This)),
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGEXTRAOUTPUT'})) of
+                        case (fun(Target_N73096) -> (get({Target_N73096, '$class'})):contains(Target_N73096, get({'LogConfigTypeFactory':getInstance(), 'JSPTAGEXTRAOUTPUT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                             true ->
-                            (fun(Target_N74992) -> (get({Target_N74992, '$class'})):print(Target_N74992, lists:concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
+                            (fun(Target_N73155) -> (get({Target_N73155, '$class'})):print(Target_N73155, allbinary_java:string_concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
                             false -> ok
                         end,
-                        throw({'$return', get({'TableTag', 'SKIP_BODY'})});
+                        throw({'$return', get(allbinary_java:static_key('PropertiesTag', 'SKIP_BODY'))});
                         false ->
-                        case ((fun(Target_N73486) -> (get({Target_N73486, '$class'})):compareTo(Target_N73486, get({get({This, commonStrings}), 'CREATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                        case ((fun(Target_N72209) -> (get({Target_N72209, '$class'})):compareTo(Target_N72209, get({get({This, commonStrings}), 'CREATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                         true ->
                         put({local, output}, (get({This, '$class'})):create(This)),
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGEXTRAOUTPUT'})) of
+                        case (fun(Target_N72925) -> (get({Target_N72925, '$class'})):contains(Target_N72925, get({'LogConfigTypeFactory':getInstance(), 'JSPTAGEXTRAOUTPUT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                             true ->
-                            (fun(Target_N74709) -> (get({Target_N74709, '$class'})):print(Target_N74709, lists:concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
+                            (fun(Target_N72984) -> (get({Target_N72984, '$class'})):print(Target_N72984, allbinary_java:string_concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
                             false -> ok
                         end,
-                        throw({'$return', get({'TableTag', 'SKIP_BODY'})});
+                        throw({'$return', get(allbinary_java:static_key('PropertiesTag', 'SKIP_BODY'))});
                         false ->
-                        case ((fun(Target_N73536) -> (get({Target_N73536, '$class'})):compareTo(Target_N73536, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                        case ((fun(Target_N72259) -> (get({Target_N72259, '$class'})):compareTo(Target_N72259, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                         true ->
                         put({local, output}, (get({This, '$class'})):insert(This)),
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGEXTRAOUTPUT'})) of
+                        case (fun(Target_N72766) -> (get({Target_N72766, '$class'})):contains(Target_N72766, get({'LogConfigTypeFactory':getInstance(), 'JSPTAGEXTRAOUTPUT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                             true ->
-                            (fun(Target_N74438) -> (get({Target_N74438, '$class'})):print(Target_N74438, lists:concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
+                            (fun(Target_N72825) -> (get({Target_N72825, '$class'})):print(Target_N72825, allbinary_java:string_concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
                             false -> ok
                         end;
                         false ->
-                        case ((fun(Target_N73586) -> (get({Target_N73586, '$class'})):compareTo(Target_N73586, get({get({This, commonStrings}), 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                        case ((fun(Target_N72309) -> (get({Target_N72309, '$class'})):compareTo(Target_N72309, get({get({This, commonStrings}), 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                         true ->
                         put({local, output}, (get({This, '$class'})):delete(This)),
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGEXTRAOUTPUT'})) of
+                        case (fun(Target_N72607) -> (get({Target_N72607, '$class'})):contains(Target_N72607, get({'LogConfigTypeFactory':getInstance(), 'JSPTAGEXTRAOUTPUT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                             true ->
-                            (fun(Target_N74167) -> (get({Target_N74167, '$class'})):print(Target_N74167, lists:concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
+                            (fun(Target_N72666) -> (get({Target_N72666, '$class'})):print(Target_N72666, allbinary_java:string_concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
                             false -> ok
                         end;
                         false ->
-                        case ((fun(Target_N73636) -> (get({Target_N73636, '$class'})):compareTo(Target_N73636, get({get({This, commonStrings}), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                        case ((fun(Target_N72359) -> (get({Target_N72359, '$class'})):compareTo(Target_N72359, get({get({This, commonStrings}), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
                         true ->
                         put({local, output}, (get({This, '$class'})):update(This)),
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGEXTRAOUTPUT'})) of
+                        case (fun(Target_N72448) -> (get({Target_N72448, '$class'})):contains(Target_N72448, get({'LogConfigTypeFactory':getInstance(), 'JSPTAGEXTRAOUTPUT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                             true ->
-                            (fun(Target_N73896) -> (get({Target_N73896, '$class'})):print(Target_N73896, lists:concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
+                            (fun(Target_N72507) -> (get({Target_N72507, '$class'})):print(Target_N72507, allbinary_java:string_concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
                             false -> ok
                         end;
                         false -> ok
@@ -360,10 +382,10 @@ doStartTag(This) ->
                 end;
                 false -> ok
             end,
-            get({'TableTag', 'EVAL_BODY_INCLUDE'})
+            throw({'$return', get(allbinary_java:static_key('PropertiesTag', 'EVAL_BODY_INCLUDE'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'TableTag', 'SKIP_BODY'})
+            throw({'$return', get(allbinary_java:static_key('PropertiesTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

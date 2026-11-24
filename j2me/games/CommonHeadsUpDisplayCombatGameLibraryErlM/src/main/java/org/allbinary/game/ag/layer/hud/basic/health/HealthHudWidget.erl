@@ -25,21 +25,24 @@
 % import org.allbinary.time.TimeDelayHelper
 
 -module('HealthHudWidget').
+-allbinary_package('org.allbinary.game.ag.layer.hud.basic.health').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements PaintableInterface
 % implements HealthListenerInterface
+-allbinary_super(['BasicHud']).
+-allbinary_implements(['PaintableInterface', 'HealthListenerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicHud', Function, Arguments).
 
 init_fields(This) ->
-    put({This, healthScale}, 0),
-    put({This, animationInterface}, undefined),
-    put({This, healthInterface}, undefined),
-    put({This, max}, 0),
-    put({This, xArray}, undefined),
+    allbinary_java:init_field(This, healthScale, 0),
+    allbinary_java:init_field(This, animationInterface, undefined),
+    allbinary_java:init_field(This, healthInterface, undefined),
+    allbinary_java:init_field(This, max, 0),
+    allbinary_java:init_field(This, xArray, undefined),
     put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
-    put({This, timeDelayHelper}, get({'NoTimeDelayHelper', 'SINGLETON'})),
+    put({This, timeDelayHelper}, get(allbinary_java:static_key('NoTimeDelayHelper', 'SINGLETON'))),
     put({This, slowBeatTimeDelayHelper}, 'TimeDelayHelper':new(1280)),
     put({This, mediumBeatTimeDelayHelper}, 'TimeDelayHelper':new(640)),
     put({This, fastBeatTimeDelayHelper}, 'TimeDelayHelper':new(320)),
@@ -47,6 +50,7 @@ init_fields(This) ->
 
 
 new(AnimationInterface, HealthInterface, Location, Direction) when is_integer(Location), is_integer(Direction) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterface, HealthInterface, Location, Direction),
@@ -76,11 +80,13 @@ update(This) ->
 
 setX(This, X) when is_integer(X) ->
         'BasicHud':setX(This, X),
-        (get({This, '$class'})):update(This).
+        (get({This, '$class'})):update(This);
+setX(This, Argument1) ->
+    'BasicHud':setX(This, Argument1).
 
 onHealthChange(This) ->
         put({This, max}, (((get({get({This, healthInterface}), '$class'})):getHealth(get({This, healthInterface})) / get({This, healthScale})))),
-        put({This, timeDelayHelper}, get({'NoTimeDelayHelper', 'SINGLETON'})),
+        put({This, timeDelayHelper}, get(allbinary_java:static_key('NoTimeDelayHelper', 'SINGLETON'))),
         case ((get({This, max}) =< 1) andalso (get({get({This, healthInterface}), '$class'})):isAlive(get({This, healthInterface}))) of
             true ->
             put({This, max}, 1),

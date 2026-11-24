@@ -20,6 +20,7 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('MusicManager').
+-allbinary_package('org.allbinary.media.audio.music').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -32,22 +33,23 @@ init_fields(This) ->
     put({This, playerListener}, 'MusicManagerPlayerListener':new(This)),
     put({This, 'PLAY'}, "Play "),
     put({This, 'SONG'}, " for: "),
-    put({This, 'NEXT_SONG'}, lists:concat([get({'CommonLabels':getInstance(), 'NEXT'}), " Song: "])),
+    put({This, 'NEXT_SONG'}, allbinary_java:string_concat([get({'CommonLabels':getInstance(), 'NEXT'}), " Song: "])),
     put({This, 'STOPPING'}, "Stopping Current Song: "),
     put({This, 'ENDING'}, "Ending Current Song: "),
     put({This, 'WAITING_FOR_MEDIA_TO_END'}, "Waiting for media to end"),
     put({This, 'ALREADY_PLAYING'}, "Already Playing: "),
     put({This, 'ALREADY_ENDED'}, "Last Song already ended: "),
-    put({This, songList}, undefined),
+    allbinary_java:init_field(This, songList, undefined),
     put({This, currentSongSound}, 'NoSound':getInstance()),
     put({This, nextSongSound}, 'NoSound':getInstance()),
-    put({This, reset}, false),
-    put({This, noDuration}, false),
+    allbinary_java:init_field(This, reset, false),
+    allbinary_java:init_field(This, noDuration, false),
     put({This, stopped}, true),
     ok.
 
 
 new(MusicServiceClass, SongList) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MusicServiceClass, SongList),
@@ -114,14 +116,14 @@ process(This) ->
                 end,
                 case (EndingCurrentSongSound =/= 'NoSound':getInstance()) of
                     true ->
-                    case ((EndingCurrentSongSound =:= StartingCurrentSongSound) andalso ((fun(Target_N69190) -> (get({Target_N69190, '$class'})):getState(Target_N69190) end)((get({EndingCurrentSongSound, '$class'})):getPlayerP(EndingCurrentSongSound)) =:= get({'Player', 'STARTED'}))) of
+                    case ((EndingCurrentSongSound =:= StartingCurrentSongSound) andalso ((fun(Target_N69190) -> (get({Target_N69190, '$class'})):getState(Target_N69190) end)((get({EndingCurrentSongSound, '$class'})):getPlayerP(EndingCurrentSongSound)) =:= get(allbinary_java:static_key('Player', 'STARTED')))) of
                         true ->
                         'PreLogUtil':put((fun(Target_N69795) -> (get({Target_N69795, '$class'})):toString(Target_N69795) end)((fun(Target_N69802) -> (get({Target_N69802, '$class'})):append(Target_N69802, (get({EndingCurrentSongSound, '$class'})):getResource(EndingCurrentSongSound)) end)((fun(Target_N69809) -> (get({Target_N69809, '$class'})):append(Target_N69809, get({This, 'ALREADY_PLAYING'})) end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'PROCESS'})),
                         'PreLogUtil':put((fun(Target_N69909) -> (get({Target_N69909, '$class'})):toString(Target_N69909) end)((fun(Target_N69916) -> (get({Target_N69916, '$class'})):appendlong(Target_N69916, Duration) end)((fun(Target_N69923) -> (get({Target_N69923, '$class'})):append(Target_N69923, get({This, 'SONG'})) end)((fun(Target_N69930) -> (get({Target_N69930, '$class'})):append(Target_N69930, (get({EndingCurrentSongSound, '$class'})):getResource(EndingCurrentSongSound)) end)((fun(Target_N69937) -> (get({Target_N69937, '$class'})):append(Target_N69937, get({This, 'STOPPING'})) end)('StringMaker':new()))))), This, get({get({This, commonStrings}), 'PROCESS'})),
                         (fun(Target_N70051) -> (get({Target_N70051, '$class'})):stop(Target_N70051) end)((get({EndingCurrentSongSound, '$class'})):getPlayerP(EndingCurrentSongSound)),
                         (get({This, '$class'})):waitForStateChange(This, EndingCurrentSongSound, StartingCurrentSongSound);
                         false ->
-                        case ((fun(Target_N69244) -> (get({Target_N69244, '$class'})):getState(Target_N69244) end)((get({EndingCurrentSongSound, '$class'})):getPlayerP(EndingCurrentSongSound)) =:= get({'Player', 'STARTED'})) of
+                        case ((fun(Target_N69244) -> (get({Target_N69244, '$class'})):getState(Target_N69244) end)((get({EndingCurrentSongSound, '$class'})):getPlayerP(EndingCurrentSongSound)) =:= get(allbinary_java:static_key('Player', 'STARTED'))) of
                             true ->
                             'PreLogUtil':put((fun(Target_N69564) -> (get({Target_N69564, '$class'})):toString(Target_N69564) end)((fun(Target_N69571) -> (get({Target_N69571, '$class'})):appendlong(Target_N69571, Duration) end)((fun(Target_N69578) -> (get({Target_N69578, '$class'})):append(Target_N69578, get({This, 'SONG'})) end)((fun(Target_N69585) -> (get({Target_N69585, '$class'})):append(Target_N69585, (get({EndingCurrentSongSound, '$class'})):getResource(EndingCurrentSongSound)) end)((fun(Target_N69592) -> (get({Target_N69592, '$class'})):append(Target_N69592, get({This, 'STOPPING'})) end)('StringMaker':new()))))), This, get({get({This, commonStrings}), 'PROCESS'})),
                             (fun(Target_N69702) -> (get({Target_N69702, '$class'})):stop(Target_N69702) end)((get({EndingCurrentSongSound, '$class'})):getPlayerP(EndingCurrentSongSound)),
@@ -150,13 +152,13 @@ process(This) ->
                 put({local, resource}, (get({get({This, currentSongSound}), '$class'})):getResource(get({This, currentSongSound})));
                 false -> ok
             end,
-            'PreLogUtil':putOE(lists:concat([get({get({This, commonStrings}), 'EXCEPTION_LABEL'}), get({local, resource})]), This, get({get({This, commonStrings}), 'PROCESS'}), E)
+            'PreLogUtil':putOE(allbinary_java:string_concat([get({get({This, commonStrings}), 'EXCEPTION_LABEL'}), get({local, resource})]), This, get({get({This, commonStrings}), 'PROCESS'}), E)
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 waitForStateChange(This, EndingCurrentSongSound, StartingCurrentSongSound) ->
-        (fun Loop() -> case ((fun(Target_N70498) -> (get({Target_N70498, '$class'})):getState(Target_N70498) end)((get({EndingCurrentSongSound, '$class'})):getPlayerP(EndingCurrentSongSound)) =:= get({'Player', 'STARTED'})) of true ->
+        (fun Loop() -> case ((fun(Target_N70498) -> (get({Target_N70498, '$class'})):getState(Target_N70498) end)((get({EndingCurrentSongSound, '$class'})):getPlayerP(EndingCurrentSongSound)) =:= get(allbinary_java:static_key('Player', 'STARTED'))) of true ->
             'PreLogUtil':put(get({This, 'WAITING_FOR_MEDIA_TO_END'}), This, get({get({This, commonStrings}), 'PROCESS'})),
             timer:sleep(100),
             Loop();
@@ -184,7 +186,7 @@ stop(This) ->
                 put({local, resource}, (get({get({This, currentSongSound}), '$class'})):getResource(get({This, currentSongSound})));
                 false -> ok
             end,
-            'PreLogUtil':putOE(lists:concat([get({get({This, commonStrings}), 'EXCEPTION_LABEL'}), get({local, resource})]), This, get({get({This, commonStrings}), 'END'}), E)
+            'PreLogUtil':putOE(allbinary_java:string_concat([get({get({This, commonStrings}), 'EXCEPTION_LABEL'}), get({local, resource})]), This, get({get({This, commonStrings}), 'END'}), E)
         end.
 % Java nested class MusicManagerPlayerListener: move it to its own module 'MusicManagerPlayerListener'
 

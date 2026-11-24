@@ -22,15 +22,17 @@
 % import org.w3c.dom.Document
 
 -module('SimpleTransform').
+-allbinary_package('org.allbinary.data.tree.dom').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, xsltFilePath}, undefined),
-    put({This, dataFilePath}, undefined),
+    allbinary_java:init_field(This, xsltFilePath, undefined),
+    allbinary_java:init_field(This, dataFilePath, undefined),
     ok.
 
 
 new(XsltFilePath, DataFilePath) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, XsltFilePath, DataFilePath),

@@ -24,7 +24,9 @@
 % import org.allbinary.media.image.ImageRotationUtil
 
 -module('AllBinaryJ2SEImageRotationAnimation').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ImageBaseRotationAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ImageBaseRotationAnimation', Function, Arguments).
@@ -32,17 +34,17 @@
 init_fields(This) ->
     put({This, imageRotationUtil}, 'ImageRotationUtil':getInstance()),
     put({This, imageModifierUtil}, 'ImageModifierUtil':getInstanceOrCreate()),
-    put({This, realOriginalImage}, undefined),
+    allbinary_java:init_field(This, realOriginalImage, undefined),
     put({This, originalImageArray}, array:new(1, {default, undefined})),
     put({This, twoImages}, array:new(2, {default, undefined})),
-    put({This, imageToShow}, undefined),
-    put({This, bufferedImageIndex}, 0),
+    allbinary_java:init_field(This, imageToShow, undefined),
+    allbinary_java:init_field(This, bufferedImageIndex, 0),
     put({This, lastScaleX}, 1.0),
     put({This, lastScaleY}, 1.0),
     put({This, scaleX}, 1.0),
     put({This, scaleY}, 1.0),
-    put({This, maxScaleX}, 0.0),
-    put({This, maxScaleY}, 0.0),
+    allbinary_java:init_field(This, maxScaleX, 0.0),
+    allbinary_java:init_field(This, maxScaleY, 0.0),
     put({This, alphaProcessor}, 'ModifierBaseProcessor':getInstance()),
     put({This, setColorProcessor}, 'ModifierBaseProcessor':getInstance()),
     put({This, changeColorProcessor}, 'ModifierBaseProcessor':getInstance()),
@@ -51,6 +53,7 @@ init_fields(This) ->
 
 
 new(OriginalImage, Image, AngleInfo, TotalAngle, AnimationBehavior) when is_integer(TotalAngle) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OriginalImage, Image, AngleInfo, TotalAngle, AnimationBehavior),
@@ -108,7 +111,9 @@ setAlpha(This, Alpha) when is_integer(Alpha) ->
             put({This, alphaProcessor}, 'AlphaProcessor':getInstance()),
             (get({This, '$class'})):updateImage(This);
             false -> ok
-        end.
+        end;
+setAlpha(This, Argument1) ->
+    'ImageBaseRotationAnimation':setAlpha(This, Argument1).
 
 setScale(This, ScaleX, ScaleY) when is_number(ScaleX), is_number(ScaleY) ->
         put({This, scaleX}, ScaleX),
@@ -120,13 +125,17 @@ setScale(This, ScaleX, ScaleY) when is_number(ScaleX), is_number(ScaleY) ->
             false -> ok
         end,
         put({This, lastScaleX}, get({This, scaleX})),
-        put({This, lastScaleY}, get({This, scaleY})).
+        put({This, lastScaleY}, get({This, scaleY}));
+setScale(This, Argument1, Argument2) ->
+    'ImageBaseRotationAnimation':setScale(This, Argument1, Argument2).
 
 setMaxScale(This, MaxScaleX, MaxScaleY) when is_number(MaxScaleX), is_number(MaxScaleY) ->
         put({This, maxScaleX}, MaxScaleX),
         put({This, maxScaleY}, MaxScaleY),
         (get({get({This, scaleProcessor}), '$class'})):update(get({This, scaleProcessor}), get({This, realOriginalImage}), get({This, originalImageArray}), get({This, twoImages}), get({This, bufferedImageIndex}), get({This, scaleX}), get({This, scaleY}), get({This, maxScaleX}), get({This, maxScaleY})),
-        (get({This, '$class'})):updateImage(This).
+        (get({This, '$class'})):updateImage(This);
+setMaxScale(This, Argument1, Argument2) ->
+    'ImageBaseRotationAnimation':setMaxScale(This, Argument1, Argument2).
 
 nextRotation(This) ->
         'ImageBaseRotationAnimation':nextRotation(This),
@@ -138,14 +147,16 @@ previousRotation(This) ->
 
 updateImage(This) ->
         (get({get({This, imageRotationUtil}), '$class'})):rotateImage(get({This, imageRotationUtil}), array:get(0, get({This, originalImageArray})), array:get(get({This, bufferedImageIndex}), get({This, twoImages})), ((get({get({This, angleInfo}), '$class'})):getAngle(get({This, angleInfo})) + 90)),
-        (get({get({This, alphaProcessor}), '$class'})):updateAlpha(get({This, alphaProcessor}), get({This, imageModifierUtil}), get({'NullImage', 'NULL_IMAGE'}), array:get(get({This, bufferedImageIndex}), get({This, twoImages})), 0, get({This, alphaP})),
-        (get({get({This, setColorProcessor}), '$class'})):updateColor(get({This, setColorProcessor}), get({This, imageModifierUtil}), get({'NullImage', 'NULL_IMAGE'}), array:get(get({This, bufferedImageIndex}), get({This, twoImages})), 0, get({This, basicColor})),
-        (get({get({This, changeColorProcessor}), '$class'})):updateColor(get({This, changeColorProcessor}), get({This, imageModifierUtil}), get({'NullImage', 'NULL_IMAGE'}), array:get(get({This, bufferedImageIndex}), get({This, twoImages})), 0, get({This, changeBasicColorP})),
+        (get({get({This, alphaProcessor}), '$class'})):updateAlpha(get({This, alphaProcessor}), get({This, imageModifierUtil}), get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')), array:get(get({This, bufferedImageIndex}), get({This, twoImages})), 0, get({This, alphaP})),
+        (get({get({This, setColorProcessor}), '$class'})):updateColor(get({This, setColorProcessor}), get({This, imageModifierUtil}), get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')), array:get(get({This, bufferedImageIndex}), get({This, twoImages})), 0, get({This, basicColor})),
+        (get({get({This, changeColorProcessor}), '$class'})):updateColor(get({This, changeColorProcessor}), get({This, imageModifierUtil}), get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')), array:get(get({This, bufferedImageIndex}), get({This, twoImages})), 0, get({This, changeBasicColorP})),
         (get({This, '$class'})):swap(This).
 
 setFrame(This, Index) when is_integer(Index) ->
         'ImageBaseRotationAnimation':setFrame(This, Index),
-        (get({This, '$class'})):updateImage(This).
+        (get({This, '$class'})):updateImage(This);
+setFrame(This, Argument1) ->
+    'ImageBaseRotationAnimation':setFrame(This, Argument1).
 
 swap(This) ->
         put({This, imageToShow}, array:get(get({This, bufferedImageIndex}), get({This, twoImages}))),
@@ -157,7 +168,9 @@ swap(This) ->
         end.
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({Graphics, '$class'})):drawImage(Graphics, get({This, imageToShow}), X, Y, get({This, anchor})).
+        (get({Graphics, '$class'})):drawImage(Graphics, get({This, imageToShow}), X, Y, get({This, anchor}));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'ImageBaseRotationAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 close(This) ->

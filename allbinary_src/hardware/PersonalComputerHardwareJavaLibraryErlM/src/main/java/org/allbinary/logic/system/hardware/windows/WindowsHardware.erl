@@ -34,22 +34,24 @@
 % import org.allbinary.util.ABHashtable
 
 -module('WindowsHardware').
+-allbinary_package('org.allbinary.logic.system.hardware.windows').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements HardwareInterface
+-allbinary_implements(['HardwareInterface']).
 
 init_fields(This) ->
-    put({This, componentInterfaceVector}, undefined),
-    put({This, videoInterfaceVector}, undefined),
-    put({This, hardDriveControllerInterfaceVector}, undefined),
-    put({This, cpuInterfaceVector}, undefined),
-    put({This, usbInterfaceVector}, undefined),
-    put({This, ethernetInterfaceVector}, undefined),
-    put({This, multimediaInterfaceVector}, undefined),
-    put({This, fireWireInterfaceVector}, undefined),
-    put({This, bridgeInterfaceVector}, undefined),
-    put({This, hardDriveInterfaceVector}, undefined),
-    put({This, macInterfaceVector}, undefined),
-    put({This, monitorInterfaceVector}, undefined),
+    allbinary_java:init_field(This, componentInterfaceVector, undefined),
+    allbinary_java:init_field(This, videoInterfaceVector, undefined),
+    allbinary_java:init_field(This, hardDriveControllerInterfaceVector, undefined),
+    allbinary_java:init_field(This, cpuInterfaceVector, undefined),
+    allbinary_java:init_field(This, usbInterfaceVector, undefined),
+    allbinary_java:init_field(This, ethernetInterfaceVector, undefined),
+    allbinary_java:init_field(This, multimediaInterfaceVector, undefined),
+    allbinary_java:init_field(This, fireWireInterfaceVector, undefined),
+    allbinary_java:init_field(This, bridgeInterfaceVector, undefined),
+    allbinary_java:init_field(This, hardDriveInterfaceVector, undefined),
+    allbinary_java:init_field(This, macInterfaceVector, undefined),
+    allbinary_java:init_field(This, monitorInterfaceVector, undefined),
     put({This, 'NAME'}, "Windows Hardware Profile"),
     put({This, 'MINHARDWARE'}, 0),
     put({This, componentFactory}, 'ComponentFactory':getInstance()),
@@ -57,6 +59,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

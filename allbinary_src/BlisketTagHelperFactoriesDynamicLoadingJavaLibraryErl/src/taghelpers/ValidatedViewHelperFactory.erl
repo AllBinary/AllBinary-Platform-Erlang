@@ -19,9 +19,10 @@
 % import admin.taghelpers.TagHelperFactoryInterface
 
 -module('ValidatedViewHelperFactory').
+-allbinary_package('taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements TagHelperFactoryInterface
+-allbinary_implements(['TagHelperFactoryInterface']).
 
 static_init() ->
     put({?MODULE, 'CLASSNAME'}, "taghelpers.ValidationViewHelper"),
@@ -33,6 +34,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -44,5 +46,5 @@ new() ->
 
 % throws Exception, LicensingException
 getInstance(This, HashMap, PageContext) ->
-        'HelperFactory':getInstance(get({'ValidatedViewHelperFactory', 'FACTORYNAME'}), get({'ValidatedViewHelperFactory', 'CLASSNAME'}), HashMap, PageContext).
+        'HelperFactory':getInstance(get(allbinary_java:static_key('ValidatedViewHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('ValidatedViewHelperFactory', 'CLASSNAME')), HashMap, PageContext).
 

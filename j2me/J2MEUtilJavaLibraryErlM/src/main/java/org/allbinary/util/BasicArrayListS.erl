@@ -18,7 +18,9 @@
 % import jsinterop.annotations.JsConstructor
 
 -module('BasicArrayListS').
+-allbinary_package('org.allbinary.util').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicArrayList']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicArrayList', Function, Arguments).
@@ -28,6 +30,7 @@ init_fields(This) ->
 
 
 new(Size) when is_integer(Size) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Size),

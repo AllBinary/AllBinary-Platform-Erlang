@@ -15,18 +15,21 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('ScrollMapEvent').
+-allbinary_package('org.allbinary.layer.event').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryEventObject']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, dx}, 0),
-    put({This, dy}, 0),
+    allbinary_java:init_field(This, dx, 0),
+    allbinary_java:init_field(This, dy, 0),
     ok.
 
 
 new(AnyType) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType),
@@ -37,18 +40,24 @@ new(AnyType) ->
         init_fields(This).
 
 setDx(This, Dx) when is_integer(Dx) ->
-        put({This, dx}, Dx).
+        put({This, dx}, Dx);
+setDx(This, Argument1) ->
+    'AllBinaryEventObject':setDx(This, Argument1).
 
 getDx(This) ->
         get({This, dx}).
 
 setDy(This, Dy) when is_integer(Dy) ->
-        put({This, dy}, Dy).
+        put({This, dy}, Dy);
+setDy(This, Argument1) ->
+    'AllBinaryEventObject':setDy(This, Argument1).
 
 getDy(This) ->
         get({This, dy}).
 
 setDxDy(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
         put({This, dx}, Dx),
-        put({This, dy}, Dy).
+        put({This, dy}, Dy);
+setDxDy(This, Argument1, Argument2) ->
+    'AllBinaryEventObject':setDxDy(This, Argument1, Argument2).
 

@@ -15,17 +15,20 @@
 % import org.allbinary.graphics.displayable.MyCanvas
 
 -module('RunnableCanvasRefreshHelper').
+-allbinary_package('org.allbinary.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Processor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Processor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, runnableCanvas}, undefined),
+    allbinary_java:init_field(This, runnableCanvas, undefined),
     ok.
 
 
 new(RunnableCanvas) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RunnableCanvas),

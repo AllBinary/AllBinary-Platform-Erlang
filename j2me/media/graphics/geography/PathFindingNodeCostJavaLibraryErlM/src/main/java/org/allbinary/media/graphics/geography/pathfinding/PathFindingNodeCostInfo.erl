@@ -16,18 +16,21 @@
 % import org.allbinary.string.CommonLabels
 
 -module('PathFindingNodeCostInfo').
+-allbinary_package('org.allbinary.media.graphics.geography.pathfinding').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements Comparable
+-allbinary_implements(['Comparable']).
 
 init_fields(This) ->
     put({This, pathFindingNodeCostInfoData}, 'PathFindingNodeCostInfoData':getInstance()),
-    put({This, costFromStartP}, 0),
-    put({This, costToEndP}, 0),
-    put({This, totalCostP}, 0),
+    allbinary_java:init_field(This, costFromStartP, 0),
+    allbinary_java:init_field(This, costToEndP, 0),
+    allbinary_java:init_field(This, totalCostP, 0),
     ok.
 
 
 new(CostFromStart, CostToGoal) when is_integer(CostFromStart), is_integer(CostToGoal) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CostFromStart, CostToGoal),

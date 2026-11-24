@@ -15,9 +15,10 @@
 % import org.allbinary.logic.util.visitor.Visitor
 
 -module('SelectAdvancedRTSLayerVisitorFactory').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements SelectRTSLayerVisitorFactoryInterface
+-allbinary_implements(['SelectRTSLayerVisitorFactoryInterface']).
 
 static_init() ->
     put({?MODULE, instance}, 'SelectAdvancedRTSLayerVisitorFactory':new()),
@@ -28,9 +29,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'SelectAdvancedRTSLayerVisitorFactory', instance}).
+        get(allbinary_java:static_key('SelectAdvancedRTSLayerVisitorFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

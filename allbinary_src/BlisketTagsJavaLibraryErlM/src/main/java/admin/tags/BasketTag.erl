@@ -24,22 +24,27 @@
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.system.security.licensing.LicensingException
 % import tags.CustomTagSupport
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('BasketTag').
+-allbinary_package('admin.tags').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CustomTagSupport']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CustomTagSupport', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, command}, undefined),
-    put({This, storeName}, undefined),
-    put({This, propertiesHashMap}, undefined),
+    allbinary_java:init_field(This, command, undefined),
+    allbinary_java:init_field(This, storeName, undefined),
+    allbinary_java:init_field(This, propertiesHashMap, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -51,85 +56,98 @@ new() ->
         ok.
 
 setCommand(This, Command) when (is_list(Command) orelse Command =:= undefined) ->
-        put({This, command}, Command).
+        put({This, command}, Command);
+setCommand(This, Argument1) ->
+    'CustomTagSupport':setCommand(This, Argument1).
 
 setStoreName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, storeName}, Value).
+        put({This, storeName}, Value);
+setStoreName(This, Argument1) ->
+    'CustomTagSupport':setStoreName(This, Argument1).
 
 % throws LicensingException
 isBasketEmpty(This) ->
         try
-            AnyType = (fun(Target_N66265) -> (get({Target_N66265, '$class'})):getInstance(Target_N66265, get({This, propertiesHashMap}), get({This, pageContext})) end)('BasketHelperFactory':new()),
+        try
+            AnyType = (fun(Target_N66355) -> (get({Target_N66355, '$class'})):getInstance(Target_N66355, get({This, propertiesHashMap}), get({This, pageContext})) end)('BasketHelperFactory':new()),
             Method = (get({get({AnyType, '$class'}), '$class'})):getMethod(get({AnyType, '$class'}), "isBasketEmpty", undefined),
             EmptyBoolean = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            (get({EmptyBoolean, '$class'})):booleanValue(EmptyBoolean)
+            throw({'$return', (get({EmptyBoolean, '$class'})):booleanValue(EmptyBoolean)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws LicensingException
 addItemToBasket(This) ->
         try
-            AnyType = (fun(Target_N66848) -> (get({Target_N66848, '$class'})):getInstance(Target_N66848, get({This, propertiesHashMap}), get({This, pageContext})) end)('BasketRequestHelperFactory':new()),
+        try
+            AnyType = (fun(Target_N66826) -> (get({Target_N66826, '$class'})):getInstance(Target_N66826, get({This, propertiesHashMap}), get({This, pageContext})) end)('BasketRequestHelperFactory':new()),
             Method = (get({get({AnyType, '$class'}), '$class'})):getMethod(get({AnyType, '$class'}), "addItemToBasket", undefined),
             EmptyBoolean = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            (get({EmptyBoolean, '$class'})):booleanValue(EmptyBoolean)
+            throw({'$return', (get({EmptyBoolean, '$class'})):booleanValue(EmptyBoolean)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws LicensingException
 removeItemFromBasket(This) ->
         try
-            AnyType = (fun(Target_N67462) -> (get({Target_N67462, '$class'})):getInstance(Target_N67462, get({This, propertiesHashMap}), get({This, pageContext})) end)('BasketRequestHelperFactory':new()),
+        try
+            AnyType = (fun(Target_N67328) -> (get({Target_N67328, '$class'})):getInstance(Target_N67328, get({This, propertiesHashMap}), get({This, pageContext})) end)('BasketRequestHelperFactory':new()),
             Method = (get({get({AnyType, '$class'}), '$class'})):getMethod(get({AnyType, '$class'}), "removeItemFromBasket", undefined),
             EmptyBoolean = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            (get({EmptyBoolean, '$class'})):booleanValue(EmptyBoolean)
+            throw({'$return', (get({EmptyBoolean, '$class'})):booleanValue(EmptyBoolean)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws LicensingException
 adjustBasket(This) ->
         try
-            AnyType = (fun(Target_N68076) -> (get({Target_N68076, '$class'})):getInstance(Target_N68076, get({This, propertiesHashMap}), get({This, pageContext})) end)('BasketRequestHelperFactory':new()),
+        try
+            AnyType = (fun(Target_N67830) -> (get({Target_N67830, '$class'})):getInstance(Target_N67830, get({This, propertiesHashMap}), get({This, pageContext})) end)('BasketRequestHelperFactory':new()),
             Method = (get({get({AnyType, '$class'}), '$class'})):getMethod(get({AnyType, '$class'}), "adjustBasket", undefined),
             EmptyBoolean = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            (get({EmptyBoolean, '$class'})):booleanValue(EmptyBoolean)
+            throw({'$return', (get({EmptyBoolean, '$class'})):booleanValue(EmptyBoolean)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws JspTagException
 doStartTag(This) ->
         try
+        try
             case (get({This, command}) =/= undefined) of
                 true ->
-                put({This, propertiesHashMap}, (fun(Target_N68724) -> (get({Target_N68724, '$class'})):createHashMap(Target_N68724) end)('StdUtil':getInstance())),
+                put({This, propertiesHashMap}, (fun(Target_N68366) -> (get({Target_N68366, '$class'})):createHashMap(Target_N68366) end)('StdUtil':getInstance())),
                 (get({get({This, propertiesHashMap}), '$class'})):put(get({This, propertiesHashMap}), get({'StoreFrontData':getInstance(), 'NAME'}), get({This, storeName})),
-                case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get({'BasketData', 'INSERT'})) =:= 0) of
+                case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get(allbinary_java:static_key('BasketData', 'INSERT'))) =:= 0) of
                     true ->
                     case (not (get({This, '$class'})):addItemToBasket(This)) of
                         true ->
-                        (fun(Target_N69139) -> (get({Target_N69139, '$class'})):println(Target_N69139, "Item is not currently being sold.<p/>") end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
+                        (fun(Target_N68781) -> (get({Target_N68781, '$class'})):println(Target_N68781, "Item is not currently being sold.<p/>") end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
                         false -> ok
                     end;
                     false ->
-                    case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get({'BasketData', 'DELETE'})) =:= 0) of
+                    case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get(allbinary_java:static_key('BasketData', 'DELETE'))) =:= 0) of
                     true ->
                     (get({This, '$class'})):removeItemFromBasket(This);
                     false ->
-                    case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get({'BasketData', 'ADJUST'})) =:= 0) of
+                    case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get(allbinary_java:static_key('BasketData', 'ADJUST'))) =:= 0) of
                     true ->
                     (get({This, '$class'})):adjustBasket(This);
                     false ->
-                    case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get({'BasketData', 'ISEMPTY'})) =:= 0) of
+                    case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get(allbinary_java:static_key('BasketData', 'ISEMPTY'))) =:= 0) of
                     true ->
                     case (get({This, '$class'})):isBasketEmpty(This) of
                         true ->
                         throw({'$return', get({This, 'EVAL_BODY_INCLUDE'})});
                         false ->
-                        throw({'$return', get({'BasketTag', 'SKIP_BODY'})})
+                        throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
                     end;
                     false -> ok
                 end
@@ -138,9 +156,10 @@ doStartTag(This) ->
                 end;
                 false -> ok
             end,
-            get({'BasketTag', 'SKIP_BODY'})
+            throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'BasketTag', 'SKIP_BODY'})
-        end.
+            throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

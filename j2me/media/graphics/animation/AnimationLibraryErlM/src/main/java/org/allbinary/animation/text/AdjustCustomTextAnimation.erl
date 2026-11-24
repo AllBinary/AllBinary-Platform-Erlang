@@ -16,18 +16,21 @@
 % import org.allbinary.animation.AnimationBehavior
 
 -module('AdjustCustomTextAnimation').
+-allbinary_package('org.allbinary.animation.text').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CustomTextAnimation']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CustomTextAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, dx}, 0),
-    put({This, dy}, 0),
+    allbinary_java:init_field(This, dx, 0),
+    allbinary_java:init_field(This, dy, 0),
     ok.
 
 
 new(Text, FontSize, Dx, Dy, AnimationBehavior) when (is_list(Text) orelse Text =:= undefined), is_integer(FontSize), is_integer(Dx), is_integer(Dy) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Text, FontSize, Dx, Dy, AnimationBehavior),
@@ -43,14 +46,20 @@ getDx(This) ->
         get({This, dx}).
 
 setDx(This, Dx) when is_integer(Dx) ->
-        put({This, dx}, Dx).
+        put({This, dx}, Dx);
+setDx(This, Argument1) ->
+    'CustomTextAnimation':setDx(This, Argument1).
 
 getDy(This) ->
         get({This, dy}).
 
 setDy(This, Dy) when is_integer(Dy) ->
-        put({This, dy}, Dy).
+        put({This, dy}, Dy);
+setDy(This, Argument1) ->
+    'CustomTextAnimation':setDy(This, Argument1).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        'CustomTextAnimation':paintXY(This, Graphics, (X + get({This, dx})), (Y + get({This, dy}))).
+        'CustomTextAnimation':paintXY(This, Graphics, (X + get({This, dx})), (Y + get({This, dy})));
+paintXY(This, Argument1, Argument2, Argument3) ->
+    'CustomTextAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

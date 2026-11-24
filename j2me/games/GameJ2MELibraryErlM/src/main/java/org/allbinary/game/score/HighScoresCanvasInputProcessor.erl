@@ -20,17 +20,20 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('HighScoresCanvasInputProcessor').
+-allbinary_package('org.allbinary.game.score').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['PlayerGameInput']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('PlayerGameInput', Function, Arguments).
 
 init_fields(This) ->
-    put({This, highScoresCanvas}, undefined),
+    allbinary_java:init_field(This, highScoresCanvas, undefined),
     ok.
 
 
 new(HighScoresCanvas) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HighScoresCanvas),

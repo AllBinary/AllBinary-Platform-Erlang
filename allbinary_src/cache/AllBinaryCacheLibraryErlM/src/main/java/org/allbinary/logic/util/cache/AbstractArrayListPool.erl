@@ -17,17 +17,20 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('AbstractArrayListPool').
+-allbinary_package('org.allbinary.logic.util.cache').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements PoolInterface
+-allbinary_implements(['PoolInterface']).
 
 init_fields(This) ->
     put({This, commonStrings}, 'CommonStrings':getInstance()),
     put({This, buffers}, 'BasicArrayListD':new()),
-    put({This, cacheableInterfaceFactoryInterface}, undefined),
+    allbinary_java:init_field(This, cacheableInterfaceFactoryInterface, undefined),
     ok.
 
 
 new(CacheableInterfaceFactoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CacheableInterfaceFactoryInterface),

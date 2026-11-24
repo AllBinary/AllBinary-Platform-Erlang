@@ -11,7 +11,9 @@
 % import org.allbinary.view.ViewPositionBase
 
 -module('TempExplosionWeaponLayer').
+-allbinary_package('org.allbinary.game.layer.weapon').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['SimpleWeaponLayer']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('SimpleWeaponLayer', Function, Arguments).
@@ -23,13 +25,14 @@ init_fields(This) ->
 
 
 new(Name, Movement, AnimationInterface, Rectangle, ViewPosition, TimeDelay) when (is_list(Name) orelse Name =:= undefined), is_integer(TimeDelay) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Movement, AnimationInterface, Rectangle, ViewPosition, TimeDelay),
     This.
 
 '$init'(This, Name, Movement, AnimationInterface, Rectangle, ViewPosition, TimeDelay) when (is_list(Name) orelse Name =:= undefined), is_integer(TimeDelay) ->
-        'SimpleWeaponLayer':'$init'(This, Name, get({'RemoteInfo', 'REMOTE_INFO'}), (-1), Movement, AnimationInterface, 'SimpleWeaponLayer':createDestroyed(), Rectangle, ViewPosition),
+        'SimpleWeaponLayer':'$init'(This, Name, get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO')), (-1), Movement, AnimationInterface, 'SimpleWeaponLayer':createDestroyed(), Rectangle, ViewPosition),
         init_fields(This),
         put({get({This, timeDelayHelper}), delay}, TimeDelay).
 

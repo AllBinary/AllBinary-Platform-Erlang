@@ -24,17 +24,20 @@
 % import org.allbinary.media.ScaleProperties
 
 -module('AllBinaryFlickerAndroidImageRotationAnimationFactory').
+-allbinary_package('org.allbinary.animation.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AnimationInterfaceFactoryInterface
+-allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
-    put({This, image}, get({'NullImage', 'NULL_IMAGE'})),
-    put({This, angleIncrement}, 0),
-    put({This, animationBehaviorFactory}, undefined),
+    put({This, image}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
+    allbinary_java:init_field(This, angleIncrement, 0),
+    allbinary_java:init_field(This, animationBehaviorFactory, undefined),
     ok.
 
 
 new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory),

@@ -28,11 +28,27 @@
 % import org.allbinary.media.image.analysis.ImageAnalysisResults
 % import org.allbinary.string.CommonPhoneStrings
 % import org.allbinary.string.CommonStrings
+% import java.awt.Dimension
+% import java.awt.GridLayout
+% import java.awt.event.ActionEvent
+% import java.awt.event.ActionListener
+% import javax.swing.JButton
+% import javax.swing.JDialog
+% import javax.swing.JFrame
+% import javax.swing.JLabel
+% import javax.swing.JMenu
+% import javax.swing.JMenuBar
+% import javax.swing.JMenuItem
+% import javax.swing.JPanel
+% import javax.swing.JTextField
+% import javax.swing.WindowConstants
 
 -module('ImageToolJFrame').
+-allbinary_package('org.allbinary.image.gui').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements FileJDialogListenerInterface
+-allbinary_super(['JFrame']).
+-allbinary_implements(['FileJDialogListenerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('JFrame', Function, Arguments).
@@ -44,42 +60,43 @@ static_init() ->
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, fileJDialog}, undefined),
-    put({This, imageProcessorInput}, undefined),
-    put({This, analysisActionJDialog}, undefined),
-    put({This, analyzeJMenuItem}, undefined),
-    put({This, blueJLabel}, undefined),
-    put({This, colorRangeJLabel}, undefined),
-    put({This, createStripImageJMenuItem}, undefined),
-    put({This, fileJMenu}, undefined),
-    put({This, generateSpriteSplitterMenuItem}, undefined),
-    put({This, generateRotationMenuItem}, undefined),
-    put({This, generateMirrorSpriteMenuItem}, undefined),
-    put({This, generateRotationSpriteJMenuItem}, undefined),
-    put({This, greenJLabel}, undefined),
-    put({This, jPanel1}, undefined),
-    put({This, mainJMenuBar}, undefined),
-    put({This, maxBlueJTextField}, undefined),
-    put({This, maxGreenJTextField}, undefined),
-    put({This, maxJLabel}, undefined),
-    put({This, maxRedJTextField}, undefined),
-    put({This, minBlueJTextField}, undefined),
-    put({This, minGreenJTextField}, undefined),
-    put({This, minJLabel}, undefined),
-    put({This, minRedJTextField}, undefined),
-    put({This, mirrorJMenuItem}, undefined),
-    put({This, okJButton}, undefined),
-    put({This, openImageJMenuItem}, undefined),
-    put({This, processingJMenu}, undefined),
-    put({This, redJLabel}, undefined),
-    put({This, scaleImagesJMenuItem}, undefined),
-    put({This, canvasImagesJMenuItem}, undefined),
-    put({This, createIconImagesJMenuItem}, undefined),
-    put({This, titleJLabel}, undefined),
+    allbinary_java:init_field(This, fileJDialog, undefined),
+    allbinary_java:init_field(This, imageProcessorInput, undefined),
+    allbinary_java:init_field(This, analysisActionJDialog, undefined),
+    allbinary_java:init_field(This, analyzeJMenuItem, undefined),
+    allbinary_java:init_field(This, blueJLabel, undefined),
+    allbinary_java:init_field(This, colorRangeJLabel, undefined),
+    allbinary_java:init_field(This, createStripImageJMenuItem, undefined),
+    allbinary_java:init_field(This, fileJMenu, undefined),
+    allbinary_java:init_field(This, generateSpriteSplitterMenuItem, undefined),
+    allbinary_java:init_field(This, generateRotationMenuItem, undefined),
+    allbinary_java:init_field(This, generateMirrorSpriteMenuItem, undefined),
+    allbinary_java:init_field(This, generateRotationSpriteJMenuItem, undefined),
+    allbinary_java:init_field(This, greenJLabel, undefined),
+    allbinary_java:init_field(This, jPanel1, undefined),
+    allbinary_java:init_field(This, mainJMenuBar, undefined),
+    allbinary_java:init_field(This, maxBlueJTextField, undefined),
+    allbinary_java:init_field(This, maxGreenJTextField, undefined),
+    allbinary_java:init_field(This, maxJLabel, undefined),
+    allbinary_java:init_field(This, maxRedJTextField, undefined),
+    allbinary_java:init_field(This, minBlueJTextField, undefined),
+    allbinary_java:init_field(This, minGreenJTextField, undefined),
+    allbinary_java:init_field(This, minJLabel, undefined),
+    allbinary_java:init_field(This, minRedJTextField, undefined),
+    allbinary_java:init_field(This, mirrorJMenuItem, undefined),
+    allbinary_java:init_field(This, okJButton, undefined),
+    allbinary_java:init_field(This, openImageJMenuItem, undefined),
+    allbinary_java:init_field(This, processingJMenu, undefined),
+    allbinary_java:init_field(This, redJLabel, undefined),
+    allbinary_java:init_field(This, scaleImagesJMenuItem, undefined),
+    allbinary_java:init_field(This, canvasImagesJMenuItem, undefined),
+    allbinary_java:init_field(This, createIconImagesJMenuItem, undefined),
+    allbinary_java:init_field(This, titleJLabel, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -91,12 +108,12 @@ new() ->
         (get({This, '$class'})):initComponents(This),
         CommonPhoneStrings = 'CommonPhoneStrings':getInstance(),
         (get({This, '$class'})):setSize(This, 640, 480),
-        (fun(Target_N66371) -> (get({Target_N66371, '$class'})):setText(Target_N66371, "255") end)((get({This, '$class'})):getMaxRedJTextField(This)),
-        (fun(Target_N66401) -> (get({Target_N66401, '$class'})):setText(Target_N66401, "255") end)((get({This, '$class'})):getMaxGreenJTextField(This)),
-        (fun(Target_N66431) -> (get({Target_N66431, '$class'})):setText(Target_N66431, "255") end)((get({This, '$class'})):getMaxBlueJTextField(This)),
-        (fun(Target_N66461) -> (get({Target_N66461, '$class'})):setText(Target_N66461, get({CommonPhoneStrings, 'ZERO'})) end)((get({This, '$class'})):getMinRedJTextField(This)),
-        (fun(Target_N66503) -> (get({Target_N66503, '$class'})):setText(Target_N66503, get({CommonPhoneStrings, 'ZERO'})) end)((get({This, '$class'})):getMinGreenJTextField(This)),
-        (fun(Target_N66545) -> (get({Target_N66545, '$class'})):setText(Target_N66545, get({CommonPhoneStrings, 'ZERO'})) end)((get({This, '$class'})):getMinBlueJTextField(This)),
+        (fun(Target_N66645) -> (get({Target_N66645, '$class'})):setText(Target_N66645, "255") end)((get({This, '$class'})):getMaxRedJTextField(This)),
+        (fun(Target_N66675) -> (get({Target_N66675, '$class'})):setText(Target_N66675, "255") end)((get({This, '$class'})):getMaxGreenJTextField(This)),
+        (fun(Target_N66705) -> (get({Target_N66705, '$class'})):setText(Target_N66705, "255") end)((get({This, '$class'})):getMaxBlueJTextField(This)),
+        (fun(Target_N66735) -> (get({Target_N66735, '$class'})):setText(Target_N66735, get({CommonPhoneStrings, 'ZERO'})) end)((get({This, '$class'})):getMinRedJTextField(This)),
+        (fun(Target_N66777) -> (get({Target_N66777, '$class'})):setText(Target_N66777, get({CommonPhoneStrings, 'ZERO'})) end)((get({This, '$class'})):getMinGreenJTextField(This)),
+        (fun(Target_N66819) -> (get({Target_N66819, '$class'})):setText(Target_N66819, get({CommonPhoneStrings, 'ZERO'})) end)((get({This, '$class'})):getMinBlueJTextField(This)),
         put({This, fileJDialog}, 'FileJDialog':new()),
         (get({get({This, fileJDialog}), '$class'})):addFinishedListener(get({This, fileJDialog}), This).
 
@@ -144,13 +161,13 @@ initComponents(This) ->
 %             ok % actionPerformed
 ),
         AnalysisActionJDialogLayout = 'GroupLayout':new((get({get({This, analysisActionJDialog}), '$class'})):getContentPane(get({This, analysisActionJDialog}))),
-        (fun(Target_N68689) -> (get({Target_N68689, '$class'})):setLayout(Target_N68689, AnalysisActionJDialogLayout) end)((get({get({This, analysisActionJDialog}), '$class'})):getContentPane(get({This, analysisActionJDialog}))),
-        (get({AnalysisActionJDialogLayout, '$class'})):setHorizontalGroup(AnalysisActionJDialogLayout, (fun(Target_N68748) -> (get({Target_N68748, '$class'})):add(Target_N68748, (fun(Target_N68816) -> (get({Target_N68816, '$class'})):add(Target_N68816, (fun(Target_N68849) -> (get({Target_N68849, '$class'})):add(Target_N68849, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}), (fun(Target_N70513) -> (get({Target_N70513, '$class'})):add(Target_N70513, 25, 25, 25) end)((fun(Target_N70520) -> (get({Target_N70520, '$class'})):add(Target_N70520, get({This, titleJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))) end)((fun(Target_N68856) -> (get({Target_N68856, '$class'})):add(Target_N68856, (fun(Target_N68924) -> (get({Target_N68924, '$class'})):addContainerGap(Target_N68924) end)((fun(Target_N68931) -> (get({Target_N68931, '$class'})):add(Target_N68931, (fun(Target_N69735) -> (get({Target_N69735, '$class'})):add(Target_N69735, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}), get({This, maxJLabel}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 61, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N69742) -> (get({Target_N69742, '$class'})):add(Target_N69742, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}), (fun(Target_N69850) -> (get({Target_N69850, '$class'})):addPreferredGap(Target_N69850, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'RELATED'}), 17, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N69857) -> (get({Target_N69857, '$class'})):add(Target_N69857, (fun(Target_N69882) -> (get({Target_N69882, '$class'})):add(Target_N69882, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}), (fun(Target_N70053) -> (get({Target_N70053, '$class'})):add(Target_N70053, (fun(Target_N70101) -> (get({Target_N70101, '$class'})):add(Target_N70101, get({This, maxGreenJTextField}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 43, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N70108) -> (get({Target_N70108, '$class'})):add(Target_N70108, get({This, maxBlueJTextField})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}))))) end)((fun(Target_N70060) -> (get({Target_N70060, '$class'})):add(Target_N70060, 1, 1, 1) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))) end)((fun(Target_N69889) -> (get({Target_N69889, '$class'})):add(Target_N69889, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}), get({This, maxRedJTextField})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}), false)))) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}))))) end)((fun(Target_N68938) -> (get({Target_N68938, '$class'})):addPreferredGap(Target_N68938, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N68945) -> (get({Target_N68945, '$class'})):add(Target_N68945, (fun(Target_N69139) -> (get({Target_N69139, '$class'})):add(Target_N69139, (fun(Target_N69326) -> (get({Target_N69326, '$class'})):add(Target_N69326, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}), get({This, okJButton})) end)((fun(Target_N69333) -> (get({Target_N69333, '$class'})):add(Target_N69333, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}), get({This, minRedJTextField}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 42, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N69340) -> (get({Target_N69340, '$class'})):add(Target_N69340, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}), get({This, minGreenJTextField})) end)((fun(Target_N69347) -> (get({Target_N69347, '$class'})):add(Target_N69347, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}), get({This, minBlueJTextField})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}), false)))))) end)((fun(Target_N69146) -> (get({Target_N69146, '$class'})):add(Target_N69146, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}), get({This, minJLabel}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 58, get({'Short', 'MAX_VALUE'})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}))))) end)((fun(Target_N68952) -> (get({Target_N68952, '$class'})):add(Target_N68952, 29, 29, 29) end)((fun(Target_N68959) -> (get({Target_N68959, '$class'})):add(Target_N68959, (fun(Target_N68984) -> (get({Target_N68984, '$class'})):add(Target_N68984, get({This, colorRangeJLabel})) end)((fun(Target_N68991) -> (get({Target_N68991, '$class'})):add(Target_N68991, get({This, redJLabel})) end)((fun(Target_N68998) -> (get({Target_N68998, '$class'})):add(Target_N68998, get({This, greenJLabel})) end)((fun(Target_N69005) -> (get({Target_N69005, '$class'})):add(Target_N69005, get({This, blueJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}))))))) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))))))) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}))))) end)((fun(Target_N68823) -> (get({Target_N68823, '$class'})):addContainerGap(Target_N68823) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'})))),
-        (get({AnalysisActionJDialogLayout, '$class'})):setVerticalGroup(AnalysisActionJDialogLayout, (fun(Target_N70600) -> (get({Target_N70600, '$class'})):add(Target_N70600, (fun(Target_N70668) -> (get({Target_N70668, '$class'})):addContainerGap(Target_N70668, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((fun(Target_N70675) -> (get({Target_N70675, '$class'})):add(Target_N70675, get({This, okJButton})) end)((fun(Target_N70682) -> (get({Target_N70682, '$class'})):add(Target_N70682, 16, 16, 16) end)((fun(Target_N70689) -> (get({Target_N70689, '$class'})):add(Target_N70689, (fun(Target_N71938) -> (get({Target_N71938, '$class'})):add(Target_N71938, (fun(Target_N72025) -> (get({Target_N72025, '$class'})):add(Target_N72025, get({This, maxBlueJTextField}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N72032) -> (get({Target_N72032, '$class'})):add(Target_N72032, get({This, minBlueJTextField}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'BASELINE'}))))) end)((fun(Target_N71945) -> (get({Target_N71945, '$class'})):add(Target_N71945, get({This, blueJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}))))) end)((fun(Target_N70696) -> (get({Target_N70696, '$class'})):addPreferredGap(Target_N70696, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N70703) -> (get({Target_N70703, '$class'})):add(Target_N70703, (fun(Target_N71464) -> (get({Target_N71464, '$class'})):add(Target_N71464, (fun(Target_N71551) -> (get({Target_N71551, '$class'})):add(Target_N71551, get({This, maxGreenJTextField}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N71558) -> (get({Target_N71558, '$class'})):add(Target_N71558, get({This, minGreenJTextField}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'BASELINE'}))))) end)((fun(Target_N71471) -> (get({Target_N71471, '$class'})):add(Target_N71471, get({This, greenJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}))))) end)((fun(Target_N70710) -> (get({Target_N70710, '$class'})):addPreferredGap(Target_N70710, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N70717) -> (get({Target_N70717, '$class'})):add(Target_N70717, (fun(Target_N70990) -> (get({Target_N70990, '$class'})):add(Target_N70990, (fun(Target_N71077) -> (get({Target_N71077, '$class'})):add(Target_N71077, get({This, maxRedJTextField}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N71084) -> (get({Target_N71084, '$class'})):add(Target_N71084, get({This, minRedJTextField}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'BASELINE'}))))) end)((fun(Target_N70997) -> (get({Target_N70997, '$class'})):add(Target_N70997, get({This, redJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}))))) end)((fun(Target_N70724) -> (get({Target_N70724, '$class'})):addPreferredGap(Target_N70724, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N70731) -> (get({Target_N70731, '$class'})):add(Target_N70731, (fun(Target_N70826) -> (get({Target_N70826, '$class'})):add(Target_N70826, get({This, maxJLabel})) end)((fun(Target_N70833) -> (get({Target_N70833, '$class'})):add(Target_N70833, get({This, colorRangeJLabel})) end)((fun(Target_N70840) -> (get({Target_N70840, '$class'})):add(Target_N70840, get({This, minJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'BASELINE'})))))) end)((fun(Target_N70738) -> (get({Target_N70738, '$class'})):addPreferredGap(Target_N70738, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N70745) -> (get({Target_N70745, '$class'})):add(Target_N70745, get({This, titleJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))))))))))))) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'})))),
-        (get({This, '$class'})):setDefaultCloseOperation(This, get({get({get({'javax', swing}), 'WindowConstants'}), 'EXIT_ON_CLOSE'})),
-        (fun(Target_N72509) -> (get({Target_N72509, '$class'})):setLayout(Target_N72509, 'GridLayout':new(1, 0)) end)((get({This, '$class'})):getContentPane(This)),
+        (fun(Target_N68419) -> (get({Target_N68419, '$class'})):setLayout(Target_N68419, AnalysisActionJDialogLayout) end)((get({get({This, analysisActionJDialog}), '$class'})):getContentPane(get({This, analysisActionJDialog}))),
+        (get({AnalysisActionJDialogLayout, '$class'})):setHorizontalGroup(AnalysisActionJDialogLayout, (fun(Target_N68478) -> (get({Target_N68478, '$class'})):add(Target_N68478, (fun(Target_N68546) -> (get({Target_N68546, '$class'})):add(Target_N68546, (fun(Target_N68579) -> (get({Target_N68579, '$class'})):add(Target_N68579, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'TRAILING'}), (fun(Target_N70243) -> (get({Target_N70243, '$class'})):add(Target_N70243, 25, 25, 25) end)((fun(Target_N70250) -> (get({Target_N70250, '$class'})):add(Target_N70250, get({This, titleJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))) end)((fun(Target_N68586) -> (get({Target_N68586, '$class'})):add(Target_N68586, (fun(Target_N68654) -> (get({Target_N68654, '$class'})):addContainerGap(Target_N68654) end)((fun(Target_N68661) -> (get({Target_N68661, '$class'})):add(Target_N68661, (fun(Target_N69465) -> (get({Target_N69465, '$class'})):add(Target_N69465, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'}), get({This, maxJLabel}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 61, 'Short':'MAX_VALUE'()) end)((fun(Target_N69472) -> (get({Target_N69472, '$class'})):add(Target_N69472, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'}), (fun(Target_N69580) -> (get({Target_N69580, '$class'})):addPreferredGap(Target_N69580, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'LayoutStyle'}), 'RELATED'}), 17, 'Short':'MAX_VALUE'()) end)((fun(Target_N69587) -> (get({Target_N69587, '$class'})):add(Target_N69587, (fun(Target_N69612) -> (get({Target_N69612, '$class'})):add(Target_N69612, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'}), (fun(Target_N69783) -> (get({Target_N69783, '$class'})):add(Target_N69783, (fun(Target_N69831) -> (get({Target_N69831, '$class'})):add(Target_N69831, get({This, maxGreenJTextField}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 43, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N69838) -> (get({Target_N69838, '$class'})):add(Target_N69838, get({This, maxBlueJTextField})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'}))))) end)((fun(Target_N69790) -> (get({Target_N69790, '$class'})):add(Target_N69790, 1, 1, 1) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))) end)((fun(Target_N69619) -> (get({Target_N69619, '$class'})):add(Target_N69619, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'}), get({This, maxRedJTextField})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'TRAILING'}), false)))) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'TRAILING'}))))) end)((fun(Target_N68668) -> (get({Target_N68668, '$class'})):addPreferredGap(Target_N68668, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N68675) -> (get({Target_N68675, '$class'})):add(Target_N68675, (fun(Target_N68869) -> (get({Target_N68869, '$class'})):add(Target_N68869, (fun(Target_N69056) -> (get({Target_N69056, '$class'})):add(Target_N69056, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'}), get({This, okJButton})) end)((fun(Target_N69063) -> (get({Target_N69063, '$class'})):add(Target_N69063, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'}), get({This, minRedJTextField}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 42, 'Short':'MAX_VALUE'()) end)((fun(Target_N69070) -> (get({Target_N69070, '$class'})):add(Target_N69070, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'}), get({This, minGreenJTextField})) end)((fun(Target_N69077) -> (get({Target_N69077, '$class'})):add(Target_N69077, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'}), get({This, minBlueJTextField})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'TRAILING'}), false)))))) end)((fun(Target_N68876) -> (get({Target_N68876, '$class'})):add(Target_N68876, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'TRAILING'}), get({This, minJLabel}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 58, 'Short':'MAX_VALUE'()) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'}))))) end)((fun(Target_N68682) -> (get({Target_N68682, '$class'})):add(Target_N68682, 29, 29, 29) end)((fun(Target_N68689) -> (get({Target_N68689, '$class'})):add(Target_N68689, (fun(Target_N68714) -> (get({Target_N68714, '$class'})):add(Target_N68714, get({This, colorRangeJLabel})) end)((fun(Target_N68721) -> (get({Target_N68721, '$class'})):add(Target_N68721, get({This, redJLabel})) end)((fun(Target_N68728) -> (get({Target_N68728, '$class'})):add(Target_N68728, get({This, greenJLabel})) end)((fun(Target_N68735) -> (get({Target_N68735, '$class'})):add(Target_N68735, get({This, blueJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'}))))))) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))))))) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'}))))) end)((fun(Target_N68553) -> (get({Target_N68553, '$class'})):addContainerGap(Target_N68553) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'})))),
+        (get({AnalysisActionJDialogLayout, '$class'})):setVerticalGroup(AnalysisActionJDialogLayout, (fun(Target_N70330) -> (get({Target_N70330, '$class'})):add(Target_N70330, (fun(Target_N70398) -> (get({Target_N70398, '$class'})):addContainerGap(Target_N70398, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 'Short':'MAX_VALUE'()) end)((fun(Target_N70405) -> (get({Target_N70405, '$class'})):add(Target_N70405, get({This, okJButton})) end)((fun(Target_N70412) -> (get({Target_N70412, '$class'})):add(Target_N70412, 16, 16, 16) end)((fun(Target_N70419) -> (get({Target_N70419, '$class'})):add(Target_N70419, (fun(Target_N71668) -> (get({Target_N71668, '$class'})):add(Target_N71668, (fun(Target_N71755) -> (get({Target_N71755, '$class'})):add(Target_N71755, get({This, maxBlueJTextField}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N71762) -> (get({Target_N71762, '$class'})):add(Target_N71762, get({This, minBlueJTextField}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'BASELINE'}))))) end)((fun(Target_N71675) -> (get({Target_N71675, '$class'})):add(Target_N71675, get({This, blueJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'TRAILING'}))))) end)((fun(Target_N70426) -> (get({Target_N70426, '$class'})):addPreferredGap(Target_N70426, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N70433) -> (get({Target_N70433, '$class'})):add(Target_N70433, (fun(Target_N71194) -> (get({Target_N71194, '$class'})):add(Target_N71194, (fun(Target_N71281) -> (get({Target_N71281, '$class'})):add(Target_N71281, get({This, maxGreenJTextField}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N71288) -> (get({Target_N71288, '$class'})):add(Target_N71288, get({This, minGreenJTextField}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'BASELINE'}))))) end)((fun(Target_N71201) -> (get({Target_N71201, '$class'})):add(Target_N71201, get({This, greenJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'TRAILING'}))))) end)((fun(Target_N70440) -> (get({Target_N70440, '$class'})):addPreferredGap(Target_N70440, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N70447) -> (get({Target_N70447, '$class'})):add(Target_N70447, (fun(Target_N70720) -> (get({Target_N70720, '$class'})):add(Target_N70720, (fun(Target_N70807) -> (get({Target_N70807, '$class'})):add(Target_N70807, get({This, maxRedJTextField}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N70814) -> (get({Target_N70814, '$class'})):add(Target_N70814, get({This, minRedJTextField}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'BASELINE'}))))) end)((fun(Target_N70727) -> (get({Target_N70727, '$class'})):add(Target_N70727, get({This, redJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'TRAILING'}))))) end)((fun(Target_N70454) -> (get({Target_N70454, '$class'})):addPreferredGap(Target_N70454, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N70461) -> (get({Target_N70461, '$class'})):add(Target_N70461, (fun(Target_N70556) -> (get({Target_N70556, '$class'})):add(Target_N70556, get({This, maxJLabel})) end)((fun(Target_N70563) -> (get({Target_N70563, '$class'})):add(Target_N70563, get({This, colorRangeJLabel})) end)((fun(Target_N70570) -> (get({Target_N70570, '$class'})):add(Target_N70570, get({This, minJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'BASELINE'})))))) end)((fun(Target_N70468) -> (get({Target_N70468, '$class'})):addPreferredGap(Target_N70468, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N70475) -> (get({Target_N70475, '$class'})):add(Target_N70475, get({This, titleJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))))))))))))) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'})))),
+        (get({This, '$class'})):setDefaultCloseOperation(This, get(allbinary_java:static_key('WindowConstants', 'EXIT_ON_CLOSE'))),
+        (fun(Target_N72223) -> (get({Target_N72223, '$class'})):setLayout(Target_N72223, 'GridLayout':new(1, 0)) end)((get({This, '$class'})):getContentPane(This)),
         (get({get({This, jPanel1}), '$class'})):setLayout(get({This, jPanel1}), 'GridLayout':new(1, 0)),
-        (fun(Target_N72636) -> (get({Target_N72636, '$class'})):add(Target_N72636, get({This, jPanel1})) end)((get({This, '$class'})):getContentPane(This)),
+        (fun(Target_N72318) -> (get({Target_N72318, '$class'})):add(Target_N72318, get({This, jPanel1})) end)((get({This, '$class'})):getContentPane(This)),
         (get({get({This, fileJMenu}), '$class'})):setText(get({This, fileJMenu}), "File"),
         (get({get({This, fileJMenu}), '$class'})):addActionListener(get({This, fileJMenu}), 'ActionListener':new() % Java anonymous class body: implement it as a module
 %             ok % actionPerformed
@@ -225,7 +242,7 @@ createStripImageJMenuItemActionPerformed(This, Evt) ->
             (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
             (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), ImageUnifierJPanel),
             (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, ImageUnifierJPanel)
+            put(allbinary_java:static_key('ImageToolJFrame', imageProcessorInputCompositeInterface), ImageUnifierJPanel)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "createStripImageJMenuItemActionPerformed", E)
         end.
@@ -233,12 +250,12 @@ createStripImageJMenuItemActionPerformed(This, Evt) ->
 okJButtonActionPerformed(This, Evt) ->
         try
             (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Starting", This, "okJButtonActionPerformed"),
-            ImageAnalysisResultsArray = (fun(Target_N76068) -> (get({Target_N76068, '$class'})):process(Target_N76068, (get({get({This, imageProcessorInput}), '$class'})):getBufferedImageArray(get({This, imageProcessorInput})), (get({This, '$class'})):getColorRangeInterface(This)) end)('ImageAnalysis':getInstance()),
+            ImageAnalysisResultsArray = (fun(Target_N75102) -> (get({Target_N75102, '$class'})):process(Target_N75102, (get({get({This, imageProcessorInput}), '$class'})):getBufferedImageArray(get({This, imageProcessorInput})), (get({This, '$class'})):getColorRangeInterface(This)) end)('ImageAnalysis':getInstance()),
             (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
             (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), 'ImageAnalysisResultsJPanel':new(ImageAnalysisResultsArray)),
             (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
             (get({get({This, analysisActionJDialog}), '$class'})):setVisible(get({This, analysisActionJDialog}), false),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, undefined)
+            put(allbinary_java:static_key('ImageToolJFrame', imageProcessorInputCompositeInterface), undefined)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "okJButtonActionPerformed", E)
         end.
@@ -256,7 +273,7 @@ openImageJMenuItemActionPerformed(This, Evt) ->
 
 onFiles(This, Files) when (is_tuple(Files) orelse Files =:= undefined) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat(["Reading ", array:size(Files)]), " files."]), This, "onFiles"),
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat(["Reading ", array:size(Files)]), " files."]), This, "onFiles"),
             'Arrays':sort(Files, 'Comparator':new() % Java anonymous class body: implement it as a module
 %                 ok % compare
 %                 ok % extractIndexNumberIfAnyFromFileName
@@ -266,20 +283,22 @@ onFiles(This, Files) when (is_tuple(Files) orelse Files =:= undefined) ->
                 array:set(Index, 'ImageIO':read(array:get(Index, Files)), BufferedImageArray),
                 case (array:get(Index, BufferedImageArray) =:= undefined) of
                     true ->
-                    erlang:error({'Exception', lists:concat(["Unable to read file: ", (fun(Target_N77779) -> (get({Target_N77779, '$class'})):getPath(Target_N77779) end)(array:get(Index, Files))])});
+                    erlang:error({'Exception', allbinary_java:string_concat(["Unable to read file: ", (fun(Target_N76741) -> (get({Target_N76741, '$class'})):getPath(Target_N76741) end)(array:get(Index, Files))])});
                     false -> ok
                 end
             end, lists:seq(0, array:size(Files) - 1)),
             put({This, imageProcessorInput}, 'ImageProcessorInput':new(Files, BufferedImageArray)),
             (get({get({This, fileJDialog}), '$class'})):setVisible(get({This, fileJDialog}), false),
-            case (get({'ImageToolJFrame', imageProcessorInputCompositeInterface}) =/= undefined) of
+            case (get(allbinary_java:static_key('ImageToolJFrame', imageProcessorInputCompositeInterface)) =/= undefined) of
                 true ->
-                (get({get({'ImageToolJFrame', imageProcessorInputCompositeInterface}), '$class'})):setImageProcessorInput(get({'ImageToolJFrame', imageProcessorInputCompositeInterface}), get({This, imageProcessorInput}));
+                (fun(Target_N76966) -> (get({Target_N76966, '$class'})):setImageProcessorInput(Target_N76966, get({This, imageProcessorInput})) end)(get(allbinary_java:static_key('ImageToolJFrame', imageProcessorInputCompositeInterface)));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "onFiles", E)
-        end.
+        end;
+onFiles(This, Argument1) ->
+    'JFrame':onFiles(This, Argument1).
 
 fileJMenuActionPerformed(This, Evt) ->
         ok.
@@ -299,7 +318,7 @@ generateRotationSpriteJMenuItemActionPerformed(This, Evt) ->
             (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
             (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), SpriteImageJPanel),
             (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, SpriteImageJPanel)
+            put(allbinary_java:static_key('ImageToolJFrame', imageProcessorInputCompositeInterface), SpriteImageJPanel)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "generateRotationSpriteJMenuItemActionPerformed", E)
         end.
@@ -311,7 +330,7 @@ generateSpriteSplitterMenuItemActionPerformed(This, Evt) ->
             (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
             (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), ImageJPanel),
             (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, ImageJPanel)
+            put(allbinary_java:static_key('ImageToolJFrame', imageProcessorInputCompositeInterface), ImageJPanel)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "generateRotationMenuItemActionPerformed", E)
         end.
@@ -323,7 +342,7 @@ generateRotationMenuItemActionPerformed(This, Evt) ->
             (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
             (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), RotationImageJPanel),
             (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, RotationImageJPanel)
+            put(allbinary_java:static_key('ImageToolJFrame', imageProcessorInputCompositeInterface), RotationImageJPanel)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "generateRotationMenuItemActionPerformed", E)
         end.
@@ -335,7 +354,7 @@ scaleImagesJMenuItemActionPerformed(This, Evt) ->
             (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
             (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), ResizeImageJPanel),
             (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, ResizeImageJPanel)
+            put(allbinary_java:static_key('ImageToolJFrame', imageProcessorInputCompositeInterface), ResizeImageJPanel)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "scaleImagesJMenuItemActionPerformed", E)
         end.
@@ -347,7 +366,7 @@ createIconsJMenuItemActionPerformed(This, Evt) ->
             (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
             (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), CreateIconImagesJPanel),
             (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, CreateIconImagesJPanel)
+            put(allbinary_java:static_key('ImageToolJFrame', imageProcessorInputCompositeInterface), CreateIconImagesJPanel)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "scaleImagesJMenuItemActionPerformed", E)
         end.
@@ -359,7 +378,7 @@ canvasImagesJMenuItemActionPerformed(This, Evt) ->
             (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
             (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), ResizeImageJPanel),
             (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, ResizeImageJPanel)
+            put(allbinary_java:static_key('ImageToolJFrame', imageProcessorInputCompositeInterface), ResizeImageJPanel)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "scaleImagesJMenuItemActionPerformed", E)
         end.
@@ -371,7 +390,7 @@ generateMirrorSpriteMenuItemActionPerformed(This, Evt) ->
             (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
             (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), SpriteImageJPanel),
             (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, SpriteImageJPanel)
+            put(allbinary_java:static_key('ImageToolJFrame', imageProcessorInputCompositeInterface), SpriteImageJPanel)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "generateMirrorSpriteJMenuItemActionPerformed", E)
         end.
@@ -383,19 +402,19 @@ mirrorJMenuItemActionPerformed(This, Evt) ->
             (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
             (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), MirrorImageJPanel),
             (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, MirrorImageJPanel)
+            put(allbinary_java:static_key('ImageToolJFrame', imageProcessorInputCompositeInterface), MirrorImageJPanel)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "generateMirrorJMenuItemActionPerformed", E)
         end.
 
 getColorRangeInterface(This) ->
         ColorRangeInterface = 'ColorRange':new(),
-        (get({ColorRangeInterface, '$class'})):setMinRed(ColorRangeInterface, (fun(Target_N81764) -> (get({Target_N81764, '$class'})):intValue(Target_N81764) end)((fun(Target_N81784) -> (get({Target_N81784, '$class'})):getText(Target_N81784) end)((get({This, '$class'})):getMinRedJTextField(This)))),
-        (get({ColorRangeInterface, '$class'})):setMaxRed(ColorRangeInterface, (fun(Target_N81829) -> (get({Target_N81829, '$class'})):intValue(Target_N81829) end)((fun(Target_N81849) -> (get({Target_N81849, '$class'})):getText(Target_N81849) end)((get({This, '$class'})):getMaxRedJTextField(This)))),
-        (get({ColorRangeInterface, '$class'})):setMinGreen(ColorRangeInterface, (fun(Target_N81894) -> (get({Target_N81894, '$class'})):intValue(Target_N81894) end)((fun(Target_N81914) -> (get({Target_N81914, '$class'})):getText(Target_N81914) end)((get({This, '$class'})):getMinGreenJTextField(This)))),
-        (get({ColorRangeInterface, '$class'})):setMaxGreen(ColorRangeInterface, (fun(Target_N81959) -> (get({Target_N81959, '$class'})):intValue(Target_N81959) end)((fun(Target_N81979) -> (get({Target_N81979, '$class'})):getText(Target_N81979) end)((get({This, '$class'})):getMaxGreenJTextField(This)))),
-        (get({ColorRangeInterface, '$class'})):setMinBlue(ColorRangeInterface, (fun(Target_N82024) -> (get({Target_N82024, '$class'})):intValue(Target_N82024) end)((fun(Target_N82044) -> (get({Target_N82044, '$class'})):getText(Target_N82044) end)((get({This, '$class'})):getMinBlueJTextField(This)))),
-        (get({ColorRangeInterface, '$class'})):setMaxBlue(ColorRangeInterface, (fun(Target_N82089) -> (get({Target_N82089, '$class'})):intValue(Target_N82089) end)((fun(Target_N82109) -> (get({Target_N82109, '$class'})):getText(Target_N82109) end)((get({This, '$class'})):getMaxBlueJTextField(This)))),
+        (get({ColorRangeInterface, '$class'})):setMinRed(ColorRangeInterface, (fun(Target_N80486) -> (get({Target_N80486, '$class'})):intValue(Target_N80486) end)((fun(Target_N80506) -> (get({Target_N80506, '$class'})):getText(Target_N80506) end)((get({This, '$class'})):getMinRedJTextField(This)))),
+        (get({ColorRangeInterface, '$class'})):setMaxRed(ColorRangeInterface, (fun(Target_N80551) -> (get({Target_N80551, '$class'})):intValue(Target_N80551) end)((fun(Target_N80571) -> (get({Target_N80571, '$class'})):getText(Target_N80571) end)((get({This, '$class'})):getMaxRedJTextField(This)))),
+        (get({ColorRangeInterface, '$class'})):setMinGreen(ColorRangeInterface, (fun(Target_N80616) -> (get({Target_N80616, '$class'})):intValue(Target_N80616) end)((fun(Target_N80636) -> (get({Target_N80636, '$class'})):getText(Target_N80636) end)((get({This, '$class'})):getMinGreenJTextField(This)))),
+        (get({ColorRangeInterface, '$class'})):setMaxGreen(ColorRangeInterface, (fun(Target_N80681) -> (get({Target_N80681, '$class'})):intValue(Target_N80681) end)((fun(Target_N80701) -> (get({Target_N80701, '$class'})):getText(Target_N80701) end)((get({This, '$class'})):getMaxGreenJTextField(This)))),
+        (get({ColorRangeInterface, '$class'})):setMinBlue(ColorRangeInterface, (fun(Target_N80746) -> (get({Target_N80746, '$class'})):intValue(Target_N80746) end)((fun(Target_N80766) -> (get({Target_N80766, '$class'})):getText(Target_N80766) end)((get({This, '$class'})):getMinBlueJTextField(This)))),
+        (get({ColorRangeInterface, '$class'})):setMaxBlue(ColorRangeInterface, (fun(Target_N80811) -> (get({Target_N80811, '$class'})):intValue(Target_N80811) end)((fun(Target_N80831) -> (get({Target_N80831, '$class'})):getText(Target_N80831) end)((get({This, '$class'})):getMaxBlueJTextField(This)))),
         ColorRangeInterface.
 
 getMaxBlueJTextField(This) ->

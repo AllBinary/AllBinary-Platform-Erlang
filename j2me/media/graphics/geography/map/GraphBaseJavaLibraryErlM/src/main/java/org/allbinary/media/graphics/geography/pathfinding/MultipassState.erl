@@ -14,15 +14,17 @@
 % package org.allbinary.media.graphics.geography.pathfinding
 
 -module('MultipassState').
+-allbinary_package('org.allbinary.media.graphics.geography.pathfinding').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, step}, 0),
-    put({This, iteration}, 0),
-    put({This, iteration2}, 0),
+    allbinary_java:init_field(This, step, 0),
+    allbinary_java:init_field(This, iteration, 0),
+    allbinary_java:init_field(This, iteration2, 0),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

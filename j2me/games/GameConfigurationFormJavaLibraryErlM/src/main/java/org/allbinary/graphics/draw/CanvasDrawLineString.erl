@@ -19,9 +19,10 @@
 % import org.allbinary.graphics.font.UpdateMyFontProcessor
 
 -module('CanvasDrawLineString').
+-allbinary_package('org.allbinary.graphics.draw').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements UpdateMyFontInterface
+-allbinary_implements(['UpdateMyFontInterface']).
 
 static_init() ->
     put({?MODULE, 'NULL_CANVAS_DRAW_LINE_STRING'}, 'CanvasDrawLineString':new(0, 0)),
@@ -30,13 +31,14 @@ static_init() ->
 init_fields(This) ->
     put({This, drawStringUtil}, 'DrawStringUtil':getInstance()),
     put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, x}, 0),
-    put({This, y}, 0),
+    allbinary_java:init_field(This, x, 0),
+    allbinary_java:init_field(This, y, 0),
     put({This, fontHeight}, 0),
     ok.
 
 
 new(X, Y) when is_integer(X), is_integer(Y) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, X, Y),

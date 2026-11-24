@@ -19,17 +19,20 @@
 % import org.allbinary.string.CommonStrings
 
 -module('ContextConfiguration').
+-allbinary_package('org.allbinary.business.context.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ContextConfigurationInterface
+-allbinary_implements(['ContextConfigurationInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, emailServerConfigurationInterface}, undefined),
+    allbinary_java:init_field(This, emailServerConfigurationInterface, undefined),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,6 +44,7 @@ new() ->
         (get({This, '$class'})):setEmailServerConfigurationInterface(This, 'EmailServerConfiguration':new()).
 
 new(HashMap) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),

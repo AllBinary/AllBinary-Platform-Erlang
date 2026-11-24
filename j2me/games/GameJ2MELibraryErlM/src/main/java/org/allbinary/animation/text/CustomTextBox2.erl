@@ -18,7 +18,9 @@
 % import org.allbinary.graphics.form.item.CustomTextBox
 
 -module('CustomTextBox2').
+-allbinary_package('org.allbinary.animation.text').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CustomTextBox']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CustomTextBox', Function, Arguments).
@@ -28,6 +30,7 @@ init_fields(This) ->
 
 
 new(CmdListener, Label, Text, MaxSize, Constraints, Font, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined), (is_list(Text) orelse Text =:= undefined), is_integer(MaxSize), is_integer(Constraints) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, CmdListener, Label, Text, MaxSize, Constraints, Font, BackgroundBasicColor, ForegroundBasicColor),

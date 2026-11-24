@@ -23,10 +23,11 @@
 % import org.allbinary.layer.AllBinaryLayer
 
 -module('CountedLayersHudPaintable').
+-allbinary_package('org.allbinary.game.part').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 % implements PaintableInterface
 % implements UpdateMyFontInterface
+-allbinary_implements(['PaintableInterface', 'UpdateMyFontInterface']).
 
 static_init() ->
     put({?MODULE, 'XXStringWidth'}, 0),
@@ -34,17 +35,18 @@ static_init() ->
 
 init_fields(This) ->
     put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
-    put({This, partInterfaceArray}, undefined),
-    put({This, countedTotalStringColor}, 0),
-    put({This, countedPartsBorder}, 0),
-    put({This, startIndex}, 0),
-    put({This, dropSize}, 0),
+    allbinary_java:init_field(This, partInterfaceArray, undefined),
+    allbinary_java:init_field(This, countedTotalStringColor, 0),
+    allbinary_java:init_field(This, countedPartsBorder, 0),
+    allbinary_java:init_field(This, startIndex, 0),
+    allbinary_java:init_field(This, dropSize, 0),
     put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, height}, 0),
+    allbinary_java:init_field(This, height, 0),
     ok.
 
 
 new(PartInterfaceArray, DropSize, StartIndex, CountedTotalStringColor, CountedPartsBorder) when (is_tuple(PartInterfaceArray) orelse PartInterfaceArray =:= undefined), is_integer(DropSize), is_integer(StartIndex), is_integer(CountedTotalStringColor), is_integer(CountedPartsBorder) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, PartInterfaceArray, DropSize, StartIndex, CountedTotalStringColor, CountedPartsBorder),
@@ -66,10 +68,10 @@ updateMeasurement(This, Graphics) ->
             put({This, height}, get({This, dropSize}));
             false -> ok
         end,
-        case (get({'CountedLayersHudPaintable', 'XXStringWidth'}) =:= 0) of
+        case (get(allbinary_java:static_key('CountedLayersHudPaintable', 'XXStringWidth')) =:= 0) of
             true ->
             XXString = "XX",
-            put({'CountedLayersHudPaintable', 'XXStringWidth'}, (get({Font, '$class'})):stringWidth(Font, XXString));
+            put(allbinary_java:static_key('CountedLayersHudPaintable', 'XXStringWidth'), (get({Font, '$class'})):stringWidth(Font, XXString));
             false -> ok
         end,
         put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
@@ -105,7 +107,7 @@ paint(This, Graphics) ->
         case (get({local, count}) > 0) of
             true ->
             (get({Graphics, '$class'})):setColor(Graphics, get({This, countedPartsBorder})),
-            (get({Graphics, '$class'})):drawRect(Graphics, (LastWidth - ((get({'CountedLayersHudPaintable', 'XXStringWidth'}) + get({This, dropSize})))), 40, (get({'CountedLayersHudPaintable', 'XXStringWidth'}) + get({This, dropSize})), (((get({local, count}) * get({This, height}))) + 3));
+            (get({Graphics, '$class'})):drawRect(Graphics, (LastWidth - ((get(allbinary_java:static_key('CountedLayersHudPaintable', 'XXStringWidth')) + get({This, dropSize})))), 40, (get(allbinary_java:static_key('CountedLayersHudPaintable', 'XXStringWidth')) + get({This, dropSize})), (((get({local, count}) * get({This, height}))) + 3));
             false -> ok
         end.
 

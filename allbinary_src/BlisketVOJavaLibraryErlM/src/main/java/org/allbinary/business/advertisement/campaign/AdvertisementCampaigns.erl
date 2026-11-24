@@ -19,15 +19,18 @@
 % import org.allbinary.business.advertisement.search.AdvertisementSearchInterface
 
 -module('AdvertisementCampaigns').
+-allbinary_package('org.allbinary.business.advertisement.campaign').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AdvertisementCampaignsInterface
+-allbinary_implements(['AdvertisementCampaignsInterface']).
 
 init_fields(This) ->
-    put({This, advertisementsVector}, undefined),
+    allbinary_java:init_field(This, advertisementsVector, undefined),
     ok.
 
 
 new(Vector) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Vector),

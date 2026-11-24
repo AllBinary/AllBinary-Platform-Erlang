@@ -17,19 +17,22 @@
 % import org.allbinary.vector.VectorInfo
 
 -module('IndependentVectorExplosionRotationAnimationFactory').
+-allbinary_package('org.allbinary.animation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ProceduralAnimationInterfaceFactoryInterface
+-allbinary_implements(['ProceduralAnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
     put({This, framePoints}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY_ARRAY'})),
-    put({This, vectorInfo}, undefined),
-    put({This, basicColor}, undefined),
-    put({This, vectorAnimationFactoryInterface}, undefined),
+    allbinary_java:init_field(This, vectorInfo, undefined),
+    allbinary_java:init_field(This, basicColor, undefined),
+    allbinary_java:init_field(This, vectorAnimationFactoryInterface, undefined),
     put({This, vectorExplosionGenerator}, 'VectorExplosionGenerator':getInstance()),
     ok.
 
 
 new(VectorInfo, BasicColor, VectorAnimationFactoryInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, VectorInfo, BasicColor, VectorAnimationFactoryInterface),

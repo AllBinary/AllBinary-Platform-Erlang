@@ -18,7 +18,9 @@
 % import android.app.Activity
 
 -module('ShowTitleProgressBarRunnable').
+-allbinary_package('org.allbinary.graphics.canvas.transition.progress').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ProgressRunnable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ProgressRunnable', Function, Arguments).
@@ -30,6 +32,7 @@ init_fields(This) ->
 
 
 new(MidletActivity, ProgressCanvas) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, MidletActivity, ProgressCanvas),

@@ -16,6 +16,7 @@
 % import org.allbinary.string.CommonPhoneStrings
 
 -module('CanvasUtil').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -23,6 +24,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -35,23 +37,23 @@ new() ->
 getKeyName(Key) when is_integer(Key) ->
         try
         CommonPhoneStrings = 'CommonPhoneStrings':getInstance(),
-        case (Key =:= get({'Canvas', 'UP'})) of
+        case (Key =:= get(allbinary_java:static_key('Canvas', 'UP'))) of
             true ->
             throw({'$return', get({CommonPhoneStrings, 'UP'})});
             false ->
-            case (Key =:= get({'Canvas', 'DOWN'})) of
+            case (Key =:= get(allbinary_java:static_key('Canvas', 'DOWN'))) of
             true ->
             throw({'$return', get({CommonPhoneStrings, 'DOWN'})});
             false ->
-            case (Key =:= get({'Canvas', 'RIGHT'})) of
+            case (Key =:= get(allbinary_java:static_key('Canvas', 'RIGHT'))) of
             true ->
             throw({'$return', get({CommonPhoneStrings, 'RIGHT'})});
             false ->
-            case (Key =:= get({'Canvas', 'LEFT'})) of
+            case (Key =:= get(allbinary_java:static_key('Canvas', 'LEFT'))) of
             true ->
             throw({'$return', get({CommonPhoneStrings, 'LEFT'})});
             false ->
-            case (Key =:= get({'Canvas', 'FIRE'})) of
+            case (Key =:= get(allbinary_java:static_key('Canvas', 'FIRE'))) of
             true ->
             throw({'$return', get({CommonPhoneStrings, 'FIRE'})});
             false -> ok

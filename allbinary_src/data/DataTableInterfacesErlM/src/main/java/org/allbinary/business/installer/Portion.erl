@@ -15,15 +15,17 @@
 % import java.util.HashMap
 
 -module('Portion').
+-allbinary_package('org.allbinary.business.installer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, current}, undefined),
-    put({This, total}, undefined),
+    allbinary_java:init_field(This, current, undefined),
+    allbinary_java:init_field(This, total, undefined),
     ok.
 
 
 new(HashMap) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),

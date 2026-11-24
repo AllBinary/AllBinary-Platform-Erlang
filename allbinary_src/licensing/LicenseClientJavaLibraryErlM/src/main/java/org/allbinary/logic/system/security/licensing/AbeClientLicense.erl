@@ -21,19 +21,22 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('AbeClientLicense').
+-allbinary_package('org.allbinary.logic.system.security.licensing').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AbeLicenseInterface
+-allbinary_implements(['AbeLicenseInterface']).
 
 init_fields(This) ->
-    put({This, hashtable}, undefined),
-    put({This, id}, undefined),
-    put({This, servers}, undefined),
-    put({This, special}, undefined),
-    put({This, licenseType}, undefined),
+    allbinary_java:init_field(This, hashtable, undefined),
+    allbinary_java:init_field(This, id, undefined),
+    allbinary_java:init_field(This, servers, undefined),
+    allbinary_java:init_field(This, special, undefined),
+    allbinary_java:init_field(This, licenseType, undefined),
     ok.
 
 
 new(Hashtable) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Hashtable),

@@ -2,8 +2,8 @@
 % package org.allbinary.game.configuration.feature
 
 -module('MultiPlayerGameFeatureFactory').
+-allbinary_package('org.allbinary.game.configuration.feature').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'MultiPlayerGameFeatureFactory':new()),
@@ -14,9 +14,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'MultiPlayerGameFeatureFactory', instance}).
+        get(allbinary_java:static_key('MultiPlayerGameFeatureFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

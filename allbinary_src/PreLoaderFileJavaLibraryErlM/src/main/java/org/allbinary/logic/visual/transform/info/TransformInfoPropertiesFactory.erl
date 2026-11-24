@@ -20,10 +20,12 @@
 % import org.w3c.dom.NamedNodeMap
 % import org.w3c.dom.Node
 % import org.w3c.dom.NodeList
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('TransformInfoPropertiesFactory').
+-allbinary_package('org.allbinary.logic.visual.transform.info').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'TransformInfoPropertiesFactory':new()),
@@ -35,9 +37,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'TransformInfoPropertiesFactory', instance}).
+        get(allbinary_java:static_key('TransformInfoPropertiesFactory', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -54,9 +57,9 @@ getInstance(This, Node) ->
         Attributes = (get({Node, '$class'})):getAttributes(Node),
         AttrNode = (get({Attributes, '$class'})):getNamedItem(Attributes, get({TransformInfoData, 'NAME'})),
         Name = (get({AttrNode, '$class'})):getValue(AttrNode),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+        case (fun(Target_N66377) -> (get({Target_N66377, '$class'})):contains(Target_N66377, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([get({'CommonLabels':getInstance(), 'NEXT'}), " View Name: "]), Name]), This, "toTransformInfoPropertiesHashMap()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([get({'CommonLabels':getInstance(), 'NEXT'}), " View Name: "]), Name]), This, "toTransformInfoPropertiesHashMap()");
             false -> ok
         end,
         LabelNode = 'DomSearchHelper':getNodeNoThrow(get({TransformInfoData, 'LABEL'}), TransformInfoChildNodeList),

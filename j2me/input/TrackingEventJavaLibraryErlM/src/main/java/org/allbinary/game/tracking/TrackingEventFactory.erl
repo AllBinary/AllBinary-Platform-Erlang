@@ -16,14 +16,17 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObjectFactoryInterface
 
 -module('TrackingEventFactory').
+-allbinary_package('org.allbinary.game.tracking').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements AllBinaryEventObjectFactoryInterface
+-allbinary_implements(['AllBinaryEventObjectFactoryInterface']).
 
 init_fields(This) ->
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

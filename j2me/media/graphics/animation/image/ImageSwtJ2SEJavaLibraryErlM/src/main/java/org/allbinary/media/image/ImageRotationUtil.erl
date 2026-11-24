@@ -22,8 +22,8 @@
 % import org.microemu.device.swt.SwtMutableImage
 
 -module('ImageRotationUtil').
+-allbinary_package('org.allbinary.media.image').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'ImageRotationUtil':new()),
@@ -36,9 +36,10 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get({'ImageRotationUtil', instance}).
+        get(allbinary_java:static_key('ImageRotationUtil', instance)).
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -53,13 +54,13 @@ rotateImage(This, OriginalImage, Image, TotalAngle) when is_integer(TotalAngle) 
         OriginalImage2 = OriginalImage,
         case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
             true ->
-            case ((get({Image, '$class'})):getType(Image) >= get({'OpenGLESImage', 'TYPE'})) of
+            case ((get({Image, '$class'})):getType(Image) >= get(allbinary_java:static_key('OpenGLESImage', 'TYPE'))) of
                 true ->
-                OpenGLESImage = (Image),
+                OpenGLESImage = 'SwtOpenGLESImageBridge':getOpenGLESImage(Image),
                 put({get({OpenGLESImage, openGLESImageProperties}), angle}, TotalAngle),
                 throw({'$return', ok});
                 false ->
-                'PreLogUtil':put(lists:concat([lists:concat([lists:concat(["OpenGL but image is: ", Image]), " type: "]), (get({Image, '$class'})):getType(Image)]), This, "rotateImage")
+                'PreLogUtil':put(allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["OpenGL but image is: ", Image]), " type: "]), (get({Image, '$class'})):getType(Image)]), This, "rotateImage")
             end;
             false -> ok
         end,
@@ -73,7 +74,7 @@ rotateImage(This, OriginalImage, Image, TotalAngle) when is_integer(TotalAngle) 
             put({local, gc}, (get({SwtImage, '$class'})):getGc(SwtImage)),
             (get({get({This, imageSwtRotationUtil}), '$class'})):rotateImage(get({This, imageSwtRotationUtil}), OriginalSwtImage, get({local, copySwtImage}), get({local, gc}), TotalAngle);
             false ->
-            'PreLogUtil':put(lists:concat(["No rotation for: ", (get({Image, '$class'})):toString(Image)]), This, "rotateImage")
+            'PreLogUtil':put(allbinary_java:string_concat(["No rotation for: ", (get({Image, '$class'})):toString(Image)]), This, "rotateImage")
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

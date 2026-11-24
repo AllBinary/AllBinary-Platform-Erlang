@@ -17,8 +17,11 @@
 % import org.allbinary.string.CommonSeps
 
 -module('HitPointGameObject').
+-allbinary_package('org.allbinary.input.automation.module.game').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements HitPointGameObjectInterface
+-allbinary_super(['MeteredGameObject']).
+-allbinary_implements(['HitPointGameObjectInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MeteredGameObject', Function, Arguments).
@@ -33,6 +36,7 @@ init_fields(This) ->
 
 
 new(BufferedImage, MinX, MaxX, Y) when (is_tuple(BufferedImage) orelse BufferedImage =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BufferedImage, MinX, MaxX, Y),
@@ -62,19 +66,25 @@ isMoreThan(This, AFloat) when is_number(AFloat) ->
             false ->
             throw({'$return', false})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+isMoreThan(This, Argument1) ->
+    'MeteredGameObject':isMoreThan(This, Argument1).
 
 isCloseDeath(This) ->
         get({This, closeDeath}).
 
 setCloseDeath(This, CloseDeath) when is_boolean(CloseDeath) ->
-        put({This, closeDeath}, CloseDeath).
+        put({This, closeDeath}, CloseDeath);
+setCloseDeath(This, Argument1) ->
+    'MeteredGameObject':setCloseDeath(This, Argument1).
 
 isDamaged(This) ->
         get({This, damaged}).
 
 setDamaged(This, Damaged) when is_boolean(Damaged) ->
-        put({This, damaged}, Damaged).
+        put({This, damaged}, Damaged);
+setDamaged(This, Argument1) ->
+    'MeteredGameObject':setDamaged(This, Argument1).
 
 toString(This) ->
         CommonSeps = 'CommonSeps':getInstance(),

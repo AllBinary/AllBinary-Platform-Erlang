@@ -16,7 +16,9 @@
 % import org.allbinary.logic.system.security.licensing.LicenseServerInitFileUtil
 
 -module('SpecialDemoGameMidlet').
+-allbinary_package('org.allbinary.game.midlet').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['DemoGameMidlet']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('DemoGameMidlet', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new(ClientInformationFactory, LicenseLoadingType, DemoSetupFactory, LicenseCheckRunnableFactory) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, ClientInformationFactory, LicenseLoadingType, DemoSetupFactory, LicenseCheckRunnableFactory),

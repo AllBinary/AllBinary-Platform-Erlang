@@ -15,18 +15,22 @@
 % import org.allbinary.logic.string.StringMaker
 % import org.allbinary.logic.string.StringUtil
 
--module('Group').
+-module('JGroup').
+-allbinary_package('org.allbinary.game.identification').
+-allbinary_java_name('Group').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements GroupInterface
+-allbinary_implements(['GroupInterface']).
 
 init_fields(This) ->
     put({This, name}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, teamId}, 0),
+    allbinary_java:init_field(This, teamId, 0),
     put({This, string}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 
 new(TeamName, TeamId) when (is_list(TeamName) orelse TeamName =:= undefined), is_integer(TeamId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, TeamName, TeamId),

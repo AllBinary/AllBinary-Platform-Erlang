@@ -16,7 +16,9 @@
 % import org.allbinary.util.ABHashtable
 
 -module('CachingGeographicMapCellPositionFactory').
+-allbinary_package('org.allbinary.media.graphics.geography.map').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['BasicGeographicMapCellPositionFactory']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicGeographicMapCellPositionFactory', Function, Arguments).
@@ -26,6 +28,7 @@ init_fields(This) ->
 
 
 new(GeographicMapInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GeographicMapInterface),
@@ -46,5 +49,7 @@ createInstance(This, I_column, I_row, Width, Height) when is_integer(I_column), 
             (get({Hashtable, '$class'})):put(Hashtable, CellPositionKey, get({local, cellPositionCanBeNull}));
             false -> ok
         end,
-        get({local, cellPositionCanBeNull}).
+        get({local, cellPositionCanBeNull});
+createInstance(This, Argument1, Argument2, Argument3, Argument4) ->
+    'BasicGeographicMapCellPositionFactory':createInstance(This, Argument1, Argument2, Argument3, Argument4).
 

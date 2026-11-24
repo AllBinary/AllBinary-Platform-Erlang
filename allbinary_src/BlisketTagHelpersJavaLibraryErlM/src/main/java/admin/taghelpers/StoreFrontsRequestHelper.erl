@@ -34,9 +34,13 @@
 % import org.allbinary.logic.string.StringMaker
 % import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 % import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('StoreFrontsRequestHelper').
+-allbinary_package('admin.taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['ModifyTable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ModifyTable', Function, Arguments).
@@ -44,16 +48,17 @@
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
-    put({This, pageContext}, undefined),
-    put({This, request}, undefined),
-    put({This, weblisketSession}, undefined),
-    put({This, storeName}, undefined),
-    put({This, modifyingStoreFrontInterface}, undefined),
-    put({This, portion}, undefined),
+    allbinary_java:init_field(This, pageContext, undefined),
+    allbinary_java:init_field(This, request, undefined),
+    allbinary_java:init_field(This, weblisketSession, undefined),
+    allbinary_java:init_field(This, storeName, undefined),
+    allbinary_java:init_field(This, modifyingStoreFrontInterface, undefined),
+    allbinary_java:init_field(This, portion, undefined),
     ok.
 
 
 new(HashMap, PageContext) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
@@ -75,29 +80,31 @@ getFormData(This) ->
 
 update(This) ->
         try
+        try
             Success = "Updated Successfully",
             HashMapData = (get({get({This, modifyingStoreFrontInterface}), '$class'})):toHashMap(get({This, modifyingStoreFrontInterface})),
-            (fun(Target_N67182) -> (get({Target_N67182, '$class'})):update(Target_N67182, HashMapData) end)((fun(Target_N67189) -> (get({Target_N67189, '$class'})):getStoreFrontsEntityInstance(Target_N67189) end)('StoreFrontsEntityFactory':getInstance())),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+            (fun(Target_N67272) -> (get({Target_N67272, '$class'})):update(Target_N67272, HashMapData) end)((fun(Target_N67279) -> (get({Target_N67279, '$class'})):getStoreFrontsEntityInstance(Target_N67279) end)('StoreFrontsEntityFactory':getInstance())),
+            case (fun(Target_N67319) -> (get({Target_N67319, '$class'})):contains(Target_N67319, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "update()");
                 false -> ok
             end,
-            Success
+            throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to update storefronts table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N67477) -> (get({Target_N67477, '$class'})):contains(Target_N67477, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 sendStoreCreatedEmails(This) ->
-        StoreManagerEmailSubject = lists:concat(["Store Manager Nofification For Store: ", (get({get({This, modifyingStoreFrontInterface}), '$class'})):getName(get({This, modifyingStoreFrontInterface}))]),
-        AdminEmailSubject = lists:concat(["Admin Notification For Store: ", (get({get({This, modifyingStoreFrontInterface}), '$class'})):getName(get({This, modifyingStoreFrontInterface}))]),
+        StoreManagerEmailSubject = allbinary_java:string_concat(["Store Manager Nofification For Store: ", (get({get({This, modifyingStoreFrontInterface}), '$class'})):getName(get({This, modifyingStoreFrontInterface}))]),
+        AdminEmailSubject = allbinary_java:string_concat(["Admin Notification For Store: ", (get({get({This, modifyingStoreFrontInterface}), '$class'})):getName(get({This, modifyingStoreFrontInterface}))]),
         StringBuffer = 'StringMaker':new(),
         (get({StringBuffer, '$class'})):append(StringBuffer, "Store Created: "),
         (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, modifyingStoreFrontInterface}), '$class'})):getName(get({This, modifyingStoreFrontInterface}))),
@@ -117,74 +124,80 @@ sendStoreCreatedEmails(This) ->
         StoreAdminBasicEmailInfo = 'StoreEmailInfo':new(get({This, modifyingStoreFrontInterface}), StoreManagerEmailSubject, AdminEmailTextBody),
         StoreAdminEmailInfo = 'EmailInfo':new(StoreAdminBasicEmailInfo),
         AdminEmailInfo = 'EmailInfo':new(AdminBasicEmailInfo),
-        AdminUserEmailEventHandler = (fun(Target_N68674) -> (get({Target_N68674, '$class'})):getInstance(Target_N68674, get({This, abeClientInformation}), get({'UserEmailEventNameData', 'STORECREATED'})) end)('AdminUserEmailEventHandlerSingletons':getInstance()),
-        StoreAdminUserEmailEventHandler = (fun(Target_N68759) -> (get({Target_N68759, '$class'})):getInstance(Target_N68759, get({'UserEmailEventNameData', 'STORECREATED'}), get({This, abeClientInformation}), get({This, modifyingStoreFrontInterface})) end)('StoreAdminUserEmailEventHandlerSingletons':getInstance()),
-        (get({StoreAdminUserEmailEventHandler, '$class'})):receiveEmailInfo(StoreAdminUserEmailEventHandler, get({'UserEmailEventNameData', 'STORECREATED'}), StoreAdminEmailInfo),
-        (get({AdminUserEmailEventHandler, '$class'})):receiveEmailInfo(AdminUserEmailEventHandler, get({'UserEmailEventNameData', 'STORECREATED'}), AdminEmailInfo).
+        AdminUserEmailEventHandler = (fun(Target_N68540) -> (get({Target_N68540, '$class'})):getInstance(Target_N68540, get({This, abeClientInformation}), get(allbinary_java:static_key('UserEmailEventNameData', 'STORECREATED'))) end)('AdminUserEmailEventHandlerSingletons':getInstance()),
+        StoreAdminUserEmailEventHandler = (fun(Target_N68625) -> (get({Target_N68625, '$class'})):getInstance(Target_N68625, get(allbinary_java:static_key('UserEmailEventNameData', 'STORECREATED')), get({This, abeClientInformation}), get({This, modifyingStoreFrontInterface})) end)('StoreAdminUserEmailEventHandlerSingletons':getInstance()),
+        (get({StoreAdminUserEmailEventHandler, '$class'})):receiveEmailInfo(StoreAdminUserEmailEventHandler, get(allbinary_java:static_key('UserEmailEventNameData', 'STORECREATED')), StoreAdminEmailInfo),
+        (get({AdminUserEmailEventHandler, '$class'})):receiveEmailInfo(AdminUserEmailEventHandler, get(allbinary_java:static_key('UserEmailEventNameData', 'STORECREATED')), AdminEmailInfo).
 
 install(This) ->
         try
+        try
             StringBuffer = 'StringMaker':new(),
             (get({StringBuffer, '$class'})):append(StringBuffer, "Intall StoreFront Successfully: "),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N69064) -> (get({Target_N69064, '$class'})):intValue(Target_N69064) end)((get({get({This, portion}), '$class'})):getCurrent(get({This, portion}))))),
+            (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N68930) -> (get({Target_N68930, '$class'})):intValue(Target_N68930) end)((get({get({This, portion}), '$class'})):getCurrent(get({This, portion}))))),
             (get({StringBuffer, '$class'})):append(StringBuffer, " of "),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N69141) -> (get({Target_N69141, '$class'})):intValue(Target_N69141) end)((get({get({This, portion}), '$class'})):getTotal(get({This, portion}))))),
+            (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N69007) -> (get({Target_N69007, '$class'})):intValue(Target_N69007) end)((get({get({This, portion}), '$class'})):getTotal(get({This, portion}))))),
             Success = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            (get({get({This, modifyingStoreFrontInterface}), '$class'})):install(get({This, modifyingStoreFrontInterface}), (fun(Target_N69237) -> (get({Target_N69237, '$class'})):intValue(Target_N69237) end)((get({get({This, portion}), '$class'})):getCurrent(get({This, portion}))), (fun(Target_N69264) -> (get({Target_N69264, '$class'})):intValue(Target_N69264) end)((get({get({This, portion}), '$class'})):getTotal(get({This, portion})))),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+            (get({get({This, modifyingStoreFrontInterface}), '$class'})):install(get({This, modifyingStoreFrontInterface}), (fun(Target_N69103) -> (get({Target_N69103, '$class'})):intValue(Target_N69103) end)((get({get({This, portion}), '$class'})):getCurrent(get({This, portion}))), (fun(Target_N69130) -> (get({Target_N69130, '$class'})):intValue(Target_N69130) end)((get({get({This, portion}), '$class'})):getTotal(get({This, portion})))),
+            case (fun(Target_N69163) -> (get({Target_N69163, '$class'})):contains(Target_N69163, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "install()");
                 false -> ok
             end,
-            Success
+            throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to Install storefront",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N69321) -> (get({Target_N69321, '$class'})):contains(Target_N69321, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "install()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 insert(This) ->
         try
+        try
             Success = "Added Successfully",
             Values = (get({get({This, modifyingStoreFrontInterface}), '$class'})):toVector(get({This, modifyingStoreFrontInterface})),
-            (fun(Target_N69954) -> (get({Target_N69954, '$class'})):insert(Target_N69954, Values) end)((fun(Target_N69961) -> (get({Target_N69961, '$class'})):getStoreFrontsEntityInstance(Target_N69961) end)('StoreFrontsEntityFactory':getInstance())),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+            (fun(Target_N69596) -> (get({Target_N69596, '$class'})):insert(Target_N69596, Values) end)((fun(Target_N69603) -> (get({Target_N69603, '$class'})):getStoreFrontsEntityInstance(Target_N69603) end)('StoreFrontsEntityFactory':getInstance())),
+            case (fun(Target_N69643) -> (get({Target_N69643, '$class'})):contains(Target_N69643, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "insert()");
                 false -> ok
             end,
-            Success
+            throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to add storefront",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N69801) -> (get({Target_N69801, '$class'})):contains(Target_N69801, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "insert()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 delete(This) ->
         try
+        try
             Success = "Delete Successfully",
-            (fun(Target_N70612) -> (get({Target_N70612, '$class'})):delete(Target_N70612, get({This, storeName})) end)((fun(Target_N70619) -> (get({Target_N70619, '$class'})):getStoreFrontsEntityInstance(Target_N70619) end)('StoreFrontsEntityFactory':getInstance())),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
+            (fun(Target_N70030) -> (get({Target_N70030, '$class'})):delete(Target_N70030, get({This, storeName})) end)((fun(Target_N70037) -> (get({Target_N70037, '$class'})):getStoreFrontsEntityInstance(Target_N70037) end)('StoreFrontsEntityFactory':getInstance())),
+            case (fun(Target_N70080) -> (get({Target_N70080, '$class'})):contains(Target_N70080, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "delete()");
                 false -> ok
             end,
-            Success
+            throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to delete storefronts table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
+            case (fun(Target_N70238) -> (get({Target_N70238, '$class'})):contains(Target_N70238, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E);
                 false -> ok
             end,
-            Error
-        end.
+            throw({'$return', Error})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

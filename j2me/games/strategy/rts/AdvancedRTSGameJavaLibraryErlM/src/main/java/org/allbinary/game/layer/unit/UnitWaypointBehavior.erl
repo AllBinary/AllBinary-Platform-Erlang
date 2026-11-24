@@ -38,8 +38,11 @@
 % import org.allbinary.util.BasicArrayListUtil
 
 -module('UnitWaypointBehavior').
+-allbinary_package('org.allbinary.game.layer.unit').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements WaypointEventListenerInterface
+-allbinary_super(['WaypointBehaviorBase']).
+-allbinary_implements(['WaypointEventListenerInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('WaypointBehaviorBase', Function, Arguments).
@@ -49,25 +52,26 @@ init_fields(This) ->
     put({This, unitWaypointStrings}, 'UnitWaypointStrings':getInstance()),
     put({This, longWeaponRange}, 0),
     put({This, sensorAction}, get({'SensorActionFactory':getInstance(), 'ATTACK'})),
-    put({This, completeTimeDelayHelper}, undefined),
-    put({This, currentGeographicMapCellHistoryP}, undefined),
-    put({This, lastPathGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    put({This, currentPathGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    put({This, 'FAKE_WAYPOINT_LAYER'}, undefined),
-    put({This, targetList}, undefined),
-    put({This, possibleTargetList}, undefined),
-    put({This, associatedAdvancedRTSGameLayer}, undefined),
+    allbinary_java:init_field(This, completeTimeDelayHelper, undefined),
+    allbinary_java:init_field(This, currentGeographicMapCellHistoryP, undefined),
+    put({This, lastPathGeographicMapCellPosition}, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+    put({This, currentPathGeographicMapCellPosition}, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+    allbinary_java:init_field(This, 'FAKE_WAYPOINT_LAYER', undefined),
+    allbinary_java:init_field(This, targetList, undefined),
+    allbinary_java:init_field(This, possibleTargetList, undefined),
+    allbinary_java:init_field(This, associatedAdvancedRTSGameLayer, undefined),
     put({This, moving}, false),
     put({This, movingFromStopped}, false),
     put({This, waypointPathsListP}, (fun(Target_N66925) -> (get({Target_N66925, '$class'})):getImmutableInstance(Target_N66925) end)('BasicArrayListUtil':getInstance())),
-    put({This, currentTargetDistance}, get({'Integer', 'MAX_VALUE'})),
+    put({This, currentTargetDistance}, 'Integer':'MAX_VALUE'()),
     put({This, currentTargetLayerInterfaceP}, 'CollidableDestroyableDamageableLayer':getNullInstance()),
-    put({This, trackingWaypoint}, false),
+    allbinary_java:init_field(This, trackingWaypoint, false),
     put({This, repeatedToLong}, 'TimeDelayHelper':new(22000)),
     ok.
 
 
 new(AssociatedAdvancedRTSGameLayer, FakeWaypoint) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AssociatedAdvancedRTSGameLayer, FakeWaypoint),
@@ -85,7 +89,9 @@ new(AssociatedAdvancedRTSGameLayer, FakeWaypoint) ->
         put({This, 'FAKE_WAYPOINT_LAYER'}, FakeWaypoint).
 
 initRange(This, WeaponRange) when is_integer(WeaponRange) ->
-        put({This, longWeaponRange}, (WeaponRange div 2)).
+        put({This, longWeaponRange}, (WeaponRange div 2));
+initRange(This, Argument1) ->
+    'WaypointBehaviorBase':initRange(This, Argument1).
 
 onEvent(This, EventObject) ->
         'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
@@ -118,7 +124,7 @@ addWaypointFromBuilding(This, AdvancedRTSGameLayer) ->
                 (get({get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), '$class'})):addWaypointFromBuilding(get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), get({This, associatedAdvancedRTSGameLayer}), AdvancedRTSGameLayer),
                 case (get({AdvancedRTSGameLayer, '$class'})):isDestroyed(AdvancedRTSGameLayer) of
                     true ->
-                    erlang:error({'Exception', lists:concat(["Trying to add a dead: ", AdvancedRTSGameLayer])});
+                    erlang:error({'Exception', allbinary_java:string_concat(["Trying to add a dead: ", AdvancedRTSGameLayer])});
                     false -> ok
                 end,
                 (get({get({This, targetList}), '$class'})):add(get({This, targetList}), AdvancedRTSGameLayer),
@@ -139,7 +145,7 @@ insertWaypoint(This, Index, RtsLayer) when is_integer(Index) ->
             (get({get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), '$class'})):insertWaypoint(get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), get({This, associatedAdvancedRTSGameLayer}), Index, RtsLayer, (get({This, '$class'})):getName(This)),
             case (get({RtsLayer, '$class'})):isDestroyed(RtsLayer) of
                 true ->
-                erlang:error({'Exception', lists:concat(["Trying to add a dead: ", RtsLayer])});
+                erlang:error({'Exception', allbinary_java:string_concat(["Trying to add a dead: ", RtsLayer])});
                 false -> ok
             end,
             (get({get({This, targetList}), '$class'})):addAt(get({This, targetList}), Index, RtsLayer),
@@ -148,7 +154,9 @@ insertWaypoint(This, Index, RtsLayer) when is_integer(Index) ->
             false -> ok
         end,
         false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+insertWaypoint(This, Argument1, Argument2) ->
+    'WaypointBehaviorBase':insertWaypoint(This, Argument1, Argument2).
 
 move(This) ->
         case (get({This, '$class'})):isMoving(This) of
@@ -172,7 +180,7 @@ setRandomGeographicMapCellHistory(This, PathsList) ->
 
 % throws Exception
 setGeographicMapCellHistoryPath(This, GeographicMapCellPositionBasicArrayList) ->
-        put({This, lastPathGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
+        put({This, lastPathGeographicMapCellPosition}, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
         case get({get({This, associatedAdvancedRTSGameLayer}), showMoreCaptionStates}) of
             true ->
             (fun(Target_N69293) -> (get({Target_N69293, '$class'})):update(Target_N69293, get({get({This, unitWaypointStrings}), 'PATHING'}), get({'BasicColorFactory':getInstance(), 'GREEN'})) end)((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getCaptionAnimationHelper(get({This, associatedAdvancedRTSGameLayer})));
@@ -197,7 +205,9 @@ canInsertWaypoint(This, Index, RtsLayer) when is_integer(Index) ->
         end
         end,
         false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+canInsertWaypoint(This, Argument1, Argument2) ->
+    'WaypointBehaviorBase':canInsertWaypoint(This, Argument1, Argument2).
 
 % throws Exception
 addBuildingChase(This, AllbinaryLayer, CellPosition) ->
@@ -231,7 +241,7 @@ needToMove(This) ->
         end,
         case (get({get({This, repeatedToLong}), '$class'})):isTimeTNT(get({This, repeatedToLong})) of
             true ->
-            Message = lists:concat(["Repeating too long: ", (get({This, '$class'})):getMovementLogicAsString(This)]),
+            Message = allbinary_java:string_concat(["Repeating too long: ", (get({This, '$class'})):getMovementLogicAsString(This)]),
             'ForcedLogUtil':log(Message, get({This, associatedAdvancedRTSGameLayer}));
             false -> ok
         end,
@@ -260,7 +270,9 @@ isMovingFromStopped(This) ->
         get({This, movingFromStopped}).
 
 setMovingFromStopped(This, MovingFromStopped) when is_boolean(MovingFromStopped) ->
-        put({This, movingFromStopped}, MovingFromStopped).
+        put({This, movingFromStopped}, MovingFromStopped);
+setMovingFromStopped(This, Argument1) ->
+    'WaypointBehaviorBase':setMovingFromStopped(This, Argument1).
 
 setWaypointPathsList(This, WaypointPathsList) ->
         put({This, waypointPathsListP}, WaypointPathsList).
@@ -272,7 +284,9 @@ isMoving(This) ->
         get({This, moving}).
 
 setMoving(This, Moving) when is_boolean(Moving) ->
-        put({This, moving}, Moving).
+        put({This, moving}, Moving);
+setMoving(This, Argument1) ->
+    'WaypointBehaviorBase':setMoving(This, Argument1).
 
 isTrackingWaypoint(This) ->
         get({This, trackingWaypoint}).
@@ -305,7 +319,9 @@ getCurrentTargetLayerInterface(This) ->
         get({This, currentTargetLayerInterfaceP}).
 
 setCurrentTargetDistance(This, CurrentTargetDistance) when is_integer(CurrentTargetDistance) ->
-        put({This, currentTargetDistance}, CurrentTargetDistance).
+        put({This, currentTargetDistance}, CurrentTargetDistance);
+setCurrentTargetDistance(This, Argument1) ->
+    'WaypointBehaviorBase':setCurrentTargetDistance(This, Argument1).
 
 getCurrentTargetDistance(This) ->
         get({This, currentTargetDistance}).
@@ -317,5 +333,7 @@ getCurrentGeographicMapCellHistory(This) ->
         get({This, currentGeographicMapCellHistoryP}).
 
 setTrackingWaypoint(This, TrackingWaypoint) when is_boolean(TrackingWaypoint) ->
-        put({This, trackingWaypoint}, TrackingWaypoint).
+        put({This, trackingWaypoint}, TrackingWaypoint);
+setTrackingWaypoint(This, Argument1) ->
+    'WaypointBehaviorBase':setTrackingWaypoint(This, Argument1).
 

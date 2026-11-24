@@ -30,22 +30,26 @@
 % import org.allbinary.util.CircularIndexUtil
 
 -module('HorizontaRotationManeuverAI').
+-allbinary_package('org.allbinary.game.ag.ai').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ArtificialIntelligenceTransitionInterface
+-allbinary_super(['BasicAI']).
+-allbinary_implements(['ArtificialIntelligenceTransitionInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicAI', Function, Arguments).
 
 init_fields(This) ->
-    put({This, circularIndexUtil}, 'CircularIndexUtil':createInstanceAt(10, get({'Integer', 'MAX_VALUE'}))),
+    put({This, circularIndexUtil}, 'CircularIndexUtil':createInstanceAt(10, 'Integer':'MAX_VALUE'())),
     put({This, currentSpeedDivisor}, 5),
-    put({This, rotationAnimationInterface}, undefined),
-    put({This, baseVelocityInterface}, undefined),
-    put({This, velocityInterface}, undefined),
+    allbinary_java:init_field(This, rotationAnimationInterface, undefined),
+    allbinary_java:init_field(This, baseVelocityInterface, undefined),
+    allbinary_java:init_field(This, velocityInterface, undefined),
     ok.
 
 
 new(OwnerLayerInterface, GameInput) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayerInterface, GameInput),
@@ -94,18 +98,18 @@ processAI(This, AllBinaryLayerManager) ->
         Index = (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})),
         case (((Index rem get({This, currentSpeedDivisor})) =:= 0) andalso ((Index rem 2) =:= 0)) of
             true ->
-            'BasicAI':processKeyAI(This, get({'Canvas', 'UP'})),
+            'BasicAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'UP'))),
             (get({get({This, velocityInterface}), '$class'})):limitMaxXYVelocity(get({This, velocityInterface}), ((get({get({This, velocityInterface}), '$class'})):getMaxForwardVelocity(get({This, velocityInterface})) / get({This, currentSpeedDivisor})));
             false -> ok
         end,
         (get({get({This, circularIndexUtil}), '$class'})):next(get({This, circularIndexUtil})),
         case (Frame =:= (get({get({AngleIncrementInfo, 'LEFT_FRAME'}), '$class'})):intValue(get({AngleIncrementInfo, 'LEFT_FRAME'}))) of
             true ->
-            'BasicAI':processKeyAI(This, get({'Canvas', 'KEY_NUM0'}));
+            'BasicAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'KEY_NUM0')));
             false ->
             case (Frame =:= (get({get({AngleIncrementInfo, 'RIGHT_FRAME'}), '$class'})):intValue(get({AngleIncrementInfo, 'RIGHT_FRAME'}))) of
             true ->
-            'BasicAI':processKeyAI(This, get({'Canvas', 'KEY_POUND'}));
+            'BasicAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'KEY_POUND')));
             false -> ok
         end
         end.
@@ -149,5 +153,5 @@ drop(This) ->
         (get({OwnerLayerInterface, '$class'})):setPosition(OwnerLayerInterface, (get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface), get({local, y}), (get({OwnerLayerInterface, '$class'})):getZP(OwnerLayerInterface)).
 
 getId(This) ->
-        get({'ArtificialIntelligence', 'AI_ID'}).
+        get(allbinary_java:static_key('ArtificialIntelligence', 'AI_ID')).
 

@@ -15,14 +15,17 @@
 % import javax.microedition.lcdui.Graphics
 
 -module('TestInputExample').
+-allbinary_package('org.allbinary.game.input').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements TestInputInterface
+-allbinary_implements(['TestInputInterface']).
 
 init_fields(This) ->
-    put({This, testValue}, 0),
+    allbinary_java:init_field(This, testValue, 0),
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),

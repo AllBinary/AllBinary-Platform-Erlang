@@ -23,18 +23,21 @@
 % import org.allbinary.media.image.comparison.ImageComparatorConstraintsInterface
 
 -module('ImageComparatorConstraints').
+-allbinary_package('org.allbinary.input.automation.module').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ImageComparatorConstraintsInterface
+-allbinary_implements(['ImageComparatorConstraintsInterface']).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, avoidVector}, undefined),
-    put({This, maxNonMatchingPixelDeltas}, 0),
-    put({This, doImageComparisonEveryNthFrame}, 0),
+    allbinary_java:init_field(This, avoidVector, undefined),
+    allbinary_java:init_field(This, maxNonMatchingPixelDeltas, 0),
+    allbinary_java:init_field(This, doImageComparisonEveryNthFrame, 0),
     ok.
 
 
 new(DoImageComparisonEveryNthFrame) when is_integer(DoImageComparisonEveryNthFrame) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, DoImageComparisonEveryNthFrame),
@@ -67,6 +70,35 @@ isCollisionWithAvoidRectangles(This, Rectangle) ->
 % unreachable Java overload isCollisionWithAvoidRectangles(GPoint point) has the same guards as an earlier clause
 .
 
+isCollisionWithAvoidRectangles__LRectangle_2(This, Rectangle) ->
+        put({local, isCollsionWithAvoidRectangles}, false),
+        AvoidVector = (get({This, '$class'})):getAvoidVector(This),
+        Size = (get({AvoidVector, '$class'})):size(AvoidVector),
+        lists:foreach(fun(Index) ->
+            AvoidRectangle = (get({AvoidVector, '$class'})):get(AvoidVector, Index),
+            case 'RectangleCollisionUtil':isCollision(AvoidRectangle, Rectangle) of
+                true ->
+                put({local, isCollsionWithAvoidRectangles}, true);
+                false -> ok
+            end
+        end, lists:seq(0, Size - 1)),
+        get({local, isCollsionWithAvoidRectangles}).
+
+isCollisionWithAvoidRectangles__LGPoint_2(This, Point) ->
+        put({local, isCollsionWithAvoidRectangles}, false),
+        AvoidVector = (get({This, '$class'})):getAvoidVector(This),
+        Size = (get({AvoidVector, '$class'})):size(AvoidVector),
+        try lists:foreach(fun(Index) ->
+            AvoidRectangle = (get({AvoidVector, '$class'})):get(AvoidVector, Index),
+            case 'RectangleCollisionUtil':isCollision(AvoidRectangle, Point) of
+                true ->
+                put({local, isCollsionWithAvoidRectangles}, true),
+                throw('$break');
+                false -> ok
+            end
+        end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end,
+        get({local, isCollsionWithAvoidRectangles}).
+
 
 setAvoidVector(This, AvoidVector) ->
         put({This, avoidVector}, AvoidVector).
@@ -80,7 +112,7 @@ setMaxNonMatchingPixelDeltas(This, MaxNonMatchingPixelDeltas) when is_integer(Ma
 isFrameAllowed(This, Frame) when is_integer(Frame) ->
         try
         Remainder = ((((Frame + 1)) rem get({This, doImageComparisonEveryNthFrame}))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([" Frame: ", Frame]), " remainder: "]), Remainder]), " this.doImageComparisonEveryNthFrame: "]), get({This, doImageComparisonEveryNthFrame})]), This, "isCollisionWithAvoidRectangles"),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([" Frame: ", Frame]), " remainder: "]), Remainder]), " this.doImageComparisonEveryNthFrame: "]), get({This, doImageComparisonEveryNthFrame})]), This, "isCollisionWithAvoidRectangles"),
         case (Remainder =:= 0) of
             true ->
             throw({'$return', true});
@@ -98,6 +130,6 @@ log(This) ->
         Size = (get({AvoidVector, '$class'})):size(AvoidVector),
         lists:foreach(fun(Index) ->
             AvoidRectangle = (get({AvoidVector, '$class'})):get(AvoidVector, Index),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Avoid Rectangle: ", AvoidRectangle]), This, "log")
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Avoid Rectangle: ", AvoidRectangle]), This, "log")
         end, lists:seq(0, Size - 1)).
 

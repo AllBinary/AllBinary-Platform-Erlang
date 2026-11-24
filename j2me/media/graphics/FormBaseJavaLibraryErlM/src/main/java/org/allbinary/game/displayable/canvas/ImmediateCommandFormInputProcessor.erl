@@ -19,18 +19,21 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('ImmediateCommandFormInputProcessor').
+-allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['CommandFormInputProcessor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CommandFormInputProcessor', Function, Arguments).
 
 init_fields(This) ->
     put({This, timeHelper}, 'TimeDelayHelper':new(25)),
-    put({This, gameCommandCanvas}, undefined),
+    allbinary_java:init_field(This, gameCommandCanvas, undefined),
     ok.
 
 
 new(GameKeyEventList, PlayerInputId, GameCommandCanvas, Form) when is_integer(PlayerInputId) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, GameKeyEventList, PlayerInputId, GameCommandCanvas, Form),

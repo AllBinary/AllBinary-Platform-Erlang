@@ -19,8 +19,8 @@
 % import org.allbinary.string.CommonStrings
 
 -module('BasicGameResources').
+-allbinary_package('org.allbinary.game.layer.resources').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, stringBuffer}, 'StringMaker':new()),
@@ -34,6 +34,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -61,17 +62,17 @@ init(This, ROOT, SIZE) when (is_list(ROOT) orelse ROOT =:= undefined), (is_tuple
 append(This, ROOT, SizeString) when (is_list(ROOT) orelse ROOT =:= undefined), (is_list(SizeString) orelse SizeString =:= undefined) ->
         DESTROY = "_destroy",
         String = (get({This, '$class'})):getString(This),
-        (get({get({'BasicGameResources', stringBuffer}), '$class'})):delete(get({'BasicGameResources', stringBuffer}), 0, (get({get({'BasicGameResources', stringBuffer}), '$class'})):length(get({'BasicGameResources', stringBuffer}))),
-        (get({get({'BasicGameResources', stringBuffer}), '$class'})):append(get({'BasicGameResources', stringBuffer}), ROOT),
-        (get({get({'BasicGameResources', stringBuffer}), '$class'})):append(get({'BasicGameResources', stringBuffer}), String),
-        (get({get({'BasicGameResources', stringBuffer}), '$class'})):append(get({'BasicGameResources', stringBuffer}), SizeString),
-        put({This, 'RESOURCE'}, (get({get({'BasicGameResources', stringBuffer}), '$class'})):toString(get({'BasicGameResources', stringBuffer}))),
-        (get({get({'BasicGameResources', stringBuffer}), '$class'})):delete(get({'BasicGameResources', stringBuffer}), 0, (get({get({'BasicGameResources', stringBuffer}), '$class'})):length(get({'BasicGameResources', stringBuffer}))),
-        (get({get({'BasicGameResources', stringBuffer}), '$class'})):append(get({'BasicGameResources', stringBuffer}), ROOT),
-        (get({get({'BasicGameResources', stringBuffer}), '$class'})):append(get({'BasicGameResources', stringBuffer}), DESTROY),
-        (get({get({'BasicGameResources', stringBuffer}), '$class'})):append(get({'BasicGameResources', stringBuffer}), String),
-        (get({get({'BasicGameResources', stringBuffer}), '$class'})):append(get({'BasicGameResources', stringBuffer}), SizeString),
-        put({This, 'RESOURCE_DESTROY'}, (get({get({'BasicGameResources', stringBuffer}), '$class'})):toString(get({'BasicGameResources', stringBuffer}))).
+        (fun(Target_N66555) -> (get({Target_N66555, '$class'})):delete(Target_N66555, 0, (fun(Target_N66584) -> (get({Target_N66584, '$class'})):length(Target_N66584) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer)))) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66614) -> (get({Target_N66614, '$class'})):append(Target_N66614, ROOT) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66653) -> (get({Target_N66653, '$class'})):append(Target_N66653, String) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66692) -> (get({Target_N66692, '$class'})):append(Target_N66692, SizeString) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        put({This, 'RESOURCE'}, (fun(Target_N66746) -> (get({Target_N66746, '$class'})):toString(Target_N66746) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer)))),
+        (fun(Target_N66775) -> (get({Target_N66775, '$class'})):delete(Target_N66775, 0, (fun(Target_N66804) -> (get({Target_N66804, '$class'})):length(Target_N66804) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer)))) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66834) -> (get({Target_N66834, '$class'})):append(Target_N66834, ROOT) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66873) -> (get({Target_N66873, '$class'})):append(Target_N66873, DESTROY) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66912) -> (get({Target_N66912, '$class'})):append(Target_N66912, String) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66951) -> (get({Target_N66951, '$class'})):append(Target_N66951, SizeString) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        put({This, 'RESOURCE_DESTROY'}, (fun(Target_N67005) -> (get({Target_N67005, '$class'})):toString(Target_N67005) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer)))).
 
 % throws Exception
 getString(This) ->

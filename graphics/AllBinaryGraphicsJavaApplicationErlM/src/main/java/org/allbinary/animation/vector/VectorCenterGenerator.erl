@@ -25,23 +25,25 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('VectorCenterGenerator').
+-allbinary_package('org.allbinary.animation.vector').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
     put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, minX}, get({'Integer', 'MAX_VALUE'})),
-    put({This, minY}, get({'Integer', 'MAX_VALUE'})),
-    put({This, maxX}, get({'Integer', 'MIN_VALUE'})),
-    put({This, maxY}, get({'Integer', 'MIN_VALUE'})),
+    put({This, minX}, 'Integer':'MAX_VALUE'()),
+    put({This, minY}, 'Integer':'MAX_VALUE'()),
+    put({This, maxX}, 'Integer':'MIN_VALUE'()),
+    put({This, maxY}, 'Integer':'MIN_VALUE'()),
     put({This, dx}, 0),
     put({This, dy}, 0),
-    put({This, width}, 0),
-    put({This, height}, 0),
+    allbinary_java:init_field(This, width, 0),
+    allbinary_java:init_field(This, height, 0),
     ok.
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -63,7 +65,7 @@ calculate(This, HashMap) ->
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat(["minX: ", get({This, minX})]), " minY: "]), get({This, minY})]), " maxX: "]), get({This, maxX})]), " maxY: "]), get({This, maxY})]), This, get({get({This, commonStrings}), 'GET_INSTANCE'})),
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["minX: ", get({This, minX})]), " minY: "]), get({This, minY})]), " maxX: "]), get({This, maxX})]), " maxY: "]), get({This, maxY})]), This, get({get({This, commonStrings}), 'GET_INSTANCE'})),
         (get({This, '$class'})):setWidth(This, (get({This, maxX}) - get({This, minX}))),
         (get({This, '$class'})):setHeight(This, (get({This, maxY}) - get({This, minY}))),
         put({local, max}, (get({This, '$class'})):getWidth(This)),

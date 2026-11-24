@@ -20,8 +20,9 @@
 % import org.allbinary.android.api5.ActivityFractureUtilAPI5
 
 -module('ActivityFractureUtilAPI30').
+-allbinary_package('org.allbinary.android.api30').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+-allbinary_super(['ActivityFractureUtilAPI5']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('ActivityFractureUtilAPI5', Function, Arguments).
@@ -34,6 +35,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,11 +47,11 @@ new() ->
 
 
 getInstance() ->
-        get({'ActivityFractureUtilAPI30', instance30}).
+        get(allbinary_java:static_key('ActivityFractureUtilAPI30', instance30)).
 
 setFullScreen(This, Activity) ->
         Window = (get({Activity, '$class'})):getWindow(Activity),
         WindowInsetsController = 'WindowCompat':getInsetsController(Window, (get({Window, '$class'})):getDecorView(Window)),
-        (get({WindowInsetsController, '$class'})):hide(WindowInsetsController, (get({get({'WindowInsetsCompat', 'Type'}), '$class'})):systemBars(get({'WindowInsetsCompat', 'Type'}))),
-        (get({WindowInsetsController, '$class'})):setSystemBarsBehavior(WindowInsetsController, get({'WindowInsetsControllerCompat', 'BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE'})).
+        (get({WindowInsetsController, '$class'})):hide(WindowInsetsController, (fun(Target_N66006) -> (get({Target_N66006, '$class'})):systemBars(Target_N66006) end)(get(allbinary_java:static_key('WindowInsetsCompat', 'Type')))),
+        (get({WindowInsetsController, '$class'})):setSystemBarsBehavior(WindowInsetsController, get(allbinary_java:static_key('WindowInsetsControllerCompat', 'BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE'))).
 

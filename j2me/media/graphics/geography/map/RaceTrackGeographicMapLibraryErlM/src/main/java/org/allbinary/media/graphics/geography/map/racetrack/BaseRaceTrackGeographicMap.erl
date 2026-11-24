@@ -25,21 +25,25 @@
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellType
 
 -module('BaseRaceTrackGeographicMap').
+-allbinary_package('org.allbinary.media.graphics.geography.map.racetrack').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements RaceTrackGeographicMapInterface
+-allbinary_super(['BasicGeographicMap']).
+-allbinary_implements(['RaceTrackGeographicMapInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('BasicGeographicMap', Function, Arguments).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, raceTrackInfo}, undefined),
-    put({This, raceTrackData}, undefined),
-    put({This, miniGeographicMap}, undefined),
+    allbinary_java:init_field(This, raceTrackInfo, undefined),
+    allbinary_java:init_field(This, raceTrackData, undefined),
+    allbinary_java:init_field(This, miniGeographicMap, undefined),
     ok.
 
 
 new(RaceTrackInfo, RaceTrackData, TiledLayer, MiniGeographicMap, GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, RaceTrackInfo, RaceTrackData, TiledLayer, MiniGeographicMap, GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory),
@@ -100,7 +104,9 @@ getAllBinaryTiledLayer(This) ->
         'BasicGeographicMap':getAllBinaryTiledLayer(This).
 
 getCellTypeFromMapCellTypeInt(This, CellTypeId) when is_integer(CellTypeId) ->
-        'BasicGeographicMap':getCellTypeFromMapCellTypeInt(This, CellTypeId).
+        'BasicGeographicMap':getCellTypeFromMapCellTypeInt(This, CellTypeId);
+getCellTypeFromMapCellTypeInt(This, Argument1) ->
+    'BasicGeographicMap':getCellTypeFromMapCellTypeInt(This, Argument1).
 
 % throws Exception
 getCellTypeAt(This, CellPosition) ->

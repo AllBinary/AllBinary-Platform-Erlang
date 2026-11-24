@@ -16,18 +16,21 @@
 % import org.allbinary.logic.util.event.AllBinaryEventObject
 
 -module('CapturedImageWorkerResultsEvent').
+-allbinary_package('org.allbinary.input.media.image.capture').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['AllBinaryEventObject']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, frame}, undefined),
-    put({This, bufferedImage}, undefined),
+    allbinary_java:init_field(This, frame, undefined),
+    allbinary_java:init_field(This, bufferedImage, undefined),
     ok.
 
 
 new(AnyType, Frame, BufferedImage) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType, Frame, BufferedImage),

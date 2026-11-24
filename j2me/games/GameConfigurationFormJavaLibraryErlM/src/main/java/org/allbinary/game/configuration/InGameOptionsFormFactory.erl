@@ -15,14 +15,14 @@
 % import javax.microedition.lcdui.CommandListener
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.graphics.displayable.screen.CommandForm
-% import org.allbinary.init.Init
+% import org.allbinary.init.JInit
 % import org.allbinary.logic.NullUtil
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonStrings
 
 -module('InGameOptionsFormFactory').
+-allbinary_package('org.allbinary.game.configuration').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
@@ -34,6 +34,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -44,12 +45,12 @@ new() ->
 
 
 getInstance() ->
-        case (get({'InGameOptionsFormFactory', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (get(allbinary_java:static_key('InGameOptionsFormFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put({'InGameOptionsFormFactory', instance}, 'InGameOptionsFormFactory':new());
+            put(allbinary_java:static_key('InGameOptionsFormFactory', instance), 'InGameOptionsFormFactory':new());
             false -> ok
         end,
-        get({'InGameOptionsFormFactory', instance}).
+        get(allbinary_java:static_key('InGameOptionsFormFactory', instance)).
 
 init(This, CommandListener, InitInterface, Title, BackgrounBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
         try

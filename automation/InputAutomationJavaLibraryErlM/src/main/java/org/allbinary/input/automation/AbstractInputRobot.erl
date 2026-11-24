@@ -12,20 +12,23 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.input.automation
-% import java.awt
+% import java.awt.Point
+% import java.awt.Rectangle
 % import javax.help.HelpSet
 % import org.allbinary.logic.communication.log.LogUtil
 
 -module('AbstractInputRobot').
+-allbinary_package('org.allbinary.input.automation').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, helpSet}, undefined),
+    allbinary_java:init_field(This, helpSet, undefined),
     ok.
 
 
 new(HelpSet) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, HelpSet),
@@ -40,13 +43,13 @@ getHelpSet(This) ->
 
 mouseMove(This, Point) ->
         (get({This, '$class'})):mouseMove(This, get({Point, x}), get({Point, y})),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Moved Mouse To: x: ", get({Point, x})]), " y: "]), get({Point, y})]), This, "moveMouse").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Moved Mouse To: x: ", get({Point, x})]), " y: "]), get({Point, y})]), This, "moveMouse").
 
 % throws Exception
 mouseMoveToTarget(This, Rectangle, X, Y) ->
         Point = 'PointHelper':getCenterPoint(Rectangle),
         (get({This, '$class'})):mouseMove(This, (get({Point, x}) + X), (get({Point, y}) + Y)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat([lists:concat([lists:concat(["Moved Mouse To: x: ", get({Point, x})]), " y: "]), get({Point, y})]), " in the middle of: "]), Rectangle]), This, "moveMouseToTarget").
+        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Moved Mouse To: x: ", get({Point, x})]), " y: "]), get({Point, y})]), " in the middle of: "]), Rectangle]), This, "moveMouseToTarget").
 
 % throws Exception
 mouseMoveToTarget(This, Rectangle) ->

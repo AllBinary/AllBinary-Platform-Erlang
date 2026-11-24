@@ -14,8 +14,8 @@
 % package org.allbinary.business.user.commerce.money.payment.gateway
 
 -module('PaymentGatewayData').
+-allbinary_package('org.allbinary.business.user.commerce.money.payment.gateway').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, 'CRYPTNUM'}, 5),
@@ -53,11 +53,12 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    put({This, key}, undefined),
+    allbinary_java:init_field(This, key, undefined),
     ok.
 
 
 new(Value) when (is_list(Value) orelse Value =:= undefined) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Value),

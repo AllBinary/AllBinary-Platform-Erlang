@@ -22,9 +22,12 @@
 % import org.w3c.dom.Node
 
 -module('EditCssStyleValidation').
+-allbinary_package('org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements ValidationInterface
 % implements DomNodeInterface
+-allbinary_super(['CssStyleValidation']).
+-allbinary_implements(['ValidationInterface', 'DomNodeInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('CssStyleValidation', Function, Arguments).
@@ -34,6 +37,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -45,6 +49,7 @@ new() ->
         ok.
 
 new(Document) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, Document),

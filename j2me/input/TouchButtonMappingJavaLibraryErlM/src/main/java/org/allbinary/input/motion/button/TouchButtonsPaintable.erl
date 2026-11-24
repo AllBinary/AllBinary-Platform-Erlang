@@ -19,20 +19,23 @@
 % import org.allbinary.util.BasicArrayList
 
 -module('TouchButtonsPaintable').
+-allbinary_package('org.allbinary.input.motion.button').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['Paintable']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, foregroundBasicColor}, undefined),
-    put({This, foregroundColor}, 0),
+    allbinary_java:init_field(This, foregroundBasicColor, undefined),
+    allbinary_java:init_field(This, foregroundColor, 0),
     put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
     put({This, touchButtonFactory}, 'TouchButtonFactory':getInstance()),
     ok.
 
 
 new(BasicColor) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, BasicColor),

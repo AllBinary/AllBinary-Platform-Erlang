@@ -19,8 +19,8 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('GameLevelDisplayChangeEventListenersFactory').
+-allbinary_package('org.allbinary.game.displayable').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'GameLevelDisplayChangeEventListenersFactory':new()),
@@ -31,6 +31,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -41,7 +42,7 @@ new() ->
 
 
 getInstance() ->
-        get({'GameLevelDisplayChangeEventListenersFactory', instance}).
+        get(allbinary_java:static_key('GameLevelDisplayChangeEventListenersFactory', instance)).
 
 add(This, DisplayChangeEventListener) ->
         (get({get({This, list}), '$class'})):add(get({This, list}), DisplayChangeEventListener),

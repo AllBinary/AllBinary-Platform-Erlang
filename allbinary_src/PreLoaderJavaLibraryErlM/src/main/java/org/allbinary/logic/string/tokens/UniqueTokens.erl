@@ -21,6 +21,7 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('UniqueTokens').
+-allbinary_package('org.allbinary.logic.string.tokens').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
@@ -29,6 +30,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -64,6 +66,7 @@ new() ->
 % throws Exception
 getWhithoutDashesAndSkipNumberOnlyTokens(This, StringVector) ->
         try
+        try
             HashSet = 'HashSet':new(),
             put({local, index}, 0),
             CommonSeps = 'CommonSeps':getInstance(),
@@ -98,20 +101,24 @@ getWhithoutDashesAndSkipNumberOnlyTokens(This, StringVector) ->
                 put({local, index}, get({local, index}) + 1),
                 Loop();
             false -> ok end end)(),
-            HashSet
+            throw({'$return', HashSet})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
-        end.
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 numberOnly(This, SubCleaningString) when (is_list(SubCleaningString) orelse SubCleaningString =:= undefined) ->
         try
+        try
             list_to_integer(SubCleaningString),
-            true
+            throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            false
-        end.
+            throw({'$return', false})
+        end
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isSpecialCharacter(This, SubCleaningString) when (is_list(SubCleaningString) orelse SubCleaningString =:= undefined) ->
+        try
         lists:foreach(fun(Index) ->
             case ((get({SubCleaningString, '$class'})):compareTo(SubCleaningString, (get({get({This, specialCharacters}), '$class'})):get(get({This, specialCharacters}), Index)) =:= 0) of
                 true ->
@@ -119,5 +126,6 @@ isSpecialCharacter(This, SubCleaningString) when (is_list(SubCleaningString) ore
                 false -> ok
             end
         end, lists:seq(0, (get({get({This, specialCharacters}), '$class'})):size(get({This, specialCharacters})) - 1)),
-        false.
+        false
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

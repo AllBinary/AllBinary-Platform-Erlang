@@ -12,12 +12,15 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.input.automation.module.generic.constraints
-% import java.awt
+% import java.awt.Dimension
+% import java.awt.Rectangle
 % import java.awt.image.BufferedImage
 % import org.allbinary.input.automation.module.MotionRectangleConstraints
 
 -module('NoMotionRectangleConstraints').
+-allbinary_package('org.allbinary.input.automation.module.generic.constraints').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['MotionRectangleConstraints']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('MotionRectangleConstraints', Function, Arguments).
@@ -27,6 +30,7 @@ init_fields(This) ->
 
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -37,8 +41,8 @@ new() ->
     init_fields(This),
         (get({This, '$class'})):setMinDimension(This, 'Dimension':new(0, 0)),
         (get({This, '$class'})):setMinArea(This, 0),
-        (get({This, '$class'})):setMaxDimension(This, 'Dimension':new(get({'Integer', 'MAX_VALUE'}), get({'Integer', 'MAX_VALUE'}))),
-        (get({This, '$class'})):setMaxMotionRectangles(This, get({'Integer', 'MAX_VALUE'})).
+        (get({This, '$class'})):setMaxDimension(This, 'Dimension':new('Integer':'MAX_VALUE'(), 'Integer':'MAX_VALUE'())),
+        (get({This, '$class'})):setMaxMotionRectangles(This, 'Integer':'MAX_VALUE'()).
 
 isValid(This, Frame, BufferedImage, Rectangle) ->
         true.

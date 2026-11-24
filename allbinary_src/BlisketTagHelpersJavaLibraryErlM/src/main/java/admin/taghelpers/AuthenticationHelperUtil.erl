@@ -23,10 +23,12 @@
 % import org.allbinary.logic.io.path.AbPath
 % import org.allbinary.logic.string.StringUtil
 % import org.allbinary.string.CommonLabels
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
 
 -module('AuthenticationHelperUtil').
+-allbinary_package('admin.taghelpers').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
 
 static_init() ->
     put({?MODULE, instance}, 'AuthenticationHelperUtil':new()),
@@ -37,6 +39,7 @@ init_fields(This) ->
     ok.
 
 new() ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This),
@@ -47,34 +50,34 @@ new() ->
 
 
 getInstance() ->
-        get({'AuthenticationHelperUtil', instance}).
+        get(allbinary_java:static_key('AuthenticationHelperUtil', instance)).
 
 % throws Exception
 isAuthorized(This, AuthenticationHelper, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
         try
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
+        case (fun(Target_N66183) -> (get({Target_N66183, '$class'})):contains(Target_N66183, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({'CommonLabels':getInstance(), 'START'}), FilePath]), This, "isAuthorized()");
+            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({'CommonLabels':getInstance(), 'START'}), FilePath]), This, "isAuthorized()");
             false -> ok
         end,
-        EndIndex = (fun(Target_N66345) -> (get({Target_N66345, '$class'})):getLastSeparatorIndex(Target_N66345, FilePath) end)('HttpRequestUtil':getInstance()),
-        FullPath = 'AbPath':new(lists:concat([(get({get({'AuthenticationHelperUtil', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'AuthenticationHelperUtil', 'URLGLOBALS'})), string:slice(FilePath, 0, (EndIndex) - (0))]), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        EndIndex = (fun(Target_N66323) -> (get({Target_N66323, '$class'})):getLastSeparatorIndex(Target_N66323, FilePath) end)('HttpRequestUtil':getInstance()),
+        FullPath = 'AbPath':new(allbinary_java:string_concat(['URLGLOBALS':getWebappPath(), string:slice(FilePath, 0, (EndIndex) - (0))]), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         DownloadFilePermissions = 'HttpFilePermissions':new(FullPath),
         UserRoles = (get({DownloadFilePermissions, '$class'})):getUserRoles(DownloadFilePermissions),
         UserRole = (get({AuthenticationHelper, '$class'})):getRole(AuthenticationHelper),
         BasicUserRole = (get({UserRole, '$class'})):getBasicUserRole(UserRole),
         case (get({UserRoles, '$class'})):contains(UserRoles, BasicUserRole) of
             true ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+            case (fun(Target_N66840) -> (get({Target_N66840, '$class'})):contains(Target_N66840, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Authorized", This, "isAuthorized()");
                 false -> ok
             end,
             throw({'$return', true});
             false ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
+            case (fun(Target_N66705) -> (get({Target_N66705, '$class'})):contains(Target_N66705, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Not Authorized: ", (get({BasicUserRole, '$class'})):toString(BasicUserRole)]), This, "isAuthorized()");
+                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Not Authorized: ", (get({BasicUserRole, '$class'})):toString(BasicUserRole)]), This, "isAuthorized()");
                 false -> ok
             end,
             throw({'$return', false})

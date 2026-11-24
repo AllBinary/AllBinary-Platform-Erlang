@@ -24,15 +24,17 @@
 % import org.allbinary.util.BasicArrayListD
 
 -module('CommandTextItemArrayFactory').
+-allbinary_package('org.allbinary.graphics.form.item').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
     put({This, list}, 'BasicArrayListD':new()),
-    put({This, visitorInterface}, undefined),
+    allbinary_java:init_field(This, visitorInterface, undefined),
     ok.
 
 
 new(VisitorInterface) ->
+    allbinary_java:class_init(?MODULE),
     This = make_ref(),
     put({This, '$class'}, ?MODULE),
     '$init'(This, VisitorInterface),
@@ -63,7 +65,7 @@ getInstance(This, Vector, BackgroundBasicColor, ForegroundBasicColor) ->
                 ABoolean = (get({get({This, visitorInterface}), '$class'})):visit(get({This, visitorInterface}), get({local, command})),
                 case (get({ABoolean, '$class'})):booleanValue(ABoolean) of
                     true ->
-                    put({local, textItem}, 'CommandTextItem':new(get({local, command}), get({'ImageItem', 'LAYOUT_DEFAULT'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), BackgroundBasicColor, ForegroundBasicColor)),
+                    put({local, textItem}, 'CommandTextItem':new(get({local, command}), get(allbinary_java:static_key('ImageItem', 'LAYOUT_DEFAULT')), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), BackgroundBasicColor, ForegroundBasicColor)),
                     (get({get({This, list}), '$class'})):add(get({This, list}), get({local, textItem}));
                     false -> ok
                 end;
