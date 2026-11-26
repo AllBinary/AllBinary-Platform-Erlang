@@ -35,7 +35,8 @@ new(LayerInterface) ->
     This.
 
 '$init'(This, LayerInterface) ->
-        'CollisionHelper':'$init'(This, LayerInterface).
+        'CollisionHelper':'$init'(This, LayerInterface),
+        init_fields(This).
 
 isCollidable(This, LayerInterface) ->
         try

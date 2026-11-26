@@ -49,6 +49,7 @@ new(CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor) when (is_
 
 '$init'(This, CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
         'CommandForm':'$init'(This, CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor),
+        init_fields(This),
         (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
         GameFeatureFormUtil = 'GameFeatureFormUtil':getInstance(),
         (get({GameFeatureFormUtil, '$class'})):addChoiceGroup(GameFeatureFormUtil, This, (fun(Target_N66355) -> (get({Target_N66355, '$class'})):get(Target_N66355) end)('InGameFeatureChoiceGroups':getExclusiveInstance()), get(allbinary_java:static_key('Choice', 'EXCLUSIVE'))),

@@ -34,7 +34,8 @@ new(CacheableInterfaceFactoryInterface) ->
     This.
 
 '$init'(This, CacheableInterfaceFactoryInterface) ->
-        'AbstractArrayListPool':'$init'(This, CacheableInterfaceFactoryInterface).
+        'AbstractArrayListPool':'$init'(This, CacheableInterfaceFactoryInterface),
+        init_fields(This).
 
 clear(This) ->
         (get({get({This, buffers}), '$class'})):clear(get({This, buffers})).

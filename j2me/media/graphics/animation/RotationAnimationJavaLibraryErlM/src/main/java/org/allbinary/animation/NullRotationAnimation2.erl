@@ -37,7 +37,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'NullRotationAnimation':'$init'(This, 'AngleInfo':getInstance(get({'AngleFactory':getInstance(), 'QUARTER_TOTAL_ANGLE'})), 'CircularIndexUtil':createInstance(4), 'IndexedAnimationBehavior':new(1, 250)).
+        'NullRotationAnimation':'$init'(This, 'AngleInfo':getInstance(get({'AngleFactory':getInstance(), 'QUARTER_TOTAL_ANGLE'})), 'CircularIndexUtil':createInstance(4), 'IndexedAnimationBehavior':new(1, 250)),
+        init_fields(This).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         ok;

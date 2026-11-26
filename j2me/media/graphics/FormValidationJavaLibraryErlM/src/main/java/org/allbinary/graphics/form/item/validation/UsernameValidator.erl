@@ -34,5 +34,6 @@ new(TextFieldItem, Min, Max, AllowOnEmpty) when is_integer(Min), is_integer(Max)
     This.
 
 '$init'(This, TextFieldItem, Min, Max, AllowOnEmpty) when is_integer(Min), is_integer(Max), is_boolean(AllowOnEmpty) ->
-        'TextFieldItemValidator':'$init'(This, TextFieldItem, Min, Max, AllowOnEmpty).
+        'TextFieldItemValidator':'$init'(This, TextFieldItem, Min, Max, AllowOnEmpty),
+        init_fields(This).
 

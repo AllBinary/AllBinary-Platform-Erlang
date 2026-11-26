@@ -35,7 +35,8 @@ new(ClientInformationFactory, LicenseLoadingType, DemoSetupFactory, LicenseCheck
     This.
 
 '$init'(This, ClientInformationFactory, LicenseLoadingType, DemoSetupFactory, LicenseCheckRunnableFactory) ->
-        'DemoGameMidlet':'$init'(This, ClientInformationFactory).
+        'DemoGameMidlet':'$init'(This, ClientInformationFactory),
+        init_fields(This).
 
 initView(This) ->
         ok.

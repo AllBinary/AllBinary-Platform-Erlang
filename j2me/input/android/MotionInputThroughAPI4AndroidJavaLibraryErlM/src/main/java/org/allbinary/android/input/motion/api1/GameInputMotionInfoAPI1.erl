@@ -41,5 +41,6 @@ new() ->
     This.
 
 '$init'(This) ->
-        'GameInputMotionInfo':'$init'(This, 4, 1).
+        'GameInputMotionInfo':'$init'(This, 4, 1),
+        init_fields(This).
 

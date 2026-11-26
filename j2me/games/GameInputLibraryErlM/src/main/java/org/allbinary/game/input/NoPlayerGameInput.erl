@@ -42,7 +42,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'PlayerGameInput':'$init'(This, 'BasicArrayListD':new(), 'BasicArrayListD':new(), (-1)).
+        'PlayerGameInput':'$init'(This, 'BasicArrayListD':new(), 'BasicArrayListD':new(), (-1)),
+        init_fields(This).
 
 onDownGameKeyEvent(This, GameKeyEvent) ->
         ok.

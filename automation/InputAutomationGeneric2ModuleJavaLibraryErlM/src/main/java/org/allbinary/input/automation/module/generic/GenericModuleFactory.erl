@@ -45,7 +45,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'AbstractInputAutomationFactory':'$init'(This, get(allbinary_java:static_key('GenericModuleFactory', 'NAME')), 'GenericModuleConfigurationJPanel':new()).
+        'AbstractInputAutomationFactory':'$init'(This, get(allbinary_java:static_key('GenericModuleFactory', 'NAME')), 'GenericModuleConfigurationJPanel':new()),
+        init_fields(This).
 
 % throws Exception
 getInstance(This) ->

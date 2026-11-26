@@ -44,5 +44,6 @@ new() ->
     This.
 
 '$init'(This) ->
-        ok.
+        ok,
+        init_fields(This).
 

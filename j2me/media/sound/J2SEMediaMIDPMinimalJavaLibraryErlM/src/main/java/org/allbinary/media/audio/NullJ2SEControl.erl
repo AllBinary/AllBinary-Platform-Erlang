@@ -34,5 +34,6 @@ new(Type) ->
     This.
 
 '$init'(This, Type) ->
-        'Control':'$init'(This, Type).
+        'Control':'$init'(This, Type),
+        init_fields(This).
 

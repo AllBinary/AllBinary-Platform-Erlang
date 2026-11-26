@@ -39,7 +39,8 @@ new(Title, Items, FormPaintableFactory, BackgroundBasicColor, ForegroundBasicCol
     This.
 
 '$init'(This, Title, Items, FormPaintableFactory, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined), (is_tuple(Items) orelse Items =:= undefined) ->
-        'ScrollCurrentSelectionForm':'$init'(This, Title, Items, FormPaintableFactory, 0, 3, false, BackgroundBasicColor, ForegroundBasicColor).
+        'ScrollCurrentSelectionForm':'$init'(This, Title, Items, FormPaintableFactory, 0, 3, false, BackgroundBasicColor, ForegroundBasicColor),
+        init_fields(This).
 
 % throws Exception
 init(This, Rectangle) ->

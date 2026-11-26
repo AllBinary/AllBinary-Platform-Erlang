@@ -40,7 +40,8 @@ new(FileItemFactory) ->
     This.
 
 '$init'(This, FileItemFactory) ->
-        'FileUpload':'$init'(This, FileItemFactory).
+        'FileUpload':'$init'(This, FileItemFactory),
+        init_fields(This).
 
 % throws FileUploadException, IOException
 getItemIterator(This, Request) ->

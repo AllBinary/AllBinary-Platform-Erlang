@@ -38,7 +38,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'LayerProcessor':'$init'(This, 'OptimizedAllBinaryCollisionLayerManager':new()).
+        'LayerProcessor':'$init'(This, 'OptimizedAllBinaryCollisionLayerManager':new()),
+        init_fields(This).
 
 % throws Exception
 processAt(This, AllBinaryLayerManager, LayerInterface, StartIndex) when is_integer(StartIndex) ->

@@ -36,7 +36,8 @@ new(Collidable) when is_boolean(Collidable) ->
     This.
 
 '$init'(This, Collidable) when is_boolean(Collidable) ->
-        'CollidableRTSBehavior':'$init'(This, Collidable).
+        'CollidableRTSBehavior':'$init'(This, Collidable),
+        init_fields(This).
 
 isCollision(This, OwnerLayer, CollisionLayer) ->
         false.

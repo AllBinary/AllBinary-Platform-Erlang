@@ -41,7 +41,8 @@ new(MaxGravityActionIndex) when is_integer(MaxGravityActionIndex) ->
     This.
 
 '$init'(This, MaxGravityActionIndex) when is_integer(MaxGravityActionIndex) ->
-        'TopViewGameLayerBehavior':'$init'(This, MaxGravityActionIndex).
+        'TopViewGameLayerBehavior':'$init'(This, MaxGravityActionIndex),
+        init_fields(This).
 
 % throws Exception
 getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, VelocityProperties, Layer, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined), is_integer(X), is_integer(Y) ->

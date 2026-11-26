@@ -48,7 +48,8 @@ new(RemoteInfo) ->
     This.
 
 '$init'(This, RemoteInfo) ->
-        'PickupLayer':'$init'(This, get(allbinary_java:static_key('FallingPickupLayer', 'NAME')), RemoteInfo, 0, get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')), (fun(Target_N65975) -> (get({Target_N65975, '$class'})):getInstance(Target_N65975, 0) end)('NullAnimationFactory':getFactoryInstance()), 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()).
+        'PickupLayer':'$init'(This, get(allbinary_java:static_key('FallingPickupLayer', 'NAME')), RemoteInfo, 0, get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')), (fun(Target_N65975) -> (get({Target_N65975, '$class'})):getInstance(Target_N65975, 0) end)('NullAnimationFactory':getFactoryInstance()), 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()),
+        init_fields(This).
 
 processTick(This, AllBinaryLayerManager) ->
         (get({This, '$class'})):setPosition(This, get({This, x}), (get({This, y}) + 1), get({This, z})).

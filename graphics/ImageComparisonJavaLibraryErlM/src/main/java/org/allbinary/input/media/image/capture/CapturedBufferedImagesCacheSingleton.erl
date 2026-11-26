@@ -58,4 +58,3 @@ new() ->
 getInstance() ->
         get(allbinary_java:static_key('CapturedBufferedImagesCacheSingleton', cacheInterface)).
 
-

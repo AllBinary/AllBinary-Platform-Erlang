@@ -32,7 +32,8 @@ new(AngleInfo, CircularIndexUtil, AnimationBehavior) ->
     This.
 
 '$init'(This, AngleInfo, CircularIndexUtil, AnimationBehavior) ->
-        'RotationAnimation':'$init'(This, AngleInfo, CircularIndexUtil, AnimationBehavior).
+        'RotationAnimation':'$init'(This, AngleInfo, CircularIndexUtil, AnimationBehavior),
+        init_fields(This).
 
 % throws Exception
 getAnimationSize(This) ->

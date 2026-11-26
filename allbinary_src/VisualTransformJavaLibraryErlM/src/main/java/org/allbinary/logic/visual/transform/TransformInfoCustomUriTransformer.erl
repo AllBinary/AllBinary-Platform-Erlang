@@ -41,6 +41,7 @@ new(AbeClientInformation, TransformInfoInterface) ->
 
 '$init'(This, AbeClientInformation, TransformInfoInterface) ->
         'BasicTransformer':'$init'(This, AbeClientInformation, TransformInfoInterface),
+        init_fields(This),
         TransformInfoObjectConfigInterface = (fun(Target_N65917) -> (get({Target_N65917, '$class'})):getInstance(Target_N65917, AbeClientInformation, TransformInfoInterface) end)('TransformInfoObjectConfigAndManipulatorFactory':getInstance()),
         (get({This, '$class'})):setURIResolver(This, 'CustomUriResolver':new((get({TransformInfoObjectConfigInterface, '$class'})):getImportUriPath(TransformInfoObjectConfigInterface), (get({This, '$class'})):getURIResolver(This))).
 

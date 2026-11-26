@@ -33,5 +33,6 @@ new(Before, Name, Value, After) when (is_list(Before) orelse Before =:= undefine
     This.
 
 '$init'(This, Before, Name, Value, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Name) orelse Name =:= undefined), (is_list(Value) orelse Value =:= undefined), (is_list(After) orelse After =:= undefined) ->
-        'HtmlValueInput':'$init'(This, Before, get({'HtmlInputData':getInstance(), 'SUBMIT'}), Name, Value, After).
+        'HtmlValueInput':'$init'(This, Before, get({'HtmlInputData':getInstance(), 'SUBMIT'}), Name, Value, After),
+        init_fields(This).
 

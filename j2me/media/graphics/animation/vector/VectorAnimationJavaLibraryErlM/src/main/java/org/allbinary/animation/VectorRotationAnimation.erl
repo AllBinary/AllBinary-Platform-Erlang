@@ -39,6 +39,7 @@ new(CurrentPoints, BasicColor, AnimationBehavior) when (is_tuple(CurrentPoints) 
 
 '$init'(This, CurrentPoints, BasicColor, AnimationBehavior) when (is_tuple(CurrentPoints) orelse CurrentPoints =:= undefined) ->
         'VectorBaseRotationAnimation':'$init'(This, 'AngleInfo':getInstance(trunc(((get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}) / array:size(CurrentPoints))))), CurrentPoints, BasicColor, AnimationBehavior),
+        init_fields(This),
         (get({get({This, angleInfo}), '$class'})):adjustAngle(get({This, angleInfo}), (get({This, '$class'})):getFrame(This)).
 
 setFrameByDirection(This, Direction) ->

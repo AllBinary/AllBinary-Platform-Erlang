@@ -36,7 +36,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'BasicConstantVelocityMovement':'$init'(This, get(allbinary_java:static_key('BasicDecimal', 'ZERO_BIGDECIMAL')), 'BasicVelocityProperties':new()).
+        'BasicConstantVelocityMovement':'$init'(This, get(allbinary_java:static_key('BasicDecimal', 'ZERO_BIGDECIMAL')), 'BasicVelocityProperties':new()),
+        init_fields(This).
 
 % throws Exception
 process(This, Layer) ->

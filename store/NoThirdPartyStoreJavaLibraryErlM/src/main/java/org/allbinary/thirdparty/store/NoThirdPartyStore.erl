@@ -35,7 +35,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'ThirdPartyStore':'$init'(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
+        'ThirdPartyStore':'$init'(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        init_fields(This).
 
 authorize(This, ClientInformationInterface) ->
         (get({This, '$class'})):setAuthorized(This, true).

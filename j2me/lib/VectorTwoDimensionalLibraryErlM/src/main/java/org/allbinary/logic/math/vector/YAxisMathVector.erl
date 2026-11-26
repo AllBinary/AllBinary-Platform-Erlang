@@ -35,6 +35,7 @@ new(MagnitudeBasicDecimal, Direction) when is_integer(Direction) ->
 
 '$init'(This, MagnitudeBasicDecimal, Direction) when is_integer(Direction) ->
         'MathVector':'$init'(This, MagnitudeBasicDecimal, Direction),
+        init_fields(This),
         (get({This, '$class'})):calculate(This).
 
 getResult(This) ->

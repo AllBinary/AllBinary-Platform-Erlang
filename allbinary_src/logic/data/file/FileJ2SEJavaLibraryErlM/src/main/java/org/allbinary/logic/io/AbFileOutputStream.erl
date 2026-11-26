@@ -59,5 +59,6 @@ new(Name, Append) when (is_list(Name) orelse Name =:= undefined), is_boolean(App
     This.
 
 '$init'(This, Name, Append) when (is_list(Name) orelse Name =:= undefined), is_boolean(Append) ->
-        'FileOutputStream':'$init'(This, Name, Append).
+        'FileOutputStream':'$init'(This, Name, Append),
+        init_fields(This).
 

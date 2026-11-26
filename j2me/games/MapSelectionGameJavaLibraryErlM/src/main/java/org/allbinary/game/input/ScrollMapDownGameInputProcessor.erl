@@ -35,7 +35,8 @@ new(ScrollMapPlayerGameInput) ->
     This.
 
 '$init'(This, ScrollMapPlayerGameInput) ->
-        'ScrollMapGameInputProcessor':'$init'(This, ScrollMapPlayerGameInput).
+        'ScrollMapGameInputProcessor':'$init'(This, ScrollMapPlayerGameInput),
+        init_fields(This).
 
 % throws Exception
 processEvent(This, AllbinaryLayerManager, GameKeyEvent) ->

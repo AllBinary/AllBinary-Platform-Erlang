@@ -39,7 +39,8 @@ new(TransformInfoInterface) ->
     This.
 
 '$init'(This, TransformInfoInterface) ->
-        'InventoryView':'$init'(This, TransformInfoInterface).
+        'InventoryView':'$init'(This, TransformInfoInterface),
+        init_fields(This).
 
 isValid(This) ->
         true.

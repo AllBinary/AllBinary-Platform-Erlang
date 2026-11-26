@@ -35,7 +35,8 @@ new(BasicColor) ->
     This.
 
 '$init'(This, BasicColor) ->
-        'ColorFillPaintable':'$init'(This, BasicColor).
+        'ColorFillPaintable':'$init'(This, BasicColor),
+        init_fields(This).
 
 paint(This, Graphics) ->
         (get({Graphics, '$class'})):setColor(Graphics, get({This, colorP})),

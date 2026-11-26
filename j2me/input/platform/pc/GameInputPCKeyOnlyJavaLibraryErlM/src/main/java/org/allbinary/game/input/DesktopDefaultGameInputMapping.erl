@@ -37,6 +37,7 @@ new() ->
 
 '$init'(This) ->
         'PersistentInputMapping':'$init'(This, get({'GamePersistanceStrings':getInstance(), 'DEFAULT_INPUT_MAPPING_RECORD_ID'})),
+        init_fields(This),
         InputToGameKeyMapping = (get({This, '$class'})):getInputMapping(This),
         PcKeyFactory = 'PCKeyFactory':getInstance(),
         GameKeyFactory = 'GameKeyFactory':getInstance(),

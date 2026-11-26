@@ -41,7 +41,8 @@ new(CacheableInterfaceFactoryInterface) ->
     This.
 
 '$init'(This, CacheableInterfaceFactoryInterface) ->
-        'BasicArrayListResetablePool':'$init'(This, CacheableInterfaceFactoryInterface).
+        'BasicArrayListResetablePool':'$init'(This, CacheableInterfaceFactoryInterface),
+        init_fields(This).
 
 getInstance() ->
         get(allbinary_java:static_key('ImageArrayRotationAnimationPool', 'IMAGE_ROTATION_ANIMATION_POOL')).

@@ -43,6 +43,7 @@ new(TransformInfoInterface) ->
 
 '$init'(This, TransformInfoInterface) ->
         'InventoryItemView':'$init'(This, TransformInfoInterface, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        init_fields(This),
         put({This, itemInterface}, 'BasicItem':new()).
 
 isValid(This) ->

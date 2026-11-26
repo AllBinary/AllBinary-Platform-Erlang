@@ -35,7 +35,8 @@ new(Label, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor) when (is
     This.
 
 '$init'(This, Label, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined) ->
-        'ABTextItem':'$init'(This, Label, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor).
+        'ABTextItem':'$init'(This, Label, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor),
+        init_fields(This).
 
 isFocusable(This) ->
         true.

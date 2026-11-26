@@ -49,5 +49,6 @@ new() ->
     This.
 
 '$init'(This) ->
-        'GameKeyCompleteMotionGestureInputEvent':'$init'(This, "Diagonal Up Right Action", get({'TouchMotionGestureFactory':getInstance(), 'DIAGONAL_UP_RIGHT'}), (fun(Target_N65993) -> (get({Target_N65993, '$class'})):getInputMapping(Target_N65993) end)((fun(Target_N66000) -> (get({Target_N66000, '$class'})):getPersistentInputMappingInstance(Target_N66000) end)('PlatformInputMappingFactory':getInstance()))).
+        'GameKeyCompleteMotionGestureInputEvent':'$init'(This, "Diagonal Up Right Action", get({'TouchMotionGestureFactory':getInstance(), 'DIAGONAL_UP_RIGHT'}), (fun(Target_N65993) -> (get({Target_N65993, '$class'})):getInputMapping(Target_N65993) end)((fun(Target_N66000) -> (get({Target_N66000, '$class'})):getPersistentInputMappingInstance(Target_N66000) end)('PlatformInputMappingFactory':getInstance()))),
+        init_fields(This).
 

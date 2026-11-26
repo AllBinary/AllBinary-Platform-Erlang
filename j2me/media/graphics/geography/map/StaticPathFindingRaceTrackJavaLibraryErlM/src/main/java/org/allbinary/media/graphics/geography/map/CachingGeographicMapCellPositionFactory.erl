@@ -35,7 +35,8 @@ new(GeographicMapInterface) ->
     This.
 
 '$init'(This, GeographicMapInterface) ->
-        'BasicGeographicMapCellPositionFactory':'$init'(This, GeographicMapInterface).
+        'BasicGeographicMapCellPositionFactory':'$init'(This, GeographicMapInterface),
+        init_fields(This).
 
 % throws Exception
 createInstance(This, I_column, I_row, Width, Height) when is_integer(I_column), is_integer(I_row), is_integer(Width), is_integer(Height) ->

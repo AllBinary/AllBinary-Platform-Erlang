@@ -41,5 +41,6 @@ new() ->
     This.
 
 '$init'(This) ->
-        'GameInputMotionInfo':'$init'(This, 'Integer':'MAX_VALUE'(), 10).
+        'GameInputMotionInfo':'$init'(This, 'Integer':'MAX_VALUE'(), 10),
+        init_fields(This).
 

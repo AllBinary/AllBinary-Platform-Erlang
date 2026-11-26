@@ -36,7 +36,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'LayerProcessor':'$init'(This, 'GameInputLayerManager':new()).
+        'LayerProcessor':'$init'(This, 'GameInputLayerManager':new()),
+        init_fields(This).
 
 % throws Exception
 processAt(This, AllBinaryLayerManager, LayerInterface, Index) when is_integer(Index) ->

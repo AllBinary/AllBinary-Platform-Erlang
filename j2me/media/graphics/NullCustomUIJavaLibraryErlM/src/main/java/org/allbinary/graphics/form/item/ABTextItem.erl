@@ -25,7 +25,8 @@ new(Label, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor) when (is
     This.
 
 '$init'(This, Label, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined) ->
-        'CustomCustomItem':'$init'(This, Label, BackgroundBasicColor, ForegroundBasicColor).
+        'CustomCustomItem':'$init'(This, Label, BackgroundBasicColor, ForegroundBasicColor),
+        init_fields(This).
 
 keyPressed(This, KeyCode) when is_integer(KeyCode) ->
         ok;

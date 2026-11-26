@@ -28,5 +28,6 @@ new(Label, MaxValue, InitialValue, BackgroundBasicColor, ForegroundBasicColor) w
     This.
 
 '$init'(This, Label, MaxValue, InitialValue, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined), is_integer(MaxValue), is_integer(InitialValue) ->
-        'ABCustomItem':'$init'(This, Label, BackgroundBasicColor, ForegroundBasicColor).
+        'ABCustomItem':'$init'(This, Label, BackgroundBasicColor, ForegroundBasicColor),
+        init_fields(This).
 

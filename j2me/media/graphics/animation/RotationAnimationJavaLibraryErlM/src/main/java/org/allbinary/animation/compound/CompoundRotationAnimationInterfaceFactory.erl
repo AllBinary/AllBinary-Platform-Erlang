@@ -39,6 +39,7 @@ new(BasicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory) when
 
 '$init'(This, BasicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory) when (is_tuple(BasicAnimationInterfaceFactoryInterfaceArray) orelse BasicAnimationInterfaceFactoryInterfaceArray =:= undefined) ->
         'CompoundAnimationInterfaceFactory':'$init'(This, BasicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory),
+        init_fields(This),
         case (AnimationBehaviorFactory =:= 'AnimationBehaviorFactory':getInstance()) of
             true ->
             'ForcedLogUtil':log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", This);

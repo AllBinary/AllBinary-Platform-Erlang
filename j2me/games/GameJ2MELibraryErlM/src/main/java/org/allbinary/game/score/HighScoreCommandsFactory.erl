@@ -41,5 +41,6 @@ new() ->
     This.
 
 '$init'(This) ->
-        'HighScoreCommandsBaseFactory':'$init'(This, array:from_list([get({'HighScoreCommands':getInstance(), 'PERSONAL'}), get({'HighScoreCommands':getInstance(), 'WORLD'})])).
+        'HighScoreCommandsBaseFactory':'$init'(This, array:from_list([get({'HighScoreCommands':getInstance(), 'PERSONAL'}), get({'HighScoreCommands':getInstance(), 'WORLD'})])),
+        init_fields(This).
 

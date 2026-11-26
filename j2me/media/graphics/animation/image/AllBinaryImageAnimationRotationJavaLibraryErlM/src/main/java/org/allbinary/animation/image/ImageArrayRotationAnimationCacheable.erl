@@ -39,7 +39,8 @@ new(AnyType, AnimationBehavior) ->
     This.
 
 '$init'(This, AnyType, AnimationBehavior) ->
-        'AdjustedImageArrayRotationAnimation':'$init'(This, (get({(AnyType), '$class'})):getImageArray((AnyType)), (get({(AnyType), '$class'})):getAngleInfoP((AnyType)), (get({(AnyType), '$class'})):getTotalAngle((AnyType)), (get({(AnyType), '$class'})):getDx((AnyType)), (get({(AnyType), '$class'})):getDy((AnyType)), AnimationBehavior).
+        'AdjustedImageArrayRotationAnimation':'$init'(This, (get({(AnyType), '$class'})):getImageArray((AnyType)), (get({(AnyType), '$class'})):getAngleInfoP((AnyType)), (get({(AnyType), '$class'})):getTotalAngle((AnyType)), (get({(AnyType), '$class'})):getDx((AnyType)), (get({(AnyType), '$class'})):getDy((AnyType)), AnimationBehavior),
+        init_fields(This).
 
 getKey(This) ->
         get({'NullUtil':getInstance(), 'NULL_OBJECT'}).

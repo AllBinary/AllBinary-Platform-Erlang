@@ -36,6 +36,7 @@ new(Key, KeyName) when is_integer(Key), (is_list(KeyName) orelse KeyName =:= und
 
 '$init'(This, Key, KeyName) when is_integer(Key), (is_list(KeyName) orelse KeyName =:= undefined) ->
         'Input':'$init'(This, Key, KeyName),
+        init_fields(This),
         Id = (get({This, '$class'})):getId(This),
         case (Id >= 0) of
             true ->

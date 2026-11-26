@@ -41,7 +41,8 @@ new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
     This.
 
 '$init'(This, Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
-        'ProfileActionScriptItem':'$init'(This, Label, Node).
+        'ProfileActionScriptItem':'$init'(This, Label, Node),
+        init_fields(This).
 
 new(Label) when (is_list(Label) orelse Label =:= undefined) ->
     allbinary_java:class_init(?MODULE),
@@ -51,7 +52,8 @@ new(Label) when (is_list(Label) orelse Label =:= undefined) ->
     This.
 
 '$init'(This, Label) when (is_list(Label) orelse Label =:= undefined) ->
-        'ProfileActionScriptItem':'$init'(This, Label).
+        'ProfileActionScriptItem':'$init'(This, Label),
+        init_fields(This).
 
 actionPerformed(This, ActionEvent) ->
         'ProfileActionScriptItem':actionPerformed(This, ActionEvent),

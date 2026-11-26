@@ -21,5 +21,6 @@ new(Code, Message) when is_integer(Code), (is_list(Message) orelse Message =:= u
     This.
 
 '$init'(This, Code, Message) when is_integer(Code), (is_list(Message) orelse Message =:= undefined) ->
-        'Exception':'$init'(This, Message).
+        'Exception':'$init'(This, Message),
+        init_fields(This).
 

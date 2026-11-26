@@ -34,5 +34,6 @@ new(DatabaseConnectionInfoInterface) ->
     This.
 
 '$init'(This, DatabaseConnectionInfoInterface) ->
-        'AbSqlBasic':'$init'(This, DatabaseConnectionInfoInterface).
+        'AbSqlBasic':'$init'(This, DatabaseConnectionInfoInterface),
+        init_fields(This).
 

@@ -38,7 +38,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'CompositeSound':'$init'(This, "resource:/wav/building.wav").
+        'CompositeSound':'$init'(This, "resource:/wav/building.wav"),
+        init_fields(This).
 
 getInstance() ->
         get(allbinary_java:static_key('BuildingSound', soundInterface)).

@@ -36,6 +36,7 @@ new() ->
 
 '$init'(This) ->
         'GameNotificationHud':'$init'(This, get({'BasicHudFactory':getInstance(), 'TOPCENTER'}), get({'BasicHudFactory':getInstance(), 'HORIZONTAL'}), 2, get({'BasicColorFactory':getInstance(), 'RED'})),
+        init_fields(This),
         put({This, updateMaxWidth}, 40),
         put({This, updateMaxHeight}, 14).
 

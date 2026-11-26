@@ -40,8 +40,10 @@ new(Time) when is_integer(Time) ->
     This.
 
 '$init'(This, Time) when (is_list(Time) orelse Time =:= undefined) ->
-        'Time':'$init'(This, list_to_integer(Time));
+        'Time':'$init'(This, list_to_integer(Time)),
+        init_fields(This);
 '$init'(This, Time) when is_integer(Time) ->
-        'Time':'$init'(This, Time).
+        'Time':'$init'(This, Time),
+        init_fields(This).
 
 

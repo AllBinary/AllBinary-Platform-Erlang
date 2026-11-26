@@ -40,7 +40,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'JvmStatistics':'$init'(This).
+        'JvmStatistics':'$init'(This),
+        init_fields(This).
 
 toHashMap(This) ->
         HashMap = (fun(Target_N65790) -> (get({Target_N65790, '$class'})):createHashMap(Target_N65790) end)('StdUtil':getInstance()),

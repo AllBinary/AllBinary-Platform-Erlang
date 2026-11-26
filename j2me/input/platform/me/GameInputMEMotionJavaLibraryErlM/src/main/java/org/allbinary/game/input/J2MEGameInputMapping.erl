@@ -36,7 +36,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'PersistentInputMapping':'$init'(This, get({'GamePersistanceStrings':getInstance(), 'SAVED_INPUT_CONFIGURATION_RECORD_ID'})).
+        'PersistentInputMapping':'$init'(This, get({'GamePersistanceStrings':getInstance(), 'SAVED_INPUT_CONFIGURATION_RECORD_ID'})),
+        init_fields(This).
 
 % throws Exception
 init(This, AbeClientInformation) ->

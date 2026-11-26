@@ -49,5 +49,6 @@ new() ->
     This.
 
 '$init'(This) ->
-        'GameKeyCompleteMotionGestureInputEvent':'$init'(This, "Roll Left Action", get({'OrientationMotionGestureFactory':getInstance(), 'ROLL_LEFT'}), (fun(Target_N65988) -> (get({Target_N65988, '$class'})):getInputMapping(Target_N65988) end)((fun(Target_N65995) -> (get({Target_N65995, '$class'})):getPersistentInputMappingInstance(Target_N65995) end)('PlatformInputMappingFactory':getInstance()))).
+        'GameKeyCompleteMotionGestureInputEvent':'$init'(This, "Roll Left Action", get({'OrientationMotionGestureFactory':getInstance(), 'ROLL_LEFT'}), (fun(Target_N65988) -> (get({Target_N65988, '$class'})):getInputMapping(Target_N65988) end)((fun(Target_N65995) -> (get({Target_N65995, '$class'})):getPersistentInputMappingInstance(Target_N65995) end)('PlatformInputMappingFactory':getInstance()))),
+        init_fields(This).
 

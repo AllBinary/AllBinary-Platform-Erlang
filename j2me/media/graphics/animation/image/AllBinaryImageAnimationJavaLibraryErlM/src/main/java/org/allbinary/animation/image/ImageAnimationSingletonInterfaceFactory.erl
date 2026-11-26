@@ -37,5 +37,6 @@ new(AnimationInterface, Width, Height) when is_integer(Width), is_integer(Height
     This.
 
 '$init'(This, AnimationInterface, Width, Height) when is_integer(Width), is_integer(Height) ->
-        'SingletonAnimationInterfaceFactory':'$init'(This, 'ImageAnimation':new((fun(Target_N65721) -> (get({Target_N65721, '$class'})):getInstanceWH(Target_N65721, Width, Height, AnimationInterface) end)('AnimationFrameToImageUtil':getInstance()), 'AnimationBehavior':getInstance())).
+        'SingletonAnimationInterfaceFactory':'$init'(This, 'ImageAnimation':new((fun(Target_N65721) -> (get({Target_N65721, '$class'})):getInstanceWH(Target_N65721, Width, Height, AnimationInterface) end)('AnimationFrameToImageUtil':getInstance()), 'AnimationBehavior':getInstance())),
+        init_fields(This).
 

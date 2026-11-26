@@ -40,7 +40,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'Scoreable':'$init'(This, 0).
+        'Scoreable':'$init'(This, 0),
+        init_fields(This).
 
 addPoints(This, Points) when is_integer(Points) ->
         ok;

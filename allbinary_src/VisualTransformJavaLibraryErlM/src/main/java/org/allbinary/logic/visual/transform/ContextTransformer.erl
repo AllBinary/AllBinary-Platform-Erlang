@@ -39,5 +39,6 @@ new(AbeClientInformation, TransformInfoInterface) ->
 
 '$init'(This, AbeClientInformation, TransformInfoInterface) ->
         'BasicTransformer':'$init'(This, AbeClientInformation, TransformInfoInterface),
+        init_fields(This),
         (get({This, '$class'})):setURIResolver(This, 'ContextUriResolver':new((get({This, '$class'})):getURIResolver(This))).
 

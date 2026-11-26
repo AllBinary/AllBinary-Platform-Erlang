@@ -33,7 +33,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'DbInitInfo':'$init'(This, undefined, false).
+        'DbInitInfo':'$init'(This, undefined, false),
+        init_fields(This).
 
 new(Read) when is_boolean(Read) ->
     allbinary_java:class_init(?MODULE),
@@ -43,5 +44,6 @@ new(Read) when is_boolean(Read) ->
     This.
 
 '$init'(This, Read) when is_boolean(Read) ->
-        'DbInitInfo':'$init'(This, undefined, false).
+        'DbInitInfo':'$init'(This, undefined, false),
+        init_fields(This).
 

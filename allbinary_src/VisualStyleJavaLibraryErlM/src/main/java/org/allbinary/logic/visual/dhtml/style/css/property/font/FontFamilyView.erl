@@ -36,7 +36,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'CssPropertyView':'$init'(This, 'CssProperty':new(get({'FontFamilyData':getInstance(), 'VALUE'}))).
+        'CssPropertyView':'$init'(This, 'CssProperty':new(get({'FontFamilyData':getInstance(), 'VALUE'}))),
+        init_fields(This).
 
 new(Node) ->
     allbinary_java:class_init(?MODULE),
@@ -46,5 +47,6 @@ new(Node) ->
     This.
 
 '$init'(This, Node) ->
-        'CssPropertyView':'$init'(This, 'CssProperty':new(Node)).
+        'CssPropertyView':'$init'(This, 'CssProperty':new(Node)),
+        init_fields(This).
 

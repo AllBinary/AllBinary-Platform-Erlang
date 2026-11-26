@@ -37,7 +37,8 @@ new(Points) ->
     This.
 
 '$init'(This, Points) ->
-        'BasicGraphicsPipeline':'$init'(This, Points).
+        'BasicGraphicsPipeline':'$init'(This, Points),
+        init_fields(This).
 
 % throws Exception
 rotateTheta(This, ATheta) when is_number(ATheta) ->

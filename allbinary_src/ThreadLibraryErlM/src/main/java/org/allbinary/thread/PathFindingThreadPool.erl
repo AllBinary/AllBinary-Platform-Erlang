@@ -40,7 +40,8 @@ new(PoolName, NumThreads, Priority) when (is_list(PoolName) orelse PoolName =:= 
     This.
 
 '$init'(This, PoolName, NumThreads, Priority) when (is_list(PoolName) orelse PoolName =:= undefined), is_integer(NumThreads), is_integer(Priority) ->
-        'ThreadPool':'$init'(This, PoolName, NumThreads, get(allbinary_java:static_key('ThreadPool', 'NORMAL_PRIORITY'))).
+        'ThreadPool':'$init'(This, PoolName, NumThreads, get(allbinary_java:static_key('ThreadPool', 'NORMAL_PRIORITY'))),
+        init_fields(This).
 
 runTaskWithPriority(This, Task) ->
         'ThreadPool':runTaskWithPriority(This, Task).

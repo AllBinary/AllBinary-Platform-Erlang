@@ -36,7 +36,8 @@ new(Image, SequenceArray, Dx, Dy, AnimationBehaviorFactory) when (is_tuple(Seque
     This.
 
 '$init'(This, Image, SequenceArray, Dx, Dy, AnimationBehaviorFactory) when (is_tuple(SequenceArray) orelse SequenceArray =:= undefined), is_integer(Dx), is_integer(Dy) ->
-        'BaseImageAnimationFactory':'$init'(This, Image, SequenceArray, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), Dx, Dy, AnimationBehaviorFactory).
+        'BaseImageAnimationFactory':'$init'(This, Image, SequenceArray, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), Dx, Dy, AnimationBehaviorFactory),
+        init_fields(This).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->

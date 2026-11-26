@@ -36,7 +36,8 @@ new(SearchRequest) ->
     This.
 
 '$init'(This, SearchRequest) ->
-        'InventorySearch':'$init'(This, SearchRequest).
+        'InventorySearch':'$init'(This, SearchRequest),
+        init_fields(This).
 
 isValid(This) ->
         true.

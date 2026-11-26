@@ -43,7 +43,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'ViewPosition':'$init'(This, 0, 0, 0).
+        'ViewPosition':'$init'(This, 0, 0, 0),
+        init_fields(This).
 
 getX(This) ->
         ('ViewPosition':getX(This) - (fun(Target_N65900) -> (get({Target_N65900, '$class'})):getXP(Target_N65900) end)(get(allbinary_java:static_key('StaticTileLayerIntoPositionViewPosition', tiledLayer)))).

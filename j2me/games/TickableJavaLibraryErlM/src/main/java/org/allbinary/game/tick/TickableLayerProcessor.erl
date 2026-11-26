@@ -36,7 +36,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'LayerProcessor':'$init'(This, 'TickableLayerManager':new()).
+        'LayerProcessor':'$init'(This, 'TickableLayerManager':new()),
+        init_fields(This).
 
 % throws Exception
 processAt(This, AllBinaryLayerManager, LayerInterface, Index) when is_integer(Index) ->

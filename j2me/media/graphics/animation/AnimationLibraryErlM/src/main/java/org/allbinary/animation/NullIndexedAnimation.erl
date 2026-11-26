@@ -21,7 +21,8 @@ new(AnimationBehavior) ->
     This.
 
 '$init'(This, AnimationBehavior) ->
-        'IndexedAnimation':'$init'(This, AnimationBehavior).
+        'IndexedAnimation':'$init'(This, AnimationBehavior),
+        init_fields(This).
 
 % throws Exception
 getAnimationSize(This) ->

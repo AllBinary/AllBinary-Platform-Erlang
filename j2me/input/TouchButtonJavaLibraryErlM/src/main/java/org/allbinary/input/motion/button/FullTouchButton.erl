@@ -45,7 +45,8 @@ new(TouchButtonInput, AnimationInterface, HintAnimationInterface, RawRectangle, 
     This.
 
 '$init'(This, TouchButtonInput, AnimationInterface, HintAnimationInterface, RawRectangle, CellPosition, XBorder, YBorder) when is_integer(XBorder), is_integer(YBorder) ->
-        'TouchButton':'$init'(This, TouchButtonInput, AnimationInterface, HintAnimationInterface, RawRectangle, CellPosition, XBorder, YBorder).
+        'TouchButton':'$init'(This, TouchButtonInput, AnimationInterface, HintAnimationInterface, RawRectangle, CellPosition, XBorder, YBorder),
+        init_fields(This).
 
 updateRectangle(This) ->
         try

@@ -40,7 +40,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'JvmStatisticsMapping':'$init'(This).
+        'JvmStatisticsMapping':'$init'(This),
+        init_fields(This).
 
 % throws Exception
 toXmlNode(This, Document) ->

@@ -41,6 +41,7 @@ new(SearchRequest) ->
 
 '$init'(This, SearchRequest) ->
         'TransformInfoHttp':'$init'(This, (get({SearchRequest, '$class'})):getPropertiesHashMap(SearchRequest), (get({SearchRequest, '$class'})):getPageContext(SearchRequest)),
+        init_fields(This),
         case ((fun(Target_N65874) -> (get({Target_N65874, '$class'})):getName(Target_N65874) end)((get({SearchRequest, '$class'})):getStoreFront(SearchRequest)) =/= undefined) of
             true ->
             (get({This, '$class'})):setStoreName(This, (fun(Target_N65971) -> (get({Target_N65971, '$class'})):getName(Target_N65971) end)((get({SearchRequest, '$class'})):getStoreFront(SearchRequest)));

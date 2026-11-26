@@ -33,5 +33,6 @@ new(UniformBlockArray, UniformArray, AttributeArray, AttributeHandleArray) when 
     This.
 
 '$init'(This, UniformBlockArray, UniformArray, AttributeArray, AttributeHandleArray) when (is_tuple(UniformBlockArray) orelse UniformBlockArray =:= undefined), (is_tuple(UniformArray) orelse UniformArray =:= undefined), (is_tuple(AttributeArray) orelse AttributeArray =:= undefined), (is_tuple(AttributeHandleArray) orelse AttributeHandleArray =:= undefined) ->
-        'CompositeShaderUpdater':'$init'(This, UniformBlockArray, UniformArray, AttributeArray, AttributeHandleArray).
+        'CompositeShaderUpdater':'$init'(This, UniformBlockArray, UniformArray, AttributeArray, AttributeHandleArray),
+        init_fields(This).
 

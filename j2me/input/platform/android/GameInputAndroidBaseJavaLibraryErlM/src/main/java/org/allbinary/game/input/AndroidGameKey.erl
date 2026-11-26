@@ -23,6 +23,7 @@ new(KeyCode, Name) when is_integer(KeyCode), (is_list(Name) orelse Name =:= unde
 
 '$init'(This, KeyCode, Name) when is_integer(KeyCode), (is_list(Name) orelse Name =:= undefined) ->
         'Input':'$init'(This, KeyCode, Name),
+        init_fields(This),
         InputFactory = 'InputFactory':getInstance(),
         put({InputFactory, inputIntegerArray}, array:set((get({This, '$class'})):getId(This), This, get({InputFactory, inputIntegerArray}))).
 

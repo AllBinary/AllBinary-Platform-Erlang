@@ -36,5 +36,6 @@ new(File) ->
     This.
 
 '$init'(This, File) ->
-        'AbFileInputStream':'$init'(This, (fun(Target_N65698) -> (get({Target_N65698, '$class'})):getPath(Target_N65698) end)('AbFileNativeUtil':get(File))).
+        'AbFileInputStream':'$init'(This, (fun(Target_N65698) -> (get({Target_N65698, '$class'})):getPath(Target_N65698) end)('AbFileNativeUtil':get(File))),
+        init_fields(This).
 

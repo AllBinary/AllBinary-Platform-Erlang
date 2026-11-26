@@ -47,7 +47,8 @@ new(TransformInfoInterface) ->
     This.
 
 '$init'(This, TransformInfoInterface) ->
-        'RootStoreCategoryProperties':'$init'(This, TransformInfoInterface).
+        'RootStoreCategoryProperties':'$init'(This, TransformInfoInterface),
+        init_fields(This).
 
 new(TransformInfoInterface, AbPath) ->
     allbinary_java:class_init(?MODULE),
@@ -57,7 +58,8 @@ new(TransformInfoInterface, AbPath) ->
     This.
 
 '$init'(This, TransformInfoInterface, AbPath) ->
-        'RootStoreCategoryProperties':'$init'(This, TransformInfoInterface, AbPath)
+        'RootStoreCategoryProperties':'$init'(This, TransformInfoInterface, AbPath),
+        init_fields(This)
 % unreachable Java constructor overload with the same guards as an earlier clause
 
 % unreachable Java constructor overload with the same guards as an earlier clause

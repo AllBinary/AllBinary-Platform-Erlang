@@ -39,7 +39,8 @@ new(RemoteInfo, GroupInterface, Name, LayerInfo, ViewPosition) when (is_tuple(Gr
     This.
 
 '$init'(This, RemoteInfo, GroupInterface, Name, LayerInfo, ViewPosition) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(Name) orelse Name =:= undefined) ->
-        'CollidableDestroyableDamageableLayer':'$init'(This, GroupInterface, Name, LayerInfo, ViewPosition).
+        'CollidableDestroyableDamageableLayer':'$init'(This, GroupInterface, Name, LayerInfo, ViewPosition),
+        init_fields(This).
 
 getMultiplayerBehavior(This) ->
         get(allbinary_java:static_key('MultiplayerBehavior', 'NULL_MULTIPLAYER_BEHAVIOR')).

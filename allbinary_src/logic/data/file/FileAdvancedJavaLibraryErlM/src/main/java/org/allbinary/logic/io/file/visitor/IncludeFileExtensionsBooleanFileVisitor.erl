@@ -35,7 +35,8 @@ new(FilterStringBasicArrayList) ->
     This.
 
 '$init'(This, FilterStringBasicArrayList) ->
-        'BooleanFileVisitor':'$init'(This, FilterStringBasicArrayList).
+        'BooleanFileVisitor':'$init'(This, FilterStringBasicArrayList),
+        init_fields(This).
 
 visit(This, File) ->
         try

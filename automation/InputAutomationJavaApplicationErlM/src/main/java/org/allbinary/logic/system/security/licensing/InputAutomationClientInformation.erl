@@ -33,5 +33,6 @@ new() ->
     This.
 
 '$init'(This) ->
-        'AbeClientInformation':'$init'(This, "InputAutomationTool", "0.0.1", "InputAutomationTool 0.0.1", "IA").
+        'AbeClientInformation':'$init'(This, "InputAutomationTool", "0.0.1", "InputAutomationTool 0.0.1", "IA"),
+        init_fields(This).
 

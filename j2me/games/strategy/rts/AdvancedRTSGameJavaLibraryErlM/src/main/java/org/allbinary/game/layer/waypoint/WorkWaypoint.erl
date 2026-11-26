@@ -46,7 +46,8 @@ new(OwnerLayer) ->
     This.
 
 '$init'(This, OwnerLayer) ->
-        'Waypoint':'$init'(This, OwnerLayer, 'WorkSound':getInstance()).
+        'Waypoint':'$init'(This, OwnerLayer, 'WorkSound':getInstance()),
+        init_fields(This).
 
 % throws Exception
 visit(This, UnitLayer) ->

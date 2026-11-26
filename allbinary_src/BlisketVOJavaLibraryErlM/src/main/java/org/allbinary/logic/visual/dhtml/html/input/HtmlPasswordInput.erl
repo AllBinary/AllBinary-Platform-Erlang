@@ -34,6 +34,7 @@ new(Before, Name, Value, After) when (is_list(Before) orelse Before =:= undefine
 
 '$init'(This, Before, Name, Value, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Name) orelse Name =:= undefined), (is_list(Value) orelse Value =:= undefined), (is_list(After) orelse After =:= undefined) ->
         'HtmlLengthInput':'$init'(This, Before, get({'HtmlInputData':getInstance(), 'PASSWORD'}), Name, Value, After),
+        init_fields(This),
         (get({This, '$class'})):setSize(This, 32),
         (get({This, '$class'})):setMaxLength(This, 128).
 

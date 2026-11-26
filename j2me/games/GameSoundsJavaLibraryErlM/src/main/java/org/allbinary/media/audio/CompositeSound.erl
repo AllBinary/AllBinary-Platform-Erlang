@@ -33,7 +33,8 @@ new(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
     This.
 
 '$init'(This, Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
-        'Sound':'$init'(This, Resource).
+        'Sound':'$init'(This, Resource),
+        init_fields(This).
 
 % throws Exception
 init(This) ->

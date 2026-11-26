@@ -38,7 +38,8 @@ new(CategoryInterface) ->
     This.
 
 '$init'(This, CategoryInterface) ->
-        'StoreThemeCategoryView':'$init'(This, CategoryInterface).
+        'StoreThemeCategoryView':'$init'(This, CategoryInterface),
+        init_fields(This).
 
 % throws Exception
 isValid(This) ->

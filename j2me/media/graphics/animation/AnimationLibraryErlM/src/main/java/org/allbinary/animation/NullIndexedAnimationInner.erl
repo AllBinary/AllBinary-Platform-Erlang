@@ -34,7 +34,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'NullIndexedAnimation':'$init'(This, 'IndexedAnimationBehavior':new(1, 250)).
+        'NullIndexedAnimation':'$init'(This, 'IndexedAnimationBehavior':new(1, 250)),
+        init_fields(This).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         ok;

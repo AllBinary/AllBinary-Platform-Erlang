@@ -49,6 +49,7 @@ new(RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceF
 
 '$init'(This, RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
         'AdvancedRTSGameLayer':'$init'(This, RemoteInfo, ParentLayer, 'AdvancedRTSProperties':createProperties(), GroupInterface, RootName, Name, 'Health':new(1000), 'NullRTSFormInputFactory':getInstance(), AnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, 'TileLayerPositionIntoViewPosition':new()),
+        init_fields(This),
         (get({This, '$class'})):setCollidableInferface(This, 'CollidableWaypointBehavior':new(true)),
         (fun(Target_N66274) -> (get({Target_N66274, '$class'})):setWaypoint(Target_N66274, 'Waypoint':new(This, 'AttackSound':getInstance())) end)((get({This, '$class'})):getWaypointBehavior(This)),
         (get({This, '$class'})):setAnimationInterface(This, get({This, indexedButShouldBeRotationAnimationInterface})).

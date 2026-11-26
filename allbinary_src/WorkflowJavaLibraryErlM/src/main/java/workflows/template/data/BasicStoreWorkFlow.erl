@@ -39,7 +39,8 @@ new(PropertiesHashMap, PageContext) ->
     This.
 
 '$init'(This, PropertiesHashMap, PageContext) ->
-        'BasicWorkFlow':'$init'(This, PropertiesHashMap, PageContext).
+        'BasicWorkFlow':'$init'(This, PropertiesHashMap, PageContext),
+        init_fields(This).
 
 % throws Exception
 getStoreName(This) ->

@@ -41,6 +41,7 @@ new(Sprite, Image, AnimationBehavior) ->
 
 '$init'(This, Sprite, Image, AnimationBehavior) ->
         'HackRotationSpriteIndexedAnimation':'$init'(This, Sprite, Image, 'AngleInfo':getInstance(trunc(((get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}) / (get({Sprite, '$class'})):getRawFrameCount(Sprite))))), AnimationBehavior),
+        init_fields(This),
         (get({get({This, angleInfo}), '$class'})):adjustAngle(get({This, angleInfo}), (get({get({This, sprite}), '$class'})):getFrame(get({This, sprite}))).
 
 nextRotation(This) ->

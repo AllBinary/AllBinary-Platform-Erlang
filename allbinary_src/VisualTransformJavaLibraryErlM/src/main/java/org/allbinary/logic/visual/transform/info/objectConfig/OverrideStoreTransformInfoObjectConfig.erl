@@ -36,7 +36,8 @@ new(AbeClientInformation, TransformInfoInterface) ->
     This.
 
 '$init'(This, AbeClientInformation, TransformInfoInterface) ->
-        'GenericStoreTransformInfoObjectConfig':'$init'(This, AbeClientInformation, TransformInfoInterface).
+        'GenericStoreTransformInfoObjectConfig':'$init'(This, AbeClientInformation, TransformInfoInterface),
+        init_fields(This).
 
 new(AbeClientInformation, TransformInfoInterface, Document) ->
     allbinary_java:class_init(?MODULE),
@@ -47,6 +48,7 @@ new(AbeClientInformation, TransformInfoInterface, Document) ->
 
 '$init'(This, AbeClientInformation, TransformInfoInterface, Document) ->
         'GenericStoreTransformInfoObjectConfig':'$init'(This, AbeClientInformation, TransformInfoInterface, Document),
+        init_fields(This),
         (get({This, '$class'})):setDocument(This, (get({This, '$class'})):generate(This, (get({This, '$class'})):toXmlDoc(This))).
 
 new(AbeClientInformation, TransformInfoInterface, Name, Type) when (is_list(Name) orelse Name =:= undefined), (is_list(Type) orelse Type =:= undefined) ->
@@ -58,6 +60,7 @@ new(AbeClientInformation, TransformInfoInterface, Name, Type) when (is_list(Name
 
 '$init'(This, AbeClientInformation, TransformInfoInterface, Name, Type) when (is_list(Name) orelse Name =:= undefined), (is_list(Type) orelse Type =:= undefined) ->
         'GenericStoreTransformInfoObjectConfig':'$init'(This, AbeClientInformation, TransformInfoInterface, Name, Type),
+        init_fields(This),
         (get({This, '$class'})):setDocument(This, (get({This, '$class'})):generate(This, (get({This, '$class'})):toXmlDoc(This))).
 
 % throws Exception

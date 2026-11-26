@@ -52,7 +52,8 @@ new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     This.
 
 '$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        'BaseResourceAnimationInterfaceFactoryInterfaceFactory':'$init'(This, Name, (fun(Target_N66163) -> (get({Target_N66163, '$class'})):createHashtable(Target_N66163) end)('StdUtil':getInstance()), (fun(Target_N66187) -> (get({Target_N66187, '$class'})):createHashtable(Target_N66187) end)('StdUtil':getInstance()), (fun(Target_N66211) -> (get({Target_N66211, '$class'})):createHashtable(Target_N66211) end)('StdUtil':getInstance())).
+        'BaseResourceAnimationInterfaceFactoryInterfaceFactory':'$init'(This, Name, (fun(Target_N66163) -> (get({Target_N66163, '$class'})):createHashtable(Target_N66163) end)('StdUtil':getInstance()), (fun(Target_N66187) -> (get({Target_N66187, '$class'})):createHashtable(Target_N66187) end)('StdUtil':getInstance()), (fun(Target_N66211) -> (get({Target_N66211, '$class'})):createHashtable(Target_N66211) end)('StdUtil':getInstance())),
+        init_fields(This).
 
 % throws Exception
 init(This, Level) when is_integer(Level) ->

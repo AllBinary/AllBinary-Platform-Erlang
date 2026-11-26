@@ -36,7 +36,8 @@ new(PropertiesHashMap, PageContext) ->
     This.
 
 '$init'(This, PropertiesHashMap, PageContext) ->
-        'TransformInfoHttpStore':'$init'(This, PropertiesHashMap, PageContext).
+        'TransformInfoHttpStore':'$init'(This, PropertiesHashMap, PageContext),
+        init_fields(This).
 
 % throws Exception
 setObjectConfigFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->

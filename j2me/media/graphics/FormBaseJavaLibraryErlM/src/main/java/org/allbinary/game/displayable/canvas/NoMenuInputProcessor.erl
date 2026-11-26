@@ -44,7 +44,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'BasicMenuInputProcessor':'$init'(This, (fun(Target_N65846) -> (get({Target_N65846, '$class'})):getImmutableInstance(Target_N65846) end)('BasicArrayListUtil':getInstance()), (-1), get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))).
+        'BasicMenuInputProcessor':'$init'(This, (fun(Target_N65846) -> (get({Target_N65846, '$class'})):getImmutableInstance(Target_N65846) end)('BasicArrayListUtil':getInstance()), (-1), get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))),
+        init_fields(This).
 
 onDownGameKeyEvent(This, GameKeyEvent) ->
         ok.

@@ -41,7 +41,8 @@ new(CategoryInterface) ->
     This.
 
 '$init'(This, CategoryInterface) ->
-        'CategoryView':'$init'(This, CategoryInterface).
+        'CategoryView':'$init'(This, CategoryInterface),
+        init_fields(This).
 
 % throws Exception
 toXmlNode(This, Document) ->

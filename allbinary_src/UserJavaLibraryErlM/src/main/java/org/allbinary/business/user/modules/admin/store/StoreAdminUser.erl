@@ -36,7 +36,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'User':'$init'(This).
+        'User':'$init'(This),
+        init_fields(This).
 
 new(UserHashMap) ->
     allbinary_java:class_init(?MODULE),
@@ -46,7 +47,8 @@ new(UserHashMap) ->
     This.
 
 '$init'(This, UserHashMap) ->
-        'User':'$init'(This, UserHashMap).
+        'User':'$init'(This, UserHashMap),
+        init_fields(This).
 
 validateSession(This, WeblisketSession) ->
         'User':validateSession(This, WeblisketSession),

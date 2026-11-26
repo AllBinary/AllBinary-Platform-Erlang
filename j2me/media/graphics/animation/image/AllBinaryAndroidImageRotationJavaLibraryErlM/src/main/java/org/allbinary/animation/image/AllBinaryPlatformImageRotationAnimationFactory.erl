@@ -35,5 +35,6 @@ new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvas
     This.
 
 '$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement), is_boolean(ResizeCanvasForRotation) ->
-        'AllBinaryAndroidImageRotationAnimationFactory':'$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation).
+        'AllBinaryAndroidImageRotationAnimationFactory':'$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation),
+        init_fields(This).
 

@@ -35,6 +35,7 @@ new(APath) when (is_list(APath) orelse APath =:= undefined) ->
 
 '$init'(This, APath) when (is_list(APath) orelse APath =:= undefined) ->
         'AbPath':'$init'(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        init_fields(This),
         PathData = 'AbPathData':getInstance(),
         AbPathUtil = 'PathUtil':getInstance(),
         put({This, schema}, (get({This, '$class'})):getSchema(This, APath)),

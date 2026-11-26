@@ -37,7 +37,8 @@ new(GameKeyEventList, PlayerInputId, GameCanvas, Form, PopupMenuInputProcessor) 
     This.
 
 '$init'(This, GameKeyEventList, PlayerInputId, GameCanvas, Form, PopupMenuInputProcessor) when is_integer(PlayerInputId) ->
-        'CommandFormInputProcessor':'$init'(This, GameKeyEventList, PlayerInputId, GameCanvas, Form).
+        'CommandFormInputProcessor':'$init'(This, GameKeyEventList, PlayerInputId, GameCanvas, Form),
+        init_fields(This).
 
 % throws Exception
 processInput(This, Key) when is_integer(Key) ->

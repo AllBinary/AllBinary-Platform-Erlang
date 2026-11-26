@@ -39,7 +39,6 @@ new() ->
     init_fields(This).
 
 
-
 getInstance(GroupInterface) ->
         GroupId = trunc((get({GroupInterface, '$class'})):getGroupId(GroupInterface)),
         array:get(GroupId, get(allbinary_java:static_key('CapitalEventHandlerFactory', capitalEventHandlerArray))).

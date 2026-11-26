@@ -35,7 +35,8 @@ new(LayerInterface, Location) when is_integer(Location) ->
     This.
 
 '$init'(This, LayerInterface, Location) when is_integer(Location) ->
-        'HealthBarAnimation':'$init'(This, LayerInterface, Location).
+        'HealthBarAnimation':'$init'(This, LayerInterface, Location),
+        init_fields(This).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         Ax = (fun(Target_N65774) -> (get({Target_N65774, '$class'})):getX(Target_N65774) end)((get({get({This, allbinaryLayer}), '$class'})):getViewPosition(get({This, allbinaryLayer}))),

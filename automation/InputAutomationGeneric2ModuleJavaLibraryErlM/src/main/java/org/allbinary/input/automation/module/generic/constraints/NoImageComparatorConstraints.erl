@@ -38,6 +38,7 @@ new() ->
 
 '$init'(This) ->
         'ImageComparatorConstraints':'$init'(This, 1),
+        init_fields(This),
         (get({This, '$class'})):setMaxNonMatchingPixelDeltas(This, 'Integer':'MAX_VALUE'()).
 
 isColorAllowed(This, Frame, Point, Color) when is_integer(Frame) ->

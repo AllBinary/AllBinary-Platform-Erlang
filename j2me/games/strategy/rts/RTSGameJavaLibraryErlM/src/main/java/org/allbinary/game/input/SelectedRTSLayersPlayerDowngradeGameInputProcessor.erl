@@ -35,7 +35,8 @@ new(SelectedRTSLayersPlayerGameInput) ->
     This.
 
 '$init'(This, SelectedRTSLayersPlayerGameInput) ->
-        'SelectedRTSLayersPlayerGameInputProcessor':'$init'(This, SelectedRTSLayersPlayerGameInput).
+        'SelectedRTSLayersPlayerGameInputProcessor':'$init'(This, SelectedRTSLayersPlayerGameInput),
+        init_fields(This).
 
 % throws Exception
 processEvent(This, AllbinaryLayerManager, GameKeyEvent) ->

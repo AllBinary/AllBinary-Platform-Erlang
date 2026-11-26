@@ -43,6 +43,7 @@ new(ImageComparisonResult) ->
 
 '$init'(This, ImageComparisonResult) ->
         'MotionRectangles':'$init'(This, get(allbinary_java:static_key('AllMotionRectangles', 'NAME')), ImageComparisonResult),
+        init_fields(This),
         (get({This, '$class'})):createMotionRectangles(This, ImageComparisonResult).
 
 % throws Exception

@@ -40,7 +40,8 @@ new(OwnerLayerInterface, GameInput) ->
     This.
 
 '$init'(This, OwnerLayerInterface, GameInput) ->
-        'BasicAI':'$init'(This, OwnerLayerInterface, GameInput).
+        'BasicAI':'$init'(This, OwnerLayerInterface, GameInput),
+        init_fields(This).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->

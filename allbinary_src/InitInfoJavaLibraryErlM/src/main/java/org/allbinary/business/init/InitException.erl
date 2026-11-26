@@ -45,5 +45,6 @@ new(Msg) when (is_list(Msg) orelse Msg =:= undefined) ->
     This.
 
 '$init'(This, Msg) when (is_list(Msg) orelse Msg =:= undefined) ->
-        'Exception':'$init'(This, Msg).
+        'Exception':'$init'(This, Msg),
+        init_fields(This).
 

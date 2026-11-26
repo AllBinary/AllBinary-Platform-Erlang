@@ -22,5 +22,6 @@ new() ->
     This.
 
 '$init'(This) ->
-        'AdConfiguration':'$init'(This, array:from_list([get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'})])).
+        'AdConfiguration':'$init'(This, array:from_list([get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'})])),
+        init_fields(This).
 

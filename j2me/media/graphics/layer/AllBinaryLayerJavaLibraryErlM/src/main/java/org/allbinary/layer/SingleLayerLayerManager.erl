@@ -33,5 +33,6 @@ new() ->
     This.
 
 '$init'(This) ->
-        'LayerManager':'$init'(This, 'LayerManagerNoDebug':getInstance()).
+        'LayerManager':'$init'(This, 'LayerManagerNoDebug':getInstance()),
+        init_fields(This).
 

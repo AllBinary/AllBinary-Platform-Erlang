@@ -45,7 +45,6 @@ new() ->
 getInstance() ->
         get(allbinary_java:static_key('AcceptableResponseUtil', instance)).
 
-
 get(This, Index) when is_integer(Index) ->
         (get({get({This, candidateVector}), '$class'})):get(get({This, candidateVector}), Index).
 

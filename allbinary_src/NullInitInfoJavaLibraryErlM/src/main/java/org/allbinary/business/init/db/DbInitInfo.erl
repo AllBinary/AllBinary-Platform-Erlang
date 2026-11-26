@@ -34,7 +34,8 @@ new(InitFileName, Read) when (is_list(InitFileName) orelse InitFileName =:= unde
     This.
 
 '$init'(This, InitFileName, Read) when (is_list(InitFileName) orelse InitFileName =:= undefined), is_boolean(Read) ->
-        'DbConnectionInfo':'$init'(This).
+        'DbConnectionInfo':'$init'(This),
+        init_fields(This).
 
 getUrl(This) ->
         Url = 'DbConnectionInfo':getUrl(This),

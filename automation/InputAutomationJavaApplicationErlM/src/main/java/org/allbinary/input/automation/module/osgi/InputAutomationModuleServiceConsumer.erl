@@ -36,5 +36,6 @@ new(BundleContext) ->
     This.
 
 '$init'(This, BundleContext) ->
-        'InputAutomationServiceConsumer':'$init'(This, (get({'InputAutomationModuleServiceInterface', '$class'})):getName('InputAutomationModuleServiceInterface'), BundleContext, 'InputAutomationModuleOSGIServiceVisitor':new()).
+        'InputAutomationServiceConsumer':'$init'(This, (get({'InputAutomationModuleServiceInterface', '$class'})):getName('InputAutomationModuleServiceInterface'), BundleContext, 'InputAutomationModuleOSGIServiceVisitor':new()),
+        init_fields(This).
 

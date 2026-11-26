@@ -44,6 +44,7 @@ new(TransformInfoInterface) ->
 
 '$init'(This, TransformInfoInterface) ->
         'DownloadableInventoryItemView':'$init'(This, TransformInfoInterface, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        init_fields(This),
         put({This, itemInterface}, 'BasicItem':new()),
         put({This, downloadableItem}, 'DownloadableItem':new((get({get({This, itemInterface}), '$class'})):getId(get({This, itemInterface})))).
 

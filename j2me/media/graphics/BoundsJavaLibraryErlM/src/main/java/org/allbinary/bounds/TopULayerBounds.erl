@@ -34,7 +34,8 @@ new(Rectangle) ->
     This.
 
 '$init'(This, Rectangle) ->
-        'LayerBounds':'$init'(This, Rectangle).
+        'LayerBounds':'$init'(This, Rectangle),
+        init_fields(This).
 
 visit(This, BoundsVisitorInterface) ->
         case ((get({BoundsVisitorInterface, '$class'})):getX(BoundsVisitorInterface) > (get({get({This, rectangle}), '$class'})):getMaxX(get({This, rectangle}))) of

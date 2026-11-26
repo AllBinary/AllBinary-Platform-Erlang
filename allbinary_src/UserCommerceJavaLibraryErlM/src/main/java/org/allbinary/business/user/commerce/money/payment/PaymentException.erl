@@ -33,5 +33,6 @@ new(Error) when (is_list(Error) orelse Error =:= undefined) ->
     This.
 
 '$init'(This, Error) when (is_list(Error) orelse Error =:= undefined) ->
-        'Exception':'$init'(This, Error).
+        'Exception':'$init'(This, Error),
+        init_fields(This).
 

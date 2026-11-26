@@ -41,7 +41,8 @@ new(TransformInfoInterface) ->
     This.
 
 '$init'(This, TransformInfoInterface) ->
-        'ShippingAddressesView':'$init'(This, TransformInfoInterface).
+        'ShippingAddressesView':'$init'(This, TransformInfoInterface),
+        init_fields(This).
 
 isValid(This) ->
         try

@@ -38,7 +38,8 @@ new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     This.
 
 '$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        'FileInputStream':'$init'(This, Name).
+        'FileInputStream':'$init'(This, Name),
+        init_fields(This).
 
 % throws FileNotFoundException
 createFromAbFile(File) ->

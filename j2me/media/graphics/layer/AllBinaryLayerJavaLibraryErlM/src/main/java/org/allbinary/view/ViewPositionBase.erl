@@ -38,7 +38,8 @@ new(X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
     This.
 
 '$init'(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        'GPoint':'$init'(This, X, Y, Z).
+        'GPoint':'$init'(This, X, Y, Z),
+        init_fields(This).
 
 getX2(This) ->
         (get({This, '$class'})):getX(This).

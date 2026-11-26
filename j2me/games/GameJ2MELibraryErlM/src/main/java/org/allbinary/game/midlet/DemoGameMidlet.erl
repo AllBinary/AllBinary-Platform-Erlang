@@ -42,7 +42,8 @@ new(ClientInformationFactory) ->
     This.
 
 '$init'(This, ClientInformationFactory) ->
-        'GameMidlet':'$init'(This, ClientInformationFactory).
+        'GameMidlet':'$init'(This, ClientInformationFactory),
+        init_fields(This).
 
 % throws Exception
 isContinue(This) ->

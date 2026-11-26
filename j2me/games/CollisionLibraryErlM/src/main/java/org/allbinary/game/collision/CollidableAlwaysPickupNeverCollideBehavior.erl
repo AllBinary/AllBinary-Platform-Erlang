@@ -34,7 +34,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'CollidableNeverCollideBehavior':'$init'(This, true).
+        'CollidableNeverCollideBehavior':'$init'(This, true),
+        init_fields(This).
 
 getCollisionTypeWith(This, LayerInterface) ->
         get({'CollisionTypeFactory':getInstance(), 'PICKUP'}).

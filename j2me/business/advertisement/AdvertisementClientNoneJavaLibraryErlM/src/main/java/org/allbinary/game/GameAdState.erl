@@ -42,6 +42,7 @@ new(AdConfiguration) ->
 
 '$init'(This, AdConfiguration) ->
         'GameAdStateBase':'$init'(This, AdConfiguration),
+        init_fields(This),
         (fun(Target_N65812) -> (get({Target_N65812, '$class'})):addListenerInterface(Target_N65812, This) end)('VirtualKeyboardEventHandler':getInstance()).
 
 % throws Exception

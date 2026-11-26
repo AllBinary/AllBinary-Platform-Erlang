@@ -35,5 +35,6 @@ new() ->
     This.
 
 '$init'(This) ->
-        'BasicArrayListS':'$init'(This, 7).
+        'BasicArrayListS':'$init'(This, 7),
+        init_fields(This).
 

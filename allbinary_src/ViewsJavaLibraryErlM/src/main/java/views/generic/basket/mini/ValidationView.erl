@@ -40,7 +40,8 @@ new(TransformInfoInterface) ->
     This.
 
 '$init'(This, TransformInfoInterface) ->
-        'MiniBasketView':'$init'(This, TransformInfoInterface).
+        'MiniBasketView':'$init'(This, TransformInfoInterface),
+        init_fields(This).
 
 isValid(This) ->
         true.

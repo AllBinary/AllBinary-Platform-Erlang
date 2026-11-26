@@ -35,7 +35,8 @@ new(CollidableDestroyableDamageableLayer) ->
     This.
 
 '$init'(This, CollidableDestroyableDamageableLayer) ->
-        'SpecialGameInputInterfaceProcessor':'$init'(This, CollidableDestroyableDamageableLayer).
+        'SpecialGameInputInterfaceProcessor':'$init'(This, CollidableDestroyableDamageableLayer),
+        init_fields(This).
 
 % throws Exception
 processEvent(This, AllbinaryLayerManager, GameKeyEvent) ->

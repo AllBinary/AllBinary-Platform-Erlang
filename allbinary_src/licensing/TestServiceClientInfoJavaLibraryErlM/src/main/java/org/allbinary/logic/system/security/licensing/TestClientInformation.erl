@@ -33,5 +33,6 @@ new() ->
     This.
 
 '$init'(This) ->
-        'AbeClientInformation':'$init'(This, "Test App Name", "0.0.1", "Test App Name 0.0.1", "TA").
+        'AbeClientInformation':'$init'(This, "Test App Name", "0.0.1", "Test App Name 0.0.1", "TA"),
+        init_fields(This).
 

@@ -43,7 +43,7 @@ new() ->
 % throws Exception
 toXmlNode(This, Document) ->
         HashMap = (fun(Target_N65791) -> (get({Target_N65791, '$class'})):createHashMap(Target_N65791) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('UrlGlobalsData', 'WEBAPPPATH')), (fun(Target_N65867) -> (get({Target_N65867, '$class'})):getWebappPath(Target_N65867) end)(get(allbinary_java:static_key('UrlGlobalsView', 'URLGLOBALS')))),
+        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('UrlGlobalsData', 'WEBAPPPATH')), 'URLGLOBALS':getWebappPath()),
         Node = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('UrlGlobalsData', 'NAME')), HashMap),
         Node.
 

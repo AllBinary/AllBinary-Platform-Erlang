@@ -34,7 +34,8 @@ new(IsCollidable) when is_boolean(IsCollidable) ->
     This.
 
 '$init'(This, IsCollidable) when is_boolean(IsCollidable) ->
-        'CollidableBaseBehavior':'$init'(This, IsCollidable).
+        'CollidableBaseBehavior':'$init'(This, IsCollidable),
+        init_fields(This).
 
 isCollision(This, OwnerLayer, AllbinaryCollidableLayer) ->
         false.

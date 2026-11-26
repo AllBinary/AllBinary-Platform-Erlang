@@ -40,5 +40,6 @@ new() ->
     This.
 
 '$init'(This) ->
-        'KeyValuePersistance':'$init'(This, get({'GamePersistanceStrings':getInstance(), 'SAVED_GAME_CONFIGURATION_RECORD_ID'})).
+        'KeyValuePersistance':'$init'(This, get({'GamePersistanceStrings':getInstance(), 'SAVED_GAME_CONFIGURATION_RECORD_ID'})),
+        init_fields(This).
 

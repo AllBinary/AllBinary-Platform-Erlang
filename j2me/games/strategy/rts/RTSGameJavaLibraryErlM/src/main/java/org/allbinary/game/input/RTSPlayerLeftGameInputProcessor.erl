@@ -35,7 +35,8 @@ new(RtsPlayerGameInput) ->
     This.
 
 '$init'(This, RtsPlayerGameInput) ->
-        'RTSPlayerGameInputProcessor':'$init'(This, RtsPlayerGameInput).
+        'RTSPlayerGameInputProcessor':'$init'(This, RtsPlayerGameInput),
+        init_fields(This).
 
 % throws Exception
 processEvent(This, AllbinaryLayerManager, GameKeyEvent) ->

@@ -34,5 +34,6 @@ new(AnyType) ->
     This.
 
 '$init'(This, AnyType) ->
-        'AllBinaryEventObject':'$init'(This, AnyType).
+        'AllBinaryEventObject':'$init'(This, AnyType),
+        init_fields(This).
 

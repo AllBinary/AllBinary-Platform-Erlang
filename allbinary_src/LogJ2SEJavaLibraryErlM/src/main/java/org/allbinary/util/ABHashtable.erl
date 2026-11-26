@@ -34,7 +34,8 @@ new(InitialCapacity) when is_integer(InitialCapacity) ->
     This.
 
 '$init'(This, InitialCapacity) when is_integer(InitialCapacity) ->
-        'Hashtable':'$init'(This, InitialCapacity).
+        'Hashtable':'$init'(This, InitialCapacity),
+        init_fields(This).
 
 new() ->
     allbinary_java:class_init(?MODULE),
@@ -44,5 +45,6 @@ new() ->
     This.
 
 '$init'(This) ->
-        'Hashtable':'$init'(This).
+        'Hashtable':'$init'(This),
+        init_fields(This).
 

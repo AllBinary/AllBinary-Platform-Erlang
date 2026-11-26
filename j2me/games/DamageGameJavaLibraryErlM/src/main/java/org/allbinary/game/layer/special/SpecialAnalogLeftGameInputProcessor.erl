@@ -35,7 +35,8 @@ new(CollidableDestroyableDamageableLayer) ->
     This.
 
 '$init'(This, CollidableDestroyableDamageableLayer) ->
-        'SpecialGameInputProcessor':'$init'(This, CollidableDestroyableDamageableLayer).
+        'SpecialGameInputProcessor':'$init'(This, CollidableDestroyableDamageableLayer),
+        init_fields(This).
 
 % throws Exception
 processAnalog(This, AllbinaryLayerManager, GameKeyEvent, XAnalogValue) when is_integer(XAnalogValue) ->

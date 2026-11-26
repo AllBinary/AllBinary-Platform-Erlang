@@ -27,7 +27,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'Provider':'$init'(This, get(allbinary_java:static_key('BouncyCastleProvider', 'PROVIDER_NAME')), 1.41, get(allbinary_java:static_key('BouncyCastleProvider', info))).
+        'Provider':'$init'(This, get(allbinary_java:static_key('BouncyCastleProvider', 'PROVIDER_NAME')), 1.41, get(allbinary_java:static_key('BouncyCastleProvider', info))),
+        init_fields(This).
 
 setParameter(This, ParameterName, Parameter) when (is_list(ParameterName) orelse ParameterName =:= undefined) ->
         ok;

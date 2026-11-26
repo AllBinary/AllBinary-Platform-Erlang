@@ -37,7 +37,8 @@ new(ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput) when (is_tu
     This.
 
 '$init'(This, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput) when (is_tuple(ArtificialIntelligenceInterface) orelse ArtificialIntelligenceInterface =:= undefined) ->
-        'SequenceAI':'$init'(This, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput).
+        'SequenceAI':'$init'(This, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput),
+        init_fields(This).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->

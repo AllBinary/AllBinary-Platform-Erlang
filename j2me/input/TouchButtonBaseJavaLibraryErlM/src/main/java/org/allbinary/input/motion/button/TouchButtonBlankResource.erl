@@ -40,5 +40,6 @@ new() ->
     This.
 
 '$init'(This) ->
-        'TouchButtonResource':'$init'(This, "/touch_button_64_by_64.png", "/touch_button_hint_64_by_64.png").
+        'TouchButtonResource':'$init'(This, "/touch_button_64_by_64.png", "/touch_button_hint_64_by_64.png"),
+        init_fields(This).
 

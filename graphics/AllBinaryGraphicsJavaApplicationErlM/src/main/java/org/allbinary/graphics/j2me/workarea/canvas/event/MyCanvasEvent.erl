@@ -35,7 +35,8 @@ new(Source) ->
     This.
 
 '$init'(This, Source) ->
-        'EventObject':'$init'(This, Source).
+        'EventObject':'$init'(This, Source),
+        init_fields(This).
 
 getSource(This) ->
         'EventObject':getSource(This).

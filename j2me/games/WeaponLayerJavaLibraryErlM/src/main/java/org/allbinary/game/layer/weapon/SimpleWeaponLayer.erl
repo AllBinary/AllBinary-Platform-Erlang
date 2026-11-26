@@ -46,5 +46,6 @@ new(Name, RemoteInfo, MultiPlayerType, Movement, AnimationInterface, DestroyedAn
 
 '$init'(This, Name, RemoteInfo, MultiPlayerType, Movement, AnimationInterface, DestroyedAnimationInterface, Rectangle, ViewPosition) when (is_list(Name) orelse Name =:= undefined), is_integer(MultiPlayerType) ->
         'WeaponLayer':'$init'(This, Name, RemoteInfo, MultiPlayerType, Movement, AnimationInterface, DestroyedAnimationInterface, Rectangle, ViewPosition),
+        init_fields(This),
         (get({This, '$class'})):setCollidableInferface(This, 'CollidableWeaponBehavior':new(true)).
 

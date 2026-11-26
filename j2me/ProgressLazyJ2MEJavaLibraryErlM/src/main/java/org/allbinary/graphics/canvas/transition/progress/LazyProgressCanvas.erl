@@ -37,7 +37,8 @@ new(Title, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orel
     This.
 
 '$init'(This, Title, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
-        'ProgressCanvas':'$init'(This, Title, BackgroundBasicColor, ForegroundBasicColor).
+        'ProgressCanvas':'$init'(This, Title, BackgroundBasicColor, ForegroundBasicColor),
+        init_fields(This).
 
 start(This) ->
         'ProgressCanvas':start(This),

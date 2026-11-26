@@ -39,7 +39,8 @@ new(Collidable) when is_boolean(Collidable) ->
     This.
 
 '$init'(This, Collidable) when is_boolean(Collidable) ->
-        'CollidableDestroyableDamageableBehavior':'$init'(This, Collidable).
+        'CollidableDestroyableDamageableBehavior':'$init'(This, Collidable),
+        init_fields(This).
 
 % throws Exception
 collide(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->

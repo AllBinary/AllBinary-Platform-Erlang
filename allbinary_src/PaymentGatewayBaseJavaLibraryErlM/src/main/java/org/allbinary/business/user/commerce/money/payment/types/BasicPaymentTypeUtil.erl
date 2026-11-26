@@ -30,7 +30,6 @@ init_fields(This) ->
     ok.
 
 
-
 getInstance() ->
         get(allbinary_java:static_key('BasicPaymentTypeUtil', instance)).
 

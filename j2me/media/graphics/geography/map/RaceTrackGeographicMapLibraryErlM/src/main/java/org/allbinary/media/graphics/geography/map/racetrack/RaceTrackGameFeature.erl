@@ -39,5 +39,6 @@ new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     This.
 
 '$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        'GameFeature':'$init'(This, Name).
+        'GameFeature':'$init'(This, Name),
+        init_fields(This).
 

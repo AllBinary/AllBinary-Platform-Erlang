@@ -35,7 +35,8 @@ new(CurrentPoints, AnimationBehavior) when (is_tuple(CurrentPoints) orelse Curre
     This.
 
 '$init'(This, CurrentPoints, AnimationBehavior) when (is_tuple(CurrentPoints) orelse CurrentPoints =:= undefined) ->
-        'VectorAnimation':'$init'(This, CurrentPoints, get({'BasicColorFactory':getInstance(), 'WHITE'}), AnimationBehavior).
+        'VectorAnimation':'$init'(This, CurrentPoints, get({'BasicColorFactory':getInstance(), 'WHITE'}), AnimationBehavior),
+        init_fields(This).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         (get({This, '$class'})):paintVectors(This, Graphics, X, Y);

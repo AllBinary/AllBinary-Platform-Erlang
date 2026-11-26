@@ -56,7 +56,8 @@ new(Document) ->
     This.
 
 '$init'(This, Document) ->
-        'CssStyleValidation':'$init'(This, Document)
+        'CssStyleValidation':'$init'(This, Document),
+        init_fields(This)
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 

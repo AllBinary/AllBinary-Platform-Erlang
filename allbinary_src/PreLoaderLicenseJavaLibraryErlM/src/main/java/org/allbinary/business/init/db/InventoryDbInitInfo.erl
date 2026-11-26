@@ -37,7 +37,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'DbInitInfo':'$init'(This, get(allbinary_java:static_key('InventoryDbInitInfo', 'INITFILE')), true).
+        'DbInitInfo':'$init'(This, get(allbinary_java:static_key('InventoryDbInitInfo', 'INITFILE')), true),
+        init_fields(This).
 
 new(Read) when is_boolean(Read) ->
     allbinary_java:class_init(?MODULE),
@@ -47,5 +48,6 @@ new(Read) when is_boolean(Read) ->
     This.
 
 '$init'(This, Read) when is_boolean(Read) ->
-        'DbInitInfo':'$init'(This, get(allbinary_java:static_key('InventoryDbInitInfo', 'INITFILE')), Read).
+        'DbInitInfo':'$init'(This, get(allbinary_java:static_key('InventoryDbInitInfo', 'INITFILE')), Read),
+        init_fields(This).
 

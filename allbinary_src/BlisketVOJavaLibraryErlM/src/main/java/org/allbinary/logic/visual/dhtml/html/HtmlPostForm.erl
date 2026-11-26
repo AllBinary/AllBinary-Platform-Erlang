@@ -34,5 +34,6 @@ new(Action) when (is_list(Action) orelse Action =:= undefined) ->
 
 '$init'(This, Action) when (is_list(Action) orelse Action =:= undefined) ->
         'HtmlForm':'$init'(This, Action),
+        init_fields(This),
         (get({This, '$class'})):setPost(This).
 

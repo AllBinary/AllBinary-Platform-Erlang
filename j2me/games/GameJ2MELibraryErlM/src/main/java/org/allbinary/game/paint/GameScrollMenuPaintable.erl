@@ -45,6 +45,7 @@ new(MainDemoStatePaintable, OwnershipPaintable, HelpPaintableInterface, BasicCol
 
 '$init'(This, MainDemoStatePaintable, OwnershipPaintable, HelpPaintableInterface, BasicColor) ->
         'BasicGameDemoPaintable':'$init'(This, MainDemoStatePaintable, OwnershipPaintable, HelpPaintableInterface),
+        init_fields(This),
         (get({This, '$class'})):setColor(This, BasicColor),
         (fun(Target_N65959) -> (get({Target_N65959, '$class'})):addListenerInterface(Target_N65959, This) end)('ColorChangeEventHandler':getInstance()).
 

@@ -42,5 +42,6 @@ new() ->
 
 '$init'(This) ->
         'Sound':'$init'(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        init_fields(This),
         (get({This, '$class'})):setPlayerP(This, get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))).
 

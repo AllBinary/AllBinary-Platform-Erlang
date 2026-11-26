@@ -36,7 +36,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory':'$init'(This, "OpenGL TouchButton Animations").
+        'TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory':'$init'(This, "OpenGL TouchButton Animations"),
+        init_fields(This).
 
 % throws Exception
 init(This, Level) when is_integer(Level) ->

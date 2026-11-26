@@ -33,7 +33,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'LayerProcessor':'$init'(This, 'SingleLayerLayerManager':new()).
+        'LayerProcessor':'$init'(This, 'SingleLayerLayerManager':new()),
+        init_fields(This).
 
 % throws Exception
 process(This, AllBinaryLayerManager) ->

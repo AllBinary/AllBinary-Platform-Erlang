@@ -40,7 +40,8 @@ new(TransformInfoInterface) ->
     This.
 
 '$init'(This, TransformInfoInterface) ->
-        'ShippingAddressView':'$init'(This, TransformInfoInterface).
+        'ShippingAddressView':'$init'(This, TransformInfoInterface),
+        init_fields(This).
 
 isValid(This) ->
         put({This, streetAddress}, 'StreetAddress':new()),

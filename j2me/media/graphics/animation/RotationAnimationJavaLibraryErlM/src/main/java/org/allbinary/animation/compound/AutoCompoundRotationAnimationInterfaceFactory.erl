@@ -37,7 +37,8 @@ new(BasicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory) when
     This.
 
 '$init'(This, BasicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory) when (is_tuple(BasicAnimationInterfaceFactoryInterfaceArray) orelse BasicAnimationInterfaceFactoryInterfaceArray =:= undefined) ->
-        'CompoundAnimationInterfaceFactory':'$init'(This, BasicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory).
+        'CompoundAnimationInterfaceFactory':'$init'(This, BasicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory),
+        init_fields(This).
 
 createArray(This, Size) when is_integer(Size) ->
         array:new(Size, {default, undefined});

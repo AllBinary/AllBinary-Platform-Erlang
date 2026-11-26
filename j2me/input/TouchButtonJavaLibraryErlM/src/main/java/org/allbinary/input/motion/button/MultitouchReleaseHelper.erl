@@ -34,7 +34,8 @@ new(TouchButtonRecognizer) ->
     This.
 
 '$init'(This, TouchButtonRecognizer) ->
-        'ReleaseHelper':'$init'(This, TouchButtonRecognizer).
+        'ReleaseHelper':'$init'(This, TouchButtonRecognizer),
+        init_fields(This).
 
 % throws Exception
 release(This, TouchButtonInput, DeviceId) when is_integer(DeviceId) ->

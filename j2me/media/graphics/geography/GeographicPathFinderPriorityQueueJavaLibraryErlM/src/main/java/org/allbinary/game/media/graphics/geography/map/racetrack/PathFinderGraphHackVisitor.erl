@@ -35,7 +35,8 @@ new(GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_i
     This.
 
 '$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
-        'BasePathFinderGraphVisitor':'$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight).
+        'BasePathFinderGraphVisitor':'$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight),
+        init_fields(This).
 
 % throws Exception
 visit(This, Graph, StartPathFindingNodeList, EndPathFindingNodeList) ->

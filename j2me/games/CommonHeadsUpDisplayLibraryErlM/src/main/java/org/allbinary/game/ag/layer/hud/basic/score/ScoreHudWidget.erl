@@ -45,6 +45,7 @@ new(Maxscore, Location, Direction, BufferZone, BasicColor) when is_integer(Maxsc
 
 '$init'(This, Maxscore, Location, Direction, BufferZone, BasicColor) when is_integer(Maxscore), is_integer(Location), is_integer(Direction), is_integer(BufferZone) ->
         'NumberStringHud':'$init'(This, "Pts ", Maxscore, Location, Direction, BufferZone, BasicColor),
+        init_fields(This),
         put({This, updateMaxHeight}, 14).
 
 updateMeasurement(This, Graphics) ->

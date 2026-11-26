@@ -43,6 +43,7 @@ new(ABasicUserRole, AUserFactoryInterface) ->
 
 '$init'(This, ABasicUserRole, AUserFactoryInterface) ->
         'UserRole':'$init'(This, ABasicUserRole, AUserFactoryInterface),
+        init_fields(This),
         (fun(Target_N65819) -> (get({Target_N65819, '$class'})):add(Target_N65819, This) end)(get(allbinary_java:static_key('UserRoleB', roleVector))).
 
 % throws Exception

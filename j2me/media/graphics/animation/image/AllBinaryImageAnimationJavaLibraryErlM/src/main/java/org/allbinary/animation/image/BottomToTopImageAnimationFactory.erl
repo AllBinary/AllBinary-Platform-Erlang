@@ -37,7 +37,8 @@ new(Image, AnimationBehaviorFactory) ->
     This.
 
 '$init'(This, Image, AnimationBehaviorFactory) ->
-        'BaseImageAnimationFactory':'$init'(This, Image, 'PrimitiveIntUtil':getArrayInstance(), (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), 0, 0, AnimationBehaviorFactory).
+        'BaseImageAnimationFactory':'$init'(This, Image, 'PrimitiveIntUtil':getArrayInstance(), (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), 0, 0, AnimationBehaviorFactory),
+        init_fields(This).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->

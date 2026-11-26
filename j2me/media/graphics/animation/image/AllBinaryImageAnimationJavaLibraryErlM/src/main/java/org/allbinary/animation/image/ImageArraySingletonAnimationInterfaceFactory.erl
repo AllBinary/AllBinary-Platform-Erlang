@@ -39,5 +39,6 @@ new(ImageArray) when (is_tuple(ImageArray) orelse ImageArray =:= undefined) ->
     This.
 
 '$init'(This, ImageArray) when (is_tuple(ImageArray) orelse ImageArray =:= undefined) ->
-        'SingletonAnimationInterfaceFactory':'$init'(This, 'ImageArrayAnimation':new(ImageArray, 'AnimationBehavior':getInstance())).
+        'SingletonAnimationInterfaceFactory':'$init'(This, 'ImageArrayAnimation':new(ImageArray, 'AnimationBehavior':getInstance())),
+        init_fields(This).
 

@@ -37,7 +37,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'TimeDelayHelper':'$init'(This, 0).
+        'TimeDelayHelper':'$init'(This, 0),
+        init_fields(This).
 
 isTimeTNT(This) ->
         true.

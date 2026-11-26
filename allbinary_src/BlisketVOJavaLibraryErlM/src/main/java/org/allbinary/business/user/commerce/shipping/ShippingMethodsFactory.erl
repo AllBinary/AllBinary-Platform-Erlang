@@ -60,7 +60,6 @@ init_fields(This) ->
     ok.
 
 
-
 new(AbeClientInformation, StoreFrontInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),

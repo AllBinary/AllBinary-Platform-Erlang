@@ -33,7 +33,8 @@ new(X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
     This.
 
 '$init'(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        'ViewPosition':'$init'(This, X, Y, Z).
+        'ViewPosition':'$init'(This, X, Y, Z),
+        init_fields(This).
 
 getX(This) ->
         (get({This, '$class'})):getRawX(This).

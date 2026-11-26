@@ -46,9 +46,11 @@ new(TransformInfoInterface, Mapping) when (is_list(Mapping) orelse Mapping =:= u
     This.
 
 '$init'(This, Name, MappedName) when (is_list(Name) orelse Name =:= undefined), (is_list(MappedName) orelse MappedName =:= undefined) ->
-        'TransformInfoDomNode':'$init'(This, Name, MappedName);
+        'TransformInfoDomNode':'$init'(This, Name, MappedName),
+        init_fields(This);
 '$init'(This, TransformInfoInterface, Mapping) when (is_list(Mapping) orelse Mapping =:= undefined) ->
-        'TransformInfoDomNode':'$init'(This, TransformInfoInterface, Mapping).
+        'TransformInfoDomNode':'$init'(This, TransformInfoInterface, Mapping),
+        init_fields(This).
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
@@ -64,9 +66,11 @@ new(TransformInfoInterface) ->
     This.
 
 '$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        'TransformInfoDomNode':'$init'(This, Name, undefined);
+        'TransformInfoDomNode':'$init'(This, Name, undefined),
+        init_fields(This);
 '$init'(This, TransformInfoInterface) ->
-        'TransformInfoDomNode':'$init'(This, TransformInfoInterface).
+        'TransformInfoDomNode':'$init'(This, TransformInfoInterface),
+        init_fields(This).
 
 
 

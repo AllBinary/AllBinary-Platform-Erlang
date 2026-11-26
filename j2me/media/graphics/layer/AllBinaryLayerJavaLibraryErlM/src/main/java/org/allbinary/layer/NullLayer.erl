@@ -41,7 +41,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'Layer':'$init'(This, 0, 0).
+        'Layer':'$init'(This, 0, 0),
+        init_fields(This).
 
 paint(This, Graphics) ->
         ok.

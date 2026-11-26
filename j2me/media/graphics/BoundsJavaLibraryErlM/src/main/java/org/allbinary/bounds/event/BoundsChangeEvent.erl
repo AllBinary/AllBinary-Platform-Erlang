@@ -35,7 +35,8 @@ new(Rectangle) ->
     This.
 
 '$init'(This, Rectangle) ->
-        'AllBinaryEventObject':'$init'(This, Rectangle).
+        'AllBinaryEventObject':'$init'(This, Rectangle),
+        init_fields(This).
 
 getRectangle(This) ->
         (get({This, '$class'})):getSource(This).

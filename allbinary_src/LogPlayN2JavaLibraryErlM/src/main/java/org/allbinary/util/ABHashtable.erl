@@ -36,7 +36,8 @@ new() ->
     This.
 
 '$init'(This) ->
-        'Hashtable':'$init'(This).
+        'Hashtable':'$init'(This),
+        init_fields(This).
 
 size(This) ->
         'Hashtable':size(This).

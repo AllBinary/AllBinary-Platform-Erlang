@@ -34,5 +34,6 @@ new() ->
     This.
 
 '$init'(This) ->
-        'DefaultFileItemFactory':'$init'(This).
+        'DefaultFileItemFactory':'$init'(This),
+        init_fields(This).
 

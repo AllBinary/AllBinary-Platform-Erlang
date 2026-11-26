@@ -41,7 +41,8 @@ new(GameKeyEventList, GameCanvas) ->
     This.
 
 '$init'(This, GameKeyEventList, GameCanvas) ->
-        'BasicMenuInputProcessor':'$init'(This, GameKeyEventList, (-1), GameCanvas).
+        'BasicMenuInputProcessor':'$init'(This, GameKeyEventList, (-1), GameCanvas),
+        init_fields(This).
 
 % throws Exception
 processInputList(This) ->

@@ -35,5 +35,6 @@ new(Out) ->
     This.
 
 '$init'(This, Out) ->
-        'DataOutputStream':'$init'(This, Out).
+        'DataOutputStream':'$init'(This, Out),
+        init_fields(This).
 
